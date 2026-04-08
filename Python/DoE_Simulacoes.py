@@ -373,6 +373,7 @@ feature_names = [
     "sim_id", "pista_cn", "vel_kmh", "deg_pct", "k1_Nm", "c1_Nsm",
     "rms_acc_chassi_win", "rms_acc_assento_win", "rms_acc_cerebro_win",
     "peak_acc_assento", "kurtosis_assento", "crest_assento",
+    "transm_assento",   # rms_assento / rms_chassi — razão de transmissibilidade
 ]
 
 all_rows_ml = []
@@ -407,9 +408,10 @@ for row in log_rows:
         pk_s    = np.max(np.abs(seg_s))
         kurt_s  = float(scipy_kurtosis(seg_s, fisher=False))   # kurtosis regular (≡ MATLAB)
         crest_s = pk_s / (rms_s + 1e-12)
+        transm  = rms_s / (rms_c + 1e-12)  # razão de transmissibilidade (↓ se suspensão degrada)
 
         all_rows_ml.append([sid, pit, vel_k, dgp, k1v, c1v,
-                             rms_c, rms_s, rms_b, pk_s, kurt_s, crest_s])
+                             rms_c, rms_s, rms_b, pk_s, kurt_s, crest_s, transm])
         idx += stride_pts
 
 df_ml = pd.DataFrame(all_rows_ml, columns=feature_names)

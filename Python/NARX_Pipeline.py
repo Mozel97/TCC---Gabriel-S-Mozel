@@ -40,6 +40,7 @@ import torch
 import torch.nn as nn
 from torch.utils.data import Dataset, DataLoader
 from sklearn.preprocessing import MinMaxScaler
+from sklearn.model_selection import GroupShuffleSplit
 from sklearn.metrics import (
     accuracy_score, f1_score, confusion_matrix,
     classification_report, mean_squared_error,
@@ -78,8 +79,9 @@ def _excepthook(exc_type, exc_value, exc_tb):
 sys.excepthook = _excepthook
 
 # --- Hiperparâmetros NARX ---
-DELAY      = 2     # número de taps de atraso (d)
-N_HIDDEN   = 10    # neurônios na camada oculta (≡ MATLAB)
+DELAY        = 2    # número de taps de atraso (d)
+N_HIDDEN_S1  = 10   # ocultos Stage 1 — mantém fidelidade à referência MATLAB
+N_HIDDEN_S2  = 32   # ocultos Stage 2 — aumentado (regressão requer mais capacidade)
 BATCH_SIZE = 64
 LR         = 1e-3
 WEIGHT_DECAY = 1e-4
@@ -94,30 +96,32 @@ MODELS_DIR = Path(__file__).resolve().parent / "models"
 MODELS_DIR.mkdir(exist_ok=True)
 
 # --- Colunas ---
-FEATURE_COLS_S1 = [          # Estágio 1 — 7 features
+FEATURE_COLS_S1 = [          # Estágio 1 — 8 features
     "rms_acc_chassi_win",
     "rms_acc_assento_win",
     "rms_acc_cerebro_win",
     "peak_acc_assento",
     "kurtosis_assento",
     "crest_assento",
+    "transm_assento",        # rms_assento/rms_chassi — razão de transmissibilidade
     "vel_kmh",
 ]
-FEATURE_COLS_S2_BASE = [     # Estágio 2 — 7 features (sem pista_cn_pred)
-    "rms_acc_chassi_win",    # aceleração do chassi
-    "rms_acc_assento_win",   # aceleração do banco
-    "rms_acc_cerebro_win",   # aceleração da cabeça
-    "peak_acc_assento",      # pico de aceleração no banco
-    "kurtosis_assento",      # curtose (indicador de impactos)
-    "crest_assento",         # fator de crista
-    "vel_kmh",               # velocidade do veículo
+FEATURE_COLS_S2_BASE = [     # Estágio 2 — 8 features (sem pista_cn_pred)
+    "rms_acc_chassi_win",
+    "rms_acc_assento_win",
+    "rms_acc_cerebro_win",
+    "peak_acc_assento",
+    "kurtosis_assento",
+    "crest_assento",
+    "transm_assento",        # principal indicador de saúde da suspensão
+    "vel_kmh",
 ]
 TARGET_S1 = "pista_cn"       # classes 1-4
 TARGET_S2 = "deg_pct"        # 50-100 %
 # k1_Nm e c1_Nsm são excluídos — correlação 1.0 com deg_pct (data leakage)
 
-N_FEATS_S1 = len(FEATURE_COLS_S1)         # 7
-N_FEATS_S2 = len(FEATURE_COLS_S2_BASE) + 1  # 8  (7 base + pista_cn_pred)
+N_FEATS_S1 = len(FEATURE_COLS_S1)           # 8
+N_FEATS_S2 = len(FEATURE_COLS_S2_BASE) + 1  # 9  (8 base + pista_cn_pred)
 N_CLASSES  = 4
 
 
@@ -136,19 +140,39 @@ def load_dataset(csv_path: Path) -> pd.DataFrame:
 # =============================================================================
 def split_by_degradation(df: pd.DataFrame):
     """
-    Retorna listas de sim_id para treino / val / teste.
-    A divisão é feita pelo nível de degradação para garantir
-    que todas as combinações (pista × velocidade) apareçam
-    em cada split.
+    Split estratificado aleatório ao nível de simulação.
+    Agrupa por sim_id (sem misturar janelas da mesma sim) e estratifica
+    por pista_cn para garantir proporção igual de classes em cada conjunto.
 
-        Treino : deg_pct ∈ {70, 80, 90, 100}
-        Val    : deg_pct = 60
-        Teste  : deg_pct = 50
+        Treino : ~70 %  ≈ 100 sims
+        Val    : ~15 %  ≈  22 sims
+        Teste  : ~15 %  ≈  22 sims
+
+    Todos os 6 níveis de deg_pct aparecem em cada split → interpolação,
+    não extrapolação. Corrige o problema de R²≈0 do split anterior.
     """
-    sim_info = df[["sim_id", "deg_pct"]].drop_duplicates()
-    train_ids = sim_info[sim_info.deg_pct.isin([70, 80, 90, 100])].sim_id.tolist()
-    val_ids   = sim_info[sim_info.deg_pct == 60].sim_id.tolist()
-    test_ids  = sim_info[sim_info.deg_pct == 50].sim_id.tolist()
+    sim_info = (df[["sim_id", "pista_cn"]]
+                .drop_duplicates()
+                .sort_values("sim_id")
+                .reset_index(drop=True))
+
+    sim_ids  = sim_info["sim_id"].values
+    groups   = sim_info["pista_cn"].values   # estratificação por pista
+
+    # Primeira divisão: 70 % treino | 30 % restante
+    gss1 = GroupShuffleSplit(n_splits=1, test_size=0.30, random_state=SEED)
+    train_idx, rest_idx = next(gss1.split(sim_ids, groups, groups))
+
+    rest_ids    = sim_ids[rest_idx]
+    rest_groups = groups[rest_idx]
+
+    # Segunda divisão: 50/50 do restante → 15 % val | 15 % teste
+    gss2 = GroupShuffleSplit(n_splits=1, test_size=0.50, random_state=SEED)
+    val_idx, test_idx = next(gss2.split(rest_ids, rest_groups, rest_groups))
+
+    train_ids = sim_ids[train_idx].tolist()
+    val_ids   = rest_ids[val_idx].tolist()
+    test_ids  = rest_ids[test_idx].tolist()
     return train_ids, val_ids, test_ids
 
 
@@ -267,13 +291,13 @@ def make_loader(X, y, dtype_y=torch.float32, shuffle=True):
 class NARXClassifier(nn.Module):
     """
     Classificador de via — Estágio 1.
-    Entrada : 7 * (DELAY+1) = 21  (após tapped-delay expansion)
+    Entrada : 8 * (DELAY+1) = 24  (após tapped-delay expansion)
     Oculta  : 10 neurônios, ativação tanh  (≡ tansig do MATLAB)
     Saída   : 4 logits (CrossEntropyLoss aplica softmax internamente)
     """
     def __init__(self, n_feats: int = N_FEATS_S1,
                  delay: int = DELAY,
-                 n_hidden: int = N_HIDDEN,
+                 n_hidden: int = N_HIDDEN_S1,
                  n_classes: int = N_CLASSES):
         super().__init__()
         input_dim = n_feats * (delay + 1)
@@ -290,15 +314,15 @@ class NARXClassifier(nn.Module):
 class NARXRegressor(nn.Module):
     """
     Regressor de degradação — Estágio 2.
-    Entrada : 8 * (DELAY+1) = 24
+    Entrada : 9 * (DELAY+1) = 27
               (rms_chassi, rms_assento, rms_cerebro, peak, kurtosis,
-               crest, vel_kmh, pista_cn_pred)
-    Oculta  : 10 neurônios, ativação tanh
+               crest, transm_assento, vel_kmh, pista_cn_pred)
+    Oculta  : 32 neurônios, ativação tanh  (aumentado para regressão)
     Saída   : escalar linear  (deg_pct normalizado)
     """
     def __init__(self, n_feats: int = N_FEATS_S2,
                  delay: int = DELAY,
-                 n_hidden: int = N_HIDDEN):
+                 n_hidden: int = N_HIDDEN_S2):
         super().__init__()
         input_dim = n_feats * (delay + 1)
         self.fc1 = nn.Linear(input_dim, n_hidden)

@@ -1,0 +1,72 @@
+\section{Metodologia}
+
+A presente pesquisa propõe uma abordagem híbrida que integra simulação dinâmica veicular multirrobusta, modelos estocásticos de via e técnicas de \textit{Big Data} para o diagnóstico preditivo de falhas e classificação de infraestrutura. O fluxo de trabalho é estruturado em cinco etapas fundamentais, partindo da geração sintética de dados no MATLAB até a validação escalável em ambiente de nuvem no Databricks.
+
+\subsection{Geração de Dados e Plano de Experimentos (DoE)}
+
+A base de dados primária é gerada via simulação numérica do modelo de 20 Graus de Liberdade (GL). A excitação do sistema é realizada através de perfis de pista sintetizados conforme a norma ISO 8608, abrangendo as classes de severidade de A (excelente) a G (muito ruim). 
+
+Para viabilizar o treinamento das redes neurais, estabeleceu-se um Plano de Experimentos (DoE) que contempla a variação paramétrica de três pilares fundamentais:
+\begin{itemize}
+    \item \textbf{Condição da Via:} 7 categorias ISO 8608;
+    \item \textbf{Estado da Suspensão:} Degradação progressiva da rigidez ($K_{S\_FL}$) e amortecimento ($C_{S\_FL}$) em intervalos de 10\%, partindo do estado nominal até a falha crítica;
+    \item \textbf{Regime Operacional:} Velocidades constantes variando de 20 km/h a 120 km/h.
+\end{itemize}
+Os sinais de aceleração vertical são amostrados a uma taxa de $f_s = 1000$ Hz, garantindo a captura das frequências naturais relevantes do sistema veicular e biodinâmico.
+
+\subsection{Processamento de Sinais e Filtro de Kalman}
+
+Considerando a aplicação em sensores de telemetria, os sinais ideais da simulação recebem a adição de ruído branco Gaussiano para emular incertezas de medição. Para a elevação da Relação Sinal-Ruído (SNR) e estimação de estados não medidos diretamente, aplica-se o Filtro de Kalman (FK) discreto. 
+
+A matriz de covariância de medição ($R$) é ajustada para refletir diferentes níveis de confiabilidade dos sensores virtuais. O FK fornece vetores de aceleração e velocidade estimados que servem de entrada limpa para os modelos de aprendizado profundo, mitigando a propagação de erro estocástico para as camadas subsequentes.
+
+\subsection{Estratégia Comparativa de Redes Neurais Recorrentes}
+
+A modelagem preditiva concentra-se em uma análise comparativa entre dois paradigmas de redes neurais recorrentes, implementadas em linguagem Python, para validar a precisão e a eficácia no tratamento de dados sequenciais:
+
+\begin{itemize}
+    \item \textbf{Rede NARX (Nonlinear AutoRegressive with eXogenous inputs):} Implementada para a identificação do sistema dinâmico através de atrasos explícitos das variáveis de entrada e saída. Esta rede foca na modelagem da dinâmica imediata do veículo frente à excitação da pista.
+    \item \textbf{Rede LSTM (Long Short-Term Memory):} Utilizada para capturar dependências temporais de longo prazo através de seu estado de célula interno. A LSTM é fundamental para identificar a tendência gradual de degradação da suspensão e estimar a Vida Útil Restante (RUL).
+\end{itemize}
+
+Os dados são particionados em 70\% para treinamento, 15\% para validação (ajuste de hiperparâmetros) e 15\% para teste cego, garantindo a capacidade de generalização e evitando o \textit{overfitting}.
+
+\subsection{Pipeline Preditivo em Duplo Estágio (Cascata)}
+
+Dada a influência direta da via e da velocidade na assinatura vibratória, adotou-se uma arquitetura em cascata para garantir o isolamento das variáveis:
+\begin{enumerate}
+    \item \textbf{Estágio 1 (Classificador de Via):} Recebe a aceleração filtrada e a velocidade para identificar a categoria ISO da pista sob a qual o veículo trafega.
+    \item \textbf{Estágio 2 (Regressor de RUL):} Utiliza a aceleração, a velocidade e a classe da pista (proveniente do Estágio 1) como entradas para estimar o nível de desgaste da suspensão.
+\end{enumerate}
+
+\subsection{Arquitetura de Múltiplas Entradas (Multi-Input)}
+
+Para o processamento de variáveis de naturezas distintas, implementou-se uma topologia \textit{Multi-Input}. Os sinais temporais de aceleração são processados por ramos recorrentes (NARX ou LSTM), enquanto as variáveis escalares, como velocidade e classe da via, são inseridas via ramos densos (\textit{fully connected}) paralelos. A fusão desses ramos ocorre em uma camada latente antes da predição final, permitindo que o modelo normalize a resposta dinâmica de acordo com o contexto operacional instantâneo.
+
+
+
+\subsection{Escalonamento e Validação em Big Data (Databricks)}
+
+A etapa final consiste na migração de todo o processamento analítico para a plataforma Databricks. Os dados são exportados em formato \texttt{.parquet} e manipulados via PySpark. Esta fase valida a escalabilidade horizontal da solução, simulando o monitoramento de uma frota de veículos em larga escala. A análise de \textit{Feature Importance} é realizada para quantificar a contribuição de cada sensor virtual (como chassi e assento) na precisão do diagnóstico de falha.
+
+\begin{table}[htbp]
+\centering
+\caption{Dicionário de variáveis do dataset consolidado para Machine Learning}
+\label{tab:dicionario_data}
+\begin{tabularx}{\textwidth}{|l|c|X|}
+\hline
+\textbf{Variável (Coluna)} & \textbf{Unidade} & \textbf{Descrição Técnica} \\ \hline
+\texttt{sim\_id} & - & Identificador único do ensaio (1 a 144). \\ \hline
+\texttt{pista\_cn} & - & Categoria de rugosidade da via (1:A, 2:B, 3:C, 4:D). \\ \hline
+\texttt{vel\_kmh} & km/h & Velocidade operacional do veículo. \\ \hline
+\texttt{deg\_pct} & \% & Índice de integridade da suspensão (Saúde). \\ \hline
+\texttt{k1\_Nm} & N/m & Rigidez da mola da suspensão dianteira esquerda. \\ \hline
+\texttt{c1\_Nsm} & N·s/m & Coeficiente de amortecimento da suspensão Dianteira Esquerda. \\ \hline
+\texttt{rms\_acc\_chassi\_win} & m/s² & Valor RMS da aceleração vertical da carroceria. \\ \hline
+\texttt{rms\_acc\_assento\_win} & m/s² & Valor RMS da aceleração na base do assento. \\ \hline
+\texttt{rms\_acc\_cerebro\_win} & m/s² & Valor RMS da aceleração na cabeça (conforto humano). \\ \hline
+\texttt{peak\_acc\_assento} & m/s² & Aceleração máxima (pico) registrada na janela. \\ \hline
+\texttt{kurtosis\_assento} & - & Curtose da aceleração (indica impulsividade/picos). \\ \hline
+\texttt{crest\_assento} & - & Fator de Crista (razão entre pico e RMS). \\ \hline
+\end{tabularx}
+\end{table}

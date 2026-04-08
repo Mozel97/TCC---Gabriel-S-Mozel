@@ -1,0 +1,43 @@
+\section{Caso de Estudo: Avaliação de Algoritmos Preditivos}
+
+O caso de estudo visa validar a eficácia das redes neurais na identificação de falhas e classificação de vias, utilizando os dados sintéticos gerados pelo modelo de 20 GL \cite{13, 100} implementado em ambiente MATLAB, cujo código-fonte principal encontra-se detalhado no \textbf{Anexo A}. As variáveis físicas e os parâmetros nominais adotados para o veículo e para o modelo biodinâmico estão listadas no \textbf{Anexo E}.
+
+\subsection{Análise Comparativa: NARX vs. LSTM}
+
+Esta pesquisa propõe uma análise comparativa entre dois paradigmas distintos de redes neurais recorrentes implementadas em linguagem Python \cite{134, 291}:
+
+\begin{enumerate}
+    \item \textbf{Abordagem Clássica (NARX):} Utilização da rede \textit{Nonlinear AutoRegressive with eXogenous inputs} focada na identificação de sistemas via atrasos explícitos \cite{135, 268}. Esta etapa avalia a eficiência de modelos autoregressivos para predições de curto prazo \cite{136, 269}.
+    \item \textbf{Abordagem de Aprendizado Profundo (LSTM):} Implementação de Redes de Memória Longo-Curto Prazo no ambiente \textbf{Databricks} \cite{137, 270}. Esta etapa visa avaliar a capacidade de generalização e escalabilidade do modelo frente a volumes massivos de dados não-estacionários e tendências de degradação \cite{138, 271}.
+\end{enumerate}
+
+A comparação será fundamentada em métricas de erro residual (RMSE), coeficiente de determinação ($R^2$) e eficiência computacional \cite{139, 297}.
+
+\subsection{Plano de Experimentos (DoE)}
+
+Para garantir uma base de dados robusta e representativa para o treinamento das redes neurais, estabeleceu-se um Plano de Experimentos (\textit{Design of Experiments} - DoE) multivariável \cite{102, 254}. A degradação da suspensão será simulada através da redução simultânea dos coeficientes nominais de rigidez ($K_{S\_FL}$) e amortecimento ($C_{S\_FL}$) da roda dianteira esquerda, simulando falhas estruturais e perda de carga hidráulica \cite{104, 256}.
+
+A Tabela \ref{tab:simulacoes} resume os níveis de variação adotados, totalizando 144 simulações independentes, cada uma com duração de $T = 30$ segundos. O detalhamento completo de cada ensaio e suas combinações de parâmetros encontra-se na matriz apresentada no \textbf{Anexo \ref{anexo:matriz_doe}} (Anexo C).
+
+\begin{table}[htbp]
+\centering
+\caption{Resumo dos Fatores do Plano de Experimentos (DoE)}
+\label{tab:simulacoes}
+\begin{tabularx}{\textwidth}{|l|l|X|} % O 'X' faz a última coluna ocupar o espaço restante e quebrar linha
+\hline
+\textbf{Variável de Entrada} & \textbf{Níveis de Variação} & \textbf{Descrição / Valores} \\ \hline
+Classe da Pista (ISO 8608) & 4 níveis & Categorias A, B, C e D \cite{103, 166} \\ \hline
+Velocidade do Veículo ($V$) & 6 níveis & 20, 40, 60, 80, 100 e 120 km/h \cite{105, 257} \\ \hline
+Degradação ($K$ e $C$) & 6 níveis & 100\% (Nominal), 90\%, 80\%, 70\%, 60\% e 50\% \cite{104, 256} \\ \hline
+\textbf{Total de Simulações} & \multicolumn{2}{l|}{\textbf{144 simulações independentes}} \\ \hline
+\end{tabularx}
+\end{table}
+
+\subsection{Protocolo de Treinamento e Teste}
+
+Os dados provenientes das 144 simulações serão exportados para a plataforma Databricks em formato \texttt{.parquet} \cite{130, 287}. O processamento será estruturado da seguinte forma:
+\begin{itemize}
+    \item \textbf{Entradas (Inputs):} Séries temporais de aceleração vertical filtradas, velocidade escalar e a classe da pista (para o Estágio 2) \cite{125, 282}.
+    \item \textbf{Alvos (Targets):} Identificação da classe ISO (Estágio 1) e o percentual de integridade da suspensão (Estágio 2) \cite{122, 123, 278, 279}.
+    \item \textbf{Validação:} Utilização de 15\% do \textit{dataset} para teste cego, contendo combinações de velocidade e pista não apresentadas durante o treinamento, garantindo a robustez do diagnóstico preditivo \cite{119, 275}.
+\end{itemize}
