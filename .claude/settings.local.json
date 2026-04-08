@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python3 -m pip show pandas)",
+      "Bash(python -c \"import pandas; print\\('ok'\\)\")",
+      "Bash(python -c ':*)",
+      "Bash(python -c \"import sklearn; print\\('sklearn:', sklearn.__version__\\); import numpy; print\\('numpy:', numpy.__version__\\)\")"
+    ]
+  }
+}

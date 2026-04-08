@@ -1,0 +1,160 @@
+2026-04-08 17:32:45 [INFO] Log iniciado: C:\Users\mayct\OneDrive\Documentos\GitHub\TCC---Gabriel-S-Mozel\Python\logs\NARX_Pipeline\NARX_Pipeline_2026-04-08_17-32-45.log
+2026-04-08 17:32:45 [INFO] ============================================================
+  Carregando dataset...
+============================================================
+2026-04-08 17:32:45 [INFO] 8496 janelas | 144 simulações
+2026-04-08 17:32:45 [INFO] Treino: 96 sims | Val: 24 sims | Teste: 24 sims
+2026-04-08 17:32:45 [INFO] Ajustando scalers no conjunto de treino...
+2026-04-08 17:32:45 [INFO] Construindo sequências NARX (delay=2)...
+2026-04-08 17:32:45 [INFO] Treino: (5664, 21) | Val: (1416, 21) | Teste: (1416, 21)
+2026-04-08 17:32:45 [INFO] ============================================================
+  ESTÁGIO 1 — Treinando NARXClassifier
+============================================================
+2026-04-08 17:32:46 [INFO] Epoch    1 | train=1.29998 | val=1.21200 | lr=1.00e-03
+2026-04-08 17:32:54 [INFO] Epoch   50 | train=0.21658 | val=0.28749 | lr=1.00e-03
+2026-04-08 17:33:02 [INFO] Epoch  100 | train=0.13744 | val=0.20346 | lr=1.00e-03
+2026-04-08 17:33:14 [INFO] Epoch  150 | train=0.11609 | val=0.18793 | lr=2.50e-04
+2026-04-08 17:33:16 [INFO] Early stop na epoch 160 (melhor val=0.18651)
+2026-04-08 17:33:16 [INFO] Melhor checkpoint: epoch=130 | val_loss=0.18651
+2026-04-08 17:33:16 [INFO] 
+============================================================
+  Estágio 1 — Classificador de Via  [Treino]
+============================================================
+  Acurácia  : 96.27 %
+  F1 macro  : 96.28 %
+
+  Matriz de Confusão (linhas=real, colunas=pred):
+       A    B    C    D
+    A  1376    40     0     0
+    B    41  1348    27     0
+    C     0    48  1351    17
+    D     0     0    38  1378
+
+              precision    recall  f1-score   support
+
+           A     0.9711    0.9718    0.9714      1416
+           B     0.9387    0.9520    0.9453      1416
+           C     0.9541    0.9541    0.9541      1416
+           D     0.9878    0.9732    0.9804      1416
+
+    accuracy                         0.9627      5664
+   macro avg     0.9629    0.9627    0.9628      5664
+weighted avg     0.9629    0.9627    0.9628      5664
+
+2026-04-08 17:33:16 [INFO] 
+============================================================
+  Estágio 1 — Classificador de Via  [Val]
+============================================================
+  Acurácia  : 91.53 %
+  F1 macro  : 91.54 %
+
+  Matriz de Confusão (linhas=real, colunas=pred):
+       A    B    C    D
+    A   348     6     0     0
+    B    39   312     3     0
+    C     0    44   310     0
+    D     0     0    28   326
+
+              precision    recall  f1-score   support
+
+           A     0.8992    0.9831    0.9393       354
+           B     0.8619    0.8814    0.8715       354
+           C     0.9091    0.8757    0.8921       354
+           D     1.0000    0.9209    0.9588       354
+
+    accuracy                         0.9153      1416
+   macro avg     0.9175    0.9153    0.9154      1416
+weighted avg     0.9175    0.9153    0.9154      1416
+
+2026-04-08 17:33:17 [INFO] 
+============================================================
+  Estágio 1 — Classificador de Via  [Teste]
+============================================================
+  Acurácia  : 89.83 %
+  F1 macro  : 89.84 %
+
+  Matriz de Confusão (linhas=real, colunas=pred):
+       A    B    C    D
+    A   350     4     0     0
+    B    49   303     2     0
+    C     0    48   306     0
+    D     0     0    41   313
+
+              precision    recall  f1-score   support
+
+           A     0.8772    0.9887    0.9296       354
+           B     0.8535    0.8559    0.8547       354
+           C     0.8768    0.8644    0.8706       354
+           D     1.0000    0.8842    0.9385       354
+
+    accuracy                         0.8983      1416
+   macro avg     0.9019    0.8983    0.8984      1416
+weighted avg     0.9019    0.8983    0.8984      1416
+
+2026-04-08 17:33:17 [INFO] ============================================================
+  ESTÁGIO 2 — Preparando sequências (teacher forcing)
+============================================================
+2026-04-08 17:33:17 [INFO] Treino: (5664, 24) | Val: (1416, 24) | Teste: (1416, 24)
+2026-04-08 17:33:17 [INFO] Treinando NARXRegressor...
+2026-04-08 17:33:17 [INFO] Epoch    1 | train=0.55949 | val=2.63729 | lr=1.00e-03
+2026-04-08 17:33:24 [INFO] Epoch   50 | train=0.53379 | val=2.64656 | lr=2.50e-04
+2026-04-08 17:33:27 [INFO] Early stop na epoch 77 (melhor val=2.56505)
+2026-04-08 17:33:27 [INFO] Melhor checkpoint: epoch=47 | val_loss=2.56505
+2026-04-08 17:33:27 [INFO] 
+============================================================
+  Estágio 2 — Regressor de Degradação  [Treino (pista real)]
+============================================================
+  RMSE : 10.9615 %
+  MAE  : 9.6724 %
+  R²   : 0.0388
+2026-04-08 17:33:27 [INFO] 
+============================================================
+  Estágio 2 — Regressor de Degradação  [Val    (pista real)]
+============================================================
+  RMSE : 24.0237 %
+  MAE  : 23.9618 %
+  R²   : 0.0000
+2026-04-08 17:33:27 [INFO] 
+============================================================
+  Estágio 2 — Regressor de Degradação  [Teste  (pista real)]
+============================================================
+  RMSE : 33.7630 %
+  MAE  : 33.7163 %
+  R²   : 0.0000
+2026-04-08 17:33:27 [INFO] ============================================================
+  AVALIAÇÃO CASCATA — Estágio 1 → Estágio 2 (pista predita)
+============================================================
+2026-04-08 17:33:27 [INFO] 
+============================================================
+  Estágio 2 — Regressor de Degradação  [Teste  (pista predita — cascata)]
+============================================================
+  RMSE : 34.0368 %
+  MAE  : 33.9950 %
+  R²   : 0.0000
+2026-04-08 17:33:27 [INFO] Comparação do impacto do Estágio 1 no Estágio 2:
+2026-04-08 17:33:27 [INFO] 
+============================================================
+  Estágio 2 — Regressor de Degradação  [Teste  (pista real — referência)]
+============================================================
+  RMSE : 33.7630 %
+  MAE  : 33.7163 %
+  R²   : 0.0000
+2026-04-08 17:33:27 [INFO] ΔRMSE (cascata vs. pista real) = +0.2738 % — impacto do Estágio 1 no Estágio 2
+2026-04-08 17:33:27 [INFO] ============================================================
+  Salvando artefatos em Python/models/
+============================================================
+2026-04-08 17:33:27 [INFO] Salvos:
+    narx_classifier.pt
+    narx_regressor.pt
+    scaler_pista.pkl
+    scaler_X.pkl
+    scaler_y.pkl
+    split_indices.json
+2026-04-08 17:33:27 [INFO] 
+=== PIPELINE CONCLUÍDA ===
+  Modelos em : C:\Users\mayct\OneDrive\Documentos\GitHub\TCC---Gabriel-S-Mozel\Python\models
+  Stage 1    : narx_classifier.pt
+  Stage 2    : narx_regressor.pt
+  Scalers    : scaler_X.pkl | scaler_pista.pkl | scaler_y.pkl
+  Split      : split_indices.json
+  Log        : C:\Users\mayct\OneDrive\Documentos\GitHub\TCC---Gabriel-S-Mozel\Python\logs\NARX_Pipeline\NARX_Pipeline_2026-04-08_17-32-45.log
