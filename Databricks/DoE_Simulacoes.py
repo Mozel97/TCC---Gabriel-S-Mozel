@@ -9,8 +9,10 @@
 # CÉLULA 1 — Configurações (edite aqui antes de rodar)
 # =============================================================================
 
-# Pasta raiz no DBFS onde todos os dados serão salvos
-DBFS_ROOT = "/dbfs/tcc-mozel"
+# Pasta raiz onde todos os dados serão salvos
+# /tmp  → armazenamento temporário do cluster (rápido, mas apaga ao reiniciar)
+# /dbfs → DBFS persistente (use se quiser manter os dados entre sessões)
+DBFS_ROOT = "/tmp/tcc-mozel"
 
 # Salvar arquivos .npz (séries temporais brutas ~15 MB cada)?
 # False = economiza ~2 GB por seed, salva apenas dataset_ML.csv
