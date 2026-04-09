@@ -82,37 +82,32 @@ LR_PATIENCE = 10    # ReduceLROnPlateau
 
 # --- Caminhos ---
 ROOT       = Path(__file__).resolve().parent.parent
-DATA_CSV   = ROOT / "resultados" / "dataset_ML.csv"
+# 3 seeds de treino: 1, 15, 35 (sim_id offsets 0, 1000, 2000)
+DATA_CSVS  = [
+    ROOT / "resultados"    / "dataset_ML.csv",
+    ROOT / "resultados_15" / "dataset_ML.csv",
+    ROOT / "resultados_35" / "dataset_ML.csv",
+]
 MODELS_DIR = Path(__file__).resolve().parent / "models"
 MODELS_DIR.mkdir(exist_ok=True)
 
 # --- Colunas ---
+# Apenas features adimensionais ou controladas — sem RMS absolutos nem cérebro.
+# Sensores necessários em campo: chassi + assento (2 acelerômetros).
 FEATURE_COLS_S1 = [
-    "rms_acc_chassi_win",
-    "rms_acc_assento_win",
-    "rms_acc_cerebro_win",
-    "peak_acc_assento",
-    "kurtosis_assento",
-    "crest_assento",
-    "transm_assento",        # razão de transmissibilidade (novo)
-    "vel_kmh",
+    "transm_assento",    # rms_assento / rms_chassi
+    "kurtosis_assento",  # adimensional
+    "crest_assento",     # peak / rms_assento
+    "peak_rel_chassi",   # peak_assento / rms_chassi
+    "vel_kmh",           # controlada
 ]
-FEATURE_COLS_S2_BASE = [     # mesmas 8 features — + pista_cn_pred dá 9
-    "rms_acc_chassi_win",
-    "rms_acc_assento_win",
-    "rms_acc_cerebro_win",
-    "peak_acc_assento",
-    "kurtosis_assento",
-    "crest_assento",
-    "transm_assento",
-    "vel_kmh",
-]
+FEATURE_COLS_S2_BASE = FEATURE_COLS_S1   # mesmo conjunto para Estágio 2
+
 TARGET_S1  = "pista_cn"
 TARGET_S2  = "deg_pct"
-# k1_Nm e c1_Nsm excluídos — correlação 1.0 com deg_pct (data leakage)
 
-N_FEATS_S1 = len(FEATURE_COLS_S1)           # 8
-N_FEATS_S2 = len(FEATURE_COLS_S2_BASE) + 1  # 9
+N_FEATS_S1 = len(FEATURE_COLS_S1)           # 5
+N_FEATS_S2 = len(FEATURE_COLS_S2_BASE) + 1  # 6  (5 base + pista_cn_pred)
 N_CLASSES  = 4
 
 # --- Logger — arquivo em logs/<script>/<script>_<datetime>.log ---
@@ -146,9 +141,12 @@ sys.excepthook = _excepthook
 # =============================================================================
 # SEÇÃO 1 — Carregamento de dados
 # =============================================================================
-def load_dataset(csv_path: Path) -> pd.DataFrame:
-    df = pd.read_csv(csv_path)
-    df = df.sort_values(["sim_id"]).reset_index(drop=True)
+def load_dataset(csv_paths: list) -> pd.DataFrame:
+    """Carrega e concatena múltiplos datasets (seeds diferentes).
+    Os sim_ids já vêm com offset aplicado pelo DoE_Simulacoes, sem colisão."""
+    dfs = [pd.read_csv(p) for p in csv_paths if Path(p).exists()]
+    df  = pd.concat(dfs, ignore_index=True)
+    df  = df.sort_values(["sim_id"]).reset_index(drop=True)
     return df
 
 
@@ -544,8 +542,9 @@ if MLFLOW_AVAILABLE:
     log.info("MLflow run iniciado: %s", mlflow.active_run().info.run_id)
 
 log.info("%s\n  Carregando dataset...\n%s", "="*60, "="*60)
-df = load_dataset(DATA_CSV)
-log.info("%d janelas | %d simulações", len(df), df.sim_id.nunique())
+df = load_dataset(DATA_CSVS)
+log.info("%d janelas | %d simulações | %d seeds",
+         len(df), df.sim_id.nunique(), len([p for p in DATA_CSVS if Path(p).exists()]))
 
 train_ids, val_ids, test_ids = split_by_degradation(df)
 log.info("Treino: %d sims | Val: %d sims | Teste: %d sims",

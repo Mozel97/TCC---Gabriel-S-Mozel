@@ -68,6 +68,7 @@ feature_names = [
     "rms_acc_chassi_win", "rms_acc_assento_win", "rms_acc_cerebro_win",
     "peak_acc_assento", "kurtosis_assento", "crest_assento",
     "transm_assento",
+    "peak_rel_chassi",   # peak_assento / rms_chassi — adimensional
 ]
 
 # =============================================================================
@@ -203,11 +204,13 @@ def build_matrices(k1, c1):
 # =============================================================================
 # 2. FUNÇÃO PRINCIPAL DoE
 # =============================================================================
-def run_doe(output_dir, seed_base, max_sims=None):
+def run_doe(output_dir, seed_base, max_sims=None, sim_id_offset=0):
     """
     Executa o DoE salvando resultados em output_dir.
-    seed_base : inteiro base para seed de cada sim (seed = seed_base + sim_id).
-    max_sims  : limite de simulações a rodar (None = todas as 144).
+    seed_base     : inteiro base para seed de cada sim (seed = seed_base + sim_id).
+    max_sims      : limite de simulações a rodar (None = todas as 144).
+    sim_id_offset : deslocamento aplicado ao sim_id salvo no CSV, para evitar
+                    colisão ao concatenar datasets de seeds diferentes.
     Retorna o DataFrame consolidado de features ML.
     """
     os.makedirs(output_dir, exist_ok=True)
@@ -317,7 +320,7 @@ def run_doe(output_dir, seed_base, max_sims=None):
                 )
 
                 log_rows.append({
-                    "sim_id":          sim_id,
+                    "sim_id":          sim_id + sim_id_offset,
                     "pista":           pista,
                     "velocidade_kmh":  vel_kmh,
                     "degradacao_pct":  deg_pct,
@@ -373,11 +376,13 @@ def run_doe(output_dir, seed_base, max_sims=None):
             rms_b   = rms(seg_b)
             pk_s    = np.max(np.abs(seg_s))
             kurt_s  = float(scipy_kurtosis(seg_s, fisher=False))
-            crest_s = pk_s / (rms_s + 1e-12)
-            transm  = rms_s / (rms_c + 1e-12)
+            crest_s    = pk_s / (rms_s + 1e-12)
+            transm     = rms_s / (rms_c + 1e-12)
+            peak_rel_c = pk_s / (rms_c + 1e-12)   # peak_assento / rms_chassi
 
             all_rows_ml.append([sid, pit, vel_k, dgp, k1v, c1v,
-                                 rms_c, rms_s, rms_b, pk_s, kurt_s, crest_s, transm])
+                                 rms_c, rms_s, rms_b, pk_s, kurt_s, crest_s, transm,
+                                 peak_rel_c])
             idx += stride_pts
 
     df_ml = pd.DataFrame(all_rows_ml, columns=feature_names)
@@ -392,8 +397,11 @@ def run_doe(output_dir, seed_base, max_sims=None):
 # 3. EXECUÇÃO
 # =============================================================================
 if __name__ == "__main__":
-    # --- Dados principais (treino/val/teste dos modelos) ---
-    run_doe("resultados", seed_base=1)
+    # --- Dados de treino: 3 seeds (1, 15, 35) → concatenados pelos pipelines ---
+    # sim_id offset: seed=1 → ids 1-144, seed=15 → ids 1001-1144, seed=35 → ids 2001-2144
+    run_doe("resultados",    seed_base=1,  sim_id_offset=0)
+    run_doe("resultados_15", seed_base=15, sim_id_offset=1000)
+    run_doe("resultados_35", seed_base=35, sim_id_offset=2000)
 
     # --- 5 conjuntos de teste independentes com seeds diferentes ---
     test_seeds = [10, 20, 30, 40, 50]

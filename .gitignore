@@ -7,6 +7,10 @@ MATLAB/resultados/*.mat
 MATLAB/resultados/*.csv
 MATLAB/resultados/*.parquet
 
+# Dados de treino com seeds adicionais
+resultados_15/
+resultados_35/
+
 # Dados de teste com seeds diferentes
 dados/
 

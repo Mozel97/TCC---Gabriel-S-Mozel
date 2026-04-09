@@ -62,14 +62,11 @@ log = logging.getLogger(__name__)
 # Colunas (idênticas às pipelines de treino)
 # =============================================================================
 FEATURE_COLS = [
-    "rms_acc_chassi_win",
-    "rms_acc_assento_win",
-    "rms_acc_cerebro_win",
-    "peak_acc_assento",
-    "kurtosis_assento",
-    "crest_assento",
-    "transm_assento",
-    "vel_kmh",
+    "transm_assento",    # rms_assento / rms_chassi
+    "kurtosis_assento",  # adimensional
+    "crest_assento",     # peak / rms_assento
+    "peak_rel_chassi",   # peak_assento / rms_chassi
+    "vel_kmh",           # controlada
 ]
 TARGET_S1 = "pista_cn"
 TARGET_S2 = "deg_pct"
@@ -157,11 +154,11 @@ def load_all_models():
     cfg_lc  = ckpt_lc["config"]
     cfg_lr  = ckpt_lr["config"]
 
-    lstm_cls = LSTMClassifier(**cfg_lc)
+    lstm_cls = LSTMClassifier(**{k: v for k, v in cfg_lc.items() if k != "seq_len"})
     lstm_cls.load_state_dict(ckpt_lc["model_state_dict"])
     lstm_cls.eval()
 
-    lstm_reg = LSTMRegressor(**cfg_lr)
+    lstm_reg = LSTMRegressor(**{k: v for k, v in cfg_lr.items() if k != "seq_len"})
     lstm_reg.load_state_dict(ckpt_lr["model_state_dict"])
     lstm_reg.eval()
 
