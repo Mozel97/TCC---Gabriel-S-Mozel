@@ -1,6 +1,8 @@
 # Dados de simulação (arquivos grandes - não versionar)
 resultados/*.npz
 resultados/*.mat
+resultados/*.csv
+resultados/*.parquet
 MATLAB/resultados/*.mat
 MATLAB/resultados/*.csv
 MATLAB/resultados/*.parquet
