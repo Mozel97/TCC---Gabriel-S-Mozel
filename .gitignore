@@ -1,0 +1,22 @@
+# Dados de simulação (arquivos grandes - não versionar)
+resultados/*.npz
+resultados/*.mat
+MATLAB/resultados/*.mat
+MATLAB/resultados/*.csv
+MATLAB/resultados/*.parquet
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# LaTeX auxiliares
+*.aux
+*.log
+*.fdb_latexmk
+*.synctex*
+*.fls
+*.out
+*.toc
+*.bbl
+*.blg
