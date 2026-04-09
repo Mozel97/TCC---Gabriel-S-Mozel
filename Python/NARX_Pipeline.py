@@ -40,7 +40,6 @@ import torch
 import torch.nn as nn
 from torch.utils.data import Dataset, DataLoader
 from sklearn.preprocessing import MinMaxScaler
-from sklearn.model_selection import GroupShuffleSplit
 from sklearn.metrics import (
     accuracy_score, f1_score, confusion_matrix,
     classification_report, mean_squared_error,
@@ -140,40 +139,34 @@ def load_dataset(csv_path: Path) -> pd.DataFrame:
 # =============================================================================
 def split_by_degradation(df: pd.DataFrame):
     """
-    Split estratificado aleatório ao nível de simulação.
-    Agrupa por sim_id (sem misturar janelas da mesma sim) e estratifica
-    por pista_cn para garantir proporção igual de classes em cada conjunto.
+    Split estratificado ao nível de simulação por (pista_cn × deg_pct).
 
-        Treino : ~70 %  ≈ 100 sims
-        Val    : ~15 %  ≈  22 sims
-        Teste  : ~15 %  ≈  22 sims
+    O dataset tem 4 pistas × 6 graus × 6 velocidades = 144 sims.
+    Para cada um dos 24 grupos (pista, deg_pct) com 6 sims (uma por vel):
+        Treino : 4 sims  (≈ 67 %)
+        Val    : 1 sim   (≈ 17 %)
+        Teste  : 1 sim   (≈ 17 %)
 
-    Todos os 6 níveis de deg_pct aparecem em cada split → interpolação,
-    não extrapolação. Corrige o problema de R²≈0 do split anterior.
+    Resultado: Treino=96 | Val=24 | Teste=24
+    Todas as 4 pistas e todos os graus de degradação aparecem em cada split,
+    garantindo interpolação (não extrapolação) e sem data leakage.
     """
-    sim_info = (df[["sim_id", "pista_cn"]]
+    sim_info = (df[["sim_id", "pista_cn", "deg_pct"]]
                 .drop_duplicates()
                 .sort_values("sim_id")
                 .reset_index(drop=True))
 
-    sim_ids  = sim_info["sim_id"].values
-    groups   = sim_info["pista_cn"].values   # estratificação por pista
+    rng = np.random.default_rng(SEED)
+    train_ids, val_ids, test_ids = [], [], []
 
-    # Primeira divisão: 70 % treino | 30 % restante
-    gss1 = GroupShuffleSplit(n_splits=1, test_size=0.30, random_state=SEED)
-    train_idx, rest_idx = next(gss1.split(sim_ids, groups, groups))
+    for (_, _), group in sim_info.groupby(["pista_cn", "deg_pct"]):
+        sims = group["sim_id"].tolist()
+        rng.shuffle(sims)
+        train_ids += sims[:4]
+        val_ids   += sims[4:5]
+        test_ids  += sims[5:6]
 
-    rest_ids    = sim_ids[rest_idx]
-    rest_groups = groups[rest_idx]
-
-    # Segunda divisão: 50/50 do restante → 15 % val | 15 % teste
-    gss2 = GroupShuffleSplit(n_splits=1, test_size=0.50, random_state=SEED)
-    val_idx, test_idx = next(gss2.split(rest_ids, rest_groups, rest_groups))
-
-    train_ids = sim_ids[train_idx].tolist()
-    val_ids   = rest_ids[val_idx].tolist()
-    test_ids  = rest_ids[test_idx].tolist()
-    return train_ids, val_ids, test_ids
+    return sorted(train_ids), sorted(val_ids), sorted(test_ids)
 
 
 # =============================================================================
@@ -432,7 +425,7 @@ def evaluate_classifier(model: nn.Module, X: np.ndarray, y_true: np.ndarray,
         preds = logits.argmax(dim=1).numpy() + 1   # deslocar de 0-3 para 1-4
 
     acc = accuracy_score(y_true, preds)
-    f1  = f1_score(y_true, preds, average='macro')
+    f1  = f1_score(y_true, preds, average='macro', zero_division=0)
     cm  = confusion_matrix(y_true, preds, labels=[1, 2, 3, 4])
 
     labels_cm = ['A', 'B', 'C', 'D']
@@ -440,7 +433,9 @@ def evaluate_classifier(model: nn.Module, X: np.ndarray, y_true: np.ndarray,
     for i, row in enumerate(cm):
         cm_lines.append("    " + labels_cm[i] + "".join(f"  {v:4d}" for v in row))
     report = classification_report(y_true, preds,
-                                   target_names=['A', 'B', 'C', 'D'], digits=4)
+                                   labels=[1, 2, 3, 4],
+                                   target_names=['A', 'B', 'C', 'D'],
+                                   zero_division=0, digits=4)
     log.info(
         "\n%s\n  Estágio 1 — Classificador de Via  [%s]\n%s\n"
         "  Acurácia  : %.2f %%\n  F1 macro  : %.2f %%\n"

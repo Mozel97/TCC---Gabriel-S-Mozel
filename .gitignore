@@ -7,6 +7,9 @@ MATLAB/resultados/*.mat
 MATLAB/resultados/*.csv
 MATLAB/resultados/*.parquet
 
+# Dados de teste com seeds diferentes
+dados/
+
 # Python cache
 __pycache__/
 *.pyc

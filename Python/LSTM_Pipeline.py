@@ -46,7 +46,6 @@ import torch
 import torch.nn as nn
 from torch.utils.data import Dataset, DataLoader
 from sklearn.preprocessing import MinMaxScaler
-from sklearn.model_selection import GroupShuffleSplit
 from sklearn.metrics import (
     accuracy_score, f1_score, confusion_matrix,
     classification_report, mean_squared_error,
@@ -158,30 +157,34 @@ def load_dataset(csv_path: Path) -> pd.DataFrame:
 # =============================================================================
 def split_by_degradation(df: pd.DataFrame):
     """
-    Split estratificado aleatório ao nível de simulação.
-    Todos os 6 níveis de deg_pct aparecem nos três conjuntos
-    (interpolação, não extrapolação).
-        Treino ~70 % | Val ~15 % | Teste ~15 %
+    Split estratificado ao nível de simulação por (pista_cn × deg_pct).
+
+    O dataset tem 4 pistas × 6 graus × 6 velocidades = 144 sims.
+    Para cada um dos 24 grupos (pista, deg_pct) com 6 sims (uma por vel):
+        Treino : 4 sims  (≈ 67 %)
+        Val    : 1 sim   (≈ 17 %)
+        Teste  : 1 sim   (≈ 17 %)
+
+    Resultado: Treino=96 | Val=24 | Teste=24
+    Todas as 4 pistas e todos os graus de degradação aparecem em cada split,
+    garantindo interpolação (não extrapolação) e sem data leakage.
     """
-    sim_info = (df[["sim_id", "pista_cn"]]
+    sim_info = (df[["sim_id", "pista_cn", "deg_pct"]]
                 .drop_duplicates()
                 .sort_values("sim_id")
                 .reset_index(drop=True))
-    sim_ids = sim_info["sim_id"].values
-    groups  = sim_info["pista_cn"].values
 
-    gss1 = GroupShuffleSplit(n_splits=1, test_size=0.30, random_state=SEED)
-    train_idx, rest_idx = next(gss1.split(sim_ids, groups, groups))
+    rng = np.random.default_rng(SEED)
+    train_ids, val_ids, test_ids = [], [], []
 
-    rest_ids    = sim_ids[rest_idx]
-    rest_groups = groups[rest_idx]
+    for (_, _), group in sim_info.groupby(["pista_cn", "deg_pct"]):
+        sims = group["sim_id"].tolist()
+        rng.shuffle(sims)
+        train_ids += sims[:4]
+        val_ids   += sims[4:5]
+        test_ids  += sims[5:6]
 
-    gss2 = GroupShuffleSplit(n_splits=1, test_size=0.50, random_state=SEED)
-    val_idx, test_idx = next(gss2.split(rest_ids, rest_groups, rest_groups))
-
-    return (sim_ids[train_idx].tolist(),
-            rest_ids[val_idx].tolist(),
-            rest_ids[test_idx].tolist())
+    return sorted(train_ids), sorted(val_ids), sorted(test_ids)
 
 
 # =============================================================================
@@ -475,7 +478,7 @@ def evaluate_classifier(model: nn.Module, X: np.ndarray, y_true: np.ndarray,
                  .argmax(dim=1).numpy() + 1)
 
     acc = accuracy_score(y_true, preds)
-    f1  = f1_score(y_true, preds, average='macro')
+    f1  = f1_score(y_true, preds, average='macro', zero_division=0)
     cm  = confusion_matrix(y_true, preds, labels=[1, 2, 3, 4])
 
     cm_lines = ["       A    B    C    D"]
@@ -489,7 +492,9 @@ def evaluate_classifier(model: nn.Module, X: np.ndarray, y_true: np.ndarray,
         "="*60, label, "="*60, acc * 100, f1 * 100,
         "\n".join(cm_lines),
         classification_report(y_true, preds,
-                               target_names=["A", "B", "C", "D"], digits=4),
+                               labels=[1, 2, 3, 4],
+                               target_names=["A", "B", "C", "D"],
+                               zero_division=0, digits=4),
     )
 
     if MLFLOW_AVAILABLE:
