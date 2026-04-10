@@ -21,9 +21,9 @@ from sklearn.metrics import (
 # =============================================================================
 # Configurações
 # =============================================================================
-DBFS_ROOT  = "/tmp/tcc-mozel"
-MODELS_DIR = f"{DBFS_ROOT}/models"
-DADOS_DIR  = f"{DBFS_ROOT}/dados"
+WORKSPACE  = "/Workspace/Users/gabriel.silva.mozel@gmail.com/TCC---Gabriel-S-Mozel/Databricks"
+MODELS_DIR = f"{WORKSPACE}/dados/diario"     # modelos e scalers treinados
+SIM_DIR    = f"{WORKSPACE}/dados/simulation" # datasets de teste gerados pelo DoE
 
 FEATURE_COLS = [
     "transm_assento",
@@ -288,10 +288,10 @@ if __name__ == "__main__":
     print("Carregando modelos treinados...")
     models = load_all_models(MODELS_DIR)
 
-    pastas = sorted(glob.glob(f"{DADOS_DIR}/resultados_*"))
+    pastas = sorted(glob.glob(f"{SIM_DIR}/resultados_*"))
     if not pastas:
         raise FileNotFoundError(
-            f"Nenhuma pasta encontrada em {DADOS_DIR}.\n"
+            f"Nenhuma pasta encontrada em {SIM_DIR}.\n"
             "Execute DoE_Simulacoes.py primeiro."
         )
     print(f"Pastas: {[os.path.basename(p) for p in pastas]}")

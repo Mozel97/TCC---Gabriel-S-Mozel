@@ -7,17 +7,26 @@ Uso: python DoE_Simulacoes.py
 """
 
 import os
+import sys
 import time
 import numpy as np
 import pandas as pd
 from scipy.stats import kurtosis as scipy_kurtosis
+
+# Garante que perfilestrada.py é encontrado mesmo quando o CWD não é o diretório do script
+sys.path.insert(0, "/Workspace/Users/gabriel.silva.mozel@gmail.com/TCC---Gabriel-S-Mozel/Databricks")
 from perfilestrada import perfilestrada
 
 # =============================================================================
 # Configurações
 # =============================================================================
-DBFS_ROOT = "/tmp/tcc-mozel"
-SAVE_NPZ  = False   # True = salva séries temporais brutas (~15 MB/sim)
+WORKSPACE  = "/Workspace/Users/gabriel.silva.mozel@gmail.com/TCC---Gabriel-S-Mozel/Databricks"
+SIM_DIR    = f"{WORKSPACE}/dados/simulation"   # datasets gerados pelo DoE
+LOG_DIR    = f"{WORKSPACE}/dados/log"           # doe_log.csv por seed
+SAVE_NPZ   = False   # True = salva séries temporais brutas (~15 MB/sim)
+
+os.makedirs(SIM_DIR, exist_ok=True)
+os.makedirs(LOG_DIR,  exist_ok=True)
 
 # =============================================================================
 # Parâmetros da simulação
@@ -308,8 +317,8 @@ def run_doe(output_dir, seed_base, max_sims=None, sim_id_offset=0, save_npz=SAVE
 
                 print(f"  OK ({time.time()-t0:.1f}s)")
 
-    pd.DataFrame(log_rows).to_csv(
-        os.path.join(output_dir, "doe_log.csv"), index=False)
+    log_fname = f"doe_log_seed{seed_base}.csv"
+    pd.DataFrame(log_rows).to_csv(os.path.join(LOG_DIR, log_fname), index=False)
 
     df_ml = pd.DataFrame(all_rows_ml, columns=feature_names)
     df_ml.to_csv(os.path.join(output_dir, "dataset_ML.csv"), index=False)
@@ -318,6 +327,7 @@ def run_doe(output_dir, seed_base, max_sims=None, sim_id_offset=0, save_npz=SAVE
     print(f"\n{'='*65}")
     print(f"  CONCLUÍDO: {sim_id} sims | {len(df_ml)} janelas | {t_total/60:.1f} min")
     print(f"  {output_dir}/dataset_ML.csv")
+    print(f"  {LOG_DIR}/{log_fname}")
     print(f"{'='*65}\n")
     return df_ml
 
@@ -327,10 +337,10 @@ def run_doe(output_dir, seed_base, max_sims=None, sim_id_offset=0, save_npz=SAVE
 # =============================================================================
 if __name__ == "__main__":
     # Treino: 3 seeds com sim_id offsets para evitar colisão ao concatenar
-    run_doe(f"{DBFS_ROOT}/resultados",    seed_base=1,  sim_id_offset=0)
-    run_doe(f"{DBFS_ROOT}/resultados_15", seed_base=15, sim_id_offset=1000)
-    run_doe(f"{DBFS_ROOT}/resultados_35", seed_base=35, sim_id_offset=2000)
+    run_doe(f"{SIM_DIR}/resultados",    seed_base=1,  sim_id_offset=0)
+    run_doe(f"{SIM_DIR}/resultados_15", seed_base=15, sim_id_offset=1000)
+    run_doe(f"{SIM_DIR}/resultados_35", seed_base=35, sim_id_offset=2000)
 
     # Teste independente: 5 seeds sem offset (datasets avaliados separadamente)
     for seed in [10, 20, 30, 40, 50]:
-        run_doe(f"{DBFS_ROOT}/dados/resultados_{seed}", seed_base=seed)
+        run_doe(f"{SIM_DIR}/resultados_{seed}", seed_base=seed)

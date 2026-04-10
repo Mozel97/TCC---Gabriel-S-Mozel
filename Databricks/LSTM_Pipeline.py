@@ -31,14 +31,19 @@ except ImportError:
 # =============================================================================
 # Configurações
 # =============================================================================
-DBFS_ROOT  = "/tmp/tcc-mozel"
+WORKSPACE  = "/Workspace/Users/gabriel.silva.mozel@gmail.com/TCC---Gabriel-S-Mozel/Databricks"
+SIM_DIR    = f"{WORKSPACE}/dados/simulation"
+MODELS_DIR = f"{WORKSPACE}/dados/diario"    # modelos, scalers, split indices
+LOG_DIR    = f"{WORKSPACE}/dados/log"        # métricas de run (opcionais)
+
 DATA_CSVS  = [
-    f"{DBFS_ROOT}/resultados/dataset_ML.csv",
-    f"{DBFS_ROOT}/resultados_15/dataset_ML.csv",
-    f"{DBFS_ROOT}/resultados_35/dataset_ML.csv",
+    f"{SIM_DIR}/resultados/dataset_ML.csv",
+    f"{SIM_DIR}/resultados_15/dataset_ML.csv",
+    f"{SIM_DIR}/resultados_35/dataset_ML.csv",
 ]
-MODELS_DIR = f"{DBFS_ROOT}/models"
+
 os.makedirs(MODELS_DIR, exist_ok=True)
+os.makedirs(LOG_DIR,    exist_ok=True)
 
 SEED         = 42
 SEQ_LEN      = 10
