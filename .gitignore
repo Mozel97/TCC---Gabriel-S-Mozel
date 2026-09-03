@@ -91,3 +91,7 @@ Thumbs.db
 # apenas na cópia local. Para publicá-los mesmo assim, remova estas duas linhas.
 Referencias/**/*.pdf
 Referencias/**/*.docx
+
+# Notebooks do Databricks: contêm o caminho do workspace pessoal
+# (/Workspace/Users/<e-mail>/...). Mantidos apenas na cópia local.
+Databricks/
