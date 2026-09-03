@@ -204,13 +204,24 @@ def build_matrices(k1, c1):
 # =============================================================================
 # 2. FUNÇÃO PRINCIPAL DoE
 # =============================================================================
-def run_doe(output_dir, seed_base, max_sims=None, sim_id_offset=0):
+def run_doe(output_dir, seed_base, max_sims=None, sim_id_offset=0, seed_group_size=1):
     """
     Executa o DoE salvando resultados em output_dir.
     seed_base     : inteiro base para seed de cada sim (seed = seed_base + sim_id).
     max_sims      : limite de simulações a rodar (None = todas as 144).
     sim_id_offset : deslocamento aplicado ao sim_id salvo no CSV, para evitar
                     colisão ao concatenar datasets de seeds diferentes.
+    seed_group_size : quantas sim_id consecutivas compartilham o mesmo seed de
+                    perfil de pista (default 1 = uma semente por simulação).
+                    degradacoes é o laço mais interno (ver Seção 2), logo
+                    seed_group_size=len(degradacoes) faz as 6 simulações de
+                    um mesmo (pista, vel) — uma por grau de degradação —
+                    usarem o MESMO perfil de via, isolando o efeito da
+                    degradação do ruído de sortear perfis diferentes.
+                    Reproduz o comportamento real do perfilestrada.m original,
+                    onde `rng('default')` no início da função sempre reseta
+                    para o mesmo estado antes de sortear a fase — ver diário
+                    2026-09-01 (revisão MATLAB→Python).
     Retorna o DataFrame consolidado de features ML.
     """
     os.makedirs(output_dir, exist_ok=True)
@@ -265,9 +276,11 @@ def run_doe(output_dir, seed_base, max_sims=None, sim_id_offset=0):
                 Ke = np.zeros((n_dof, 4))
                 Ke[3, 0] = kt1; Ke[4, 1] = kt2; Ke[5, 2] = kt3; Ke[6, 3] = kt4
 
-                # Seed único por simulação — passado diretamente para perfilestrada
+                # Seed por simulação (ou por grupo de seed_group_size sims —
+                # ver docstring) — passado diretamente para perfilestrada
+                road_seed = seed_base + 1 + (sim_id - 1) // seed_group_size
                 Ub  = perfilestrada(vel, ww, no0, Gn0, nls, tdef, T, n_pts,
-                                    wmin_p, wmax_p, seed=seed_base + sim_id)
+                                    wmin_p, wmax_p, seed=road_seed)
                 Ubp = np.gradient(Ub, dt, axis=1)
 
                 xt = np.zeros((n_dof, n_pts))
@@ -399,11 +412,13 @@ def run_doe(output_dir, seed_base, max_sims=None, sim_id_offset=0):
 if __name__ == "__main__":
     # --- Dados de treino: 3 seeds (1, 15, 35) → concatenados pelos pipelines ---
     # sim_id offset: seed=1 → ids 1-144, seed=15 → ids 1001-1144, seed=35 → ids 2001-2144
-    run_doe("resultados",    seed_base=1,  sim_id_offset=0)
-    run_doe("resultados_15", seed_base=15, sim_id_offset=1000)
-    run_doe("resultados_35", seed_base=35, sim_id_offset=2000)
+    # run_doe("resultados",    seed_base=1,  sim_id_offset=0)
+    # run_doe("resultados_15", seed_base=15, sim_id_offset=1000)
+    # run_doe("resultados_35", seed_base=35, sim_id_offset=2000)
+    # run_doe("resultados_35", seed_base=35, sim_id_offset=2000)
+    # run_doe("resultados_35", seed_base=35, sim_id_offset=2000)
 
     # --- 5 conjuntos de teste independentes com seeds diferentes ---
-    test_seeds = [10, 20, 30, 40, 50]
+    test_seeds = [35, 45, 55]
     for seed in test_seeds:
         run_doe(os.path.join("dados", f"resultados_{seed}"), seed_base=seed)

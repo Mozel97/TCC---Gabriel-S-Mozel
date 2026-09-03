@@ -1,0 +1,83 @@
+# 01_CODIGO — Código-fonte
+
+Instruções de execução: `../00_DOCUMENTACAO/07_replicacao.md`.
+
+---
+
+## `simulacao/`
+
+| Arquivo | Descrição |
+|---|---|
+| `DoE_Simulacoes.py` | Plano de experimentos e integrador de Newmark-β. Função principal: `run_doe(output_dir, seed_base, max_sims=None, sim_id_offset=0, seed_group_size=1)` |
+| `perfilestrada.py` | Síntese do perfil de via ISO 8608 por soma de senoides de fase aleatória |
+| `DoE_Simulacoes.m` | **Referência MATLAB original** — mantida para rastreabilidade da conversão |
+| `perfilestrada.m` | Idem |
+
+> **Parâmetro `seed_group_size`.** Use `6` para qualquer experimento de
+> degradação: faz as 6 simulações de cada par (via, velocidade) compartilharem o
+> perfil de via, isolando o efeito da degradação. O padrão `1` preserva o
+> comportamento original e a compatibilidade com campanhas já geradas.
+
+## `features/`
+
+| Arquivo | Descrição |
+|---|---|
+| `gerar_dataset_mfcc.py` | Simula e extrai MFCCs (10 coeficientes, chassi e assento) sem gravar `.npz`. Uso: `python gerar_dataset_mfcc.py <seed_base> <seed_idx>` |
+
+## `modelos/`
+
+| Arquivo | Tarefa | Estado |
+|---|---|---|
+| `Regressao_Degradacao_Pipeline.py` | Degradação por Ridge sobre MFCC, alvo contínuo | **Modelo final** — erro 2,58 p.p. |
+| `PINN_Degradacao_Pipeline.py` | Degradação, classificação ordinal, MFCC + PINN | Comparação — F1 = 0,650 |
+| `LSTM_Pipeline.py` | Duas etapas: via (LSTM) + degradação (regressão) | ⚠ usa `rms_acc_cerebro_win` — sensor inexistente em campo |
+| `Degradacao_Classificador_Pipeline.py` | Degradação por Ridge sobre estatísticas agregadas | Linha de base — F1 = 0,209 |
+| `Pipeline_SoAssento.py` | **Variante só-celular**: Estágio 1 (22 feat.) + Estágio 2 (26 feat.), sem o chassi | Viabilidade — erro 4,06 p.p. |
+| `LSTM_PhysicsAux_Pipeline.py` | Perdas auxiliares de Ott et al. (2025) sobre features estatísticas | Experimento — mostra que a limitação era a representação |
+| `NARX_Pipeline.py` | Linha de base NARX (equivalente à referência MATLAB) | ⚠ mesma limitação do LSTM original |
+
+**Ordem de leitura sugerida** para entender a evolução do trabalho:
+`NARX_Pipeline.py` → `LSTM_Pipeline.py` → `LSTM_PhysicsAux_Pipeline.py` →
+`Degradacao_Classificador_Pipeline.py` → `PINN_Degradacao_Pipeline.py` →
+`Regressao_Degradacao_Pipeline.py`.
+Cada arquivo tem, no cabeçalho, a justificativa das decisões e o que a versão
+anterior não resolvia.
+
+## `analise/`
+
+| Arquivo | Descrição |
+|---|---|
+| `Comparacao_Modelos.py` | Reavalia todos os modelos sobre as mesmas features e gera as 10 figuras de `03_RESULTADOS/figuras/` |
+| `Teste_ForaDaGrade.py` | **Teste em graus fora da grade** (55…95 %) — regressão × classificação, figuras 11 e 12 |
+| `Figuras_Espectro_MFCC.py` | **Espectro e MFCC** — por que o tempo é cego e o espectro não, figuras 13 e 14 |
+| `Inferencia_Dados.py` | Aplica os modelos originais a campanhas independentes |
+
+## `interop/` — troca com o MATLAB
+
+| Arquivo | Descrição |
+|---|---|
+| `interop_csv.py` | Formato CSV de intercâmbio: `salvar_csv`, `carregar_csv`, `montar_nome`, `parse_nome`. Confere metadados do nome contra os das colunas |
+| `exportar_csv_intercambio.py` | Converte `.npz` do projeto para o formato (com `--cego` para teste sem gabarito) |
+| `Teste_Final.py` | **Cadeia completa** sobre simulações externas: features de janela → Estágio 1 → MFCC → Estágio 2 (4 modelos) → matrizes de confusão |
+
+Especificação do formato e resultados: `../05_INTERCAMBIO/README.md`.
+
+---
+
+## Convenções comuns a todos os pipelines
+
+- **Log** em `logs/<script>/<script>_<data-hora>.log`, com exceções não capturadas
+  registradas por `sys.excepthook`.
+- **Checkpoint atômico**: grava em arquivo temporário e renomeia, evitando
+  corrupção por escrita concorrente.
+- **Normalizadores ajustados apenas no treino**, evitando vazamento.
+- **Divisão sem vazamento**: no nível de simulação ou de campanha, nunca de janela.
+- **Seleção de modelo** por métrica de **validação** — nunca de teste.
+- **Semente fixa** (42) para reprodutibilidade; repetições usam 43 e 44.
+
+## Caminhos de dados
+
+Os scripts referenciam `dados/...` relativo à pasta `Python/` do projeto, onde
+existem *symlinks* para `TCC_Final/02_DADOS/`. Para executar a partir desta
+pasta, ajuste as constantes `DATA_CSV` / `DATA_DIR` no início de cada script, ou
+copie-os de volta para `Python/`.

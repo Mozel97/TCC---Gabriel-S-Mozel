@@ -1,0 +1,55 @@
+2026-09-02 20:45:59 [INFO] Log iniciado: /home/gabriel-s-mozel/Documentos/vscode/TCC---Gabriel-S-Mozel/Python/logs/PINN_Degradacao_Pipeline/PINN_Degradacao_Pipeline_2026-09-02_20-45-59.log
+2026-09-02 20:45:59 [INFO] ============================================================
+  Carregando dataset MFCC...
+============================================================
+2026-09-02 20:45:59 [INFO] 4320 simulações carregadas de 30 rodadas: [np.int64(1000), np.int64(1100), np.int64(1200), np.int64(1300), np.int64(1400), np.int64(1500), np.int64(1600), np.int64(1700), np.int64(1800), np.int64(1900), np.int64(2000), np.int64(2100), np.int64(2200), np.int64(2300), np.int64(2400), np.int64(2500), np.int64(2600), np.int64(2700), np.int64(2800), np.int64(2900), np.int64(3000), np.int64(3100), np.int64(3200), np.int64(3300), np.int64(3400), np.int64(3500), np.int64(3600), np.int64(3700), np.int64(3800), np.int64(3900)]
+2026-09-02 20:45:59 [INFO] 40 features MFCC agregadas por simulação
+2026-09-02 20:45:59 [INFO] Grade de degradação: 6 classes, passo de 10 pp — [50, 60, 70, 80, 90, 100]
+2026-09-02 20:45:59 [INFO] Split por rodada — Treino: 2592 sims ([np.int64(1000), np.int64(1100), np.int64(1200), np.int64(1300), np.int64(1400), np.int64(1500), np.int64(1600), np.int64(1700), np.int64(1800), np.int64(1900), np.int64(2000), np.int64(2100), np.int64(2200), np.int64(2300), np.int64(2400), np.int64(2500), np.int64(2600), np.int64(2700)]) | Val: 864 ([np.int64(2800), np.int64(2900), np.int64(3000), np.int64(3100), np.int64(3200), np.int64(3300)]) | Teste: 864 ([np.int64(3400), np.int64(3500), np.int64(3600), np.int64(3700), np.int64(3800), np.int64(3900)])
+2026-09-02 20:45:59 [INFO] ##########################################################################
+  ETAPA 1 — varredura de λ_ord (perda ordinal, sem termos físicos)
+##########################################################################
+2026-09-02 20:46:00 [INFO] [ord0] Epoch    1 | total=1.8009 (ce=1.8009 ord=0.6120 phys=0.9086 res=0.9065) | val_F1=0.1497 | lr=1.00e-03
+2026-09-02 20:46:03 [INFO] [ord0] Epoch   25 | total=1.0772 (ce=1.0772 ord=0.2233 phys=0.7500 res=0.7493) | val_F1=0.4795 | lr=1.00e-03
+2026-09-02 20:46:06 [INFO] [ord0] Epoch   50 | total=0.8719 (ce=0.8719 ord=0.1622 phys=0.7500 res=0.7497) | val_F1=0.5396 | lr=1.00e-03
+2026-09-02 20:46:08 [CRITICAL] Exceção não capturada
+Traceback (most recent call last):
+  File "/home/gabriel-s-mozel/Documentos/vscode/TCC---Gabriel-S-Mozel/Python/PINN_Degradacao_Pipeline.py", line 503, in <module>
+    etapa1[nome] = treinar_config(nome, l_ord, 0.0, 0.0)
+                   ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/gabriel-s-mozel/Documentos/vscode/TCC---Gabriel-S-Mozel/Python/PINN_Degradacao_Pipeline.py", line 488, in treinar_config
+    modelo = train_model(modelo, loader_tr, loader_va, ckpt,
+                         lambda_ord=l_ord, lambda_phys=l_phys, lambda_res=l_res,
+                         tag=f"[{nome}]")
+  File "/home/gabriel-s-mozel/Documentos/vscode/TCC---Gabriel-S-Mozel/Python/PINN_Degradacao_Pipeline.py", line 331, in train_model
+    optimizer.step()
+    ~~~~~~~~~~~~~~^^
+  File "/home/gabriel-s-mozel/Documentos/vscode/TCC---Gabriel-S-Mozel/Python/.venv/lib/python3.14/site-packages/torch/optim/optimizer.py", line 549, in wrapper
+    out = func(*args, **kwargs)
+  File "/home/gabriel-s-mozel/Documentos/vscode/TCC---Gabriel-S-Mozel/Python/.venv/lib/python3.14/site-packages/torch/optim/optimizer.py", line 79, in _use_grad
+    ret = func(*args, **kwargs)
+  File "/home/gabriel-s-mozel/Documentos/vscode/TCC---Gabriel-S-Mozel/Python/.venv/lib/python3.14/site-packages/torch/optim/adam.py", line 248, in step
+    adam(
+    ~~~~^
+        params_with_grad,
+        ^^^^^^^^^^^^^^^^^
+    ...<19 lines>...
+        decoupled_weight_decay=group["decoupled_weight_decay"],
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/gabriel-s-mozel/Documentos/vscode/TCC---Gabriel-S-Mozel/Python/.venv/lib/python3.14/site-packages/torch/optim/optimizer.py", line 157, in maybe_fallback
+    return func(*args, **kwargs)
+  File "/home/gabriel-s-mozel/Documentos/vscode/TCC---Gabriel-S-Mozel/Python/.venv/lib/python3.14/site-packages/torch/optim/adam.py", line 970, in adam
+    func(
+    ~~~~^
+        params,
+        ^^^^^^^
+    ...<17 lines>...
+        decoupled_weight_decay=decoupled_weight_decay,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/gabriel-s-mozel/Documentos/vscode/TCC---Gabriel-S-Mozel/Python/.venv/lib/python3.14/site-packages/torch/optim/adam.py", line 544, in _single_tensor_adam
+    denom = (exp_avg_sq.sqrt() / bias_correction2_sqrt).add_(eps)
+KeyboardInterrupt

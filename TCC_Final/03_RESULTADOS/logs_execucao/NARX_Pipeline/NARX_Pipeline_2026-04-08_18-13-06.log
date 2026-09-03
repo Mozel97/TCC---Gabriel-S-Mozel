@@ -1,0 +1,24 @@
+2026-04-08 18:13:06 [INFO] Log iniciado: C:\Users\mayct\OneDrive\Documentos\GitHub\TCC---Gabriel-S-Mozel\Python\logs\NARX_Pipeline\NARX_Pipeline_2026-04-08_18-13-06.log
+2026-04-08 18:13:06 [INFO] ============================================================
+  Carregando dataset...
+============================================================
+2026-04-08 18:13:06 [INFO] 8496 janelas | 144 simulações
+2026-04-08 18:13:06 [INFO] Treino: 72 sims | Val: 36 sims | Teste: 36 sims
+2026-04-08 18:13:06 [INFO] Ajustando scalers no conjunto de treino...
+2026-04-08 18:13:06 [CRITICAL] Exceção não capturada
+Traceback (most recent call last):
+  File "c:\Users\mayct\OneDrive\Documentos\GitHub\TCC---Gabriel-S-Mozel\Python\NARX_Pipeline.py", line 496, in <module>
+    scaler_X, scaler_p, scaler_y = fit_scalers(df_train)
+                                   ~~~~~~~~~~~^^^^^^^^^^
+  File "c:\Users\mayct\OneDrive\Documentos\GitHub\TCC---Gabriel-S-Mozel\Python\NARX_Pipeline.py", line 190, in fit_scalers
+    scaler_X.fit(df_train[FEATURE_COLS_S1].values)
+                 ~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\mayct\AppData\Local\Programs\Python\Python314\Lib\site-packages\pandas\core\frame.py", line 4384, in __getitem__
+    indexer = self.columns._get_indexer_strict(key, "columns")[1]
+              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "C:\Users\mayct\AppData\Local\Programs\Python\Python314\Lib\site-packages\pandas\core\indexes\base.py", line 6302, in _get_indexer_strict
+    self._raise_if_missing(keyarr, indexer, axis_name)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\mayct\AppData\Local\Programs\Python\Python314\Lib\site-packages\pandas\core\indexes\base.py", line 6355, in _raise_if_missing
+    raise KeyError(f"{not_found} not in index")
+KeyError: "['transm_assento'] not in index"

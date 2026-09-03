@@ -1,0 +1,700 @@
+2026-09-02 00:01:37 [INFO] Log iniciado: /home/gabriel-s-mozel/Documentos/vscode/TCC---Gabriel-S-Mozel/Python/logs/PINN_Degradacao_Pipeline/PINN_Degradacao_Pipeline_2026-09-02_00-01-37.log
+2026-09-02 00:01:37 [INFO] ============================================================
+  Carregando dataset MFCC...
+============================================================
+2026-09-02 00:01:37 [INFO] 4320 simulações carregadas de 30 rodadas: [np.int64(1000), np.int64(1100), np.int64(1200), np.int64(1300), np.int64(1400), np.int64(1500), np.int64(1600), np.int64(1700), np.int64(1800), np.int64(1900), np.int64(2000), np.int64(2100), np.int64(2200), np.int64(2300), np.int64(2400), np.int64(2500), np.int64(2600), np.int64(2700), np.int64(2800), np.int64(2900), np.int64(3000), np.int64(3100), np.int64(3200), np.int64(3300), np.int64(3400), np.int64(3500), np.int64(3600), np.int64(3700), np.int64(3800), np.int64(3900)]
+2026-09-02 00:01:37 [INFO] 40 features MFCC agregadas por simulação
+2026-09-02 00:01:37 [INFO] Split por rodada — Treino: 2592 sims ([np.int64(1000), np.int64(1100), np.int64(1200), np.int64(1300), np.int64(1400), np.int64(1500), np.int64(1600), np.int64(1700), np.int64(1800), np.int64(1900), np.int64(2000), np.int64(2100), np.int64(2200), np.int64(2300), np.int64(2400), np.int64(2500), np.int64(2600), np.int64(2700)]) | Val: 864 ([np.int64(2800), np.int64(2900), np.int64(3000), np.int64(3100), np.int64(3200), np.int64(3300)]) | Teste: 864 ([np.int64(3400), np.int64(3500), np.int64(3600), np.int64(3700), np.int64(3800), np.int64(3900)])
+2026-09-02 00:01:37 [INFO] ##########################################################################
+  ETAPA 1 — varredura de λ_ord (perda ordinal, sem termos físicos)
+##########################################################################
+2026-09-02 00:01:38 [INFO] [ord0] Epoch    1 | total=1.8009 (ce=1.8009 ord=0.6120 phys=0.9086 res=0.9065) | val_F1=0.1497 | lr=1.00e-03
+2026-09-02 00:01:41 [INFO] [ord0] Epoch   25 | total=1.0772 (ce=1.0772 ord=0.2233 phys=0.7500 res=0.7493) | val_F1=0.4795 | lr=1.00e-03
+2026-09-02 00:01:44 [INFO] [ord0] Epoch   50 | total=0.8719 (ce=0.8719 ord=0.1622 phys=0.7500 res=0.7497) | val_F1=0.5396 | lr=1.00e-03
+2026-09-02 00:01:47 [INFO] [ord0] Epoch   75 | total=0.7614 (ce=0.7614 ord=0.1339 phys=0.7500 res=0.7498) | val_F1=0.5819 | lr=1.00e-03
+2026-09-02 00:01:50 [INFO] [ord0] Epoch  100 | total=0.6698 (ce=0.6698 ord=0.1142 phys=0.7500 res=0.7492) | val_F1=0.5975 | lr=1.00e-03
+2026-09-02 00:01:53 [INFO] [ord0] Epoch  125 | total=0.6179 (ce=0.6179 ord=0.1030 phys=0.7500 res=0.7488) | val_F1=0.6036 | lr=1.00e-03
+2026-09-02 00:01:56 [INFO] [ord0] Epoch  150 | total=0.5428 (ce=0.5428 ord=0.0917 phys=0.7500 res=0.7499) | val_F1=0.6375 | lr=2.50e-04
+2026-09-02 00:01:59 [INFO] [ord0] Epoch  175 | total=0.5094 (ce=0.5094 ord=0.0864 phys=0.7500 res=0.7491) | val_F1=0.6281 | lr=1.25e-04
+2026-09-02 00:02:01 [INFO] [ord0] Early stop na epoch 184 (melhor val_F1=0.6435)
+2026-09-02 00:02:01 [INFO] [ord0] Melhor checkpoint: epoch=134 | val_F1_macro=0.6435
+2026-09-02 00:02:01 [INFO] 
+==========================================================================
+  PINN — Degradação (6 classes ordinais)  [ord0 — Val]
+==========================================================================
+  Acurácia                       : 64.35 %
+  Acurácia tolerante (±1 classe) : 97.92 %
+  Erro ordinal médio (classes)   : 0.377
+  F1 macro                       : 0.6435
+  F1 weighted                    : 0.6435
+
+  Matriz de Confusão (linhas=real, colunas=predito, valores=deg_pct):
+              50    60    70    80    90   100
+     50      119    23     2     0     0     0
+     60       30    87    26     1     0     0
+     70        1    31    84    27     1     0
+     80        0     2    33    87    20     2
+     90        0     0     4    33    77    30
+    100        0     0     0     5    37   102
+
+              precision    recall  f1-score   support
+
+         50%     0.7933    0.8264    0.8095       144
+         60%     0.6084    0.6042    0.6063       144
+         70%     0.5638    0.5833    0.5734       144
+         80%     0.5686    0.6042    0.5859       144
+         90%     0.5704    0.5347    0.5520       144
+        100%     0.7612    0.7083    0.7338       144
+
+    accuracy                         0.6435       864
+   macro avg     0.6443    0.6435    0.6435       864
+weighted avg     0.6443    0.6435    0.6435       864
+
+2026-09-02 00:02:01 [INFO] [ord0.1] Epoch    1 | total=1.8621 (ce=1.8010 ord=0.6109 phys=0.9057 res=0.9034) | val_F1=0.1307 | lr=1.00e-03
+2026-09-02 00:02:04 [INFO] [ord0.1] Epoch   25 | total=1.1022 (ce=1.0799 ord=0.2227 phys=0.7500 res=0.7495) | val_F1=0.4875 | lr=1.00e-03
+2026-09-02 00:02:07 [INFO] [ord0.1] Epoch   50 | total=0.8948 (ce=0.8784 ord=0.1633 phys=0.7500 res=0.7503) | val_F1=0.5330 | lr=1.00e-03
+2026-09-02 00:02:10 [INFO] [ord0.1] Epoch   75 | total=0.7959 (ce=0.7820 ord=0.1391 phys=0.7500 res=0.7503) | val_F1=0.5574 | lr=5.00e-04
+2026-09-02 00:02:13 [INFO] [ord0.1] Epoch  100 | total=0.7236 (ce=0.7112 ord=0.1237 phys=0.7500 res=0.7501) | val_F1=0.5695 | lr=5.00e-04
+2026-09-02 00:02:16 [INFO] [ord0.1] Epoch  125 | total=0.6731 (ce=0.6618 ord=0.1132 phys=0.7500 res=0.7485) | val_F1=0.5877 | lr=5.00e-04
+2026-09-02 00:02:19 [INFO] [ord0.1] Epoch  150 | total=0.6150 (ce=0.6047 ord=0.1024 phys=0.7500 res=0.7500) | val_F1=0.6116 | lr=5.00e-04
+2026-09-02 00:02:22 [INFO] [ord0.1] Epoch  175 | total=0.5775 (ce=0.5680 ord=0.0954 phys=0.7500 res=0.7496) | val_F1=0.6277 | lr=5.00e-04
+2026-09-02 00:02:25 [INFO] [ord0.1] Epoch  200 | total=0.5531 (ce=0.5441 ord=0.0899 phys=0.7500 res=0.7490) | val_F1=0.6205 | lr=5.00e-04
+2026-09-02 00:02:28 [INFO] [ord0.1] Epoch  225 | total=0.5166 (ce=0.5080 ord=0.0859 phys=0.7500 res=0.7497) | val_F1=0.6276 | lr=1.25e-04
+2026-09-02 00:02:29 [INFO] [ord0.1] Early stop na epoch 237 (melhor val_F1=0.6419)
+2026-09-02 00:02:29 [INFO] [ord0.1] Melhor checkpoint: epoch=187 | val_F1_macro=0.6419
+2026-09-02 00:02:30 [INFO] 
+==========================================================================
+  PINN — Degradação (6 classes ordinais)  [ord0.1 — Val]
+==========================================================================
+  Acurácia                       : 64.12 %
+  Acurácia tolerante (±1 classe) : 96.76 %
+  Erro ordinal médio (classes)   : 0.391
+  F1 macro                       : 0.6419
+  F1 weighted                    : 0.6419
+
+  Matriz de Confusão (linhas=real, colunas=predito, valores=deg_pct):
+              50    60    70    80    90   100
+     50      116    26     2     0     0     0
+     60       33    90    20     1     0     0
+     70        3    34    87    19     1     0
+     80        0     5    32    84    21     2
+     90        0     0     7    35    79    23
+    100        0     0     0     7    39    98
+
+              precision    recall  f1-score   support
+
+         50%     0.7632    0.8056    0.7838       144
+         60%     0.5806    0.6250    0.6020       144
+         70%     0.5878    0.6042    0.5959       144
+         80%     0.5753    0.5833    0.5793       144
+         90%     0.5643    0.5486    0.5563       144
+        100%     0.7967    0.6806    0.7341       144
+
+    accuracy                         0.6412       864
+   macro avg     0.6447    0.6412    0.6419       864
+weighted avg     0.6447    0.6412    0.6419       864
+
+2026-09-02 00:02:30 [INFO] [ord0.3] Epoch    1 | total=1.9841 (ce=1.8014 ord=0.6092 phys=0.9020 res=0.8996) | val_F1=0.1231 | lr=1.00e-03
+2026-09-02 00:02:33 [INFO] [ord0.3] Epoch   25 | total=1.1422 (ce=1.0763 ord=0.2195 phys=0.7500 res=0.7499) | val_F1=0.4933 | lr=1.00e-03
+2026-09-02 00:02:36 [INFO] [ord0.3] Epoch   50 | total=0.9242 (ce=0.8758 ord=0.1615 phys=0.7500 res=0.7497) | val_F1=0.5597 | lr=1.00e-03
+2026-09-02 00:02:39 [INFO] [ord0.3] Epoch   75 | total=0.8065 (ce=0.7665 ord=0.1333 phys=0.7500 res=0.7500) | val_F1=0.5777 | lr=1.00e-03
+2026-09-02 00:02:41 [INFO] [ord0.3] Epoch  100 | total=0.7172 (ce=0.6825 ord=0.1154 phys=0.7500 res=0.7494) | val_F1=0.5971 | lr=1.00e-03
+2026-09-02 00:02:44 [INFO] [ord0.3] Epoch  125 | total=0.6462 (ce=0.6155 ord=0.1024 phys=0.7500 res=0.7487) | val_F1=0.6198 | lr=5.00e-04
+2026-09-02 00:02:47 [INFO] [ord0.3] Epoch  150 | total=0.5756 (ce=0.5481 ord=0.0917 phys=0.7500 res=0.7501) | val_F1=0.6198 | lr=2.50e-04
+2026-09-02 00:02:50 [INFO] [ord0.3] Epoch  175 | total=0.5327 (ce=0.5069 ord=0.0860 phys=0.7500 res=0.7491) | val_F1=0.6176 | lr=1.25e-04
+2026-09-02 00:02:51 [INFO] [ord0.3] Early stop na epoch 184 (melhor val_F1=0.6307)
+2026-09-02 00:02:51 [INFO] [ord0.3] Melhor checkpoint: epoch=134 | val_F1_macro=0.6307
+2026-09-02 00:02:51 [INFO] 
+==========================================================================
+  PINN — Degradação (6 classes ordinais)  [ord0.3 — Val]
+==========================================================================
+  Acurácia                       : 63.08 %
+  Acurácia tolerante (±1 classe) : 97.57 %
+  Erro ordinal médio (classes)   : 0.394
+  F1 macro                       : 0.6307
+  F1 weighted                    : 0.6307
+
+  Matriz de Confusão (linhas=real, colunas=predito, valores=deg_pct):
+              50    60    70    80    90   100
+     50      113    29     2     0     0     0
+     60       28    88    27     1     0     0
+     70        4    29    84    26     1     0
+     80        0     1    32    82    27     2
+     90        0     0     3    32    74    35
+    100        0     0     0     7    33   104
+
+              precision    recall  f1-score   support
+
+         50%     0.7793    0.7847    0.7820       144
+         60%     0.5986    0.6111    0.6048       144
+         70%     0.5676    0.5833    0.5753       144
+         80%     0.5541    0.5694    0.5616       144
+         90%     0.5481    0.5139    0.5305       144
+        100%     0.7376    0.7222    0.7298       144
+
+    accuracy                         0.6308       864
+   macro avg     0.6309    0.6308    0.6307       864
+weighted avg     0.6309    0.6308    0.6307       864
+
+2026-09-02 00:02:51 [INFO] [ord0.6] Epoch    1 | total=2.1663 (ce=1.8022 ord=0.6068 phys=0.9011 res=0.8989) | val_F1=0.1039 | lr=1.00e-03
+2026-09-02 00:02:54 [INFO] [ord0.6] Epoch   25 | total=1.2095 (ce=1.0787 ord=0.2179 phys=0.7500 res=0.7500) | val_F1=0.4849 | lr=1.00e-03
+2026-09-02 00:02:57 [INFO] [ord0.6] Epoch   50 | total=0.9741 (ce=0.8781 ord=0.1600 phys=0.7500 res=0.7498) | val_F1=0.5460 | lr=1.00e-03
+2026-09-02 00:03:00 [INFO] [ord0.6] Epoch   75 | total=0.8418 (ce=0.7627 ord=0.1319 phys=0.7500 res=0.7499) | val_F1=0.5741 | lr=1.00e-03
+2026-09-02 00:03:03 [INFO] [ord0.6] Epoch  100 | total=0.7437 (ce=0.6757 ord=0.1134 phys=0.7500 res=0.7499) | val_F1=0.5885 | lr=1.00e-03
+2026-09-02 00:03:06 [INFO] [ord0.6] Epoch  125 | total=0.6639 (ce=0.6039 ord=0.1001 phys=0.7500 res=0.7480) | val_F1=0.6092 | lr=5.00e-04
+2026-09-02 00:03:09 [INFO] [ord0.6] Epoch  150 | total=0.5844 (ce=0.5311 ord=0.0888 phys=0.7500 res=0.7497) | val_F1=0.6096 | lr=2.50e-04
+2026-09-02 00:03:12 [INFO] [ord0.6] Epoch  175 | total=0.5538 (ce=0.5030 ord=0.0848 phys=0.7500 res=0.7494) | val_F1=0.6175 | lr=1.25e-04
+2026-09-02 00:03:13 [INFO] [ord0.6] Early stop na epoch 182 (melhor val_F1=0.6275)
+2026-09-02 00:03:13 [INFO] [ord0.6] Melhor checkpoint: epoch=132 | val_F1_macro=0.6275
+2026-09-02 00:03:13 [INFO] 
+==========================================================================
+  PINN — Degradação (6 classes ordinais)  [ord0.6 — Val]
+==========================================================================
+  Acurácia                       : 62.85 %
+  Acurácia tolerante (±1 classe) : 97.57 %
+  Erro ordinal médio (classes)   : 0.396
+  F1 macro                       : 0.6275
+  F1 weighted                    : 0.6275
+
+  Matriz de Confusão (linhas=real, colunas=predito, valores=deg_pct):
+              50    60    70    80    90   100
+     50      114    28     2     0     0     0
+     60       32    87    24     1     0     0
+     70        2    28    87    25     2     0
+     80        0     2    34    77    29     2
+     90        0     0     4    29    73    38
+    100        0     0     0     6    33   105
+
+              precision    recall  f1-score   support
+
+         50%     0.7703    0.7917    0.7808       144
+         60%     0.6000    0.6042    0.6021       144
+         70%     0.5762    0.6042    0.5898       144
+         80%     0.5580    0.5347    0.5461       144
+         90%     0.5328    0.5069    0.5196       144
+        100%     0.7241    0.7292    0.7266       144
+
+    accuracy                         0.6285       864
+   macro avg     0.6269    0.6285    0.6275       864
+weighted avg     0.6269    0.6285    0.6275       864
+
+2026-09-02 00:03:13 [INFO] [ord1] Epoch    1 | total=2.4077 (ce=1.8039 ord=0.6038 phys=0.8965 res=0.8942) | val_F1=0.1005 | lr=1.00e-03
+2026-09-02 00:03:16 [INFO] [ord1] Epoch   25 | total=1.3016 (ce=1.0842 ord=0.2174 phys=0.7500 res=0.7502) | val_F1=0.4894 | lr=1.00e-03
+2026-09-02 00:03:19 [INFO] [ord1] Epoch   50 | total=1.0466 (ce=0.8869 ord=0.1597 phys=0.7500 res=0.7498) | val_F1=0.5349 | lr=1.00e-03
+2026-09-02 00:03:22 [INFO] [ord1] Epoch   75 | total=0.9121 (ce=0.7792 ord=0.1329 phys=0.7500 res=0.7501) | val_F1=0.5679 | lr=1.00e-03
+2026-09-02 00:03:26 [INFO] [ord1] Epoch  100 | total=0.7936 (ce=0.6794 ord=0.1142 phys=0.7500 res=0.7499) | val_F1=0.5969 | lr=5.00e-04
+2026-09-02 00:03:29 [INFO] [ord1] Epoch  125 | total=0.7390 (ce=0.6341 ord=0.1049 phys=0.7500 res=0.7481) | val_F1=0.5987 | lr=5.00e-04
+2026-09-02 00:03:32 [INFO] [ord1] Epoch  150 | total=0.6830 (ce=0.5868 ord=0.0962 phys=0.7500 res=0.7497) | val_F1=0.6399 | lr=5.00e-04
+2026-09-02 00:03:35 [INFO] [ord1] Epoch  175 | total=0.6212 (ce=0.5326 ord=0.0886 phys=0.7500 res=0.7490) | val_F1=0.6339 | lr=2.50e-04
+2026-09-02 00:03:38 [INFO] [ord1] Epoch  200 | total=0.6129 (ce=0.5266 ord=0.0863 phys=0.7500 res=0.7491) | val_F1=0.6278 | lr=6.25e-05
+2026-09-02 00:03:38 [INFO] [ord1] Early stop na epoch 200 (melhor val_F1=0.6399)
+2026-09-02 00:03:38 [INFO] [ord1] Melhor checkpoint: epoch=150 | val_F1_macro=0.6399
+2026-09-02 00:03:38 [INFO] 
+==========================================================================
+  PINN — Degradação (6 classes ordinais)  [ord1 — Val]
+==========================================================================
+  Acurácia                       : 64.00 %
+  Acurácia tolerante (±1 classe) : 96.64 %
+  Erro ordinal médio (classes)   : 0.394
+  F1 macro                       : 0.6399
+  F1 weighted                    : 0.6399
+
+  Matriz de Confusão (linhas=real, colunas=predito, valores=deg_pct):
+              50    60    70    80    90   100
+     50      114    28     2     0     0     0
+     60       31    89    23     1     0     0
+     70        4    30    89    19     2     0
+     80        0     3    35    82    22     2
+     90        0     0     7    31    76    30
+    100        0     0     0     8    33   103
+
+              precision    recall  f1-score   support
+
+         50%     0.7651    0.7917    0.7782       144
+         60%     0.5933    0.6181    0.6054       144
+         70%     0.5705    0.6181    0.5933       144
+         80%     0.5816    0.5694    0.5754       144
+         90%     0.5714    0.5278    0.5487       144
+        100%     0.7630    0.7153    0.7384       144
+
+    accuracy                         0.6400       864
+   macro avg     0.6408    0.6400    0.6399       864
+weighted avg     0.6408    0.6400    0.6399       864
+
+2026-09-02 00:03:38 [INFO] Melhor λ_ord por F1 macro de validação: 0.00 (val F1=0.6435)
+2026-09-02 00:03:38 [INFO] ##########################################################################
+  ETAPA 2 — varredura dos pesos físicos (λ_ord fixo em 0.00)
+##########################################################################
+2026-09-02 00:03:38 [INFO] [phys0.1_res0.05] Epoch    1 | total=1.8663 (ce=1.8044 ord=0.6107 phys=0.4167 res=0.4047) | val_F1=0.1199 | lr=1.00e-03
+2026-09-02 00:03:41 [INFO] [phys0.1_res0.05] Epoch   25 | total=1.1001 (ce=1.0954 ord=0.2282 phys=0.0324 res=0.0301) | val_F1=0.4918 | lr=1.00e-03
+2026-09-02 00:03:44 [INFO] [phys0.1_res0.05] Epoch   50 | total=0.8980 (ce=0.8958 ord=0.1673 phys=0.0152 res=0.0136) | val_F1=0.5408 | lr=1.00e-03
+2026-09-02 00:03:47 [INFO] [phys0.1_res0.05] Epoch   75 | total=0.7849 (ce=0.7837 ord=0.1412 phys=0.0082 res=0.0068) | val_F1=0.5707 | lr=5.00e-04
+2026-09-02 00:03:50 [INFO] [phys0.1_res0.05] Epoch  100 | total=0.7208 (ce=0.7199 ord=0.1269 phys=0.0066 res=0.0055) | val_F1=0.5720 | lr=1.25e-04
+2026-09-02 00:03:52 [INFO] [phys0.1_res0.05] Early stop na epoch 114 (melhor val_F1=0.5803)
+2026-09-02 00:03:52 [INFO] [phys0.1_res0.05] Melhor checkpoint: epoch=64 | val_F1_macro=0.5803
+2026-09-02 00:03:52 [INFO] 
+==========================================================================
+  PINN — Degradação (6 classes ordinais)  [phys0.1_res0.05 — Val]
+==========================================================================
+  Acurácia                       : 58.33 %
+  Acurácia tolerante (±1 classe) : 94.56 %
+  Erro ordinal médio (classes)   : 0.473
+  F1 macro                       : 0.5803
+  F1 weighted                    : 0.5803
+
+  Matriz de Confusão (linhas=real, colunas=predito, valores=deg_pct):
+              50    60    70    80    90   100
+     50      112    28     3     1     0     0
+     60       35    82    22     5     0     0
+     70        7    32    78    22     5     0
+     80        1     5    38    69    26     5
+     90        0     0     7    36    60    41
+    100        0     0     0     8    33   103
+
+              precision    recall  f1-score   support
+
+         50%     0.7226    0.7778    0.7492       144
+         60%     0.5578    0.5694    0.5636       144
+         70%     0.5270    0.5417    0.5342       144
+         80%     0.4894    0.4792    0.4842       144
+         90%     0.4839    0.4167    0.4478       144
+        100%     0.6913    0.7153    0.7031       144
+
+    accuracy                         0.5833       864
+   macro avg     0.5787    0.5833    0.5803       864
+weighted avg     0.5787    0.5833    0.5803       864
+
+2026-09-02 00:03:52 [INFO] [phys0.1_res0.2] Epoch    1 | total=1.9083 (ce=1.8088 ord=0.6103 phys=0.3410 res=0.3272) | val_F1=0.1282 | lr=1.00e-03
+2026-09-02 00:03:55 [INFO] [phys0.1_res0.2] Epoch   25 | total=1.1124 (ce=1.1041 ord=0.2326 phys=0.0291 res=0.0271) | val_F1=0.4767 | lr=1.00e-03
+2026-09-02 00:03:58 [INFO] [phys0.1_res0.2] Epoch   50 | total=0.9023 (ce=0.8988 ord=0.1699 phys=0.0129 res=0.0114) | val_F1=0.5322 | lr=1.00e-03
+2026-09-02 00:04:01 [INFO] [phys0.1_res0.2] Epoch   75 | total=0.7769 (ce=0.7756 ord=0.1367 phys=0.0052 res=0.0040) | val_F1=0.5760 | lr=1.00e-03
+2026-09-02 00:04:04 [INFO] [phys0.1_res0.2] Epoch  100 | total=0.6796 (ce=0.6789 ord=0.1159 phys=0.0029 res=0.0020) | val_F1=0.5699 | lr=1.00e-03
+2026-09-02 00:04:07 [INFO] [phys0.1_res0.2] Epoch  125 | total=0.6093 (ce=0.6089 ord=0.1029 phys=0.0019 res=0.0011) | val_F1=0.6103 | lr=5.00e-04
+2026-09-02 00:04:10 [INFO] [phys0.1_res0.2] Epoch  150 | total=0.5336 (ce=0.5332 ord=0.0910 phys=0.0017 res=0.0009) | val_F1=0.6215 | lr=2.50e-04
+2026-09-02 00:04:13 [INFO] [phys0.1_res0.2] Epoch  175 | total=0.5102 (ce=0.5099 ord=0.0858 phys=0.0015 res=0.0008) | val_F1=0.6176 | lr=1.25e-04
+2026-09-02 00:04:16 [INFO] [phys0.1_res0.2] Epoch  200 | total=0.5033 (ce=0.5031 ord=0.0844 phys=0.0014 res=0.0008) | val_F1=0.6079 | lr=6.25e-05
+2026-09-02 00:04:19 [INFO] [phys0.1_res0.2] Epoch  225 | total=0.4844 (ce=0.4841 ord=0.0823 phys=0.0014 res=0.0007) | val_F1=0.6131 | lr=3.13e-05
+2026-09-02 00:04:19 [INFO] [phys0.1_res0.2] Early stop na epoch 233 (melhor val_F1=0.6277)
+2026-09-02 00:04:19 [INFO] [phys0.1_res0.2] Melhor checkpoint: epoch=183 | val_F1_macro=0.6277
+2026-09-02 00:04:19 [INFO] 
+==========================================================================
+  PINN — Degradação (6 classes ordinais)  [phys0.1_res0.2 — Val]
+==========================================================================
+  Acurácia                       : 62.85 %
+  Acurácia tolerante (±1 classe) : 96.99 %
+  Erro ordinal médio (classes)   : 0.402
+  F1 macro                       : 0.6277
+  F1 weighted                    : 0.6277
+
+  Matriz de Confusão (linhas=real, colunas=predito, valores=deg_pct):
+              50    60    70    80    90   100
+     50      121    20     3     0     0     0
+     60       34    87    21     2     0     0
+     70        2    34    86    19     3     0
+     80        0     3    37    78    24     2
+     90        0     0     5    36    73    30
+    100        0     0     0     6    40    98
+
+              precision    recall  f1-score   support
+
+         50%     0.7707    0.8403    0.8040       144
+         60%     0.6042    0.6042    0.6042       144
+         70%     0.5658    0.5972    0.5811       144
+         80%     0.5532    0.5417    0.5474       144
+         90%     0.5214    0.5069    0.5141       144
+        100%     0.7538    0.6806    0.7153       144
+
+    accuracy                         0.6285       864
+   macro avg     0.6282    0.6285    0.6277       864
+weighted avg     0.6282    0.6285    0.6277       864
+
+2026-09-02 00:04:20 [INFO] [phys0.3_res0.05] Epoch    1 | total=1.9249 (ce=1.8093 ord=0.6104 phys=0.3322 res=0.3185) | val_F1=0.1253 | lr=1.00e-03
+2026-09-02 00:04:23 [INFO] [phys0.3_res0.05] Epoch   25 | total=1.1231 (ce=1.1126 ord=0.2346 phys=0.0305 res=0.0283) | val_F1=0.4699 | lr=1.00e-03
+2026-09-02 00:04:25 [INFO] [phys0.3_res0.05] Epoch   50 | total=0.8983 (ce=0.8941 ord=0.1679 phys=0.0123 res=0.0107) | val_F1=0.5457 | lr=1.00e-03
+2026-09-02 00:04:28 [INFO] [phys0.3_res0.05] Epoch   75 | total=0.7771 (ce=0.7752 ord=0.1369 phys=0.0055 res=0.0043) | val_F1=0.5651 | lr=1.00e-03
+2026-09-02 00:04:31 [INFO] [phys0.3_res0.05] Epoch  100 | total=0.6894 (ce=0.6884 ord=0.1172 phys=0.0032 res=0.0022) | val_F1=0.5654 | lr=1.00e-03
+2026-09-02 00:04:34 [INFO] [phys0.3_res0.05] Epoch  125 | total=0.6134 (ce=0.6128 ord=0.1033 phys=0.0018 res=0.0011) | val_F1=0.6071 | lr=1.00e-03
+2026-09-02 00:04:37 [INFO] [phys0.3_res0.05] Epoch  150 | total=0.5476 (ce=0.5471 ord=0.0926 phys=0.0016 res=0.0009) | val_F1=0.6303 | lr=5.00e-04
+2026-09-02 00:04:40 [INFO] [phys0.3_res0.05] Epoch  175 | total=0.5075 (ce=0.5070 ord=0.0858 phys=0.0014 res=0.0007) | val_F1=0.6242 | lr=2.50e-04
+2026-09-02 00:04:43 [INFO] [phys0.3_res0.05] Epoch  200 | total=0.4932 (ce=0.4928 ord=0.0827 phys=0.0013 res=0.0007) | val_F1=0.6190 | lr=1.25e-04
+2026-09-02 00:04:46 [INFO] [phys0.3_res0.05] Epoch  225 | total=0.4793 (ce=0.4789 ord=0.0811 phys=0.0013 res=0.0007) | val_F1=0.6282 | lr=6.25e-05
+2026-09-02 00:04:49 [INFO] [phys0.3_res0.05] Epoch  250 | total=0.4685 (ce=0.4680 ord=0.0793 phys=0.0013 res=0.0007) | val_F1=0.6234 | lr=3.13e-05
+2026-09-02 00:04:52 [INFO] [phys0.3_res0.05] Epoch  275 | total=0.4705 (ce=0.4701 ord=0.0793 phys=0.0013 res=0.0007) | val_F1=0.6292 | lr=1.56e-05
+2026-09-02 00:04:55 [INFO] [phys0.3_res0.05] Early stop na epoch 298 (melhor val_F1=0.6408)
+2026-09-02 00:04:55 [INFO] [phys0.3_res0.05] Melhor checkpoint: epoch=248 | val_F1_macro=0.6408
+2026-09-02 00:04:55 [INFO] 
+==========================================================================
+  PINN — Degradação (6 classes ordinais)  [phys0.3_res0.05 — Val]
+==========================================================================
+  Acurácia                       : 64.12 %
+  Acurácia tolerante (±1 classe) : 97.57 %
+  Erro ordinal médio (classes)   : 0.383
+  F1 macro                       : 0.6408
+  F1 weighted                    : 0.6408
+
+  Matriz de Confusão (linhas=real, colunas=predito, valores=deg_pct):
+              50    60    70    80    90   100
+     50      119    23     2     0     0     0
+     60       31    91    21     1     0     0
+     70        1    35    85    22     1     0
+     80        0     4    32    84    22     2
+     90        0     0     4    34    75    31
+    100        0     0     0     6    38   100
+
+              precision    recall  f1-score   support
+
+         50%     0.7881    0.8264    0.8068       144
+         60%     0.5948    0.6319    0.6128       144
+         70%     0.5903    0.5903    0.5903       144
+         80%     0.5714    0.5833    0.5773       144
+         90%     0.5515    0.5208    0.5357       144
+        100%     0.7519    0.6944    0.7220       144
+
+    accuracy                         0.6412       864
+   macro avg     0.6413    0.6412    0.6408       864
+weighted avg     0.6413    0.6412    0.6408       864
+
+2026-09-02 00:04:55 [INFO] [phys0.3_res0.2] Epoch    1 | total=1.9654 (ce=1.8111 ord=0.6104 phys=0.3143 res=0.3000) | val_F1=0.1196 | lr=1.00e-03
+2026-09-02 00:04:59 [INFO] [phys0.3_res0.2] Epoch   25 | total=1.1374 (ce=1.1248 ord=0.2394 phys=0.0262 res=0.0241) | val_F1=0.4617 | lr=1.00e-03
+2026-09-02 00:05:02 [INFO] [phys0.3_res0.2] Epoch   50 | total=0.9118 (ce=0.9069 ord=0.1728 phys=0.0103 res=0.0087) | val_F1=0.5194 | lr=5.00e-04
+2026-09-02 00:05:05 [INFO] [phys0.3_res0.2] Epoch   75 | total=0.8249 (ce=0.8222 ord=0.1498 phys=0.0060 res=0.0046) | val_F1=0.5453 | lr=5.00e-04
+2026-09-02 00:05:08 [INFO] [phys0.3_res0.2] Epoch  100 | total=0.7562 (ce=0.7545 ord=0.1333 phys=0.0037 res=0.0027) | val_F1=0.5485 | lr=2.50e-04
+2026-09-02 00:05:11 [INFO] [phys0.3_res0.2] Epoch  125 | total=0.7021 (ce=0.7010 ord=0.1242 phys=0.0027 res=0.0016) | val_F1=0.5577 | lr=2.50e-04
+2026-09-02 00:05:14 [INFO] [phys0.3_res0.2] Epoch  150 | total=0.6656 (ce=0.6647 ord=0.1160 phys=0.0021 res=0.0012) | val_F1=0.5841 | lr=2.50e-04
+2026-09-02 00:05:17 [INFO] [phys0.3_res0.2] Epoch  175 | total=0.6407 (ce=0.6400 ord=0.1097 phys=0.0018 res=0.0009) | val_F1=0.5850 | lr=1.25e-04
+2026-09-02 00:05:20 [INFO] [phys0.3_res0.2] Epoch  200 | total=0.6147 (ce=0.6141 ord=0.1051 phys=0.0015 res=0.0007) | val_F1=0.6034 | lr=1.25e-04
+2026-09-02 00:05:23 [INFO] [phys0.3_res0.2] Epoch  225 | total=0.6078 (ce=0.6072 ord=0.1039 phys=0.0015 res=0.0007) | val_F1=0.6006 | lr=1.25e-04
+2026-09-02 00:05:26 [INFO] [phys0.3_res0.2] Epoch  250 | total=0.5847 (ce=0.5842 ord=0.1008 phys=0.0014 res=0.0007) | val_F1=0.6023 | lr=3.13e-05
+2026-09-02 00:05:29 [INFO] [phys0.3_res0.2] Epoch  275 | total=0.5917 (ce=0.5911 ord=0.1005 phys=0.0015 res=0.0007) | val_F1=0.6083 | lr=3.13e-05
+2026-09-02 00:05:32 [INFO] [phys0.3_res0.2] Epoch  300 | total=0.5846 (ce=0.5840 ord=0.1001 phys=0.0014 res=0.0007) | val_F1=0.6164 | lr=3.13e-05
+2026-09-02 00:05:35 [INFO] [phys0.3_res0.2] Epoch  325 | total=0.5794 (ce=0.5788 ord=0.0987 phys=0.0014 res=0.0007) | val_F1=0.6203 | lr=1.56e-05
+2026-09-02 00:05:38 [INFO] [phys0.3_res0.2] Epoch  350 | total=0.5837 (ce=0.5831 ord=0.0992 phys=0.0014 res=0.0007) | val_F1=0.6132 | lr=7.81e-06
+2026-09-02 00:05:41 [INFO] [phys0.3_res0.2] Epoch  375 | total=0.5737 (ce=0.5732 ord=0.0979 phys=0.0015 res=0.0007) | val_F1=0.6119 | lr=1.95e-06
+2026-09-02 00:05:41 [INFO] [phys0.3_res0.2] Early stop na epoch 375 (melhor val_F1=0.6203)
+2026-09-02 00:05:41 [INFO] [phys0.3_res0.2] Melhor checkpoint: epoch=325 | val_F1_macro=0.6203
+2026-09-02 00:05:41 [INFO] 
+==========================================================================
+  PINN — Degradação (6 classes ordinais)  [phys0.3_res0.2 — Val]
+==========================================================================
+  Acurácia                       : 62.04 %
+  Acurácia tolerante (±1 classe) : 97.11 %
+  Erro ordinal médio (classes)   : 0.409
+  F1 macro                       : 0.6203
+  F1 weighted                    : 0.6203
+
+  Matriz de Confusão (linhas=real, colunas=predito, valores=deg_pct):
+              50    60    70    80    90   100
+     50      118    24     2     0     0     0
+     60       33    88    20     3     0     0
+     70        2    37    80    22     3     0
+     80        0     5    34    77    26     2
+     90        0     0     3    36    75    30
+    100        0     0     0     5    41    98
+
+              precision    recall  f1-score   support
+
+         50%     0.7712    0.8194    0.7946       144
+         60%     0.5714    0.6111    0.5906       144
+         70%     0.5755    0.5556    0.5654       144
+         80%     0.5385    0.5347    0.5366       144
+         90%     0.5172    0.5208    0.5190       144
+        100%     0.7538    0.6806    0.7153       144
+
+    accuracy                         0.6204       864
+   macro avg     0.6213    0.6204    0.6203       864
+weighted avg     0.6213    0.6204    0.6203       864
+
+2026-09-02 00:05:41 [INFO] Melhores pesos físicos: λ_phys=0.30, λ_res=0.05 (val F1=0.6408)
+2026-09-02 00:05:41 [INFO] ##########################################################################
+  ABLAÇÃO FINAL — CE puro × CE+ordinal × PINN completa
+##########################################################################
+2026-09-02 00:05:41 [INFO] ======================================================================
+  Treinando: A_baseline_CE  (λ_ord=0.00, λ_phys=0.00, λ_res=0.00)
+======================================================================
+2026-09-02 00:05:41 [INFO] [A_baseline_CE] Epoch    1 | total=1.8009 (ce=1.8009 ord=0.6120 phys=0.9086 res=0.9065) | val_F1=0.1497 | lr=1.00e-03
+2026-09-02 00:05:45 [INFO] [A_baseline_CE] Epoch   25 | total=1.0772 (ce=1.0772 ord=0.2233 phys=0.7500 res=0.7493) | val_F1=0.4795 | lr=1.00e-03
+2026-09-02 00:05:48 [INFO] [A_baseline_CE] Epoch   50 | total=0.8719 (ce=0.8719 ord=0.1622 phys=0.7500 res=0.7497) | val_F1=0.5396 | lr=1.00e-03
+2026-09-02 00:05:52 [INFO] [A_baseline_CE] Epoch   75 | total=0.7614 (ce=0.7614 ord=0.1339 phys=0.7500 res=0.7498) | val_F1=0.5819 | lr=1.00e-03
+2026-09-02 00:05:55 [INFO] [A_baseline_CE] Epoch  100 | total=0.6698 (ce=0.6698 ord=0.1142 phys=0.7500 res=0.7492) | val_F1=0.5975 | lr=1.00e-03
+2026-09-02 00:05:59 [INFO] [A_baseline_CE] Epoch  125 | total=0.6179 (ce=0.6179 ord=0.1030 phys=0.7500 res=0.7488) | val_F1=0.6036 | lr=1.00e-03
+2026-09-02 00:06:03 [INFO] [A_baseline_CE] Epoch  150 | total=0.5428 (ce=0.5428 ord=0.0917 phys=0.7500 res=0.7499) | val_F1=0.6375 | lr=2.50e-04
+2026-09-02 00:06:06 [INFO] [A_baseline_CE] Epoch  175 | total=0.5094 (ce=0.5094 ord=0.0864 phys=0.7500 res=0.7491) | val_F1=0.6281 | lr=1.25e-04
+2026-09-02 00:06:07 [INFO] [A_baseline_CE] Early stop na epoch 184 (melhor val_F1=0.6435)
+2026-09-02 00:06:07 [INFO] [A_baseline_CE] Melhor checkpoint: epoch=134 | val_F1_macro=0.6435
+2026-09-02 00:06:07 [INFO] 
+==========================================================================
+  PINN — Degradação (6 classes ordinais)  [A_baseline_CE — Val]
+==========================================================================
+  Acurácia                       : 64.35 %
+  Acurácia tolerante (±1 classe) : 97.92 %
+  Erro ordinal médio (classes)   : 0.377
+  F1 macro                       : 0.6435
+  F1 weighted                    : 0.6435
+
+  Matriz de Confusão (linhas=real, colunas=predito, valores=deg_pct):
+              50    60    70    80    90   100
+     50      119    23     2     0     0     0
+     60       30    87    26     1     0     0
+     70        1    31    84    27     1     0
+     80        0     2    33    87    20     2
+     90        0     0     4    33    77    30
+    100        0     0     0     5    37   102
+
+              precision    recall  f1-score   support
+
+         50%     0.7933    0.8264    0.8095       144
+         60%     0.6084    0.6042    0.6063       144
+         70%     0.5638    0.5833    0.5734       144
+         80%     0.5686    0.6042    0.5859       144
+         90%     0.5704    0.5347    0.5520       144
+        100%     0.7612    0.7083    0.7338       144
+
+    accuracy                         0.6435       864
+   macro avg     0.6443    0.6435    0.6435       864
+weighted avg     0.6443    0.6435    0.6435       864
+
+2026-09-02 00:06:07 [INFO] 
+==========================================================================
+  PINN — Degradação (6 classes ordinais)  [A_baseline_CE — Teste]
+==========================================================================
+  Acurácia                       : 59.49 %
+  Acurácia tolerante (±1 classe) : 98.50 %
+  Erro ordinal médio (classes)   : 0.420
+  F1 macro                       : 0.5959
+  F1 weighted                    : 0.5959
+
+  Matriz de Confusão (linhas=real, colunas=predito, valores=deg_pct):
+              50    60    70    80    90   100
+     50      108    30     6     0     0     0
+     60       29    83    32     0     0     0
+     70        1    28    82    32     1     0
+     80        0     0    33    78    31     2
+     90        0     0     1    40    64    39
+    100        0     0     0     2    43    99
+
+              precision    recall  f1-score   support
+
+         50%     0.7826    0.7500    0.7660       144
+         60%     0.5887    0.5764    0.5825       144
+         70%     0.5325    0.5694    0.5503       144
+         80%     0.5132    0.5417    0.5270       144
+         90%     0.4604    0.4444    0.4523       144
+        100%     0.7071    0.6875    0.6972       144
+
+    accuracy                         0.5949       864
+   macro avg     0.5974    0.5949    0.5959       864
+weighted avg     0.5974    0.5949    0.5959       864
+
+2026-09-02 00:06:07 [INFO] ======================================================================
+  Treinando: B_CE_ordinal  (λ_ord=0.00, λ_phys=0.00, λ_res=0.00)
+======================================================================
+2026-09-02 00:06:07 [INFO] [B_CE_ordinal] Epoch    1 | total=1.8009 (ce=1.8009 ord=0.6120 phys=0.9086 res=0.9065) | val_F1=0.1497 | lr=1.00e-03
+2026-09-02 00:06:10 [INFO] [B_CE_ordinal] Epoch   25 | total=1.0772 (ce=1.0772 ord=0.2233 phys=0.7500 res=0.7493) | val_F1=0.4795 | lr=1.00e-03
+2026-09-02 00:06:14 [INFO] [B_CE_ordinal] Epoch   50 | total=0.8719 (ce=0.8719 ord=0.1622 phys=0.7500 res=0.7497) | val_F1=0.5396 | lr=1.00e-03
+2026-09-02 00:06:17 [INFO] [B_CE_ordinal] Epoch   75 | total=0.7614 (ce=0.7614 ord=0.1339 phys=0.7500 res=0.7498) | val_F1=0.5819 | lr=1.00e-03
+2026-09-02 00:06:20 [INFO] [B_CE_ordinal] Epoch  100 | total=0.6698 (ce=0.6698 ord=0.1142 phys=0.7500 res=0.7492) | val_F1=0.5975 | lr=1.00e-03
+2026-09-02 00:06:23 [INFO] [B_CE_ordinal] Epoch  125 | total=0.6179 (ce=0.6179 ord=0.1030 phys=0.7500 res=0.7488) | val_F1=0.6036 | lr=1.00e-03
+2026-09-02 00:06:26 [INFO] [B_CE_ordinal] Epoch  150 | total=0.5428 (ce=0.5428 ord=0.0917 phys=0.7500 res=0.7499) | val_F1=0.6375 | lr=2.50e-04
+2026-09-02 00:06:28 [INFO] [B_CE_ordinal] Epoch  175 | total=0.5094 (ce=0.5094 ord=0.0864 phys=0.7500 res=0.7491) | val_F1=0.6281 | lr=1.25e-04
+2026-09-02 00:06:29 [INFO] [B_CE_ordinal] Early stop na epoch 184 (melhor val_F1=0.6435)
+2026-09-02 00:06:29 [INFO] [B_CE_ordinal] Melhor checkpoint: epoch=134 | val_F1_macro=0.6435
+2026-09-02 00:06:29 [INFO] 
+==========================================================================
+  PINN — Degradação (6 classes ordinais)  [B_CE_ordinal — Val]
+==========================================================================
+  Acurácia                       : 64.35 %
+  Acurácia tolerante (±1 classe) : 97.92 %
+  Erro ordinal médio (classes)   : 0.377
+  F1 macro                       : 0.6435
+  F1 weighted                    : 0.6435
+
+  Matriz de Confusão (linhas=real, colunas=predito, valores=deg_pct):
+              50    60    70    80    90   100
+     50      119    23     2     0     0     0
+     60       30    87    26     1     0     0
+     70        1    31    84    27     1     0
+     80        0     2    33    87    20     2
+     90        0     0     4    33    77    30
+    100        0     0     0     5    37   102
+
+              precision    recall  f1-score   support
+
+         50%     0.7933    0.8264    0.8095       144
+         60%     0.6084    0.6042    0.6063       144
+         70%     0.5638    0.5833    0.5734       144
+         80%     0.5686    0.6042    0.5859       144
+         90%     0.5704    0.5347    0.5520       144
+        100%     0.7612    0.7083    0.7338       144
+
+    accuracy                         0.6435       864
+   macro avg     0.6443    0.6435    0.6435       864
+weighted avg     0.6443    0.6435    0.6435       864
+
+2026-09-02 00:06:29 [INFO] 
+==========================================================================
+  PINN — Degradação (6 classes ordinais)  [B_CE_ordinal — Teste]
+==========================================================================
+  Acurácia                       : 59.49 %
+  Acurácia tolerante (±1 classe) : 98.50 %
+  Erro ordinal médio (classes)   : 0.420
+  F1 macro                       : 0.5959
+  F1 weighted                    : 0.5959
+
+  Matriz de Confusão (linhas=real, colunas=predito, valores=deg_pct):
+              50    60    70    80    90   100
+     50      108    30     6     0     0     0
+     60       29    83    32     0     0     0
+     70        1    28    82    32     1     0
+     80        0     0    33    78    31     2
+     90        0     0     1    40    64    39
+    100        0     0     0     2    43    99
+
+              precision    recall  f1-score   support
+
+         50%     0.7826    0.7500    0.7660       144
+         60%     0.5887    0.5764    0.5825       144
+         70%     0.5325    0.5694    0.5503       144
+         80%     0.5132    0.5417    0.5270       144
+         90%     0.4604    0.4444    0.4523       144
+        100%     0.7071    0.6875    0.6972       144
+
+    accuracy                         0.5949       864
+   macro avg     0.5974    0.5949    0.5959       864
+weighted avg     0.5974    0.5949    0.5959       864
+
+2026-09-02 00:06:29 [INFO] ======================================================================
+  Treinando: C_PINN_completa  (λ_ord=0.00, λ_phys=0.30, λ_res=0.05)
+======================================================================
+2026-09-02 00:06:30 [INFO] [C_PINN_completa] Epoch    1 | total=1.9249 (ce=1.8093 ord=0.6104 phys=0.3322 res=0.3185) | val_F1=0.1253 | lr=1.00e-03
+2026-09-02 00:06:32 [INFO] [C_PINN_completa] Epoch   25 | total=1.1231 (ce=1.1126 ord=0.2346 phys=0.0305 res=0.0283) | val_F1=0.4699 | lr=1.00e-03
+2026-09-02 00:06:35 [INFO] [C_PINN_completa] Epoch   50 | total=0.8983 (ce=0.8941 ord=0.1679 phys=0.0123 res=0.0107) | val_F1=0.5457 | lr=1.00e-03
+2026-09-02 00:06:38 [INFO] [C_PINN_completa] Epoch   75 | total=0.7771 (ce=0.7752 ord=0.1369 phys=0.0055 res=0.0043) | val_F1=0.5651 | lr=1.00e-03
+2026-09-02 00:06:41 [INFO] [C_PINN_completa] Epoch  100 | total=0.6894 (ce=0.6884 ord=0.1172 phys=0.0032 res=0.0022) | val_F1=0.5654 | lr=1.00e-03
+2026-09-02 00:06:44 [INFO] [C_PINN_completa] Epoch  125 | total=0.6134 (ce=0.6128 ord=0.1033 phys=0.0018 res=0.0011) | val_F1=0.6071 | lr=1.00e-03
+2026-09-02 00:06:47 [INFO] [C_PINN_completa] Epoch  150 | total=0.5476 (ce=0.5471 ord=0.0926 phys=0.0016 res=0.0009) | val_F1=0.6303 | lr=5.00e-04
+2026-09-02 00:06:50 [INFO] [C_PINN_completa] Epoch  175 | total=0.5075 (ce=0.5070 ord=0.0858 phys=0.0014 res=0.0007) | val_F1=0.6242 | lr=2.50e-04
+2026-09-02 00:06:53 [INFO] [C_PINN_completa] Epoch  200 | total=0.4932 (ce=0.4928 ord=0.0827 phys=0.0013 res=0.0007) | val_F1=0.6190 | lr=1.25e-04
+2026-09-02 00:06:56 [INFO] [C_PINN_completa] Epoch  225 | total=0.4793 (ce=0.4789 ord=0.0811 phys=0.0013 res=0.0007) | val_F1=0.6282 | lr=6.25e-05
+2026-09-02 00:07:00 [INFO] [C_PINN_completa] Epoch  250 | total=0.4685 (ce=0.4680 ord=0.0793 phys=0.0013 res=0.0007) | val_F1=0.6234 | lr=3.13e-05
+2026-09-02 00:07:03 [INFO] [C_PINN_completa] Epoch  275 | total=0.4705 (ce=0.4701 ord=0.0793 phys=0.0013 res=0.0007) | val_F1=0.6292 | lr=1.56e-05
+2026-09-02 00:07:07 [INFO] [C_PINN_completa] Early stop na epoch 298 (melhor val_F1=0.6408)
+2026-09-02 00:07:07 [INFO] [C_PINN_completa] Melhor checkpoint: epoch=248 | val_F1_macro=0.6408
+2026-09-02 00:07:07 [INFO] 
+==========================================================================
+  PINN — Degradação (6 classes ordinais)  [C_PINN_completa — Val]
+==========================================================================
+  Acurácia                       : 64.12 %
+  Acurácia tolerante (±1 classe) : 97.57 %
+  Erro ordinal médio (classes)   : 0.383
+  F1 macro                       : 0.6408
+  F1 weighted                    : 0.6408
+
+  Matriz de Confusão (linhas=real, colunas=predito, valores=deg_pct):
+              50    60    70    80    90   100
+     50      119    23     2     0     0     0
+     60       31    91    21     1     0     0
+     70        1    35    85    22     1     0
+     80        0     4    32    84    22     2
+     90        0     0     4    34    75    31
+    100        0     0     0     6    38   100
+
+              precision    recall  f1-score   support
+
+         50%     0.7881    0.8264    0.8068       144
+         60%     0.5948    0.6319    0.6128       144
+         70%     0.5903    0.5903    0.5903       144
+         80%     0.5714    0.5833    0.5773       144
+         90%     0.5515    0.5208    0.5357       144
+        100%     0.7519    0.6944    0.7220       144
+
+    accuracy                         0.6412       864
+   macro avg     0.6413    0.6412    0.6408       864
+weighted avg     0.6413    0.6412    0.6408       864
+
+2026-09-02 00:07:07 [INFO] 
+==========================================================================
+  PINN — Degradação (6 classes ordinais)  [C_PINN_completa — Teste]
+==========================================================================
+  Acurácia                       : 64.93 %
+  Acurácia tolerante (±1 classe) : 99.07 %
+  Erro ordinal médio (classes)   : 0.360
+  F1 macro                       : 0.6503
+  F1 weighted                    : 0.6503
+
+  Matriz de Confusão (linhas=real, colunas=predito, valores=deg_pct):
+              50    60    70    80    90   100
+     50      116    24     4     0     0     0
+     60       29    90    25     0     0     0
+     70        0    29    91    24     0     0
+     80        0     0    35    84    25     0
+     90        0     0     0    38    78    28
+    100        0     0     0     4    38   102
+
+              precision    recall  f1-score   support
+
+         50%     0.8000    0.8056    0.8028       144
+         60%     0.6294    0.6250    0.6272       144
+         70%     0.5871    0.6319    0.6087       144
+         80%     0.5600    0.5833    0.5714       144
+         90%     0.5532    0.5417    0.5474       144
+        100%     0.7846    0.7083    0.7445       144
+
+    accuracy                         0.6493       864
+   macro avg     0.6524    0.6493    0.6503       864
+weighted avg     0.6524    0.6493    0.6503       864
+
+2026-09-02 00:07:07 [INFO] ======================================================================
+  Melhor configuração por F1 macro de validação: A_baseline_CE
+======================================================================
+2026-09-02 00:07:07 [INFO] ##########################################################################
+  MATRIZES DE CONFUSÃO — modelo final (A_baseline_CE)
+##########################################################################
+2026-09-02 00:07:07 [INFO] 
+==========================================================================
+  PINN — Degradação (6 classes ordinais)  [A_baseline_CE — Treino]
+==========================================================================
+  Acurácia                       : 88.54 %
+  Acurácia tolerante (±1 classe) : 99.88 %
+  Erro ordinal médio (classes)   : 0.116
+  F1 macro                       : 0.8851
+  F1 weighted                    : 0.8851
+
+  Matriz de Confusão (linhas=real, colunas=predito, valores=deg_pct):
+              50    60    70    80    90   100
+     50      401    30     1     0     0     0
+     60       37   369    25     1     0     0
+     70        0    17   379    35     1     0
+     80        0     0    17   377    38     0
+     90        0     0     0    22   361    49
+    100        0     0     0     0    24   408
+
+              precision    recall  f1-score   support
+
+         50%     0.9155    0.9282    0.9218       432
+         60%     0.8870    0.8542    0.8703       432
+         70%     0.8981    0.8773    0.8876       432
+         80%     0.8667    0.8727    0.8697       432
+         90%     0.8514    0.8356    0.8435       432
+        100%     0.8928    0.9444    0.9179       432
+
+    accuracy                         0.8854      2592
+   macro avg     0.8853    0.8854    0.8851      2592
+weighted avg     0.8853    0.8854    0.8851      2592
+
+2026-09-02 00:07:07 [INFO] 
+==========================================================================
+  ABLAÇÃO — contribuição de cada termo da perda
+==========================================================================
+  Config                | Val F1 | Teste F1 | Teste Acc | Teste ±1 | Erro ord.
+  ----------------------|--------|----------|-----------|----------|----------
+  A_baseline_CE         | 0.6435 |   0.5959 |    59.49 % |   98.50 % |    0.420
+  B_CE_ordinal          | 0.6435 |   0.5959 |    59.49 % |   98.50 % |    0.420
+  C_PINN_completa       | 0.6408 |   0.6503 |    64.93 % |   99.07 % |    0.360
+2026-09-02 00:07:07 [INFO] 
+=== PIPELINE CONCLUÍDA ===
+  Melhor config : A_baseline_CE
+  F1 macro (teste)      : 0.5959
+  Acurácia (teste)      : 59.49 %
+  Acc tolerante (teste) : 98.50 %
+  Erro ordinal (teste)  : 0.420 classes
+  Log : /home/gabriel-s-mozel/Documentos/vscode/TCC---Gabriel-S-Mozel/Python/logs/PINN_Degradacao_Pipeline/PINN_Degradacao_Pipeline_2026-09-02_00-01-37.log

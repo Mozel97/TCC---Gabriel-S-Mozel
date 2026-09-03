@@ -1,31 +1,93 @@
-# Dados de simulação (arquivos grandes - não versionar)
-resultados/*.npz
-resultados/*.mat
-resultados/*.csv
-resultados/*.parquet
+# =============================================================================
+# .gitignore — TCC Gabriel S. Mozel
+# =============================================================================
+# Regra do projeto: versiona-se TUDO — código, documentação, figuras, modelos
+# treinados, logs e métricas. Ignora-se apenas o que é DADO GERADO (recriável
+# rodando os scripts) e o ambiente Python.
+#
+# Para recriar o que está ignorado, ver TCC_Final/TUTORIAL.md e
+# TCC_Final/00_DOCUMENTACAO/07_replicacao.md.
+# =============================================================================
+
+# -----------------------------------------------------------------------------
+# 1. Dados de simulação gerados  (~25 GB)
+# -----------------------------------------------------------------------------
+# Brutos: saída do Newmark-β, um .npz por simulação.
+#   recriar: python gerar_dataset_mfcc.py <seed_base> <seed_idx>
+TCC_Final/02_DADOS/brutos/
+
+# Processados: features de janela e MFCC extraídas dos brutos (~40 MB de CSV).
+#   recriar: mesmo comando acima
+TCC_Final/02_DADOS/processados/
+
+# Exemplos do formato de intercâmbio (~7 MB de CSV de simulação).
+#   recriar: python exportar_csv_intercambio.py <origem> <destino> --n 20
+#   o formato em si está documentado em TCC_Final/05_INTERCAMBIO/README.md
+TCC_Final/05_INTERCAMBIO/exemplos/
+
+# Área de trabalho do Python: symlinks para 02_DADOS mais dados avulsos
+Python/dados/
+Python/resultados_*/
+# só os dados: há scripts utilitários dentro de MATLAB/resultados/
 MATLAB/resultados/*.mat
 MATLAB/resultados/*.csv
 MATLAB/resultados/*.parquet
 
-# Dados de treino com seeds adicionais
-resultados_15/
-resultados_35/
+# Extensões de dado bruto, onde quer que apareçam
+*.npz
+*.parquet
 
-# Dados de teste com seeds diferentes
-dados/
-
-# Python cache
+# -----------------------------------------------------------------------------
+# 2. Ambiente Python  (~1,5 GB)
+# -----------------------------------------------------------------------------
+Python/.venv/
+.venv/
+venv/
 __pycache__/
-*.pyc
-*.pyo
+*.py[cod]
+.ipynb_checkpoints/
 
-# LaTeX auxiliares
+# -----------------------------------------------------------------------------
+# 3. Auxiliares de LaTeX
+# -----------------------------------------------------------------------------
 *.aux
-*.log
 *.fdb_latexmk
-*.synctex*
 *.fls
-*.out
-*.toc
+*.synctex*
 *.bbl
 *.blg
+*.toc
+*.out
+
+# -----------------------------------------------------------------------------
+# 4. Sistema operacional e editores
+# -----------------------------------------------------------------------------
+.DS_Store
+Thumbs.db
+*.swp
+*~
+
+# =============================================================================
+# Explicitamente VERSIONADOS (não remover das exceções abaixo)
+# =============================================================================
+# Modelos treinados são pequenos (~2,6 MB) e permitem rodar inferência sem
+# re-treinar; logs e métricas são a evidência dos resultados relatados.
+!TCC_Final/03_RESULTADOS/
+!TCC_Final/03_RESULTADOS/**
+!Python/models/
+!Python/models/**
+!Python/logs/
+!Python/logs/**
+# Metadados do DoE: pequenos e descrevem as campanhas de dados ignoradas.
+!TCC_Final/02_DADOS/metadados/
+!TCC_Final/02_DADOS/metadados/**
+!TCC_Final/02_DADOS/README.md
+
+# -----------------------------------------------------------------------------
+# 5. Material de terceiros — não redistribuir em repositório público
+# -----------------------------------------------------------------------------
+# Artigos e templates protegidos por direito autoral. As referências completas
+# estão em TCC_Final/00_DOCUMENTACAO/09_referencias.md; os arquivos ficam
+# apenas na cópia local. Para publicá-los mesmo assim, remova estas duas linhas.
+Referencias/**/*.pdf
+Referencias/**/*.docx
