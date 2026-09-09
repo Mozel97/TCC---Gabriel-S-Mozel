@@ -1,0 +1,47 @@
+\section*{ANEXO A - Scripts em MATLAB Utilizados}
+
+
+% Altera a configuração do pacote listings temporariamente para MATLAB
+\lstset{
+    language=Matlab,
+    basicstyle=\ttfamily\scriptsize, % Letra um pouco menor para caber nas linhas
+    keywordstyle=\color{blue}\bfseries,
+    stringstyle=\color{red},
+    commentstyle=\color{green!50!black},
+    showstringspaces=false,
+    frame=single,
+    breaklines=true,
+    numbers=left, % Adiciona número nas linhas
+    numberstyle=\tiny\color{gray}
+}
+
+
+
+\addcontentsline{toc}{section}{ANEXO A - Scripts em MATLAB Utilizados}
+
+Abaixo estão listados os códigos-fonte desenvolvidos e utilizados no ambiente MATLAB para a simulação da dinâmica veicular e do modelo biodinâmico.
+
+\subsection*{A.1 - Script Principal: Carro\_biod.m}
+\lstinputlisting{sections/Anexos/Carro_biod.m}
+
+\subsection*{A.2 - Geração do Perfil da Estrada: perfilestrada.m}
+\lstinputlisting{sections/Anexos/perfilestrada.m}
+
+\subsection*{A.3 - Análise de Transmissibilidade: Transmissibility\_v2.m}
+\lstinputlisting{sections/Anexos/Transmissibility_v2.m}
+
+\subsection*{A.4 - Funções Auxiliares de Frequência (FFT e PSD)}
+% Você pode agrupar scripts menores juntos
+\subsubsection*{psdfft.m}
+\lstinputlisting{sections/Anexos/psdfft.m}
+
+\subsubsection*{psdcross.m}
+\lstinputlisting{sections/Anexos/psdcross.m}
+
+\subsubsection*{afft.m}
+\lstinputlisting{sections/Anexos/afft.m}
+
+% ---------------------------------------------------------
+% Se você quiser incluir os textos que estão nos arquivos .tex 
+% (Simulacao_Matlab.tex e Tabela_Info_Simulacao.tex), basta usar o \input:
+

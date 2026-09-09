@@ -1,0 +1,62 @@
+\section{Caso de Estudo}
+
+O caso de estudo aplica a metodologia da Seção anterior a sete campanhas de simulação, projetadas para responder a perguntas distintas. O código-fonte do simulador encontra-se no Anexo A; os parâmetros nominais do veículo e do modelo biodinâmico, no Anexo E.
+
+\subsection{Campanhas de Simulação}
+
+A Tabela \ref{tab:campanhas} resume as campanhas. O total é de $14\,400$ simulações independentes, correspondendo a 120 horas de sinal a 1 kHz e aproximadamente 25 GB de dados brutos.
+
+\begin{table}[htbp]
+\centering
+\caption{Campanhas de simulação e sua finalidade}
+\label{tab:campanhas}
+\begin{tabularx}{\textwidth}{|l|c|c|X|}
+\hline
+\textbf{Campanha} & \textbf{Sims.} & \textbf{$g$} & \textbf{Finalidade} \\ \hline
+A --- fase variável & 1584 & 1 & Base inicial; expõe o efeito de delineamento da Seção \ref{sec:doe} \\ \hline
+B --- fase fixa & 144 & 6 & Experimento pareado; isola a degradação da via \\ \hline
+C --- MFCC, grade 10 p.p. & 4320 & 6 & Treinamento e avaliação do sistema final \\ \hline
+D --- MFCC, grade 5 p.p. & 7920 & 11 & Estudo de resolução: 11 níveis de degradação \\ \hline
+E, F --- quadros de 10 s e 15 s & --- & 11 & Sensibilidade ao comprimento do quadro (mesmas sims. de D) \\ \hline
+G --- fora da grade & 432 & --- & Graus ausentes do treino: 55, 63, 73, 81, 88 e 95\% \\ \hline
+\multicolumn{2}{|l|}{\textbf{Total}} & \multicolumn{2}{l|}{\textbf{14 400 simulações}} \\ \hline
+\end{tabularx}
+\end{table}
+
+A campanha B apresenta particular interesse metodológico. Com $g = 6$, as seis degradações de um mesmo par (classe, velocidade) compartilham o mesmo perfil de via; qualquer diferença observada entre seus sinais provém exclusivamente da suspensão. É sobre ela que se constrói a evidência espectral da Seção \ref{sec:evidencia_espectral}.
+
+A campanha G é a mais exigente do ponto de vista da generalização: os seis graus simulados --- 55, 63, 73, 81, 88 e 95\% --- não existem na grade de treinamento. Destina-se a responder a uma questão não alcançada pelos demais testes, a saber, se o sistema estima uma grandeza contínua ou apenas reconhece os seis níveis presentes no treinamento.
+
+\subsection{Particionamento Efetivo}
+
+A campanha C, utilizada no treinamento do sistema final, é dividida em 30 sementes-base: 18 para treinamento ($2592$ simulações), 6 para validação ($864$) e 6 para teste ($864$). Nenhum perfil de via do conjunto de teste aparece no treinamento.
+
+\subsection{Dicionário de Variáveis}
+
+\begin{table}[htbp]
+\centering
+\caption{Principais variáveis do conjunto de dados consolidado}
+\label{tab:dicionario_data}
+\begin{tabularx}{\textwidth}{|l|c|X|}
+\hline
+\textbf{Variável} & \textbf{Unidade} & \textbf{Descrição} \\ \hline
+\texttt{sim\_id} & --- & Identificador do ensaio na campanha (1 a 144) \\ \hline
+\texttt{pista\_cn} & --- & Classe de rugosidade da via (1:A, 2:B, 3:C, 4:D) \\ \hline
+\texttt{vel\_kmh} & km/h & Velocidade operacional \\ \hline
+\texttt{deg\_pct} & \% & Índice de integridade da suspensão \\ \hline
+\texttt{k1}, \texttt{c1} & N/m; N$\cdot$s/m & Rigidez e amortecimento degradados, Equação \eqref{eq:degradacao} \\ \hline
+\texttt{mfcc\_chassi\_}$q$\texttt{\_mean} & --- & Média do $q$-ésimo MFCC do chassi ao longo dos quadros \\ \hline
+\texttt{mfcc\_chassi\_}$q$\texttt{\_std} & --- & Desvio-padrão do mesmo coeficiente \\ \hline
+\texttt{mfcc\_assento\_}$q$\texttt{\_mean} & --- & Idem, para o acelerômetro do assento \\ \hline
+\texttt{rms\_acc\_chassi\_win} & m/s² & Valor RMS da aceleração da carroceria na janela \\ \hline
+\texttt{transm\_assento} & --- & Transmissibilidade assento/chassi \\ \hline
+\texttt{kurtosis\_assento} & --- & Curtose da aceleração do assento \\ \hline
+\texttt{crest\_assento} & --- & Fator de crista (razão pico/RMS) \\ \hline
+\end{tabularx}
+\end{table}
+
+\subsection{Delimitação dos Sensores Considerados}
+
+Uma restrição foi imposta desde o início e revelou-se decisiva: apenas grandezas mensuráveis em campo podem compor as entradas. O modelo de 20 GL fornece a aceleração de todos os segmentos corporais do ocupante, inclusive a da cabeça (GL 20). Descritores derivados dessa aceleração são excelentes preditores em simulação --- e completamente inúteis na prática, pois exigiriam instrumentar a cabeça do motorista.
+
+Os pipelines iniciais deste trabalho empregavam a variável \texttt{rms\_acc\_cerebro\_win}. A restrição foi violada de forma não intencional e só veio à tona na tentativa de executá-los sobre dados externos, discutida na Seção \ref{sec:modelos_excluidos}. As entradas admissíveis ficam, portanto, restritas a: aceleração vertical do chassi, aceleração vertical do assento e velocidade longitudinal.

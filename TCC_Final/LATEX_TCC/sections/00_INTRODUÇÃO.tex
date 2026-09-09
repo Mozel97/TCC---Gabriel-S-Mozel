@@ -1,0 +1,30 @@
+\section{Introdução}
+
+O estudo da dinâmica vertical veicular é um campo consolidado, porém em constante evolução frente à crescente digitalização da indústria automotiva e à busca por sistemas de transporte mais inteligentes. O presente trabalho fundamenta-se na análise dinâmica de vibrações em um sistema multicorpos, composto por um veículo completo (\textit{full car}) integrado a um modelo biomecânico acoplado, totalizando 20 graus de liberdade (GL) \cite{fedatto2019}. Este conjunto opera em regime de movimento sobre superfícies cujas irregularidades são sintetizadas conforme normas internacionais \cite{iso8608}, permitindo simular com rigor técnico diferentes níveis de severidade de pista.
+
+O foco central deste estudo é a exploração de dados provenientes de sensoriamento de vibração para a extração de informações de diagnóstico. A proposta consiste em converter sinais brutos de aceleração em indicadores que permitam estimar, simultaneamente, a condição operacional da suspensão e a classe da via trafegada. No âmbito veicular, essa abordagem possibilita o aprimoramento de estratégias de manutenção preditiva, antecipando falhas em componentes críticos antes que comprometam a segurança ativa. A relevância prática é documentada: amortecedores desgastados degradam mensuravelmente a estabilidade e a dirigibilidade do veículo \cite{beduk2013, guba2006}.
+
+\subsection{Motivação e lacuna}
+
+Embora a manutenção preditiva seja uma realidade consolidada no setor industrial para o monitoramento de máquinas estacionárias \cite{jardine2006, surucu2023}, a transposição desta tecnologia para o setor automotivo impõe desafios analíticos significativamente superiores. Em cenários industriais fixos, as condições de contorno são controladas e previsíveis; um veículo, em contraste, caracteriza-se pelo movimento relativo de translação, o que introduz duas variáveis fortemente estocásticas: a variação contínua da velocidade e a excitação aleatória do solo. Trabalhos anteriores desenvolvidos nesta mesma instituição atacaram o problema no contexto estacionário --- detecção de anomalias em máquinas rotativas por sinais de vibração \cite{folz2021} e detecção de falhas em equipamentos industriais por análise sonora \cite{menegazzo2021} --- e é justamente a passagem desse cenário controlado para o veículo em movimento que constitui a lacuna atacada aqui.
+
+Neste contexto, a assinatura de vibração de um componente degradado tende a ser mascarada pelo ruído do contato pneu-solo. A literatura recente responde a isso por dois caminhos complementares: o uso de redes convolucionais sobre sinais de sensores já embarcados \cite{zehelein2020}, e a incorporação de conhecimento físico ao próprio treinamento, por meio de perdas auxiliares derivadas de um modelo de simulação \cite{ott2025}. Propostas específicas de monitoramento de condição de suspensão por aprendizado de máquina também já foram formuladas \cite{baicoianu2022}, o que situa o presente trabalho em uma linha ativa de investigação.
+
+\subsection{Objetivos}
+
+O objetivo geral é estimar o grau de degradação da suspensão dianteira esquerda de um veículo em movimento, a partir de vibração medida por acelerômetros disponíveis em campo, sem conhecimento prévio do perfil da via.
+
+São objetivos específicos:
+
+\begin{enumerate}
+    \item Reproduzir em Python o modelo de 20 GL e a síntese de perfis ISO 8608 originalmente implementados em MATLAB, verificando a equivalência numérica;
+    \item Construir um plano de experimentos que isole o efeito da degradação do efeito da realização aleatória da via;
+    \item Avaliar comparativamente representações do sinal --- descritores estatísticos no tempo \textit{versus} descritores espectrais do tipo MFCC;
+    \item Comparar formulações de modelo --- classificação ordinal informada pela física \textit{versus} regressão regularizada;
+    \item Validar o sistema em três condições independentes: conjunto de teste interno, simulações externas processadas do sinal bruto, e graus de degradação ausentes da grade de treino;
+    \item Determinar se o diagnóstico permanece viável com um único acelerômetro, situado no assento.
+\end{enumerate}
+
+\subsection{Organização do trabalho}
+
+A Seção 2 apresenta a fundamentação teórica: modelo mecânico, integração numérica, caracterização da via, a representação MFCC e os modelos de aprendizado empregados. A Seção 3 descreve a metodologia --- geração de dados, extração de atributos, particionamento e protocolo de treinamento. A Seção 4 detalha o caso de estudo e as campanhas de simulação. A Seção 5 reúne os resultados e as três validações. A Seção 6 conclui e aponta os limites do que foi verificado.

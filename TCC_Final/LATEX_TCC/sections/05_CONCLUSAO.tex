@@ -1,0 +1,101 @@
+\section{Conclusão}
+
+Este trabalho investigou a estimativa do grau de degradação da suspensão dianteira esquerda de um veículo em movimento a partir de vibração medida por acelerômetros disponíveis em campo, sem conhecimento prévio do perfil da via. O sistema proposto opera em cascata: um primeiro estágio identifica a classe ISO 8608 da estrada e um segundo estima a integridade da suspensão, condicionado à classe predita pelo primeiro.
+
+\subsection{Síntese dos Resultados}
+
+O sistema alcançou F1 macro de 0,990 na classificação da via e 2,58 p.p. de erro absoluto médio na estimativa da degradação, com 100\% das predições dentro de uma faixa de 10 p.p. Em 48 simulações externas processadas a partir do sinal bruto, com a classe da via predita e não informada, o erro foi de 2,43 p.p.; em 432 simulações com graus de degradação ausentes da grade de treinamento, de 2,83 p.p.
+
+A estabilidade entre as três condições --- 2,4 a 2,8 p.p. --- é o resultado mais relevante do ponto de vista prático, pois indica que o desempenho não depende de proximidade com os dados de treinamento.
+
+Demonstrou-se ainda que o diagnóstico permanece viável com um único acelerômetro posicionado no assento: o erro sobe para 4,06 p.p., mas 99,88\% das predições permanecem dentro de uma faixa e a classificação da via atinge 100\%. Nessa configuração, nenhum sensor precisa ser instalado no veículo.
+
+\subsection{Contribuições}
+
+As contribuições do trabalho podem ser agrupadas em três eixos: a caracterização
+física do fenômeno, o delineamento experimental e a formulação do problema de
+aprendizado.
+
+\subsubsection{Quanto à representação do sinal}
+
+Verificou-se que a escolha da representação exerceu influência superior à da
+arquitetura do modelo. Mantidos constantes o modelo, o particionamento e o
+protocolo experimental, a substituição dos descritores estatísticos pelos
+coeficientes MFCC elevou o F1 macro de 0,209 para 0,904. O resultado é
+consistente com a formulação analítica: uma vez que rigidez e amortecimento são
+escalados pelo mesmo fator $d$, as Equações \eqref{eq:wn} e \eqref{eq:zeta}
+estabelecem que $\omega_n$ e $\zeta$ variam ambos com $\sqrt{d}$, de modo que a
+degradação se manifesta como deslocamento espectral e não como alteração de
+amplitude.
+
+Documentou-se, nesse contexto, a insuficiência do valor RMS como descritor. Entre
+100\% e 50\% de saúde sua variação é de 3,1\%, e os níveis de 60\% e 50\%
+produzem valores coincidentes, ao passo que o centroide espectral apresenta queda
+monotônica de 17,0\%. Constatou-se, ademais, a inexistência de um deslocamento
+contínuo do pico de ressonância: o corpo do veículo apresenta dois modos, entre os
+quais a degradação promove migração de energia, o que torna a frequência de pico
+um descritor descontínuo. A informação encontra-se distribuída no envelope
+espectral, e não localizada em um máximo isolado.
+
+\subsubsection{Quanto ao delineamento experimental}
+
+Demonstrou-se que a estratégia de sorteio das realizações de via é capaz de
+mascarar integralmente o efeito sob investigação. O sorteio de uma realização
+distinta por simulação confunde a degradação com a variabilidade do perfil da
+estrada; o agrupamento de sementes formalizado na Equação \eqref{eq:seed_group}
+converte a comparação em experimento pareado e torna o efeito mensurável.
+
+Constatou-se igualmente que a obtenção de métricas elevadas em conjunto de teste
+não constitui garantia de implementabilidade física. Os modelos desenvolvidos na
+etapa inicial empregavam a aceleração da cabeça do ocupante, grandeza não
+mensurável em campo, sem que qualquer métrica de validação acusasse a
+inconsistência, identificada somente na tentativa de execução sobre dados
+externos.
+
+\subsubsection{Quanto à formulação do problema}
+
+Evidenciou-se que a formulação por regressão supera a formulação por
+classificação, e que a diferença entre ambas é de natureza qualitativa. Em graus
+de degradação ausentes da grade de treinamento, a regressão preserva o erro
+observado internamente (2,83 contra 2,58 p.p.), ao passo que a classificação o
+aproximadamente duplica (5,85 p.p.), uma vez que sua saída se restringe aos seis
+valores presentes no treinamento. Para uma aplicação de diagnóstico, essa
+distinção é determinante.
+
+Quanto à incorporação de conhecimento estrutural à função de perda, observou-se
+que seu benefício é maior no regime de dados escassos. A penalidade ordinal da
+Equação \eqref{eq:perda_ordinal} mostrou-se auxiliar nesse regime e dispensável
+com volume suficiente de dados; os termos informados pela física, na linha
+proposta por Ott \textit{et al.} \cite{ott2025}, reduziram a variância entre
+inicializações em aproximadamente três vezes, com efeito menos pronunciado sobre
+o desempenho médio.
+
+\subsection{Limitações}
+
+Os resultados devem ser lidos com as seguintes ressalvas:
+
+\begin{enumerate}
+    \item Ausência de ruído de medição. A única fonte estocástica das simulações é a fase do perfil de via. Os valores obtidos constituem um limite superior otimista frente a um acelerômetro real, que acrescentaria ruído de sensor, quantização, deriva térmica e ressonância de fixação. A ressalva vale em dobro para a configuração de sensor único, que não possui redundância.
+
+    \item Validação exclusivamente numérica. Não houve ensaio em veículo instrumentado. Toda a evidência provém do modelo de 20 GL.
+
+    \item Modelo de degradação simplificado. A degradação foi imposta a uma única roda, com rigidez e amortecimento reduzidos na mesma proporção. No desgaste real o amortecedor deteriora-se mais rapidamente que a mola, o que desacopla $\omega_n$ de $\zeta$ e altera a assinatura espectral descrita na Seção \ref{sec:degradacao}.
+
+    \item Regime estacionário. Velocidade constante, sem curvas, frenagem ou aceleração longitudinal.
+
+    \item Janela de 30 s. O método é adequado a diagnóstico periódico, não a detecção instantânea.
+
+    \item Interpolação, não extrapolação. Os graus avaliados fora da grade (55 a 95\%) situam-se dentro do intervalo de treinamento (50 a 100\%). O comportamento abaixo de 50\% ou acima de 100\% permanece desconhecido; uma implementação em produção deve saturar a saída no intervalo válido.
+\end{enumerate}
+
+\subsection{Trabalhos Futuros}
+
+Em ordem de prioridade:
+
+\begin{enumerate}
+    \item Injeção de ruído sintético com características de acelerômetro MEMS de telefone celular, quantificando a degradação de desempenho e estabelecendo o limite inferior de relação sinal-ruído operacional. É o passo que mais aproxima os resultados da realidade de campo.
+    \item Ensaio experimental em veículo instrumentado, com amortecedores em estados conhecidos de desgaste, para validação das conclusões obtidas em simulação.
+    \item Degradação independente de mola e amortecedor, e em múltiplas rodas simultaneamente, verificando se a assinatura espectral permanece separável.
+    \item Regimes não estacionários --- aceleração, frenagem e curvas --- avaliando a robustez da agregação por quadros.
+    \item Extrapolação abaixo de 50\%, faixa de maior interesse para segurança e não coberta pelo presente trabalho.
+\end{enumerate}

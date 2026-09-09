@@ -1,0 +1,13 @@
+\newpage
+\section*{Apêndice}
+
+\section*{Apêndice}
+\addcontentsline{toc}{section}{APÊNDICE - Duvidas Durante o TCC}
+
+
+\subsection{Tratamento de Transientes e Estacionariedade por Partes}
+
+Embora a operação veicular em ambiente real seja intrinsecamente transiente e não-estacionária, a metodologia proposta fundamenta-se na premissa da \textit{Estacionariedade por Partes} (\textit{Piecewise Stationarity}). Esta técnica consiste em segmentar o sinal contínuo de aceleração em janelas temporais de curta duração ($\Delta t_{window}$), onde a variação da velocidade escalar é desprezível dentro do intervalo observado.
+
+Dessa forma, o treinamento das redes neurais com dados provenientes de simulações em velocidades constantes (estacionárias) é tecnicamente válido. Ao decompor um evento transiente real em sucessivas janelas estacionárias, o modelo de múltiplas entradas (\textit{Multi-Input}) torna-se capaz de generalizar o comportamento dinâmico do sistema para qualquer regime de velocidade, processando cada segmento temporal com base na sua respectiva velocidade média instantânea. Esta abordagem reduz a complexidade do treinamento e aumenta a robustez do classificador frente a manobras de aceleração e frenagem típicas do tráfego urbano.
+

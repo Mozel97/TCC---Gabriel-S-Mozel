@@ -1,0 +1,374 @@
+% =============================================================================
+% referencias.bib — TCC Gabriel S. Mozel
+% =============================================================================
+% Metadados das quatro referências-base conferidos diretamente nos PDFs em
+% "01 - Revisão Bibliografica/". As demais foram compiladas a partir da lista
+% do artigo de Ott et al. (2025) e da documentação do projeto; as marcadas com
+% "% CONFERIR" ainda não foram validadas na fonte original.
+% =============================================================================
+
+
+% -----------------------------------------------------------------------------
+% 1. REFERÊNCIAS-BASE DO TRABALHO
+% -----------------------------------------------------------------------------
+
+% Base direta do Estágio 2: perdas auxiliares physics-informed.
+@inproceedings{ott2025,
+  author    = {Ott, Lorenz and Schels, Johannes and Unterreiner, Michael and
+               Edelmann, Johannes and Pl{\"o}chl, Manfred},
+  title     = {Physics-informed Auxiliary Losses for Learning Generalisable
+               Diagnostic Models for Suspension Dampers},
+  booktitle = {2025 IEEE Intelligent Vehicles Symposium (IV)},
+  address   = {Cluj-Napoca, Rom{\^e}nia},
+  pages     = {1875--1882},
+  year      = {2025},
+  doi       = {10.1109/IV64158.2025.11097637}
+}
+
+% Precedente direto de aprendizado de máquina para monitoramento de suspensão.
+@inproceedings{baicoianu2022,
+  author    = {B{\u a}icoianu, Alexandra and St{\u a}noiu, Patric and Velea, Marian},
+  title     = {A Machine Learning Proposal for Condition Monitoring of Vehicle
+               Suspension},
+  booktitle = {2022 International Conference on Innovations in Intelligent
+               Systems and Applications (INISTA)},
+  address   = {Bia{\l}ystok, Pol{\^o}nia},
+  organization = {Transilvania University of Bra{\c s}ov},
+  year      = {2022},
+  doi       = {10.1109/INISTA55318.2022.9894160}
+}
+
+% Precedente na própria UFRGS: detecção de falhas por ANÁLISE SONORA — origem
+% da ideia de transpor descritores de áudio (MFCC) para sinais mecânicos.
+@mastersthesis{menegazzo2021,
+  author  = {Menegazzo, Alexandre Stefanno},
+  title   = {Investiga{\c c}{\~a}o de algoritmos de aprendizado de m{\'a}quina
+             para detec{\c c}{\~a}o de falhas em equipamentos industriais
+             atrav{\'e}s de an{\'a}lise sonora},
+  type    = {Trabalho de Conclus{\~a}o de Curso (Engenharia Mec{\^a}nica)},
+  school  = {Universidade Federal do Rio Grande do Sul},
+  address = {Porto Alegre},
+  note    = {Orientador: Herbert Martins Gomes},
+  month   = {5},
+  year    = {2021}
+}
+
+% Precedente na própria UFRGS: anomalias em máquinas rotativas por vibração.
+% Atenção: o sobrenome do autor é FOLZ; "Klaus Jürgen" são os prenomes.
+@mastersthesis{folz2021,
+  author  = {Folz, Klaus J{\"u}rgen},
+  title   = {Aprendizado de m{\'a}quina para detec{\c c}{\~a}o de anomalias em
+             m{\'a}quinas rotativas por sinais de vibra{\c c}{\~a}o},
+  type    = {Trabalho de Conclus{\~a}o de Curso (Engenharia Mec{\^a}nica)},
+  school  = {Universidade Federal do Rio Grande do Sul},
+  address = {Porto Alegre},
+  note    = {Orientador: Herbert Martins Gomes},
+  month   = {11},
+  year    = {2021}
+}
+
+
+% -----------------------------------------------------------------------------
+% 2. MODELO VEICULAR, BIODINÂMICA E VIA
+% -----------------------------------------------------------------------------
+
+@mastersthesis{fedatto2019,
+  author  = {Fedatto, L. P.},
+  title   = {Modelagem e Simula{\c c}{\~a}o da Din{\^a}mica Vertical de
+             Ve{\'i}culos com Modelos Biodin{\^a}micos},
+  school  = {Universidade Federal do Rio Grande do Sul},
+  address = {Porto Alegre},
+  year    = {2019}
+  % CONFERIR: tipo do documento (dissertação ou TCC) e título exato.
+}
+
+@article{liang2006,
+  author  = {Liang, Chih-Chung and Chiang, Chih-Feng},
+  title   = {A study on biodynamic models of seated human subjects exposed to
+             vertical vibration},
+  journal = {International Journal of Industrial Ergonomics},
+  volume  = {36},
+  number  = {10},
+  pages   = {869--890},
+  year    = {2006}
+  % CONFERIR: volume, número e páginas.
+}
+
+@book{mastinu2014,
+  editor    = {Mastinu, Giampiero and Pl{\"o}chl, Manfred},
+  title     = {Road and Off-road Vehicle System Dynamics Handbook},
+  address   = {Boca Raton},
+  publisher = {CRC Press},
+  year      = {2014}
+}
+
+@book{pacejka2006,
+  author    = {Pacejka, Hans B.},
+  title     = {Tyre and Vehicle Dynamics},
+  edition   = {2},
+  address   = {Oxford},
+  publisher = {Butterworth-Heinemann},
+  year      = {2006}
+}
+
+@manual{iso8608,
+  title        = {ISO 8608: Mechanical vibration --- Road surface profiles ---
+                  Reporting of measured data},
+  organization = {International Organization for Standardization},
+  address      = {Genebra},
+  year         = {2016}
+}
+
+@manual{iso2631,
+  title        = {ISO 2631-1: Mechanical vibration and shock --- Evaluation of
+                  human exposure to whole-body vibration --- Part 1: General
+                  requirements},
+  organization = {International Organization for Standardization},
+  address      = {Genebra},
+  year         = {1997}
+}
+
+@article{newmark1959,
+  author  = {Newmark, Nathan M.},
+  title   = {A method of computation for structural dynamics},
+  journal = {Journal of the Engineering Mechanics Division (ASCE)},
+  volume  = {85},
+  number  = {3},
+  pages   = {67--94},
+  year    = {1959}
+}
+
+
+% -----------------------------------------------------------------------------
+% 3. DEGRADAÇÃO DE AMORTECEDORES E SEUS EFEITOS
+% -----------------------------------------------------------------------------
+
+@article{beduk2013,
+  author  = {Bed{\"u}k, M. D. and {\c C}al{\i}{\c s}kan, K. and Henze, R. and
+             K{\"u}{\c c}{\"u}kay, F.},
+  title   = {Effects of Damper Failure on Vehicle Stability},
+  journal = {Proceedings of the Institution of Mechanical Engineers, Part D:
+             Journal of Automobile Engineering},
+  volume  = {227},
+  number  = {7},
+  pages   = {1024--1039},
+  year    = {2013}
+}
+
+@article{guba2006,
+  author  = {Guba, S. and Ko, Y. and Rizzoni, G. and Heydinger, G. J. and
+             Guenther, D. A. and Wittman, T.},
+  title   = {The Impact of Worn Shocks on Vehicle Handling and Stability},
+  journal = {SAE Transactions},
+  pages   = {400--408},
+  year    = {2006}
+}
+
+@inproceedings{ott2024,
+  author    = {Ott, Lorenz and Gr{\"a}ber, Torsten and Unterreiner, Michael and
+               Edelmann, Johannes and Pl{\"o}chl, Manfred},
+  title     = {Simulating Effects of Suspension Damper Degradation on Common
+               Sensor Signals for Diagnosis Models in the Context of
+               Condition-Based Maintenance},
+  booktitle = {Advanced Vehicle Control Symposium},
+  publisher = {Springer},
+  pages     = {869--875},
+  year      = {2024}
+}
+
+
+% -----------------------------------------------------------------------------
+% 4. MANUTENÇÃO BASEADA EM CONDIÇÃO E DIAGNÓSTICO POR APRENDIZADO DE MÁQUINA
+% -----------------------------------------------------------------------------
+
+@article{jardine2006,
+  author  = {Jardine, Andrew K. S. and Lin, Daming and Banjevic, Dragan},
+  title   = {A Review on Machinery Diagnostics and Prognostics Implementing
+             Condition-Based Maintenance},
+  journal = {Mechanical Systems and Signal Processing},
+  volume  = {20},
+  number  = {7},
+  pages   = {1483--1510},
+  year    = {2006}
+}
+
+@article{surucu2023,
+  author  = {Surucu, Onur and Gadsden, S. Andrew and Yawney, John},
+  title   = {Condition Monitoring Using Machine Learning: A Review of Theory,
+             Applications, and Recent Advances},
+  journal = {Expert Systems with Applications},
+  volume  = {221},
+  pages   = {119738},
+  year    = {2023}
+}
+
+@article{zehelein2020,
+  author  = {Zehelein, Thomas and Hemmert-Pottmann, Thomas and Lienkamp, Markus},
+  title   = {Diagnosing Automotive Damper Defects Using Convolutional Neural
+             Networks and Electronic Stability Control Sensor Signals},
+  journal = {Journal of Sensor and Actuator Networks},
+  volume  = {9},
+  number  = {1},
+  pages   = {8},
+  year    = {2020}
+}
+
+
+% -----------------------------------------------------------------------------
+% 5. APRENDIZADO DE MÁQUINA INFORMADO PELA FÍSICA
+% -----------------------------------------------------------------------------
+
+@article{karniadakis2021,
+  author  = {Karniadakis, George Em and Kevrekidis, Ioannis G. and Lu, Lu and
+             Perdikaris, Paris and Wang, Sifan and Yang, Liu},
+  title   = {Physics-informed machine learning},
+  journal = {Nature Reviews Physics},
+  volume  = {3},
+  number  = {6},
+  pages   = {422--440},
+  year    = {2021}
+}
+
+@article{raissi2019,
+  author  = {Raissi, Maziar and Perdikaris, Paris and Karniadakis, George Em},
+  title   = {Physics-informed neural networks: A deep learning framework for
+             solving forward and inverse problems involving nonlinear partial
+             differential equations},
+  journal = {Journal of Computational Physics},
+  volume  = {378},
+  pages   = {686--707},
+  year    = {2019}
+}
+
+@article{sheth2023,
+  author  = {Sheth, Ivaxi and Ebrahimi Kahou, Samira},
+  title   = {Auxiliary losses for learning generalizable concept-based models},
+  journal = {Advances in Neural Information Processing Systems},
+  volume  = {36},
+  year    = {2023}
+}
+
+
+% -----------------------------------------------------------------------------
+% 6. PROCESSAMENTO DE SINAIS — MFCC E REGULARIZAÇÃO
+% -----------------------------------------------------------------------------
+
+@article{davis1980,
+  author  = {Davis, Steven and Mermelstein, Paul},
+  title   = {Comparison of parametric representations for monosyllabic word
+             recognition in continuously spoken sentences},
+  journal = {IEEE Transactions on Acoustics, Speech, and Signal Processing},
+  volume  = {28},
+  number  = {4},
+  pages   = {357--366},
+  year    = {1980}
+}
+
+@article{abdul2022,
+  author  = {Abdul, Zrar Kh. and Al-Talabani, Abdulbasit K.},
+  title   = {Mel Frequency Cepstral Coefficient and its Applications: A Review},
+  journal = {IEEE Access},
+  volume  = {10},
+  pages   = {122136--122158},
+  year    = {2022}
+  % CONFERIR: volume e páginas.
+}
+
+@article{stevens1937,
+  author  = {Stevens, Stanley Smith and Volkmann, John and Newman, Edwin B.},
+  title   = {A Scale for the Measurement of the Psychological Magnitude Pitch},
+  journal = {The Journal of the Acoustical Society of America},
+  volume  = {8},
+  number  = {3},
+  pages   = {185--190},
+  year    = {1937}
+}
+
+@article{hoerl1970,
+  author  = {Hoerl, Arthur E. and Kennard, Robert W.},
+  title   = {Ridge Regression: Biased Estimation for Nonorthogonal Problems},
+  journal = {Technometrics},
+  volume  = {12},
+  number  = {1},
+  pages   = {55--67},
+  year    = {1970}
+}
+
+@book{hastie2009,
+  author    = {Hastie, Trevor and Tibshirani, Robert and Friedman, Jerome},
+  title     = {The Elements of Statistical Learning: Data Mining, Inference,
+               and Prediction},
+  edition   = {2},
+  address   = {Nova York},
+  publisher = {Springer},
+  year      = {2009}
+}
+
+
+% -----------------------------------------------------------------------------
+% 7. REDES NEURAIS RECORRENTES
+% -----------------------------------------------------------------------------
+
+@article{hochreiter1997,
+  author  = {Hochreiter, Sepp and Schmidhuber, J{\"u}rgen},
+  title   = {Long Short-Term Memory},
+  journal = {Neural Computation},
+  volume  = {9},
+  number  = {8},
+  pages   = {1735--1780},
+  year    = {1997}
+}
+
+@article{leontaritis1985,
+  author  = {Leontaritis, I. J. and Billings, Stephen A.},
+  title   = {Input-output parametric models for non-linear systems --- Part I:
+             deterministic non-linear systems},
+  journal = {International Journal of Control},
+  volume  = {41},
+  number  = {2},
+  pages   = {303--328},
+  year    = {1985}
+}
+
+
+% -----------------------------------------------------------------------------
+% 8. FERRAMENTAS COMPUTACIONAIS
+% -----------------------------------------------------------------------------
+
+@article{pedregosa2011,
+  author  = {Pedregosa, Fabian and others},
+  title   = {Scikit-learn: Machine Learning in Python},
+  journal = {Journal of Machine Learning Research},
+  volume  = {12},
+  pages   = {2825--2830},
+  year    = {2011}
+}
+
+@article{paszke2019,
+  author  = {Paszke, Adam and others},
+  title   = {PyTorch: An Imperative Style, High-Performance Deep Learning
+             Library},
+  journal = {Advances in Neural Information Processing Systems},
+  volume  = {32},
+  pages   = {8024--8035},
+  year    = {2019}
+}
+
+@article{harris2020,
+  author  = {Harris, Charles R. and others},
+  title   = {Array programming with NumPy},
+  journal = {Nature},
+  volume  = {585},
+  pages   = {357--362},
+  year    = {2020}
+}
+
+@article{virtanen2020,
+  author  = {Virtanen, Pauli and others},
+  title   = {SciPy 1.0: fundamental algorithms for scientific computing in
+             Python},
+  journal = {Nature Methods},
+  volume  = {17},
+  pages   = {261--272},
+  year    = {2020}
+}

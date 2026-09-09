@@ -1,0 +1,125 @@
+\section{Metodologia}
+
+A pesquisa integra simulação dinâmica multicorpos, modelos estocásticos de via e aprendizado de máquina para o diagnóstico da suspensão. O fluxo é estruturado em seis etapas: conversão e verificação do simulador, delineamento de experimentos, extração de atributos, particionamento, treinamento comparativo e validação.
+
+\subsection{Conversão do Simulador e Verificação Numérica}
+
+O modelo de 20 GL foi originalmente implementado em MATLAB. Para viabilizar a integração com bibliotecas de aprendizado de máquina, ele foi convertido para Python (NumPy e SciPy) \cite{harris2020, virtanen2020}. A conversão foi verificada comparando-se, para os mesmos parâmetros e a mesma semente de perfil de via, as matrizes $[M]$, $[C]$ e $[K]$, os índices de graus de liberdade e as séries temporais de aceleração resultantes.
+
+Essa verificação não foi apenas uma formalidade: foi durante ela que se identificou a falha de delineamento descrita na Seção \ref{sec:doe}, que até então mascarava por completo o efeito a ser medido.
+
+\subsection{Plano de Experimentos}
+\label{sec:doe}
+
+Cada campanha de simulação combina três fatores, totalizando 144 ensaios independentes de $T = 30$ s, amostrados a $f_s = 1000$ Hz ($30\,000$ pontos por sinal):
+
+\begin{itemize}
+    \item Classe da via: 4 níveis --- A, B, C e D (ISO 8608);
+    \item Velocidade: 6 níveis --- 20, 40, 60, 80, 100 e 120 km/h;
+    \item Saúde da suspensão: 6 níveis --- 100\%, 90\%, 80\%, 70\%, 60\% e 50\%, aplicados conforme a Equação \eqref{eq:degradacao}.
+\end{itemize}
+
+\subsubsection{O agrupamento de sementes}
+
+A primeira versão do plano sorteava uma realização de via distinta para cada simulação. Como a fase do perfil é a única fonte estocástica do modelo, isso significa que a diferença entre duas simulações com degradações distintas continha, somada ao efeito da degradação, a diferença entre duas estradas diferentes. Sendo esta última de magnitude comparável ou superior, o efeito de interesse ficava confundido com ruído experimental.
+
+A correção consiste em fixar a realização da via dentro de cada grupo (classe, velocidade), variando apenas a degradação. Formalmente, para o $i$-ésimo ensaio de uma campanha de semente-base $s$:
+
+\begin{equation}
+    \text{semente}(i) = s + 1 + \left\lfloor \frac{i - 1}{g} \right\rfloor
+    \label{eq:seed_group}
+\end{equation}
+
+onde $g$ é o tamanho do grupo. Com $g = 1$ recupera-se o comportamento original; com $g = 6$ --- o número de níveis de degradação --- as seis simulações de um mesmo par (classe, velocidade) compartilham exatamente o mesmo perfil de via, e a comparação entre elas passa a ser um experimento pareado.
+
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{fig19_delineamento.png}
+\caption{Efeito do agrupamento de sementes sobre o delineamento. Cada célula corresponde a uma simulação e o número indica a realização de via empregada.}
+\label{fig:delineamento}
+\end{figure}
+
+\subsection{Extração de Atributos}
+
+Duas representações são construídas a partir dos mesmos sinais brutos, permitindo compará-las sob condições idênticas.
+
+\subsubsection{Descritores estatísticos de janela}
+
+O sinal é segmentado em janelas de 1 s, e para cada janela calculam-se valor RMS, valor de pico, curtose, fator de crista, transmissibilidade assento/chassi e pico relativo do chassi. Esta é a representação da abordagem inicial e serve de referência de comparação.
+
+\subsubsection{Coeficientes MFCC}
+
+Aplica-se o procedimento da Seção \ref{sec:mfcc_teoria} aos sinais de aceleração do chassi e do assento, com os parâmetros da Tabela \ref{tab:param_mfcc}.
+
+\begin{table}[htbp]
+\centering
+\caption{Parametrização do cálculo dos MFCC}
+\label{tab:param_mfcc}
+\begin{tabularx}{\textwidth}{|l|c|X|}
+\hline
+\textbf{Parâmetro} & \textbf{Valor} & \textbf{Justificativa} \\ \hline
+Banda de análise & 0,5 -- 50 Hz & abaixo de 0,5 Hz há deriva; acima de 50 Hz não há dinâmica veicular relevante \\ \hline
+Fator de reescala $\kappa$ & 160 & mapeia 50 Hz em 8 kHz, Equação \eqref{eq:reescala} \\ \hline
+Filtros mel $M$ & 24 & resolução suficiente sem fragmentar as bandas \\ \hline
+Coeficientes retidos $Q$ & 10 & o envelope concentra-se nos primeiros coeficientes \\ \hline
+Comprimento do quadro & 5 s & resolução espectral de 0,2 Hz \\ \hline
+Salto entre quadros & 2,5 s & sobreposição de 50\% \\ \hline
+Quadros por simulação & 11 & decorrente de $T = 30$ s \\ \hline
+\end{tabularx}
+\end{table}
+
+Cada simulação produz uma matriz de $11 \times 10$ coeficientes por sensor. A agregação ao longo dos quadros é feita por média e desvio-padrão de cada coeficiente, resultando em $10 \times 2 \times 2 = 40$ atributos por simulação. A média descreve o envelope espectral típico; o desvio-padrão descreve sua estabilidade ao longo do ensaio.
+
+\subsection{Particionamento dos Dados}
+
+O particionamento é feito por campanha, e não por simulação: todas as simulações de uma mesma semente-base pertencem inteiramente a um único conjunto. A proporção adotada é de 60\% para treinamento, 20\% para validação e 20\% para teste.
+
+Esta escolha é mais restritiva do que o sorteio aleatório de simulações e é deliberada. Como as simulações de uma campanha compartilham realizações de via, um sorteio por simulação permitiria que o mesmo perfil de estrada aparecesse no treino e no teste, inflando artificialmente o desempenho. Particionando por campanha, os conjuntos de validação e teste contêm perfis de via que o modelo nunca viu.
+
+A seleção de modelos e de hiperparâmetros é feita exclusivamente sobre o conjunto de validação; o conjunto de teste é utilizado uma única vez, ao final.
+
+\subsection{Modelos Avaliados}
+
+O sistema é organizado em cascata de dois estágios. O Estágio 1 prediz a classe da via; o Estágio 2 estima a degradação, recebendo como entrada adicional a classe predita pelo Estágio 1 --- nunca a classe real.
+
+\begin{table}[htbp]
+\centering
+\caption{Modelos avaliados no Estágio 2}
+\label{tab:modelos}
+\begin{tabularx}{\textwidth}{|l|l|X|}
+\hline
+\textbf{Modelo} & \textbf{Formulação} & \textbf{Representação de entrada} \\ \hline
+Ridge MFCC & regressão & 40 MFCC + velocidade + velocidade$^2$ + classe da via \\ \hline
+PINN MFCC & classificação ordinal & idem, com perdas auxiliares, Equação \eqref{eq:perda_total} \\ \hline
+Ridge estatístico & regressão & descritores estatísticos agregados \\ \hline
+Random Forest & regressão & descritores estatísticos agregados \\ \hline
+LSTM \textit{PhysicsAux} & regressão & sequências de descritores de janela \\ \hline
+Só-assento & regressão & 20 MFCC do assento + velocidade + velocidade$^2$ + classe \\ \hline
+\end{tabularx}
+\end{table}
+
+A velocidade entra também em sua forma quadrática porque a relação entre velocidade e energia de excitação não é linear; a supressão desse termo degradou mensuravelmente o desempenho em testes preliminares.
+
+\subsection{Configurações de Sensoriamento}
+
+Duas configurações completas são avaliadas, distinguidas pelo número de acelerômetros exigidos:
+
+\begin{enumerate}
+    \item Configuração A --- chassi e assento. Utiliza $a_1$ (chassi) e $a_8$ (assento). O Estágio 1 emprega uma LSTM sobre seis descritores de janela; o Estágio 2, regressão de Ridge sobre 46 atributos.
+    \item Configuração B --- somente o assento. Dispensa o acelerômetro do chassi. O Estágio 1 emprega regressão logística multinomial sobre 22 atributos derivados apenas do assento; o Estágio 2, Ridge sobre 26 atributos. Nenhum sensor precisa ser instalado no veículo: um telefone celular no banco e a velocidade do painel bastam.
+\end{enumerate}
+
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{fig16_pipeline.png}
+\caption{Cascata de dois estágios nas duas configurações de sensoriamento avaliadas, com a dimensão dos vetores de entrada de cada etapa.}
+\label{fig:pipeline}
+\end{figure}
+
+\subsection{Métricas e Protocolo de Avaliação}
+
+Reportam-se, para o Estágio 1, a acurácia e o F1 macro; para o Estágio 2, o erro absoluto médio em pontos percentuais (p.p.), o coeficiente de determinação $R^2$ e o coeficiente de correlação de postos de Spearman. Adicionalmente, a saída contínua é discretizada em seis faixas de 10 p.p. para permitir a construção de matrizes de confusão e o cálculo do F1 macro, bem como da acurácia tolerante a $\pm 1$ faixa --- métrica pertinente porque o alvo é ordinal e um erro para a faixa adjacente tem consequência prática distinta de um erro grosseiro.
+
+A implementação utiliza scikit-learn \cite{pedregosa2011} para os modelos lineares e de ensemble, e PyTorch \cite{paszke2019} para as redes neurais.

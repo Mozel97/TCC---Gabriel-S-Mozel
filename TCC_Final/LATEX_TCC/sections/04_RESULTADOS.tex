@@ -1,0 +1,337 @@
+\section{Resultados}
+
+Esta seção apresenta os resultados em ordem construtiva: primeiro a evidência física que justifica a escolha da representação, depois o desempenho de cada estágio, a comparação entre modelos e, por fim, as três validações independentes do sistema.
+
+\subsection{Evidência Espectral: por que o Domínio da Frequência}
+\label{sec:evidencia_espectral}
+
+A campanha B permite o teste mais limpo possível da previsão teórica da Seção \ref{sec:degradacao}, por compartilhar a realização de via entre as seis degradações. A Figura \ref{fig:espectro} apresenta o espectro da aceleração do assento para pista C a 80 km/h.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{fig13_espectro_degradacao.png}
+\caption{Espectro da aceleração do assento sob degradação progressiva, com perfil de via idêntico nas seis simulações. Painel (c): comparação entre um descritor no tempo e um no espectro, ambos indexados ao valor nominal.}
+\label{fig:espectro}
+\end{figure}
+
+Os valores medidos constam da Tabela \ref{tab:espectro}, cuja análise permite três observações a respeito da sensibilidade dos descritores considerados.
+
+\begin{table}[htbp]
+\centering
+\caption{Descritores da aceleração do assento --- pista C, 80 km/h, mesma via}
+\label{tab:espectro}
+\begin{tabular}{|c|c|c|c|}
+\hline
+\textbf{Saúde} & \textbf{RMS [m/s²]} & \textbf{Freq. de pico [Hz]} & \textbf{Centroide espectral [Hz]} \\ \hline
+100\% & 1,3281 & 1,80 & 1,685 \\ \hline
+90\%  & 1,3171 & 1,80 & 1,644 \\ \hline
+80\%  & 1,3044 & 1,80 & 1,595 \\ \hline
+70\%  & 1,2934 & 1,80 & 1,536 \\ \hline
+60\%  & 1,2873 & 1,20 & 1,471 \\ \hline
+50\%  & 1,2873 & 1,20 & 1,398 \\ \hline
+\end{tabular}
+\end{table}
+
+Em primeiro lugar, o valor RMS mostra-se pouco sensível à degradação e ainda apresenta saturação. Entre 100\% e 50\% de saúde a queda é de apenas 3,1\%, e os níveis de 60\% e 50\% produzem valores numericamente coincidentes (1,2873 m/s²). Uma vez que duas classes compartilham o mesmo valor do atributo, sua separação torna-se impossível para qualquer classificador. Esse comportamento explica a correlação $|r| \approx 0{,}15$ observada para os descritores estatísticos: não decorre de ruído nem de insuficiência de dados, mas do fato de a grandeza não codificar a informação de interesse, conforme antecipado pelas Equações \eqref{eq:wn} e \eqref{eq:zeta}.
+
+Em segundo lugar, não se observa um deslocamento contínuo da frequência de pico, a qual assume apenas dois valores distintos ao longo dos seis níveis de degradação. O painel (b) da Figura \ref{fig:espectro} esclarece o mecanismo: o corpo do veículo apresenta dois modos, situados próximos de 1,2 e 1,8 Hz, e a degradação promove a migração de energia de um para o outro. O operador de máximo, por conseguinte, transita descontinuamente entre os dois modos no instante em que sua ordem de magnitude se inverte. A frequência de pico, embora intuitiva, constitui portanto um descritor inadequado ao problema.
+
+Em terceiro lugar, o centroide espectral da banda apresenta variação contínua e monotônica, com queda de 17,0\%, superior em mais de cinco vezes à do valor RMS. Por descrever a posição média da energia, e não a localização de um máximo isolado, esse descritor acompanha a migração entre os modos sem apresentar saturação ou descontinuidade.
+
+Depreende-se do conjunto dessas observações que a informação relativa à degradação reside na distribuição da energia ao longo da frequência, e não em sua magnitude total. Justifica-se, assim, a adoção de uma representação do envelope espectral, bem como o descarte dos descritores de amplitude no domínio do tempo.
+
+\subsubsection{O pipeline MFCC aplicado ao sinal de vibração}
+
+A Figura \ref{fig:pipeline_mfcc} detalha a compressão de $2\,501$ raias espectrais a 10 coeficientes.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{fig14_pipeline_mfcc.png}
+\caption{Etapas do cálculo dos MFCC e a assinatura que discrimina as classes.}
+\label{fig:pipeline_mfcc}
+\end{figure}
+
+O banco mel reescalado pela Equação \eqref{eq:reescala} produz filtros de 1,0 Hz de largura na faixa dos modos do corpo e 9,5 Hz na faixa dos harmônicos de roda --- razão de 9 vezes. Dos 24 filtros, 8 (33\%) cobrem a faixa de 0,5 a 6,25 Hz, que corresponde a apenas 12\% da banda em frequência linear: uma concentração de resolução de aproximadamente 2,9 vezes, situada exatamente onde a degradação atua.
+
+Os painéis (c) e (d) esclarecem o que efetivamente separa as classes. Em valores absolutos, os coeficientes das três degradações parecem idênticos, pois $c_0$ e $c_1$ dominam a escala. É a variação em relação ao caso nominal, no painel (d), que o modelo utiliza --- e ela é ordenada e monotônica: 70\% desvia menos, 50\% desvia mais, no mesmo sentido, em quase todos os coeficientes. O coeficiente $c_0$ diminui (energia total menor) enquanto $c_3$ a $c_9$ aumentam (energia redistribuída para bandas baixas). É essa monotonicidade que torna a formulação por regressão adequada.
+
+\subsection{Estágio 1 --- Classificação da Via}
+
+O Estágio 1 emprega uma LSTM de duas camadas com 32 unidades, alimentada por sequências de 10 janelas (5 s de contexto). A Tabela \ref{tab:cm_via} apresenta a matriz de confusão sobre o conjunto de teste.
+
+\begin{table}[htbp]
+\centering
+\caption{Matriz de confusão --- classe da via, conjunto de teste (1200 sequências)}
+\label{tab:cm_via}
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+\textbf{Real $\downarrow$ / Predito $\rightarrow$} & \textbf{A} & \textbf{B} & \textbf{C} & \textbf{D} \\ \hline
+\textbf{A} & \textbf{300} & 0 & 0 & 0 \\ \hline
+\textbf{B} & 1 & \textbf{295} & 4 & 0 \\ \hline
+\textbf{C} & 0 & 0 & \textbf{300} & 0 \\ \hline
+\textbf{D} & 0 & 0 & 7 & \textbf{293} \\ \hline
+\end{tabular}
+\end{table}
+
+A acurácia de teste é de 99,00\% e o F1 macro de 0,9900. Os 12 erros em 1200 amostras ocorrem exclusivamente entre classes adjacentes, padrão fisicamente coerente: as classes ISO 8608 são ordenadas por rugosidade crescente e suas densidades espectrais são contíguas, conforme a Equação \eqref{eq:gd0}.
+
+Um achado relevante para a composição das entradas: a remoção do atributo \texttt{rms\_acc\_chassi\_win} colapsava a acurácia para aproximadamente 25\% --- o equivalente a sorteio aleatório entre quatro classes. A explicação está na Equação \eqref{eq:gd0}: a classe ISO é definida por amplitude, e descritores adimensionais como a transmissibilidade a normalizam para fora. Verificou-se nos dados que a transmissibilidade assento/chassi é praticamente idêntica entre as classes (1,80; 1,80; 1,79; 1,81), enquanto o RMS do chassi dobra a cada classe (0,14; 0,28; 0,57; 1,13 m/s²).
+
+\subsection{Estágio 2 --- O Efeito da Representação}
+
+Mantidos o mesmo modelo, o mesmo particionamento e o mesmo protocolo, a substituição da representação produz o resultado da Tabela \ref{tab:representacao}.
+
+\begin{table}[htbp]
+\centering
+\caption{Efeito da representação sobre o desempenho do Estágio 2}
+\label{tab:representacao}
+\begin{tabularx}{\textwidth}{|X|c|c|c|}
+\hline
+\textbf{Representação} & \textbf{Dimensão} & \textbf{$|r|$ com \texttt{deg\_pct}} & \textbf{F1 macro} \\ \hline
+Descritores estatísticos de janela (1 s) & 6 & 0,15 & 0,209 \\ \hline
+Descritores estatísticos agregados (30 s) & 12 & 0,88 & --- \\ \hline
+\textbf{MFCC agregado (30 s)} & \textbf{40} & \textbf{até 0,999} & \textbf{0,904} \\ \hline
+\end{tabularx}
+\end{table}
+
+O incremento de F1 macro de 0,209 para 0,904 decorre exclusivamente da alteração da representação, mantidos constantes o modelo e o protocolo experimental. Constata-se, portanto, que a escolha da representação do sinal exerceu influência superior à da arquitetura do modelo sobre o desempenho obtido.
+
+\subsection{Comparação Sistemática de Modelos}
+
+A Tabela \ref{tab:comparacao10} compara cinco modelos sobre os mesmos 46 atributos e o mesmo conjunto de teste. O erro médio reportado nesta tabela refere-se à discretização em classes; a Seção \ref{sec:modelo_final} apresenta o erro da estimativa contínua.
+
+\begin{table}[htbp]
+\centering
+\caption{Comparação de modelos --- grade de 10 p.p., conjunto de teste}
+\label{tab:comparacao10}
+\begin{tabular}{|l|c|c|c|c|c|}
+\hline
+\textbf{Modelo} & \textbf{Exato} & \textbf{$\pm 1$ classe} & \textbf{F1 macro} & \textbf{Erro} & \textbf{Spearman} \\ \hline
+\textbf{Ridge (regressão)} & \textbf{90,39\%} & \textbf{100,00\%} & \textbf{0,904} & \textbf{0,96 p.p.} & \textbf{0,983} \\ \hline
+PINN (classificação) & 64,93\% & 99,07\% & 0,650 & 3,60 p.p. & --- \\ \hline
+Random Forest (class.) & 62,27\% & 95,37\% & 0,618 & 4,32 p.p. & 0,907 \\ \hline
+Random Forest (regr.) & 61,81\% & 96,76\% & 0,621 & 4,18 p.p. & 0,928 \\ \hline
+Regressão logística & 59,14\% & 93,75\% & 0,582 & 4,79 p.p. & 0,898 \\ \hline
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.9\textwidth]{fig1_comparacao_modelos_10pp.png}
+\caption{Acerto exato e tolerante a $\pm 1$ classe para os cinco modelos, grade de 10 p.p.}
+\label{fig:comp10}
+\end{figure}
+
+A vantagem da regressão sobre a classificação é sistemática e tem explicação: a relação entre degradação e atributos é suave e monotônica --- como evidenciado no painel (d) da Figura \ref{fig:pipeline_mfcc} --- e tratar o alvo como $K$ classes mutuamente independentes descarta essa estrutura.
+
+\subsubsection{Generalização e sobreajuste}
+
+A Tabela \ref{tab:overfit} contrasta o desempenho em treino e teste.
+
+\begin{table}[htbp]
+\centering
+\caption{Sobreajuste: queda de F1 macro entre treino e teste}
+\label{tab:overfit}
+\begin{tabular}{|l|c|c|c|}
+\hline
+\textbf{Modelo} & \textbf{F1 treino} & \textbf{F1 teste} & \textbf{Queda} \\ \hline
+\textbf{Ridge (regressão)} & 0,907 & \textbf{0,904} & \textbf{0,003} \\ \hline
+Regressão logística & 0,604 & 0,582 & 0,022 \\ \hline
+PINN & 0,943 & 0,650 & 0,293 \\ \hline
+Random Forest (regr.) & 0,983 & 0,621 & 0,362 \\ \hline
+Random Forest (class.) & \textbf{1,000} & 0,618 & \textbf{0,382} \\ \hline
+\end{tabular}
+\end{table}
+
+O Random Forest atinge F1 unitário em treinamento e 0,618 em teste: memorizou as realizações de via do conjunto de treino. A Ridge, com queda de 0,003, é o único modelo cujo desempenho de treino é informativo sobre o de teste --- consequência direta da regularização da Equação \eqref{eq:ridge_obj} e do baixo número de parâmetros.
+
+\subsection{Modelo Final}
+\label{sec:modelo_final}
+
+O modelo final do Estágio 2 é uma regressão de Ridge com $\alpha = 0{,}01$ sobre 46 atributos. Seu desempenho no conjunto de teste consta da Tabela \ref{tab:modelo_final}.
+
+\begin{table}[htbp]
+\centering
+\caption{Desempenho do modelo final --- conjunto de teste (864 simulações)}
+\label{tab:modelo_final}
+\begin{tabular}{|l|c|}
+\hline
+\textbf{Métrica} & \textbf{Valor} \\ \hline
+Erro absoluto médio (estimativa contínua) & \textbf{2,58 p.p.} \\ \hline
+Coeficiente de determinação $R^2$ & 0,965 \\ \hline
+Correlação de postos de Spearman & 0,983 \\ \hline
+Acurácia em 6 faixas de 10 p.p. & 90,39\% \\ \hline
+Acurácia tolerante a $\pm 1$ faixa & \textbf{100,00\%} \\ \hline
+F1 macro & 0,904 \\ \hline
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.85\textwidth]{fig9_ridge_dispersao_erro.png}
+\caption{Predição \textit{versus} valor real e histograma do erro do modelo final.}
+\label{fig:dispersao}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.75\textwidth]{fig5_matriz_ridge_10pp.png}
+\caption{Matriz de confusão do modelo final após discretização em seis faixas.}
+\label{fig:cm_final}
+\end{figure}
+
+Nenhuma predição erra por mais de uma faixa. Como a estimativa é contínua e limitada superiormente pelo valor nominal de 100\%, os erros na faixa mais alta ocorrem apenas para baixo, o que produz a assimetria visível na Figura \ref{fig:cm_final}.
+
+\subsection{Estudos de Sensibilidade}
+
+\subsubsection{Comprimento do quadro}
+
+A Figura \ref{fig:quadro} avalia comprimentos de quadro de 5, 10 e 15 s. O ótimo situa-se em 10 s. O mecanismo, porém, não é o inicialmente suposto: a hipótese de que quadros mais longos melhorariam a resolução espectral não se confirmou. Mediu-se que o sinal permanece constante (0,065) enquanto o ruído diminui (de 0,106 para 0,089) --- trata-se de redução de variância pela média de quadros, não de ganho de resolução.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.85\textwidth]{fig8_quadro_mfcc.png}
+\caption{Relação sinal-ruído e erro em função do comprimento do quadro MFCC.}
+\label{fig:quadro}
+\end{figure}
+
+\subsubsection{Resolução da grade de degradação}
+
+Refinando a grade para passos de 5 p.p. (11 níveis), o problema torna-se substancialmente mais difícil, mas a hierarquia entre modelos se mantém (Tabela \ref{tab:comparacao5}).
+
+\begin{table}[htbp]
+\centering
+\caption{Comparação de modelos --- grade de 5 p.p., conjunto de teste}
+\label{tab:comparacao5}
+\begin{tabular}{|l|c|c|c|c|}
+\hline
+\textbf{Modelo} & \textbf{Exato} & \textbf{$\pm 1$ classe} & \textbf{F1 macro} & \textbf{Erro} \\ \hline
+\textbf{Ridge (regressão)} & \textbf{65,03\%} & \textbf{98,11\%} & \textbf{0,652} & \textbf{1,84 p.p.} \\ \hline
+Random Forest (regr.) & 41,41\% & 85,54\% & 0,412 & 3,90 p.p. \\ \hline
+PINN (classificação) & 39,58\% & 83,02\% & 0,394 & 4,37 p.p. \\ \hline
+Random Forest (class.) & 37,88\% & 78,60\% & 0,361 & 4,91 p.p. \\ \hline
+Regressão logística & 31,06\% & 70,39\% & 0,286 & 5,88 p.p. \\ \hline
+\end{tabular}
+\end{table}
+
+\subsection{Configuração B --- Diagnóstico com um Único Acelerômetro}
+
+Removendo o acelerômetro do chassi, avalia-se se o diagnóstico permanece viável apenas com o sensor do assento --- cenário de custo marginal de hardware nulo, em que um telefone celular sobre o banco cumpre o papel. Os resultados constam da Tabela \ref{tab:configs}.
+
+\begin{table}[htbp]
+\centering
+\caption{Comparação entre as duas configurações de sensoriamento}
+\label{tab:configs}
+\begin{tabularx}{\textwidth}{|X|c|c|}
+\hline
+& \textbf{A --- chassi e assento} & \textbf{B --- só o assento} \\ \hline
+Sensores exigidos & 2 acelerômetros & \textbf{1 acelerômetro} \\ \hline
+Sensores a instalar no veículo & 1 (chassi) & \textbf{nenhum} \\ \hline
+Estágio 1 --- acurácia / F1 & 99,00\% / 0,9900 & \textbf{100,00\% / 1,0000} \\ \hline
+Estágio 2 --- erro absoluto médio & \textbf{2,58 p.p.} & 4,06 p.p. \\ \hline
+Estágio 2 --- dentro de $\pm 1$ faixa & \textbf{100,00\%} & 99,88\% \\ \hline
+Estágio 2 --- acurácia exata & \textbf{90,4\%} & 71,4\% \\ \hline
+Estágio 2 --- $R^2$ / Spearman & \textbf{0,965 / 0,983} & 0,913 / 0,961 \\ \hline
+\end{tabularx}
+\end{table}
+
+A supressão do chassi custa 1,5 p.p. de erro no Estágio 2 e nada no Estágio 1 --- onde a configuração B é, na verdade, superior. A explicação é a mesma da Equação \eqref{eq:gd0}: o MFCC do assento preserva a amplitude absoluta, que define a classe ISO, enquanto a transmissibilidade empregada na configuração A a normaliza para fora.
+
+Não há circularidade nem perda por cascata: como o Estágio 1 acerta 100\%, alimentar o Estágio 2 com a classe predita produz resultado numericamente idêntico ao de informar a classe real.
+
+\subsection{As Três Validações}
+
+O sistema foi submetido a três testes de generalização progressivamente mais exigentes. Em nenhum deles qualquer modelo recebeu a classe da via ou o grau de degradação como entrada.
+
+\subsubsection{Validação 2 --- cadeia completa em simulações externas}
+
+Foram processadas 48 simulações independentes, a partir exclusivamente dos sinais $a_1$, $a_8$ e da velocidade. A classe da via é predita pelo Estágio 1, e é essa predição que alimenta o Estágio 2.
+
+O Estágio 1 acertou 48 de 48 (100,00\%, F1 = 1,0000), com confiança média do voto majoritário de 99,5\%. Os resultados do Estágio 2 em cascata constam da Tabela \ref{tab:externo}.
+
+\begin{table}[htbp]
+\centering
+\caption{Estágio 2 em cascata sobre simulações externas (48 ensaios)}
+\label{tab:externo}
+\begin{tabular}{|l|c|c|c|c|}
+\hline
+\textbf{Modelo} & \textbf{Exato} & \textbf{$\pm 1$ classe} & \textbf{F1 macro} & \textbf{Erro} \\ \hline
+\textbf{Ridge MFCC (config. A)} & \textbf{85,42\%} & \textbf{100,00\%} & \textbf{0,834} & \textbf{2,43 p.p.} \\ \hline
+Só-assento (config. B) & 79,17\% & 100,00\% & 0,768 & 3,44 p.p. \\ \hline
+PINN MFCC & 52,08\% & 100,00\% & 0,522 & 4,79 p.p. \\ \hline
+Ridge estatístico & 20,83\% & 72,92\% & 0,188 & 11,36 p.p. \\ \hline
+LSTM \textit{PhysicsAux} & 14,58\% & 58,33\% & 0,093 & 14,59 p.p. \\ \hline
+\end{tabular}
+\end{table}
+
+O erro de 2,43 p.p. em dados totalmente externos é consistente com os 2,58 p.p. do teste interno: a cascata não degrada o desempenho.
+
+\subsubsection{Validação 3 --- graus fora da grade de treinamento}
+
+Esta é a validação decisiva. Todos os modelos foram treinados em seis níveis discretos; um veículo real, contudo, não se encontra exatamente em 70\% de saúde. Foram simulados 432 casos em 55, 63, 73, 81, 88 e 95\% --- nenhum presente no treinamento.
+
+O teste separa de forma limpa as duas formulações. A regressão possui saída contínua e pode interpolar; a classificação produz um $\arg\max$ sobre seis classes e, portanto, não pode responder 73\% por construção.
+
+\begin{table}[htbp]
+\centering
+\caption{Resposta média por nível fora da grade (432 simulações)}
+\label{tab:offgrid}
+\begin{tabular}{|c|cc|cc|cc|}
+\hline
+\textbf{Real} & \multicolumn{2}{c|}{\textbf{Ridge (A)}} & \multicolumn{2}{c|}{\textbf{PINN}} & \multicolumn{2}{c|}{\textbf{Só-assento (B)}} \\
+& pred. & erro & pred. & erro & pred. & erro \\ \hline
+55\% & 55,53 & 2,94 & 55,97 & 5,83 & 56,33 & 4,19 \\ \hline
+63\% & 64,49 & 3,04 & 63,61 & 5,97 & 64,79 & 4,10 \\ \hline
+73\% & 74,80 & 2,95 & 73,06 & 5,75 & 74,60 & 3,83 \\ \hline
+81\% & 82,35 & 2,75 & 81,53 & 5,50 & 81,84 & 3,76 \\ \hline
+88\% & 88,40 & 2,60 & 88,47 & 6,19 & 87,71 & 3,84 \\ \hline
+95\% & 94,05 & 2,69 & 94,72 & 5,83 & 93,29 & 4,16 \\ \hline
+\textbf{Total} & & \textbf{2,83} & & \textbf{5,85} & & \textbf{3,98} \\ \hline
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{fig11_resposta_fora_da_grade.png}
+\caption{Resposta a valores nunca vistos: a regressão produz uma nuvem contínua ao longo da diagonal; a classificação produz faixas horizontais.}
+\label{fig:offgrid_resp}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{fig12_erro_fora_da_grade.png}
+\caption{Erro por nível fora da grade. A linha pontilhada marca o erro do modelo final dentro da grade (2,58 p.p.).}
+\label{fig:offgrid_erro}
+\end{figure}
+
+A regressão interpola; a classificação quantiza. Ao longo das 432 simulações a Ridge produziu 432 valores distintos; a PINN, seis.
+
+O erro da regressão fora da grade é praticamente idêntico ao de dentro: 2,83 contra 2,58 p.p., diferença de apenas 0,25 p.p. Esta é a evidência de que o modelo aprendeu a grandeza física, e não a reconhecer seis rótulos.
+
+A classificação perde por um fator de 2,1, e por razão estrutural, não estatística: mesmo com o $\arg\max$ correto, responder "70\%" a um caso de 73\% já carrega 3 p.p. de erro irredutível. O erro médio da PINN aproxima-se de metade do passo da grade, exatamente o esperado de uma saída quantizada.
+
+Registra-se uma ressalva de ordem metodológica. Na Tabela \ref{tab:offgrid}, a média das predições da PINN para o nível de 73\% resulta em 73,06, valor aparentemente exato. Trata-se, contudo, de artefato decorrente da promediação de respostas iguais a 70 e 80, dado que nenhuma predição individual assume o valor 73. A adoção exclusiva da média por nível como métrica ocultaria integralmente essa limitação, que somente se evidencia pelo erro calculado por amostra e pela contagem de valores distintos produzidos.
+
+\subsubsection{Síntese}
+
+\begin{table}[htbp]
+\centering
+\caption{Síntese das três validações}
+\label{tab:sintese}
+\begin{tabularx}{\textwidth}{|X|c|c|c|}
+\hline
+\textbf{Validação} & \textbf{Estágio 1} & \textbf{Estágio 2 (A)} & \textbf{Estágio 2 (B)} \\ \hline
+Interna --- 864 simulações & F1 = 0,990 & \textbf{2,58 p.p.} & 4,06 p.p. \\ \hline
+Externa em cascata --- 48 simulações & 100,00\% & \textbf{2,43 p.p.} & 3,44 p.p. \\ \hline
+Fora da grade --- 432 simulações & 100,00\% & \textbf{2,83 p.p.} & 3,98 p.p. \\ \hline
+\end{tabularx}
+\end{table}
+
+O desempenho é estável nas três condições. Não há degradação ao sair do conjunto de treinamento, ao alterar a origem dos dados nem ao solicitar valores inéditos.
+
+\subsection{Modelos Excluídos e a Razão da Exclusão}
+\label{sec:modelos_excluidos}
+
+Os pipelines LSTM e NARX originalmente desenvolvidos não participam da validação externa. Ambos foram treinados com conjuntos de atributos que incluíam \texttt{rms\_acc\_cerebro\_win} --- a aceleração da cabeça do ocupante (GL 20), que não é mensurável em campo e não pode ser reconstruída a partir de $a_1$ e $a_8$.
+
+O registro dessa ocorrência justifica-se por seu valor metodológico. Os modelos em questão, tal como treinados, não seriam aplicáveis a um veículo real, ainda que apresentassem acurácia satisfatória em simulação. A inconsistência não foi acusada por nenhuma métrica de validação, tendo sido identificada somente na tentativa de execução sobre dados externos, cujo formato admite exclusivamente os sinais efetivamente disponíveis em campo. Conclui-se que a obtenção de métricas elevadas em conjunto de teste não constitui garantia de que o modelo seja fisicamente implementável.

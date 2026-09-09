@@ -1,0 +1,44 @@
+2026-09-09 19:07:16 [INFO] ##########################################################################
+  TESTE FINAL — simulações externas
+##########################################################################
+2026-09-09 19:07:16 [INFO] Entrada: /tmp/cego
+2026-09-09 19:07:16 [INFO] Estágio 1  : LSTM (6 features, seq=10) — época 26, val_loss=0.03754
+2026-09-09 19:07:16 [INFO] Só-assento : Estágio 1 (22 feat.) + Estágio 2 (26 feat.) — dispensa o chassi
+2026-09-09 19:07:16 [INFO] Estágio 2  : 4 modelos — Ridge MFCC, PINN MFCC, Ridge estatístico, LSTM PhysicsAux
+2026-09-09 19:07:16 [INFO] 20 arquivos a processar
+
+2026-09-09 19:07:18 [INFO]   processados 20/20
+2026-09-09 19:07:18 [INFO] 
+Predições gravadas em /tmp/cego/resultado/predicoes.csv
+2026-09-09 19:07:18 [INFO] 
+==========================================================================
+  ESTÁGIO 1 — Classe da via (1=A … 4=D)
+==========================================================================
+  Acurácia            : 100.00 %
+  Dentro de ±1 classe : 100.00 %
+  F1 macro            : 1.0000
+
+  Matriz de confusão (linhas=real, colunas=predito):
+               1     2     3     4
+      1        5     0     0     0
+      2        0     5     0     0
+      3        0     0     5     0
+      4        0     0     0     5
+
+              precision    recall  f1-score   support
+
+           1     1.0000    1.0000    1.0000         5
+           2     1.0000    1.0000    1.0000         5
+           3     1.0000    1.0000    1.0000         5
+           4     1.0000    1.0000    1.0000         5
+
+    accuracy                         1.0000        20
+   macro avg     1.0000    1.0000    1.0000        20
+weighted avg     1.0000    1.0000    1.0000        20
+
+2026-09-09 19:07:18 [INFO] Confiança média do voto majoritário: 98.8 %
+2026-09-09 19:07:18 [INFO] 
+Teste CEGO: sem gabarito de degradação — só as predições foram gravadas.
+2026-09-09 19:07:18 [INFO] 
+Métricas em /tmp/cego/resultado/metricas.json
+Log em /home/gabriel-s-mozel/Documentos/vscode/TCC---Gabriel-S-Mozel/Python/logs/Teste_Final/Teste_Final_2026-09-09_19-07-16.log

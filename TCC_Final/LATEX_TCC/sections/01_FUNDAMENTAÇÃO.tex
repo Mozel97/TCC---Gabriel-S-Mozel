@@ -1,0 +1,212 @@
+\section{Fundamentação Teórica}
+
+A análise da interação dinâmica entre veículo, condutor e via exige uma base teórica que integre a mecânica de sistemas vibratórios, métodos de integração numérica, processamento de sinais no domínio da frequência e técnicas de aprendizado de máquina. Esta seção descreve os modelos matemáticos e as ferramentas analíticas que sustentam o trabalho.
+
+\subsection{Modelagem de Dinâmica Veicular e Biodinâmica}
+
+O sistema em estudo é modelado através de uma abordagem de massas concentradas, molas e amortecedores lineares, procedimento consolidado na literatura de dinâmica veicular \cite{mastinu2014, pacejka2006}. Conforme estabelecido por Fedatto \cite{fedatto2019}, a dinâmica vertical é representada por um modelo de veículo completo (\textit{full car}) acoplado a um modelo biodinâmico do ocupante \cite{liang2006}.
+
+\subsubsection{Modelo de 20 Graus de Liberdade}
+
+O modelo totaliza 20 graus de liberdade: 7 GL para a representação mecânica do veículo (translação vertical, arfagem e rolagem da massa suspensa, e translação vertical das quatro massas não suspensas) e 13 GL para o modelo biodinâmico do condutor. A segmentação do corpo humano em massas representando cabeça, tronco e membros permite a avaliação da Vibração de Corpo Inteiro \cite{iso2631}.
+
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{fig15_modelo_20gl.png}
+\caption{Representação esquemática do modelo de 20 graus de liberdade, com indicação do corpo de suspensão degradado e dos dois pontos de medição admitidos.}
+\label{fig:modelo20gl}
+\end{figure}
+
+As equações de movimento, derivadas do formalismo de Lagrange, resultam em um sistema de equações diferenciais ordinárias de segunda ordem:
+
+\begin{equation}
+    [M]\{\ddot{u}\} + [C]\{\dot{u}\} + [K]\{u\} = \{F_{ext}\}
+    \label{eq:eom}
+\end{equation}
+
+Onde $[M]$, $[C]$ e $[K]$ são as matrizes de massa, amortecimento e rigidez do sistema acoplado; $\{u\}$ é o vetor de deslocamentos generalizados e $\{F_{ext}\}$ é o vetor de forças de excitação provenientes do perfil da pista.
+
+\subsection{Método de Resolução Numérica (Integração de Newmark)}
+
+Devido à natureza estocástica da excitação da via e à dimensionalidade do sistema, adota-se o método de integração direta de Newmark \cite{newmark1959}, amplamente empregado em dinâmica estrutural por sua estabilidade e eficiência em sistemas lineares. As equações de atualização para velocidade e deslocamento no instante $t + \Delta t$ são:
+
+\begin{equation}
+    \{\dot{u}\}_{t+\Delta t} = \{\dot{u}\}_t + [(1-\gamma)\Delta t]\{\ddot{u}\}_t + (\gamma \Delta t)\{\ddot{u}\}_{t+\Delta t}
+\end{equation}
+
+\begin{equation}
+    \{u\}_{t+\Delta t} = \{u\}_t + (\Delta t)\{\dot{u}\}_t + \left[ \left(\frac{1}{2}-\beta\right)\Delta t^2 \right]\{\ddot{u}\}_t + (\beta \Delta t^2)\{\ddot{u}\}_{t+\Delta t}
+\end{equation}
+
+Adotam-se $\gamma = 0,5$ e $\beta = 0,25$ (aceleração média constante), o que garante estabilidade incondicional. O equilíbrio dinâmico converte-se em um sistema algébrico iterativo $[\hat{K}]\{u\}_{t+\Delta t} = \{\hat{F}\}_{t+\Delta t}$, com $[\hat{K}]$ a matriz de rigidez efetiva.
+
+\subsection{Caracterização do Perfil da Pista (ISO 8608)}
+
+A excitação do sistema é modelada como um processo estocástico estacionário e ergódico. A norma ISO 8608 \cite{iso8608} classifica as irregularidades do solo pela Densidade Espectral de Potência do deslocamento vertical:
+
+\begin{equation}
+    G_d(n) = G_d(n_0) \cdot \left( \frac{n}{n_0} \right)^{-w}
+    \label{eq:psd_iso}
+\end{equation}
+
+Onde $n$ é a frequência espacial, $n_0 = 0,1$ ciclo/m é a frequência de referência e $w = 2$. O coeficiente de irregularidade que define a classe da pista é obtido por
+
+\begin{equation}
+    G_d(n_0) = 4^{(c_n + 1)} \times 10^{-6} \quad \text{[m}^3\text{]}
+    \label{eq:gd0}
+\end{equation}
+
+com $c_n = 1, 2, 3, 4$ correspondendo às classes A, B, C e D. Cada incremento de classe quadruplica a densidade espectral, ou seja, dobra a amplitude RMS do perfil. Este ponto é determinante para o Estágio 1 do sistema proposto: a classe ISO é definida por amplitude, e não por forma espectral.
+
+O perfil temporal é sintetizado por superposição de harmônicos com fases aleatórias uniformemente distribuídas em $[0, 2\pi)$, o que torna a fase da via a única fonte estocástica das simulações.
+
+\subsection{Modelo de Degradação e sua Assinatura Espectral}
+\label{sec:degradacao}
+
+A degradação da suspensão dianteira esquerda é imposta por um fator adimensional de saúde $d \in (0, 1]$, aplicado simultaneamente à rigidez da mola e ao coeficiente de amortecimento:
+
+\begin{equation}
+    k_1 = d \cdot k_{1,\text{nom}}, \qquad c_1 = d \cdot c_{1,\text{nom}}
+    \label{eq:degradacao}
+\end{equation}
+
+Esta escolha modela a perda conjunta de rigidez estrutural e de carga hidráulica, em linha com a modelagem de efeitos de degradação de amortecedores sobre sinais de sensores proposta por Ott \textit{et al.} \cite{ott2024}. Sua consequência analítica é o ponto de partida de todo o método. Para um oscilador equivalente de massa $m$, a frequência natural e a razão de amortecimento resultam:
+
+\begin{equation}
+    \omega_n = \sqrt{\frac{d\,k_{1,\text{nom}}}{m}} = \sqrt{d}\;\omega_{n,\text{nom}}
+    \label{eq:wn}
+\end{equation}
+
+\begin{equation}
+    \zeta = \frac{d\,c_{1,\text{nom}}}{2\sqrt{d\,k_{1,\text{nom}}\,m}} = \sqrt{d}\;\zeta_{\text{nom}}
+    \label{eq:zeta}
+\end{equation}
+
+As Equações \eqref{eq:wn} e \eqref{eq:zeta} estabelecem que a degradação atua deslocando a resposta em frequência, e não escalando sua amplitude: $\omega_n$ e $\zeta$ variam ambos com $\sqrt{d}$. Como a redução da rigidez tende a aumentar a resposta enquanto a redução do amortecimento a reduz na ressonância, os dois efeitos compensam-se parcialmente na energia total. Segue a previsão teórica --- verificada experimentalmente na Seção \ref{sec:evidencia_espectral} --- de que descritores de amplitude no domínio do tempo, como o valor RMS, são pouco sensíveis à degradação, ao passo que descritores da distribuição da energia ao longo da frequência são fortemente sensíveis a ela.
+
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{fig17_teoria_degradacao.png}
+\caption{Consequência analítica do modelo de degradação. Em (a), a dependência de $\omega_n$ e $\zeta$ com $\sqrt{d}$; em (b), o deslocamento resultante da resposta em frequência de um oscilador equivalente.}
+\label{fig:teoria}
+\end{figure}
+
+\subsection{Representação Espectral: Coeficientes Cepstrais em Escala Mel}
+\label{sec:mfcc_teoria}
+
+Os \textit{Mel-Frequency Cepstral Coefficients} (MFCC) foram introduzidos para reconhecimento de fala \cite{davis1980} e tornaram-se um descritor compacto do envelope espectral de um sinal, com aplicações que extrapolam largamente o áudio \cite{abdul2022}. A transposição de descritores de áudio para diagnóstico mecânico tem precedente direto no trabalho de Menegazzo \cite{menegazzo2021}, que empregou análise sonora para detecção de falhas em equipamentos industriais.
+
+O cálculo por quadro segue cinco etapas. Sobre um segmento $x[n]$ de $N$ amostras, aplica-se uma janela de Hann e obtém-se o espectro de potência:
+
+\begin{equation}
+    P[k] = \left| \sum_{n=0}^{N-1} x[n]\,w[n]\,e^{-j 2\pi k n / N} \right|^2
+    \label{eq:espectro}
+\end{equation}
+
+A seguir, a energia é integrada por um banco de $M$ filtros triangulares igualmente espaçados na escala mel \cite{stevens1937}:
+
+\begin{equation}
+    \text{mel}(f) = 2595 \cdot \log_{10}\!\left(1 + \frac{f}{700}\right)
+    \label{eq:mel}
+\end{equation}
+
+\begin{equation}
+    E_m = \sum_{k} H_m[k] \, P[k], \qquad m = 1, \dots, M
+    \label{eq:energia_mel}
+\end{equation}
+
+Por fim, aplica-se o logaritmo natural e a Transformada Discreta do Cosseno do tipo II, retendo os $Q$ primeiros coeficientes:
+
+\begin{equation}
+    c_q = \sum_{m=1}^{M} \log(E_m + \epsilon) \cos\!\left[\frac{\pi q (2m - 1)}{2M}\right], \qquad q = 0, \dots, Q-1
+    \label{eq:dct}
+\end{equation}
+
+O logaritmo converte produtos em somas --- separando a excitação da via da resposta do sistema --- e a DCT descorrelaciona as bandas, concentrando a forma do envelope nos primeiros coeficientes. O coeficiente $c_0$ corresponde à energia total em escala logarítmica; os seguintes descrevem a forma da distribuição espectral.
+
+\subsubsection{Adaptação da escala mel à banda de vibração veicular}
+
+A escala mel foi construída para a banda audível (até $\sim$8 kHz), enquanto a dinâmica veicular relevante concentra-se abaixo de 50 Hz. Aplicar a Equação \eqref{eq:mel} diretamente a essa faixa a colocaria inteiramente no trecho quase linear da escala, anulando sua propriedade útil. Adota-se, portanto, um reescalonamento da banda de análise antes do mapeamento:
+
+\begin{equation}
+    f' = \kappa \cdot f, \qquad \kappa = \frac{8000}{f_{\max}} = 160
+    \label{eq:reescala}
+\end{equation}
+
+com $f_{\max} = 50$ Hz. O joelho da escala mel, situado em 1000 mel, passa a corresponder a $1000/\kappa = 6{,}25$ Hz: abaixo desse valor o espaçamento dos filtros é quase linear e acima torna-se logarítmico. O efeito prático é concentrar resolução espectral exatamente na faixa onde atuam os modos do corpo do veículo, quantificado na Seção \ref{sec:evidencia_espectral}.
+
+\subsection{Regressão de Ridge}
+\label{sec:ridge_teoria}
+
+A regressão de Ridge \cite{hoerl1970} é um estimador linear regularizado que minimiza o erro quadrático acrescido de uma penalidade sobre a norma dos coeficientes:
+
+\begin{equation}
+    \hat{\beta} = \arg\min_{\beta} \left\{ \|y - X\beta\|_2^2 + \alpha \|\beta\|_2^2 \right\}
+    \label{eq:ridge_obj}
+\end{equation}
+
+cuja solução admite forma fechada:
+
+\begin{equation}
+    \hat{\beta} = (X^{\top}X + \alpha I)^{-1} X^{\top} y
+    \label{eq:ridge_sol}
+\end{equation}
+
+O termo $\alpha I$ garante a inversibilidade mesmo sob colinearidade entre atributos --- situação esperada aqui, já que coeficientes MFCC vizinhos são correlacionados --- e introduz viés em troca de redução de variância \cite{hastie2009}. Não se trata de rede neural: o modelo é linear nos parâmetros, treinado por solução direta e não por descida de gradiente, o que o torna determinístico, auditável coeficiente a coeficiente e de custo de treinamento desprezível. O hiperparâmetro $\alpha$ é selecionado por validação cruzada \textit{leave-one-out}, disponível em forma eficiente para estimadores lineares.
+
+\subsection{Arquiteturas de Redes Neurais Recorrentes}
+
+Para o processamento de sinais dinâmicos e a identificação de padrões temporais, empregam-se duas arquiteturas recorrentes.
+
+\subsubsection{Rede NARX}
+
+A rede NARX \cite{leontaritis1985} estima o valor atual de uma série temporal a partir de valores passados da própria saída e de entradas exógenas, por meio de atrasos explícitos:
+
+\begin{equation}
+    y(t) = f\big(y(t-1), \dots, y(t-n_y),\; u(t-1), \dots, u(t-n_u)\big)
+\end{equation}
+
+\subsubsection{Redes de Memória Longo-Curto Prazo (LSTM)}
+
+A LSTM \cite{hochreiter1997} mitiga o desvanecimento do gradiente por meio de um estado de célula e de portas lógicas, permitindo capturar dependências de longo prazo. A atualização do estado da célula é
+
+\begin{equation}
+    C_t = f_t \odot C_{t-1} + i_t \odot \tilde{C}_t
+\end{equation}
+
+onde $f_t$ e $i_t$ são as portas de esquecimento e de entrada.
+
+\subsection{Aprendizado de Máquina Informado pela Física}
+\label{sec:pinn_teoria}
+
+O aprendizado informado pela física incorpora conhecimento do domínio ao treinamento, tipicamente por meio de termos adicionais na função de perda \cite{karniadakis2021, raissi2019}. No diagnóstico de amortecedores, Ott \textit{et al.} \cite{ott2025} demonstram que perdas auxiliares derivadas de um modelo físico melhoram a generalização e reduzem a necessidade de dados de treinamento --- resultado que motiva diretamente a formulação adotada no Estágio 2 deste trabalho. A estratégia geral de perdas auxiliares para modelos generalizáveis é discutida por Sheth e Ebrahimi Kahou \cite{sheth2023}.
+
+Duas famílias de termos são empregadas aqui. A primeira é a perda ordinal, que explora o fato de as classes de degradação serem ordenadas: errar por uma classe deve custar menos que errar por cinco. Para $K$ classes, alvo $y$ e distribuição predita $p_k$:
+
+\begin{equation}
+    \mathcal{L}_{\text{ord}} = \sum_{k=0}^{K-1} p_k \left[ \frac{|k - y|}{K-1} + \left(\frac{k - y}{K-1}\right)^{2} \right]
+    \label{eq:perda_ordinal}
+\end{equation}
+
+O termo linear premia predições próximas e o quadrático penaliza de forma crescente as discrepantes. A normalização por $(K-1)$ é essencial: sem ela o custo cresce com o número de classes e passa a dominar a entropia cruzada, levando o modelo a "hesitar" no centro da escala em vez de decidir.
+
+A segunda é a perda física, uma cabeça auxiliar de regressão que prediz $\sqrt{d}$ --- a grandeza que, pelas Equações \eqref{eq:wn} e \eqref{eq:zeta}, governa linearmente o deslocamento de $\omega_n$ e $\zeta$. A perda total combina os três termos:
+
+\begin{equation}
+    \mathcal{L} = \mathcal{L}_{\text{CE}} + \lambda_{\text{ord}} \mathcal{L}_{\text{ord}} + \lambda_{\text{fis}} \mathcal{L}_{\text{fis}}
+    \label{eq:perda_total}
+\end{equation}
+
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{fig18_arquiteturas.png}
+\caption{Arquiteturas empregadas. Em (a), a célula LSTM do Estágio 1; em (b), a rede informada pela física do Estágio 2, com as duas cabeças de saída e os três termos da função de perda.}
+\label{fig:arquiteturas}
+\end{figure}
+
+\subsection{Monitoramento de Condição em Operação Não Estacionária}
+
+O diagnóstico de falhas em sistemas automotivos difere do caso de máquinas estacionárias \cite{folz2021} devido à transitoriedade da velocidade e da excitação da via. A dinâmica veicular é intrinsecamente não estacionária, o que limita o uso da FFT aplicada ao registro inteiro. A alternativa adotada é a análise por quadros curtos: dentro de um quadro de poucos segundos, com velocidade constante, o processo é aproximadamente estacionário, e a agregação estatística dos quadros ao longo do ensaio recupera a robustez perdida. Tal procedimento corresponde à estrutura do cálculo dos MFCC descrita na Seção \ref{sec:mfcc_teoria}.
