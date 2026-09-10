@@ -1,5 +1,24 @@
 # 13 — Variante Só-Assento: Diagnóstico com um Único Acelerômetro
 
+> **ATUALIZADO EM 10/09/2026.** Números regerados após as correções de `Kv` e
+> `m13`. O erro do Estágio 2 passou de 4,06 para **3,21 p.p.**, e a matriz de
+> confusão ficou estritamente tridiagonal sem exceção. Acrescentou-se a
+> comparação das cinco famílias de modelo **nesta configuração** — que faltava
+> no trabalho, pois a comparação sistemática rodava só com dois sensores:
+>
+> | modelo | 10 p.p. exato | contínuo | 5 p.p. exato | contínuo |
+> |---|---|---|---|---|
+> | **Ridge (regressão)** | **82,75 %** | **3,21** | **58,33 %** | **2,66** |
+> | Random Forest (class.) | 72,11 % | — | 50,69 % | — |
+> | Random Forest (regr.) | 68,52 % | 3,90 | 50,76 % | 3,43 |
+> | PINN | 60,76 % | — | 32,39 % | — |
+> | Regressão logística | 59,03 % | — | 34,97 % | — |
+>
+> A hierarquia se mantém: a regressão vence também quando só se tem o assento.
+>
+> **A ablação da Seção 13.5 não tem registro de execução** e não deve ser
+> transportada ao texto sem ser refeita.
+
 > Material de base para o capítulo **4. RESULTADOS**, como estudo de viabilidade
 > de implantação.
 > Implementação: `01_CODIGO/modelos/Pipeline_SoAssento.py`

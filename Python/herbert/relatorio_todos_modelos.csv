@@ -1,0 +1,9 @@
+arquivo,modelo,via,confianca,degradacao,saude,quadros,erro_ref
+9e3c1826-seat_accel_road_D_speed_1.023458e02kmh.csv,Genérico (PSD + aleatorização),D,98.20585600379172,28.08672537969798,71.91327462030202,7,
+9e3c1826-seat_accel_road_D_speed_1.023458e02kmh.csv,Só-assento — sistema final do TCC,D,91.57168220393541,24.450510387625286,75.54948961237471,7,3.213552905712007
+9e3c1826-seat_accel_road_D_speed_1.023458e02kmh.csv,Só-assento — grade de 5 p.p.,D,93.81062906446715,25.04323569688161,74.95676430311839,3,2.6626755485515803
+9e3c1826-seat_accel_road_D_speed_1.023458e02kmh.csv,Só-assento — ajustado ao domínio antigo,D,91.95856013928902,24.46365581228936,75.53634418771064,7,
+7d88e3a4-seat_accel_road_B_speed_4.769230e01kmh.csv,Genérico (PSD + aleatorização),B,96.2767146212141,14.528998524456625,85.47100147554337,7,
+7d88e3a4-seat_accel_road_B_speed_4.769230e01kmh.csv,Só-assento — sistema final do TCC,B,96.28535285153227,59.77087033287433,40.22912966712567,7,3.213552905712007
+7d88e3a4-seat_accel_road_B_speed_4.769230e01kmh.csv,Só-assento — grade de 5 p.p.,B,72.81768263238834,18.43274686381926,81.56725313618074,3,2.6626755485515803
+7d88e3a4-seat_accel_road_B_speed_4.769230e01kmh.csv,Só-assento — ajustado ao domínio antigo,B,91.45730061247404,9.646085766309582,90.35391423369042,7,

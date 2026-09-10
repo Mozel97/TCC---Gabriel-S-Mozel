@@ -1,0 +1,15 @@
+class,support,precision,recall,f1Score
+damage_04pct_factor_0p96,19,1,1,1
+damage_08pct_factor_0p92,13,1,1,1
+damage_10pct_factor_0p90,16,1,1,1
+damage_11pct_factor_0p89,19,1,1,1
+damage_16pct_factor_0p84,13,1,1,1
+damage_17pct_factor_0p83,16,1,1,1
+damage_23pct_factor_0p77,23,1,1,1
+damage_24pct_factor_0p76,22,1,1,1
+damage_27pct_factor_0p73,16,1,1,1
+damage_34pct_factor_0p66,18,1,1,1
+damage_35pct_factor_0p65,23,1,1,1
+damage_39pct_factor_0p61,20,1,1,1
+damage_41pct_factor_0p59,18,1,1,1
+damage_45pct_factor_0p55,16,1,1,1

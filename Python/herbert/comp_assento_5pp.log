@@ -1,0 +1,13 @@
+dados mfcc_5pp_f10 | grade de 5 p.p. | 11 níveis
+  26 atributos (só o assento) | treino 4752 | teste 1584
+  perfis de via do teste não aparecem no treinamento
+
+  treinando a PINN sobre 26 atributos...
+Traceback (most recent call last):
+  File "/home/gabriel-s-mozel/Documentos/vscode/TCC---Gabriel-S-Mozel/Python/herbert/comparacao_so_assento.py", line 192, in <module>
+    main()
+    ~~~~^^
+  File "/home/gabriel-s-mozel/Documentos/vscode/TCC---Gabriel-S-Mozel/Python/herbert/comparacao_so_assento.py", line 136, in main
+    exec(compile(_src[:_src.index("if __name__")], "PINN", "exec"), _ns)
+                       ~~~~~~~~~~^^^^^^^^^^^^^^^
+ValueError: substring not found

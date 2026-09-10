@@ -1,0 +1,46 @@
+2026-09-09 22:36:24 [INFO] ##########################################################################
+  TESTE FINAL — simulações externas
+##########################################################################
+2026-09-09 22:36:24 [INFO] Entrada: /tmp/simulacao_herbert
+2026-09-09 22:36:24 [INFO] Estágio 1  : LSTM (6 features, seq=10) — época 26, val_loss=0.03754
+2026-09-09 22:36:24 [INFO] Só-assento : Estágio 1 (22 feat.) + Estágio 2 (26 feat.) — dispensa o chassi
+2026-09-09 22:36:24 [INFO] Estágio 2  : 4 modelos — Ridge MFCC, PINN MFCC, Ridge estatístico, LSTM PhysicsAux
+2026-09-09 22:36:24 [INFO] 60 arquivos a processar
+
+2026-09-09 22:36:25 [INFO]   processados 25/60
+2026-09-09 22:36:26 [INFO]   processados 50/60
+2026-09-09 22:36:26 [INFO]   processados 60/60
+2026-09-09 22:36:26 [INFO] 
+Predições gravadas em /tmp/simulacao_herbert/resultado/predicoes.csv
+2026-09-09 22:36:26 [INFO] 
+==========================================================================
+  ESTÁGIO 1 — Classe da via (1=A … 4=D)
+==========================================================================
+  Acurácia            : 25.00 %
+  Dentro de ±1 classe : 50.00 %
+  F1 macro            : 0.1000
+
+  Matriz de confusão (linhas=real, colunas=predito):
+               1     2     3     4
+      1        0     0     0    15
+      2        0     0     0    15
+      3        0     0     0    15
+      4        0     0     0    15
+
+              precision    recall  f1-score   support
+
+           1     0.0000    0.0000    0.0000        15
+           2     0.0000    0.0000    0.0000        15
+           3     0.0000    0.0000    0.0000        15
+           4     0.2500    1.0000    0.4000        15
+
+    accuracy                         0.2500        60
+   macro avg     0.0625    0.2500    0.1000        60
+weighted avg     0.0625    0.2500    0.1000        60
+
+2026-09-09 22:36:26 [INFO] Confiança média do voto majoritário: 100.0 %
+2026-09-09 22:36:26 [INFO] 
+Teste CEGO: sem gabarito de degradação — só as predições foram gravadas.
+2026-09-09 22:36:26 [INFO] 
+Métricas em /tmp/simulacao_herbert/resultado/metricas.json
+Log em /home/gabriel-s-mozel/Documentos/vscode/TCC---Gabriel-S-Mozel/Python/logs/Teste_Final/Teste_Final_2026-09-09_22-36-24.log

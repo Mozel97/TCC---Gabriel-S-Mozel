@@ -1,5 +1,30 @@
 # 14 — Resultados Finais e Validação Externa
 
+> **ATUALIZADO EM 10/09/2026.** Duas correções no simulador, conferidas contra
+> a base validada `Carro_biod.m`, tornaram obsoletos os números anteriores:
+> `Kv` linha 141 (`c3·w`/`c4·w` → `k3·w`/`k4·w`) e `m13` linha 113
+> (62,697 → 32,697 kg). As 14 400 simulações foram regeradas e todos os erros
+> caíram. A campanha C foi ainda refeita com **velocidades contínuas**, após a
+> descoberta de que a grade de seis velocidades escondia um colapso do modelo
+> entre seus pontos. Ver `04_DIARIO/2026-09-10_correcoes_simulador_e_grade_de_velocidades.md`.
+>
+> | configuração | antes | depois |
+> |---|---|---|
+> | Sistema final — só assento, 10 p.p. | 4,06 p.p. | **3,21 p.p.** |
+> | Sistema final — só assento, 5 p.p. | 3,47 p.p. | **2,23 p.p.** |
+> | Referência — dois sensores, 10 p.p. | 2,58 p.p. | **2,25 p.p.** |
+> | Referência — dois sensores, 5 p.p. | 2,33 p.p. | **2,10 p.p.** |
+> | Fora da grade — Ridge | 2,83 p.p. | **2,47 p.p.** |
+> | Fora da grade — só assento | 3,98 p.p. | **3,00 p.p.** |
+>
+> Com velocidades contínuas o erro do sistema final fica em **3,19 p.p.**, sob
+> um teste mais exigente (velocidades do teste ausentes do treino), e a
+> varredura de velocidade cai de **32,59 para 4,24 p.p.** de erro médio.
+>
+> **Pendência do teste 2 resolvida em parte:** a contagem de valores distintos
+> fora da grade agora está registrada — Ridge **432**, PINN **6**. A linha do
+> sistema de sensor único na validação externa segue não reproduzida.
+
 > Seção de fechamento do capítulo **4. RESULTADOS**. Consolida as três
 > validações independentes do sistema e o teste que sustenta a escolha da
 > formulação por regressão.

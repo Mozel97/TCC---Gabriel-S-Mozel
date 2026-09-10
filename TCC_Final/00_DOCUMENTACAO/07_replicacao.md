@@ -1,5 +1,14 @@
 # 07 — Guia de Replicação, Uso dos Dados e Melhorias
 
+> **ATUALIZADO EM 10/09/2026.** `DoE_Simulacoes.py` foi corrigido nas linhas
+> 113 e 141; qualquer dado gerado antes disso é incompatível com os modelos
+> atuais. Para regerar tudo: `python Python/herbert/regerar_tudo.py` (14 400
+> simulações, ~145 min em 4 processos). Para a campanha de velocidades
+> contínuas, que substitui a grade de seis:
+> `python Python/herbert/gerar_campanha_vcont.py 30 4`.
+> Os scripts de conferência, conversão e diagnóstico estão em
+> `Python/herbert/` — ver o README de lá.
+
 > Material de base para **APÊNDICE** do relatório.
 > Objetivo: permitir que um terceiro reproduza integralmente os resultados e
 > construa sobre eles.

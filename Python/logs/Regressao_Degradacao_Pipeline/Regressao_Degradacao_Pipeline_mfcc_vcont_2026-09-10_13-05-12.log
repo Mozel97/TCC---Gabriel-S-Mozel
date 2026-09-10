@@ -1,0 +1,123 @@
+2026-09-10 13:05:12 [INFO] Dados: /home/gabriel-s-mozel/Documentos/vscode/TCC---Gabriel-S-Mozel/Python/dados/mfcc_vcont | grade de 10 pp: [50, 60, 70, 80, 90, 100]
+2026-09-10 13:05:12 [INFO] 4320 simulações | 30 rodadas | 40 features MFCC
+2026-09-10 13:05:12 [INFO] Split por rodada — treino 2592 | val 864 | teste 864 simulações
+2026-09-10 13:05:12 [INFO] Alpha escolhido (LOOCV interno ao treino): 0.0100
+2026-09-10 13:05:12 [INFO] 
+==========================================================================
+  Regressão de Degradação  [Treino]  — grade de 10 pp
+==========================================================================
+  ---- estimativa CONTÍNUA (grandeza física) ----
+  Erro absoluto médio            : 2.23 p.p.
+  Erro mediano                   : 1.87 p.p.
+  Percentil 90 do erro           : 4.59 p.p.
+  R²                             : 0.9728
+  Spearman                       : 0.9845
+  ---- após arredondar para a grade ----
+  Acurácia                       : 93.60 %
+  Dentro de ±1 classe            : 100.00 %
+  Erro médio                     : 0.64 p.p.
+  F1 macro                       : 0.9364
+
+  Matriz de Confusão (linhas=real, colunas=predito):
+              50    60    70    80    90   100
+     50      424     8     0     0     0     0
+     60        3   406    23     0     0     0
+     70        0     3   396    33     0     0
+     80        0     0     4   405    23     0
+     90        0     0     0     9   418     5
+    100        0     0     0     0    55   377
+
+              precision    recall  f1-score   support
+
+         50%     0.9930    0.9815    0.9872       432
+         60%     0.9736    0.9398    0.9564       432
+         70%     0.9362    0.9167    0.9263       432
+         80%     0.9060    0.9375    0.9215       432
+         90%     0.8427    0.9676    0.9009       432
+        100%     0.9869    0.8727    0.9263       432
+
+    accuracy                         0.9360      2592
+   macro avg     0.9397    0.9360    0.9364      2592
+weighted avg     0.9397    0.9360    0.9364      2592
+
+2026-09-10 13:05:12 [INFO] 
+==========================================================================
+  Regressão de Degradação  [Val]  — grade de 10 pp
+==========================================================================
+  ---- estimativa CONTÍNUA (grandeza física) ----
+  Erro absoluto médio            : 2.36 p.p.
+  Erro mediano                   : 1.91 p.p.
+  Percentil 90 do erro           : 4.79 p.p.
+  R²                             : 0.9692
+  Spearman                       : 0.9834
+  ---- após arredondar para a grade ----
+  Acurácia                       : 92.71 %
+  Dentro de ±1 classe            : 100.00 %
+  Erro médio                     : 0.73 p.p.
+  F1 macro                       : 0.9277
+
+  Matriz de Confusão (linhas=real, colunas=predito):
+              50    60    70    80    90   100
+     50      142     2     0     0     0     0
+     60        3   136     5     0     0     0
+     70        0     2   131    11     0     0
+     80        0     0     2   131    11     0
+     90        0     0     0     5   136     3
+    100        0     0     0     0    19   125
+
+              precision    recall  f1-score   support
+
+         50%     0.9793    0.9861    0.9827       144
+         60%     0.9714    0.9444    0.9577       144
+         70%     0.9493    0.9097    0.9291       144
+         80%     0.8912    0.9097    0.9003       144
+         90%     0.8193    0.9444    0.8774       144
+        100%     0.9766    0.8681    0.9191       144
+
+    accuracy                         0.9271       864
+   macro avg     0.9312    0.9271    0.9277       864
+weighted avg     0.9312    0.9271    0.9277       864
+
+2026-09-10 13:05:12 [INFO] 
+==========================================================================
+  Regressão de Degradação  [Teste]  — grade de 10 pp
+==========================================================================
+  ---- estimativa CONTÍNUA (grandeza física) ----
+  Erro absoluto médio            : 2.26 p.p.
+  Erro mediano                   : 1.92 p.p.
+  Percentil 90 do erro           : 4.70 p.p.
+  R²                             : 0.9726
+  Spearman                       : 0.9848
+  ---- após arredondar para a grade ----
+  Acurácia                       : 92.94 %
+  Dentro de ±1 classe            : 100.00 %
+  Erro médio                     : 0.71 p.p.
+  F1 macro                       : 0.9302
+
+  Matriz de Confusão (linhas=real, colunas=predito):
+              50    60    70    80    90   100
+     50      144     0     0     0     0     0
+     60        3   136     5     0     0     0
+     70        0     1   130    13     0     0
+     80        0     0     1   130    13     0
+     90        0     0     0     4   137     3
+    100        0     0     0     0    18   126
+
+              precision    recall  f1-score   support
+
+         50%     0.9796    1.0000    0.9897       144
+         60%     0.9927    0.9444    0.9680       144
+         70%     0.9559    0.9028    0.9286       144
+         80%     0.8844    0.9028    0.8935       144
+         90%     0.8155    0.9514    0.8782       144
+        100%     0.9767    0.8750    0.9231       144
+
+    accuracy                         0.9294       864
+   macro avg     0.9341    0.9294    0.9302       864
+weighted avg     0.9341    0.9294    0.9302       864
+
+2026-09-10 13:05:12 [INFO] 
+=== CONCLUÍDO ===
+  Erro contínuo (teste) : 2.26 p.p.
+  F1 macro (teste)      : 0.9302
+  Log: /home/gabriel-s-mozel/Documentos/vscode/TCC---Gabriel-S-Mozel/Python/logs/Regressao_Degradacao_Pipeline/Regressao_Degradacao_Pipeline_mfcc_vcont_2026-09-10_13-05-12.log

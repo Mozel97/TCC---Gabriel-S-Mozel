@@ -110,7 +110,7 @@ c2 = c3 = c4 = 1937.5
 ct1 = ct2 = ct3 = ct4 = 0.0
 
 # --- Modelo Biodinâmico (13 GL, DOFs 9–20) ---
-m9=27.230; m10=5.906;  m11=0.454;  m12=1.362; m13=62.697
+m9=27.230; m10=5.906;  m11=0.454;  m12=1.362; m13=32.697
 m14=5.470; m15=5.2970; m16=2.002;  m17=4.806; m18=1.084
 m19=3.500; m20=1.500
 
@@ -138,7 +138,7 @@ def build_matrices(k1, c1):
 
     Kv = np.array([
         [k1+k2+k3+k4+ka,           k1*w_veh+k2*w_veh-k3*w_veh-k4*w_veh+ka*ya,   -k1*a+k2*b-k3*a+k4*b-ka*xa,  -k1,     -k2,     -k3,     -k4,     -ka    ],
-        [k1*w_veh+k2*w_veh-k3*w_veh-k4*w_veh+ka*ya, k1*w_veh**2+k2*w_veh**2+k3*w_veh**2+k4*w_veh**2+ka*ya**2, -k1*w_veh*a+k2*w_veh*b+k3*w_veh*a-k4*w_veh*b-ka*ya*xa, -k1*w_veh, -k2*w_veh,  c3*w_veh,  c4*w_veh, -ka*ya ],
+        [k1*w_veh+k2*w_veh-k3*w_veh-k4*w_veh+ka*ya, k1*w_veh**2+k2*w_veh**2+k3*w_veh**2+k4*w_veh**2+ka*ya**2, -k1*w_veh*a+k2*w_veh*b+k3*w_veh*a-k4*w_veh*b-ka*ya*xa, -k1*w_veh, -k2*w_veh,  k3*w_veh,  k4*w_veh, -ka*ya ],
         [-k1*a+k2*b-k3*a+k4*b-ka*xa, -k1*w_veh*a+k2*w_veh*b+k3*w_veh*a-k4*w_veh*b-ka*ya*xa, k1*a**2+k2*b**2+k3*a**2+k4*b**2+ka*xa**2,  k1*a, -k2*b,  k3*a, -k4*b,  ka*xa ],
         [-k1, -k1*w_veh,  k1*a,   k1+kt1, 0,       0,       0,       0     ],
         [-k2, -k2*w_veh, -k2*b,   0,       k2+kt2,  0,       0,       0     ],

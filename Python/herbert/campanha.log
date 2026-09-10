@@ -1,0 +1,18 @@
+12 sementes x 4 pistas x 7 velocidades x 6 saudes = 2016 simulacoes
+T = 20.0 s, dt = 1/(10*v*nmax) (o do professor), Kv corrigido
+4 processos -> /home/gabriel-s-mozel/Documentos/vscode/TCC---Gabriel-S-Mozel/Python/herbert/campanha
+
+  semente   4:  168 sims em   2.0 min (decorrido 2.0 min)
+  semente   2:  168 sims em   2.0 min (decorrido 2.0 min)
+  semente   3:  168 sims em   2.0 min (decorrido 2.0 min)
+  semente   1:  168 sims em   2.0 min (decorrido 2.0 min)
+  semente   6:  168 sims em   2.4 min (decorrido 4.4 min)
+  semente   5:  168 sims em   2.5 min (decorrido 4.5 min)
+  semente   8:  168 sims em   2.5 min (decorrido 4.5 min)
+  semente   7:  168 sims em   2.5 min (decorrido 4.5 min)
+  semente   9:  168 sims em   2.3 min (decorrido 6.7 min)
+  semente  11:  168 sims em   2.3 min (decorrido 6.8 min)
+  semente  10:  168 sims em   2.4 min (decorrido 6.9 min)
+  semente  12:  168 sims em   2.4 min (decorrido 6.9 min)
+
+concluido em 6.9 min

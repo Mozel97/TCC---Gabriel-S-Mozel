@@ -1,0 +1,279 @@
+CAMPANHA C — velocidades continuas
+  30 sementes x 4 pistas x 6 velocidades x 6 graus = 4320 simulacoes
+  velocidades sorteadas em 20-120 km/h, 180 valores distintos
+  4 processos
+
+[seed 1200] 24/144 (45s)
+[seed 1100] 24/144 (45s)
+[seed 1000] 24/144 (45s)
+[seed 1300] 24/144 (45s)
+[seed 1200] 48/144 (89s)
+[seed 1100] 48/144 (89s)
+[seed 1000] 48/144 (89s)
+[seed 1300] 48/144 (90s)
+[seed 1200] 72/144 (136s)
+[seed 1100] 72/144 (136s)
+[seed 1000] 72/144 (137s)
+[seed 1300] 72/144 (137s)
+[seed 1100] 96/144 (190s)
+[seed 1200] 96/144 (192s)
+[seed 1000] 96/144 (192s)
+[seed 1300] 96/144 (192s)
+[seed 1100] 120/144 (239s)
+[seed 1200] 120/144 (241s)
+[seed 1000] 120/144 (242s)
+[seed 1300] 120/144 (242s)
+[seed 1100] 144/144 (289s)
+[seed 1100] quadro 5s: 144 sims -> /home/gabriel-s-mozel/Documentos/vscode/TCC---Gabriel-S-Mozel/Python/dados/mfcc_vcont/mfcc_seed1100.csv
+[seed 1100] CONCLUÍDO em 4.8 min
+  semente 1100:   4.8 min | velocidades 20.5 39.4 41.1 42.3 75.3 92.9
+[seed 1200] 144/144 (291s)
+[seed 1200] quadro 5s: 144 sims -> /home/gabriel-s-mozel/Documentos/vscode/TCC---Gabriel-S-Mozel/Python/dados/mfcc_vcont/mfcc_seed1200.csv
+[seed 1200] CONCLUÍDO em 4.9 min
+  semente 1200:   4.9 min | velocidades 29.0 38.4 52.4 56.1 77.7 88.4
+[seed 1000] 144/144 (292s)
+[seed 1000] quadro 5s: 144 sims -> /home/gabriel-s-mozel/Documentos/vscode/TCC---Gabriel-S-Mozel/Python/dados/mfcc_vcont/mfcc_seed1000.csv
+[seed 1000] CONCLUÍDO em 4.9 min
+  semente 1000:   4.9 min | velocidades 39.1 40.3 67.1 72.1 72.9 80.4
+[seed 1300] 144/144 (292s)
+[seed 1300] quadro 5s: 144 sims -> /home/gabriel-s-mozel/Documentos/vscode/TCC---Gabriel-S-Mozel/Python/dados/mfcc_vcont/mfcc_seed1300.csv
+[seed 1300] CONCLUÍDO em 4.9 min
+  semente 1300:   4.9 min | velocidades 26.7 29.4 69.3 83.8 110.9 111.8
+[seed 1400] 24/144 (49s)
+[seed 1500] 24/144 (50s)
+[seed 1700] 24/144 (50s)
+[seed 1600] 24/144 (50s)
+[seed 1400] 48/144 (99s)
+[seed 1500] 48/144 (99s)
+[seed 1700] 48/144 (100s)
+[seed 1600] 48/144 (101s)
+[seed 1400] 72/144 (148s)
+[seed 1500] 72/144 (149s)
+[seed 1700] 72/144 (149s)
+[seed 1600] 72/144 (151s)
+[seed 1400] 96/144 (198s)
+[seed 1500] 96/144 (199s)
+[seed 1700] 96/144 (200s)
+[seed 1600] 96/144 (202s)
+[seed 1400] 120/144 (247s)
+[seed 1500] 120/144 (249s)
+[seed 1700] 120/144 (249s)
+[seed 1600] 120/144 (252s)
+[seed 1400] 144/144 (298s)
+[seed 1400] quadro 5s: 144 sims -> /home/gabriel-s-mozel/Documentos/vscode/TCC---Gabriel-S-Mozel/Python/dados/mfcc_vcont/mfcc_seed1400.csv
+[seed 1400] CONCLUÍDO em 5.0 min
+  semente 1400:   5.0 min | velocidades 20.7 38.9 55.9 91.5 119.8 119.9
+[seed 1500] 144/144 (299s)
+[seed 1500] quadro 5s: 144 sims -> /home/gabriel-s-mozel/Documentos/vscode/TCC---Gabriel-S-Mozel/Python/dados/mfcc_vcont/mfcc_seed1500.csv
+[seed 1500] CONCLUÍDO em 5.0 min
+  semente 1500:   5.0 min | velocidades 25.8 28.6 45.8 65.4 80.0 87.6
+[seed 1700] 144/144 (299s)
+[seed 1700] quadro 5s: 144 sims -> /home/gabriel-s-mozel/Documentos/vscode/TCC---Gabriel-S-Mozel/Python/dados/mfcc_vcont/mfcc_seed1700.csv
+[seed 1700] CONCLUÍDO em 5.0 min
+  semente 1700:   5.0 min | velocidades 23.2 28.8 48.0 73.7 93.2 106.6
+[seed 1600] 144/144 (303s)
+[seed 1600] quadro 5s: 144 sims -> /home/gabriel-s-mozel/Documentos/vscode/TCC---Gabriel-S-Mozel/Python/dados/mfcc_vcont/mfcc_seed1600.csv
+[seed 1600] CONCLUÍDO em 5.1 min
+  semente 1600:   5.1 min | velocidades 46.6 47.9 53.4 61.7 101.0 120.0
+[seed 1800] 24/144 (50s)
+[seed 1900] 24/144 (50s)
+[seed 2000] 24/144 (50s)
+[seed 2100] 24/144 (51s)
+[seed 1800] 48/144 (100s)
+[seed 1900] 48/144 (100s)
+[seed 2000] 48/144 (100s)
+[seed 2100] 48/144 (101s)
+[seed 1800] 72/144 (150s)
+[seed 1900] 72/144 (150s)
+[seed 2000] 72/144 (150s)
+[seed 2100] 72/144 (152s)
+[seed 1800] 96/144 (200s)
+[seed 2000] 96/144 (200s)
+[seed 1900] 96/144 (201s)
+[seed 2100] 96/144 (203s)
+[seed 1800] 120/144 (251s)
+[seed 2000] 120/144 (251s)
+[seed 1900] 120/144 (252s)
+[seed 2100] 120/144 (254s)
+[seed 1800] 144/144 (302s)
+[seed 1800] quadro 5s: 144 sims -> /home/gabriel-s-mozel/Documentos/vscode/TCC---Gabriel-S-Mozel/Python/dados/mfcc_vcont/mfcc_seed1800.csv
+[seed 1800] CONCLUÍDO em 5.0 min
+  semente 1800:   5.0 min | velocidades 43.8 69.2 70.0 72.1 72.9 104.4
+[seed 2000] 144/144 (301s)
+[seed 2000] quadro 5s: 144 sims -> /home/gabriel-s-mozel/Documentos/vscode/TCC---Gabriel-S-Mozel/Python/dados/mfcc_vcont/mfcc_seed2000.csv
+[seed 2000] CONCLUÍDO em 5.0 min
+  semente 2000:   5.0 min | velocidades 22.7 46.9 70.7 77.5 84.7 85.6
+[seed 1900] 144/144 (303s)
+[seed 1900] quadro 5s: 144 sims -> /home/gabriel-s-mozel/Documentos/vscode/TCC---Gabriel-S-Mozel/Python/dados/mfcc_vcont/mfcc_seed1900.csv
+[seed 1900] CONCLUÍDO em 5.0 min
+  semente 1900:   5.0 min | velocidades 38.0 41.4 73.7 82.9 85.3 106.9
+[seed 2100] 144/144 (304s)
+[seed 2100] quadro 5s: 144 sims -> /home/gabriel-s-mozel/Documentos/vscode/TCC---Gabriel-S-Mozel/Python/dados/mfcc_vcont/mfcc_seed2100.csv
+[seed 2100] CONCLUÍDO em 5.1 min
+  semente 2100:   5.1 min | velocidades 24.1 46.7 49.9 56.3 76.2 114.9
+[seed 2200] 24/144 (50s)
+[seed 2300] 24/144 (50s)
+[seed 2400] 24/144 (50s)
+[seed 2500] 24/144 (50s)
+[seed 2200] 48/144 (101s)
+[seed 2300] 48/144 (100s)
+[seed 2400] 48/144 (99s)
+[seed 2500] 48/144 (99s)
+[seed 2200] 72/144 (151s)
+[seed 2300] 72/144 (150s)
+[seed 2400] 72/144 (151s)
+[seed 2500] 72/144 (151s)
+[seed 2200] 96/144 (201s)
+[seed 2300] 96/144 (200s)
+[seed 2400] 96/144 (201s)
+[seed 2500] 96/144 (202s)
+[seed 2200] 120/144 (252s)
+[seed 2300] 120/144 (250s)
+[seed 2400] 120/144 (251s)
+[seed 2500] 120/144 (252s)
+[seed 2200] 144/144 (303s)
+[seed 2200] quadro 5s: 144 sims -> /home/gabriel-s-mozel/Documentos/vscode/TCC---Gabriel-S-Mozel/Python/dados/mfcc_vcont/mfcc_seed2200.csv
+[seed 2200] CONCLUÍDO em 5.0 min
+  semente 2200:   5.0 min | velocidades 39.0 41.0 47.7 60.1 89.5 100.8
+[seed 2300] 144/144 (301s)
+[seed 2300] quadro 5s: 144 sims -> /home/gabriel-s-mozel/Documentos/vscode/TCC---Gabriel-S-Mozel/Python/dados/mfcc_vcont/mfcc_seed2300.csv
+[seed 2300] CONCLUÍDO em 5.0 min
+  semente 2300:   5.0 min | velocidades 51.3 58.2 77.5 79.7 93.0 114.3
+[seed 2400] 144/144 (302s)
+[seed 2400] quadro 5s: 144 sims -> /home/gabriel-s-mozel/Documentos/vscode/TCC---Gabriel-S-Mozel/Python/dados/mfcc_vcont/mfcc_seed2400.csv
+[seed 2400] CONCLUÍDO em 5.0 min
+  semente 2400:   5.0 min | velocidades 55.5 78.3 95.7 101.4 102.6 110.0
+[seed 2500] 144/144 (303s)
+[seed 2500] quadro 5s: 144 sims -> /home/gabriel-s-mozel/Documentos/vscode/TCC---Gabriel-S-Mozel/Python/dados/mfcc_vcont/mfcc_seed2500.csv
+[seed 2500] CONCLUÍDO em 5.1 min
+  semente 2500:   5.1 min | velocidades 62.6 65.3 88.0 90.9 95.3 95.5
+[seed 2600] 24/144 (50s)
+[seed 2700] 24/144 (51s)
+[seed 2800] 24/144 (50s)
+[seed 2900] 24/144 (50s)
+[seed 2600] 48/144 (101s)
+[seed 2700] 48/144 (100s)
+[seed 2800] 48/144 (100s)
+[seed 2900] 48/144 (101s)
+[seed 2600] 72/144 (151s)
+[seed 2700] 72/144 (150s)
+[seed 2800] 72/144 (150s)
+[seed 2900] 72/144 (151s)
+[seed 2600] 96/144 (201s)
+[seed 2700] 96/144 (201s)
+[seed 2800] 96/144 (200s)
+[seed 2900] 96/144 (202s)
+[seed 2600] 120/144 (252s)
+[seed 2700] 120/144 (252s)
+[seed 2800] 120/144 (250s)
+[seed 2900] 120/144 (253s)
+[seed 2600] 144/144 (302s)
+[seed 2600] quadro 5s: 144 sims -> /home/gabriel-s-mozel/Documentos/vscode/TCC---Gabriel-S-Mozel/Python/dados/mfcc_vcont/mfcc_seed2600.csv
+[seed 2600] CONCLUÍDO em 5.0 min
+  semente 2600:   5.0 min | velocidades 21.5 27.2 29.9 55.3 76.1 95.5
+[seed 2800] 144/144 (300s)
+[seed 2800] quadro 5s: 144 sims -> /home/gabriel-s-mozel/Documentos/vscode/TCC---Gabriel-S-Mozel/Python/dados/mfcc_vcont/mfcc_seed2800.csv
+[seed 2800] CONCLUÍDO em 5.0 min
+  semente 2800:   5.0 min | velocidades 33.3 49.7 77.1 106.3 108.2 110.0
+[seed 2700] 144/144 (303s)
+[seed 2700] quadro 5s: 144 sims -> /home/gabriel-s-mozel/Documentos/vscode/TCC---Gabriel-S-Mozel/Python/dados/mfcc_vcont/mfcc_seed2700.csv
+[seed 2700] CONCLUÍDO em 5.1 min
+  semente 2700:   5.1 min | velocidades 28.1 45.4 49.5 59.7 106.6 116.3
+[seed 2900] 144/144 (303s)
+[seed 2900] quadro 5s: 144 sims -> /home/gabriel-s-mozel/Documentos/vscode/TCC---Gabriel-S-Mozel/Python/dados/mfcc_vcont/mfcc_seed2900.csv
+[seed 2900] CONCLUÍDO em 5.1 min
+  semente 2900:   5.1 min | velocidades 36.1 37.3 42.1 44.8 55.6 88.2
+[seed 3000] 24/144 (51s)
+[seed 3100] 24/144 (51s)
+[seed 3200] 24/144 (51s)
+[seed 3300] 24/144 (51s)
+[seed 3000] 48/144 (101s)
+[seed 3100] 48/144 (101s)
+[seed 3200] 48/144 (101s)
+[seed 3300] 48/144 (101s)
+[seed 3000] 72/144 (152s)
+[seed 3100] 72/144 (152s)
+[seed 3200] 72/144 (152s)
+[seed 3300] 72/144 (151s)
+[seed 3000] 96/144 (201s)
+[seed 3100] 96/144 (201s)
+[seed 3200] 96/144 (202s)
+[seed 3300] 96/144 (201s)
+[seed 3000] 120/144 (250s)
+[seed 3100] 120/144 (251s)
+[seed 3200] 120/144 (252s)
+[seed 3300] 120/144 (251s)
+[seed 3000] 144/144 (301s)
+[seed 3000] quadro 5s: 144 sims -> /home/gabriel-s-mozel/Documentos/vscode/TCC---Gabriel-S-Mozel/Python/dados/mfcc_vcont/mfcc_seed3000.csv
+[seed 3000] CONCLUÍDO em 5.0 min
+  semente 3000:   5.0 min | velocidades 37.4 39.4 47.9 52.8 62.1 63.7
+[seed 3100] 144/144 (302s)
+[seed 3100] quadro 5s: 144 sims -> /home/gabriel-s-mozel/Documentos/vscode/TCC---Gabriel-S-Mozel/Python/dados/mfcc_vcont/mfcc_seed3100.csv
+[seed 3100] CONCLUÍDO em 5.0 min
+  semente 3100:   5.0 min | velocidades 22.6 55.5 82.2 83.7 106.9 109.4
+[seed 3200] 144/144 (303s)
+[seed 3200] quadro 5s: 144 sims -> /home/gabriel-s-mozel/Documentos/vscode/TCC---Gabriel-S-Mozel/Python/dados/mfcc_vcont/mfcc_seed3200.csv
+[seed 3200] CONCLUÍDO em 5.1 min
+  semente 3200:   5.1 min | velocidades 51.8 64.5 73.9 89.7 100.4 119.3
+[seed 3300] 144/144 (302s)
+[seed 3300] quadro 5s: 144 sims -> /home/gabriel-s-mozel/Documentos/vscode/TCC---Gabriel-S-Mozel/Python/dados/mfcc_vcont/mfcc_seed3300.csv
+[seed 3300] CONCLUÍDO em 5.0 min
+  semente 3300:   5.0 min | velocidades 33.9 48.7 55.3 56.3 95.6 96.8
+[seed 3400] 24/144 (50s)
+[seed 3500] 24/144 (50s)
+[seed 3600] 24/144 (50s)
+[seed 3700] 24/144 (51s)
+[seed 3400] 48/144 (100s)
+[seed 3500] 48/144 (100s)
+[seed 3600] 48/144 (101s)
+[seed 3700] 48/144 (102s)
+[seed 3400] 72/144 (151s)
+[seed 3500] 72/144 (150s)
+[seed 3600] 72/144 (151s)
+[seed 3700] 72/144 (152s)
+[seed 3400] 96/144 (201s)
+[seed 3500] 96/144 (200s)
+[seed 3600] 96/144 (201s)
+[seed 3700] 96/144 (202s)
+[seed 3400] 120/144 (251s)
+[seed 3500] 120/144 (250s)
+[seed 3600] 120/144 (252s)
+[seed 3700] 120/144 (252s)
+[seed 3400] 144/144 (302s)
+[seed 3400] quadro 5s: 144 sims -> /home/gabriel-s-mozel/Documentos/vscode/TCC---Gabriel-S-Mozel/Python/dados/mfcc_vcont/mfcc_seed3400.csv
+[seed 3400] CONCLUÍDO em 5.0 min
+  semente 3400:   5.0 min | velocidades 30.5 37.8 39.6 79.5 106.6 119.9
+[seed 3500] 144/144 (301s)
+[seed 3500] quadro 5s: 144 sims -> /home/gabriel-s-mozel/Documentos/vscode/TCC---Gabriel-S-Mozel/Python/dados/mfcc_vcont/mfcc_seed3500.csv
+[seed 3500] CONCLUÍDO em 5.0 min
+  semente 3500:   5.0 min | velocidades 45.1 49.4 75.6 100.3 100.7 103.5
+[seed 3600] 144/144 (303s)
+[seed 3600] quadro 5s: 144 sims -> /home/gabriel-s-mozel/Documentos/vscode/TCC---Gabriel-S-Mozel/Python/dados/mfcc_vcont/mfcc_seed3600.csv
+[seed 3600] CONCLUÍDO em 5.0 min
+  semente 3600:   5.0 min | velocidades 26.9 41.0 73.5 79.1 79.6 88.5
+[seed 3700] 144/144 (302s)
+[seed 3700] quadro 5s: 144 sims -> /home/gabriel-s-mozel/Documentos/vscode/TCC---Gabriel-S-Mozel/Python/dados/mfcc_vcont/mfcc_seed3700.csv
+[seed 3700] CONCLUÍDO em 5.0 min
+  semente 3700:   5.0 min | velocidades 30.7 66.6 85.6 90.7 113.7 113.9
+[seed 3800] 24/144 (42s)
+[seed 3900] 24/144 (42s)
+[seed 3800] 48/144 (83s)
+[seed 3900] 48/144 (83s)
+[seed 3800] 72/144 (123s)
+[seed 3900] 72/144 (123s)
+[seed 3800] 96/144 (164s)
+[seed 3900] 96/144 (163s)
+[seed 3800] 120/144 (204s)
+[seed 3900] 120/144 (203s)
+[seed 3800] 144/144 (245s)
+[seed 3800] quadro 5s: 144 sims -> /home/gabriel-s-mozel/Documentos/vscode/TCC---Gabriel-S-Mozel/Python/dados/mfcc_vcont/mfcc_seed3800.csv
+[seed 3800] CONCLUÍDO em 4.1 min
+  semente 3800:   4.1 min | velocidades 47.6 61.2 68.2 78.1 87.4 90.8
+[seed 3900] 144/144 (244s)
+[seed 3900] quadro 5s: 144 sims -> /home/gabriel-s-mozel/Documentos/vscode/TCC---Gabriel-S-Mozel/Python/dados/mfcc_vcont/mfcc_seed3900.csv
+[seed 3900] CONCLUÍDO em 4.1 min
+  semente 3900:   4.1 min | velocidades 35.8 37.6 86.3 99.5 102.2 105.1
+
+  180 velocidades distintas, de 20.5 a 120.0 km/h
+  maior intervalo sem cobertura: 2.9 km/h
+concluido em 39.1 min

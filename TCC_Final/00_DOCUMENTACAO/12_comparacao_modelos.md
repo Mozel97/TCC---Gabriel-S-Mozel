@@ -1,5 +1,11 @@
 # 12 — Comparação Sistemática de Todos os Modelos
 
+> **ATUALIZADO EM 10/09/2026.** Tabelas regeradas após as correções de `Kv` e
+> `m13`. Na grade de 10 p.p. a Ridge foi de F1 0,904 para **0,949** e de 2,58
+> para **2,25 p.p.** de erro contínuo. Uma comparação equivalente **na
+> configuração de sensor único** passou a existir — ver a nota no arquivo 13.
+> Ver `04_DIARIO/2026-09-10_correcoes_simulador_e_grade_de_velocidades.md`.
+
 > Material de base para o capítulo **4. RESULTADOS**.
 > Reprodução: `01_CODIGO/analise/Comparacao_Modelos.py`
 > Dados brutos da tabela: `03_RESULTADOS/metricas/comparacao_modelos.csv`

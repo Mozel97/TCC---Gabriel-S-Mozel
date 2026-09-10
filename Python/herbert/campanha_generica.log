@@ -1,0 +1,20 @@
+1728 simulacoes x 5 leituras = 8640 amostras de treino
+T = 30.0 s, dt = 0.001 s (parametrizacao do TCC), Kv corrigido
+velocidades sorteadas por semente: 6 em 20-120 km/h (72 valores distintos na campanha)
+leituras sorteadas: 150-1000 Hz | 12-30 s | 0-400 ug/raizHz
+4 processos -> /home/gabriel-s-mozel/Documentos/vscode/TCC---Gabriel-S-Mozel/Python/herbert/campanha_generica
+
+  semente   2:   720 amostras em   5.1 min (decorrido 5.1 min)
+  semente   4:   720 amostras em   5.1 min (decorrido 5.1 min)
+  semente   1:   720 amostras em   5.1 min (decorrido 5.1 min)
+  semente   3:   720 amostras em   5.2 min (decorrido 5.2 min)
+  semente   6:   720 amostras em   5.4 min (decorrido 10.5 min)
+  semente   5:   720 amostras em   5.5 min (decorrido 10.6 min)
+  semente   7:   720 amostras em   5.5 min (decorrido 10.6 min)
+  semente   8:   720 amostras em   5.5 min (decorrido 10.7 min)
+  semente   9:   720 amostras em   5.3 min (decorrido 15.8 min)
+  semente  10:   720 amostras em   5.3 min (decorrido 15.9 min)
+  semente  11:   720 amostras em   5.3 min (decorrido 15.9 min)
+  semente  12:   720 amostras em   5.3 min (decorrido 16.0 min)
+
+concluido em 16.0 min

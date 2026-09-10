@@ -2,6 +2,15 @@
 
 Instruções de execução: `../00_DOCUMENTACAO/07_replicacao.md`.
 
+> **10/09/2026 — duas correções em `simulacao/DoE_Simulacoes.py`**, conferidas
+> contra a base validada `Carro_biod.m`:
+> **linha 141** — `Kv` passou a usar `k3*w`/`k4*w` (usava `c3*w`/`c4*w`, o que
+> tornava a matriz de rigidez não simétrica); **linha 113** — `m13 = 32.697`
+> (era 62,697), fechando os ~90 kg do modelo biodinâmico.
+> A aceleração do assento muda ~15 % em RMS: **dados gerados antes disso não
+> são compatíveis com os modelos atuais.** Backups em `.bak-antes-correcao`.
+> A linha 172 (`Cv`) segue com `c3`/`c4`, que ali é o correto.
+
 ---
 
 ## `simulacao/`
@@ -28,11 +37,11 @@ Instruções de execução: `../00_DOCUMENTACAO/07_replicacao.md`.
 
 | Arquivo | Tarefa | Estado |
 |---|---|---|
-| `Regressao_Degradacao_Pipeline.py` | Degradação por Ridge sobre MFCC, alvo contínuo | **Modelo final** — erro 2,58 p.p. |
+| `Regressao_Degradacao_Pipeline.py` | Degradação por Ridge sobre MFCC, alvo contínuo | Configuração de referência — erro **2,25 p.p.** |
 | `PINN_Degradacao_Pipeline.py` | Degradação, classificação ordinal, MFCC + PINN | Comparação — F1 = 0,650 |
 | `LSTM_Pipeline.py` | Duas etapas: via (LSTM) + degradação (regressão) | ⚠ usa `rms_acc_cerebro_win` — sensor inexistente em campo |
 | `Degradacao_Classificador_Pipeline.py` | Degradação por Ridge sobre estatísticas agregadas | Linha de base — F1 = 0,209 |
-| `Pipeline_SoAssento.py` | **Variante só-celular**: Estágio 1 (22 feat.) + Estágio 2 (26 feat.), sem o chassi | Viabilidade — erro 4,06 p.p. |
+| `Pipeline_SoAssento.py` | **Sistema final** — Estágio 1 (22 feat.) + Estágio 2 (26 feat.), sem o chassi | **Modelo final** — erro **3,21 p.p.** |
 | `LSTM_PhysicsAux_Pipeline.py` | Perdas auxiliares de Ott et al. (2025) sobre features estatísticas | Experimento — mostra que a limitação era a representação |
 | `NARX_Pipeline.py` | Linha de base NARX (equivalente à referência MATLAB) | ⚠ mesma limitação do LSTM original |
 

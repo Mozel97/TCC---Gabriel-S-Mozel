@@ -1,0 +1,18 @@
+12 sementes x 4 pistas x 15 velocidades x 6 saudes = 4320 simulacoes
+T = 20.0 s, dt = 1/(10*v*nmax) (o do professor), Kv corrigido
+4 processos -> Python/herbert/campanha_vprof
+
+  semente   1:  360 sims em   4.4 min (decorrido 4.4 min)
+  semente   4:  360 sims em   4.4 min (decorrido 4.4 min)
+  semente   2:  360 sims em   4.4 min (decorrido 4.4 min)
+  semente   3:  360 sims em   4.5 min (decorrido 4.5 min)
+  semente   6:  360 sims em   4.4 min (decorrido 8.9 min)
+  semente   7:  360 sims em   4.4 min (decorrido 8.9 min)
+  semente   5:  360 sims em   4.5 min (decorrido 8.9 min)
+  semente   8:  360 sims em   4.4 min (decorrido 8.9 min)
+  semente   9:  360 sims em   4.4 min (decorrido 13.3 min)
+  semente  10:  360 sims em   4.4 min (decorrido 13.3 min)
+  semente  11:  360 sims em   4.4 min (decorrido 13.3 min)
+  semente  12:  360 sims em   4.4 min (decorrido 13.3 min)
+
+concluido em 13.3 min
