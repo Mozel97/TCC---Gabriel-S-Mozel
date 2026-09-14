@@ -1,0 +1,23 @@
+  fig22 — invariância à taxa de amostragem...
+     -> fig22 (cru varia 17.95, PSD varia 0.0060)
+  fig21 — convergência do passo de integração...
+     -> fig21 (18 pontos)
+  fig23 — varredura de velocidade...
+        20 km/h  grade     4.92  contínuo  47.58
+        25 km/h  grade   203.31  contínuo   3.69
+        30 km/h  grade   182.25  contínuo   5.11
+        35 km/h  grade   166.06  contínuo   2.12
+        40 km/h  grade     3.47  contínuo   3.46
+        45 km/h  grade    30.54  contínuo   3.03
+        50 km/h  grade    41.39  contínuo   5.05
+        55 km/h  grade    42.00  contínuo   5.19
+        60 km/h  grade     4.08  contínuo   3.50
+        70 km/h  grade     4.25  contínuo   5.87
+        80 km/h  grade     4.15  contínuo   5.30
+        90 km/h  grade     3.68  contínuo   3.69
+       100 km/h  grade     4.77  contínuo   5.44
+       110 km/h  grade     4.82  contínuo   1.74
+       120 km/h  grade     1.49  contínuo   1.52
+     -> fig23 | média grade 46.74 | contínuo 6.82
+
+figuras em /home/gabriel-s-mozel/Documentos/vscode/TCC---Gabriel-S-Mozel/TCC_Final/03_RESULTADOS/figuras

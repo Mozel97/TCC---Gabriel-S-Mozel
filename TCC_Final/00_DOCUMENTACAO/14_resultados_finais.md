@@ -21,6 +21,34 @@
 > um teste mais exigente (velocidades do teste ausentes do treino), e a
 > varredura de velocidade cai de **32,59 para 4,24 p.p.** de erro médio.
 >
+> **Revisão de 14/09/2026 — contexto de referência e intervalo de confiança.**
+> O sistema final passou a ter linhas de base, teste de permutação e validação
+> cruzada por semente (`Python/herbert/linhas_de_base.py`, campanha contínua):
+>
+> | previsor | erro |
+> |---|---|
+> | sorteio uniforme em [50, 100] | 18,66 p.p. |
+> | média do treino / só `v`,`v²` / só a classe da via | 15,00 p.p. |
+> | **cadeia completa, 26 atributos** | **3,19 p.p.** (4,7× melhor que a média) |
+> | rótulos embaralhados (5×) | 15,08 ± 0,10 p.p. — sem vazamento |
+>
+> | validação cruzada, k = 5 | média ± desvio | IC 95 % |
+> |---|---|---|
+> | acurácia do Estágio 1 | 99,91 ± 0,15 % | 99,78 a 100,00 |
+> | erro, classe real | 3,21 ± 0,04 p.p. | 3,17 a 3,24 |
+> | erro, classe predita | 3,29 ± 0,11 p.p. | 3,19 a 3,39 |
+>
+> Consequências: o "100,00 %" do Estágio 1 é da partição de referência, não do
+> modelo; diferenças abaixo de ~0,1 p.p. entre configurações não são
+> interpretáveis; cada 1 % de erro na classe da via custa ~1 p.p. no Estágio 2.
+>
+> **Sobre os números da varredura de velocidade.** Os 32,59 → 4,24 p.p. acima
+> vêm da primeira varredura (10/09). A varredura refeita em 14/09, com quinze
+> velocidades e sementes inéditas, dá **46,74 → 6,82 p.p.** — é a que consta da
+> Seção 5.6.3 do relatório. A diferença decorre quase toda do ponto de 20 km/h,
+> onde o modelo contínuo extrapola (menor velocidade sorteada: 20,52 km/h);
+> excluindo-o, 49,73 → 3,91 p.p.
+>
 > **Pendência do teste 2 resolvida em parte:** a contagem de valores distintos
 > fora da grade agora está registrada — Ridge **432**, PINN **6**. A linha do
 > sistema de sensor único na validação externa segue não reproduzida.

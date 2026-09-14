@@ -13,6 +13,18 @@ Análise do dataset `HERBERT/VehicleSuspensionDamageClassification/`.
 | `replicar_rf_professor.py` | Reproduz o Random Forest dele e compara cortes de validação |
 | `gerar_campanha_herbert.py` | Gera treino na parametrização dele (`VELOCIDADES_PROF=1` usa as 15 velocidades exatas) |
 | `treinar_dominio_herbert.py` | Retreina os dois estágios nessa campanha e avalia nos 840 arquivos |
+| `gerar_campanha_generica.py` | Campanha de treino com aleatorização de domínio, só com dados deste trabalho |
+| `gerar_campanha_vcont.py` | Campanha com velocidades sorteadas continuamente, sem grade |
+| `treinar_generico.py` | Ajusta a cadeia genérica e avalia nas duas frentes |
+| `responder_pasta.py` | Diagnostica um arquivo ou uma pasta inteira |
+| `testar_todos_modelos.py` | Roda todos os modelos disponíveis e gera relatório comparativo |
+| `comparacao_so_assento.py` | Compara a configuração de sensor único com a de dois sensores |
+| `conferir_base.py` | Confere os 60 escalares e a `Kv` contra o `Carro_biod.m` validado |
+| `reconstruir_chassi.py` | Estima o sinal do chassi a partir do assento |
+| `regerar_tudo.py` | Orquestra a regeração das campanhas C, DEF, G, B e A |
+| `linhas_de_base.py` | Linhas de base triviais, teste de permutação e validação cruzada por semente (k = 5) |
+| `figuras_fundamentacao.py` | Gera as figuras 21 a 23 da fundamentação teórica |
+| `exportar_documento.py` | Exporta o relatório em PDF e em DOCX a partir do HTML |
 
 ## As três divergências que quebravam a inferência
 

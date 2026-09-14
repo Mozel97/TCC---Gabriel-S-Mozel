@@ -18,10 +18,13 @@ de discussão do TCC e para entender **por que** cada escolha foi feita.
 | 02/09 | `2026-09-02_quadro_mfcc_e_regressao.md` | **Comprimento do quadro MFCC; regressão supera classificação — modelo final** |
 | 03/09 | `2026-09-03_teste_fora_da_grade.md` | **Teste em graus inéditos (73 %, 81 %…) — a regressão interpola, a classificação quantiza** |
 | 10/09 | `2026-09-10_correcoes_simulador_e_grade_de_velocidades.md` | **Duas correções contra a base validada; defeito da grade de 6 velocidades; modelo genérico** |
+| 14/09 | `2026-09-14_revisao_critica_e_plano_de_testes.md` | **Revisão crítica; linhas de base e teste de permutação; catálogo de 40 testes de confiança** |
 
 As três entradas de 02–03/09 contêm os achados metodológicos centrais do
 método; a de 10/09 corrige duas divergências do simulador contra a base
-validada e documenta um defeito de delineamento na grade de velocidades.
+validada e documenta um defeito de delineamento na grade de velocidades; a de
+14/09 submete tudo a uma leitura crítica, situa os resultados contra linhas de
+base triviais e organiza num só lugar os testes que ainda faltam.
 
 > **Correção a um registro anterior.** O diário de 01/09 afirma que a anomalia
 > da matriz `Kv` estava "presente identicamente em MATLAB e Python". Está
