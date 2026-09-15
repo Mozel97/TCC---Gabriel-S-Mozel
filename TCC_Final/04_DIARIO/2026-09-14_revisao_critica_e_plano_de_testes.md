@@ -83,20 +83,29 @@ a Tabela 10 na campanha em grade, porque é essa a execução conferida no
 Apêndice B, e declarar a diferença na nova ressalva B.4 — ela é menor que o
 desvio entre dobras e não é interpretável.
 
-### 1.5 Um efeito de borda que a varredura nova revelou
+### 1.5 Um efeito de borda que a varredura nova revelou — *atribuição corrigida no mesmo dia*
 
-A 20 km/h o modelo de velocidades contínuas erra **47,58 p.p.** e acerta apenas
+> **Correção (14/09, noite).** A causa atribuída abaixo estava errada. A
+> varredura usou registros de **20 s**, e o modelo foi treinado com **30 s**.
+> Repetido com as mesmas vias, a 20 km/h o sistema final erra 33,5 p.p. com
+> 20 s e 11,6 p.p. com 30 s; a 60 km/h, 3,4 contra 2,9. O genérico fica em
+> 4,4–4,8 nas duas durações. Refeita com 30 s, a varredura dá **3,15 p.p. a
+> 20 km/h** e acerto integral da via. Não havia extrapolação: havia
+> sensibilidade à duração do registro em baixa velocidade. Ver a entrada
+> `2026-09-14_tutorial_exemplos_e_comparacao_por_condicao.md`, seção 4.
+
+~~A 20 km/h o modelo de velocidades contínuas erra 47,58 p.p. e acerta apenas
 metade das classes de via, ao passo que o da grade — para o qual 20 km/h é
-ponto de treinamento — fica em 4,92.
+ponto de treinamento — fica em 4,92.~~
 
-A causa é o sorteio: das 180 velocidades da campanha contínua, a menor é
-**20,52 km/h**. O valor 20,00 está fora do intervalo coberto, e o que se observa
-é extrapolação. Desconsiderando esse ponto, a comparação limpa é **3,91 contra
-49,73 p.p.**
+~~A causa é o sorteio: das 180 velocidades da campanha contínua, a menor é
+20,52 km/h. O valor 20,00 está fora do intervalo coberto, e o que se observa
+é extrapolação. Desconsiderando esse ponto, a comparação limpa é 3,91 contra
+49,73 p.p.~~
 
-**Lição de projeto:** o sorteio deve cobrir margem além da faixa operacional,
+~~**Lição de projeto:** o sorteio deve cobrir margem além da faixa operacional,
 não coincidir com seus limites. Para operar de 20 a 120 km/h, sortear de 15 a
-125.
+125.~~ — continua sendo boa prática, mas não é o que os dados mostraram.
 
 ---
 
@@ -310,7 +319,7 @@ abaixo de 10⁻⁶. Exige MATLAB, que não há aqui — mas o professor tem.
 | D2 | Linhas de base triviais | O modelo é melhor que prever a média? | minutos | **feito** |
 | D3 | Deduplicação por assinatura do sinal | Há cópias entre treino e teste? | minutos | **feito** (no projeto do professor) |
 | D4 | Varredura de velocidade | O modelo interpola entre os níveis do fator? | ~5 min | **feito** |
-| D5 | Varredura de grau, **com velocidade contínua** | O mesmo, nos dois eixos simultaneamente | ~10 min | pendente |
+| D5 | Varredura de grau, **com velocidade contínua** | O mesmo, nos dois eixos simultaneamente | ~10 min | **feito** (campanha fatorial, entrada seguinte) |
 | D6 | Validação cruzada por semente, k = 5 | Qual o intervalo de confiança de cada número? | ~5 min | **feito** (Seção 2.3) |
 | D7 | Repetição sobre sementes de particionamento | Quanto do resultado é da partição escolhida? | ~15 min | pendente |
 | D8 | Curva de escala de dados | O desempenho saturou, ou faltam campanhas? | ~1 h | parcial |
@@ -328,8 +337,8 @@ degradação e dentro da grade em velocidade.
 | # | Teste | O que responde | Custo | Estado |
 |---|---|---|---|---|
 | R1 | Varredura de taxa de amostragem | O descritor é invariante? | minutos | **feito** |
-| R2 | Varredura de duração do registro | Quantos segundos bastam? | minutos | parcial |
-| R3 | **Varredura de relação sinal-ruído** | A partir de que ruído o método deixa de funcionar? | ~30 min | **pendente — prioritário** |
+| R2 | Varredura de duração do registro | Quantos segundos bastam? | minutos | parcial — **o sistema final é sensível à duração a 20 km/h** (entrada seguinte) |
+| R3 | **Varredura de relação sinal-ruído** | A partir de que ruído o método deixa de funcionar? | ~30 min | **parcial** — uma via e uma velocidade (entrada seguinte) |
 | R4 | Erro de calibração de ganho (±1 a 5 %) | Um acelerômetro descalibrado quebra o Estágio 1? | minutos | pendente |
 | R5 | Deriva e offset de zero | O `c0` sobrevive a componente contínua? | minutos | pendente |
 | R6 | Quantização de 12 e 16 bits | Resolução de conversor de celular basta? | minutos | pendente |

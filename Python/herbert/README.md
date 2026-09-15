@@ -23,7 +23,7 @@ Análise do dataset `HERBERT/VehicleSuspensionDamageClassification/`.
 | `reconstruir_chassi.py` | Estima o sinal do chassi a partir do assento |
 | `regerar_tudo.py` | Orquestra a regeração das campanhas C, DEF, G, B e A |
 | `linhas_de_base.py` | Linhas de base triviais, teste de permutação e validação cruzada por semente (k = 5) |
-| `figuras_fundamentacao.py` | Gera as figuras 21 a 23 da fundamentação teórica |
+| `figuras_fundamentacao.py` | Gera as figuras de convergência, invariância e varredura de velocidade. A varredura usa registros de **30 s** desde 14/09 — com 20 s o sistema final erra 33 p.p. a 20 km/h só pela duração |
 | `exportar_documento.py` | Exporta o relatório em PDF e em DOCX a partir do HTML |
 
 ## As três divergências que quebravam a inferência

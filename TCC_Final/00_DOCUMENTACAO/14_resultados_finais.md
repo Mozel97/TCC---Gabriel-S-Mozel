@@ -45,9 +45,18 @@
 > **Sobre os números da varredura de velocidade.** Os 32,59 → 4,24 p.p. acima
 > vêm da primeira varredura (10/09). A varredura refeita em 14/09, com quinze
 > velocidades e sementes inéditas, dá **46,74 → 6,82 p.p.** — é a que consta da
-> Seção 5.6.3 do relatório. A diferença decorre quase toda do ponto de 20 km/h,
-> onde o modelo contínuo extrapola (menor velocidade sorteada: 20,52 km/h);
-> excluindo-o, 49,73 → 3,91 p.p.
+> Seção 5.6.3 do relatório na versão 9. **Corrigido na versão 10:** aquela
+> varredura usava registros de 20 s, e o erro de 47,58 p.p. do modelo contínuo a
+> 20 km/h vinha da duração, não de extrapolação. Com 30 s, a duração do treino,
+> a varredura dá **47,16 → 3,81 p.p.** (fora da grade, 76,44 → 3,69), e 3,15 p.p.
+> a 20 km/h.
+>
+> **Campanha fatorial de 14/09 (484 simulações, oito métodos, cascata completa):**
+> Ridge MFCC contínuo (chassi + assento) 2,54 · só-assento contínuo 3,12 ·
+> genérico 3,36 · PINN (grade) 6,76 · Ridge MFCC referência (grade) 7,84 ·
+> LSTM PhysicsAux 13,91 · Ridge estatístico 16,30 · só-assento da Tabela 10
+> (grade) 23,70 p.p. Todos os modelos treinados na grade desabam fora dela.
+> Ver `erro_por_condicao_resumo.csv`.
 >
 > **Pendência do teste 2 resolvida em parte:** a contagem de valores distintos
 > fora da grade agora está registrada — Ridge **432**, PINN **6**. A linha do

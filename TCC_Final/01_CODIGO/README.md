@@ -90,3 +90,27 @@ Os scripts referenciam `dados/...` relativo à pasta `Python/` do projeto, onde
 existem *symlinks* para `TCC_Final/02_DADOS/`. Para executar a partir desta
 pasta, ajuste as constantes `DATA_CSV` / `DATA_DIR` no início de cada script, ou
 copie-os de volta para `Python/`.
+
+
+---
+
+## Acrescentado em 14/09/2026
+
+> Os scripts de `modelos/` e `interop/` procuram `dados/` e `models/` **ao lado de
+> si** — organização que existe em `Python/`, não aqui. Rode-os a partir de
+> `Python/`. Os scripts abaixo, ao contrário, resolvem os caminhos a partir de
+> `TCC_Final/` e rodam de qualquer diretório.
+
+| arquivo | o que faz |
+|---|---|
+| `features/mfcc_generico.py` | MFCC sobre a densidade espectral de potência, invariante à taxa de amostragem |
+| `analise/linhas_de_base.py` | linhas de base, permutação e validação cruzada por semente |
+| `analise/Figura_Graus_Liberdade.py` | os 20 GL e os modos deslocados pela degradação |
+| `analise/Figura_FFT_Degradacao.py` | FFT do assento por grau, para qualquer via e velocidade |
+| `analise/Robustez_Aquisicao.py` | erro sob taxa de 200–1000 Hz e ruído de 0–300 µg/√Hz |
+| `analise/Erro_por_Condicao.py` | campanha fatorial de 484 simulações, oito métodos (usa `Python/Teste_Final.py`) |
+| `analise/Figuras_Erro_por_Condicao.py` | as três figuras de erro por velocidade, grau e via |
+| `analise/Figura_Fluxograma_Campo.py` | fluxograma do treinamento à operação em campo |
+| `analise/Figuras_Espectro_MFCC.py` | *corrigido*: lê os picos dos dados em vez de posições fixas |
+
+O diagnóstico de registros novos fica em `../06_EXEMPLOS/diagnosticar.py`.

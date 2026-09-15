@@ -1,0 +1,208 @@
+2026-09-14 20:12:38 [INFO] ##########################################################################
+  TESTE FINAL — simulações externas
+##########################################################################
+2026-09-14 20:12:38 [INFO] Entrada: /home/gabriel-s-mozel/Documentos/vscode/TCC---Gabriel-S-Mozel/TCC_Final/05_INTERCAMBIO/exemplos
+2026-09-14 20:12:38 [INFO] Estágio 1  : LSTM (6 features, seq=10) — época 26, val_loss=0.03754
+2026-09-14 20:12:39 [INFO] Só-assento : Estágio 1 (22 feat.) + Estágio 2 (26 feat.) — dispensa o chassi
+2026-09-14 20:12:39 [INFO] Estágio 2  : 4 modelos — Ridge MFCC, PINN MFCC, Ridge estatístico, LSTM PhysicsAux
+2026-09-14 20:12:39 [INFO] 4 arquivos a processar
+
+2026-09-14 20:12:39 [INFO]   processados 4/4
+2026-09-14 20:12:39 [INFO] 
+Predições gravadas em /tmp/claude-1000/-home-gabriel-s-mozel-Documentos-vscode-TCC---Gabriel-S-Mozel/325bde66-2b63-45d2-a93f-79bd246fe692/scratchpad/tf_saida/predicoes.csv
+2026-09-14 20:12:39 [INFO] 
+==========================================================================
+  ESTÁGIO 1 — Classe da via (1=A … 4=D)
+==========================================================================
+  Acurácia            : 100.00 %
+  Dentro de ±1 classe : 100.00 %
+  F1 macro            : 1.0000
+
+  Matriz de confusão (linhas=real, colunas=predito):
+               1     2     3     4
+      1        1     0     0     0
+      2        0     1     0     0
+      3        0     0     1     0
+      4        0     0     0     1
+
+              precision    recall  f1-score   support
+
+           1     1.0000    1.0000    1.0000         1
+           2     1.0000    1.0000    1.0000         1
+           3     1.0000    1.0000    1.0000         1
+           4     1.0000    1.0000    1.0000         1
+
+    accuracy                         1.0000         4
+   macro avg     1.0000    1.0000    1.0000         4
+weighted avg     1.0000    1.0000    1.0000         4
+
+2026-09-14 20:12:39 [INFO] Confiança média do voto majoritário: 100.0 %
+2026-09-14 20:12:39 [INFO] 
+==========================================================================
+  ESTÁGIO 2 — Ridge MFCC
+==========================================================================
+  Acurácia            : 50.00 %
+  Dentro de ±1 classe : 50.00 %
+  F1 macro            : 0.2500
+
+  Matriz de confusão (linhas=real, colunas=predito, valores = % de saúde):
+              50    60    70    80    90   100
+     50        0     0     1     1     0     0
+     60        0     0     0     0     0     0
+     70        0     0     0     0     0     0
+     80        0     0     0     0     0     0
+     90        0     0     0     0     0     0
+    100        0     0     0     0     0     2
+
+              precision    recall  f1-score   support
+
+          50     0.0000    0.0000    0.0000         2
+          60     0.0000    0.0000    0.0000         0
+          70     0.0000    0.0000    0.0000         0
+          80     0.0000    0.0000    0.0000         0
+          90     0.0000    0.0000    0.0000         0
+         100     1.0000    1.0000    1.0000         2
+
+    accuracy                         0.5000         4
+   macro avg     0.1667    0.1667    0.1667         4
+weighted avg     0.5000    0.5000    0.5000         4
+
+2026-09-14 20:12:39 [INFO]   Erro da estimativa contínua: 19.90 p.p.
+2026-09-14 20:12:39 [INFO] 
+==========================================================================
+  ESTÁGIO 2 — PINN MFCC
+==========================================================================
+  Acurácia            : 75.00 %
+  Dentro de ±1 classe : 100.00 %
+  F1 macro            : 0.5556
+
+  Matriz de confusão (linhas=real, colunas=predito, valores = % de saúde):
+              50    60    70    80    90   100
+     50        2     0     0     0     0     0
+     60        0     0     0     0     0     0
+     70        0     0     0     0     0     0
+     80        0     0     0     0     0     0
+     90        0     0     0     0     0     0
+    100        0     0     0     0     1     1
+
+              precision    recall  f1-score   support
+
+          50     1.0000    1.0000    1.0000         2
+          60     0.0000    0.0000    0.0000         0
+          70     0.0000    0.0000    0.0000         0
+          80     0.0000    0.0000    0.0000         0
+          90     0.0000    0.0000    0.0000         0
+         100     1.0000    0.5000    0.6667         2
+
+    accuracy                         0.7500         4
+   macro avg     0.3333    0.2500    0.2778         4
+weighted avg     1.0000    0.7500    0.8333         4
+
+2026-09-14 20:12:39 [INFO]   Erro da estimativa contínua: 2.50 p.p.
+2026-09-14 20:12:39 [INFO] 
+==========================================================================
+  ESTÁGIO 2 — Ridge estatístico
+==========================================================================
+  Acurácia            : 25.00 %
+  Dentro de ±1 classe : 75.00 %
+  F1 macro            : 0.1667
+
+  Matriz de confusão (linhas=real, colunas=predito, valores = % de saúde):
+              50    60    70    80    90   100
+     50        0     1     0     0     1     0
+     60        0     0     0     0     0     0
+     70        0     0     0     0     0     0
+     80        0     0     0     0     0     0
+     90        0     0     0     0     0     0
+    100        0     0     0     0     1     1
+
+              precision    recall  f1-score   support
+
+          50     0.0000    0.0000    0.0000         2
+          60     0.0000    0.0000    0.0000         0
+          70     0.0000    0.0000    0.0000         0
+          80     0.0000    0.0000    0.0000         0
+          90     0.0000    0.0000    0.0000         0
+         100     1.0000    0.5000    0.6667         2
+
+    accuracy                         0.2500         4
+   macro avg     0.1667    0.0833    0.1111         4
+weighted avg     0.5000    0.2500    0.3333         4
+
+2026-09-14 20:12:39 [INFO]   Erro da estimativa contínua: 16.04 p.p.
+2026-09-14 20:12:39 [INFO] 
+==========================================================================
+  ESTÁGIO 2 — LSTM PhysicsAux
+==========================================================================
+  Acurácia            : 0.00 %
+  Dentro de ±1 classe : 25.00 %
+  F1 macro            : 0.0000
+
+  Matriz de confusão (linhas=real, colunas=predito, valores = % de saúde):
+              50    60    70    80    90   100
+     50        0     1     1     0     0     0
+     60        0     0     0     0     0     0
+     70        0     0     0     0     0     0
+     80        0     0     0     0     0     0
+     90        0     0     0     0     0     0
+    100        0     0     1     1     0     0
+
+              precision    recall  f1-score   support
+
+          50     0.0000    0.0000    0.0000       2.0
+          60     0.0000    0.0000    0.0000       0.0
+          70     0.0000    0.0000    0.0000       0.0
+          80     0.0000    0.0000    0.0000       0.0
+          90     0.0000    0.0000    0.0000       0.0
+         100     0.0000    0.0000    0.0000       2.0
+
+    accuracy                         0.0000       4.0
+   macro avg     0.0000    0.0000    0.0000       4.0
+weighted avg     0.0000    0.0000    0.0000       4.0
+
+2026-09-14 20:12:39 [INFO]   Erro da estimativa contínua: 20.78 p.p.
+2026-09-14 20:12:39 [INFO] 
+==========================================================================
+  ESTÁGIO 2 — Só-assento
+==========================================================================
+  Acurácia            : 50.00 %
+  Dentro de ±1 classe : 50.00 %
+  F1 macro            : 0.3333
+
+  Matriz de confusão (linhas=real, colunas=predito, valores = % de saúde):
+              50    60    70    80    90   100
+     50        0     0     2     0     0     0
+     60        0     0     0     0     0     0
+     70        0     0     0     0     0     0
+     80        0     0     0     0     0     0
+     90        0     0     0     0     0     0
+    100        0     0     0     0     0     2
+
+              precision    recall  f1-score   support
+
+          50     0.0000    0.0000    0.0000         2
+          60     0.0000    0.0000    0.0000         0
+          70     0.0000    0.0000    0.0000         0
+          80     0.0000    0.0000    0.0000         0
+          90     0.0000    0.0000    0.0000         0
+         100     1.0000    1.0000    1.0000         2
+
+    accuracy                         0.5000         4
+   macro avg     0.1667    0.1667    0.1667         4
+weighted avg     0.5000    0.5000    0.5000         4
+
+2026-09-14 20:12:39 [INFO]   Erro da estimativa contínua: 15.07 p.p.
+2026-09-14 20:12:39 [INFO] 
+==========================================================================
+  RESUMO — Estágio 2 (pista predita pelo Estágio 1)
+==========================================================================
+2026-09-14 20:12:39 [INFO]   modelo                  Acurácia   ±1 classe  F1 macro  Erro (p.p.)
+  -------------------------------------------------------------------
+2026-09-14 20:12:39 [INFO]   Ridge MFCC                50.00 %      50.00 %    0.2500        19.90
+2026-09-14 20:12:39 [INFO]   PINN MFCC                 75.00 %     100.00 %    0.5556         2.50
+2026-09-14 20:12:39 [INFO]   Ridge estatístico         25.00 %      75.00 %    0.1667        16.04
+2026-09-14 20:12:39 [INFO]   LSTM PhysicsAux            0.00 %      25.00 %    0.0000        20.78
+2026-09-14 20:12:39 [INFO]   Só-assento                50.00 %      50.00 %    0.3333        15.07
+2026-09-14 20:12:39 [INFO] 
+Métricas em /tmp/claude-1000/-home-gabriel-s-mozel-Documentos-vscode-TCC---Gabriel-S-Mozel/325bde66-2b63-45d2-a93f-79bd246fe692/scratchpad/tf_saida/metricas.json
+Log em /home/gabriel-s-mozel/Documentos/vscode/TCC---Gabriel-S-Mozel/Python/logs/Teste_Final/Teste_Final_2026-09-14_20-12-38.log

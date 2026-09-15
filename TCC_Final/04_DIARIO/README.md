@@ -19,6 +19,7 @@ de discussão do TCC e para entender **por que** cada escolha foi feita.
 | 03/09 | `2026-09-03_teste_fora_da_grade.md` | **Teste em graus inéditos (73 %, 81 %…) — a regressão interpola, a classificação quantiza** |
 | 10/09 | `2026-09-10_correcoes_simulador_e_grade_de_velocidades.md` | **Duas correções contra a base validada; defeito da grade de 6 velocidades; modelo genérico** |
 | 14/09 | `2026-09-14_revisao_critica_e_plano_de_testes.md` | **Revisão crítica; linhas de base e teste de permutação; catálogo de 40 testes de confiança** |
+| 14/09 | `2026-09-14_tutorial_exemplos_e_comparacao_por_condicao.md` | **Tutorial e exemplos; FFT por grau; 20 GL; oito métodos por velocidade, grau e via; robustez a ruído; efeito de borda corrigido** |
 
 As três entradas de 02–03/09 contêm os achados metodológicos centrais do
 método; a de 10/09 corrige duas divergências do simulador contra a base

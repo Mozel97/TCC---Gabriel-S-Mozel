@@ -4,6 +4,21 @@ Guia direto. Para a fundamentação teórica, ver `00_DOCUMENTACAO/`.
 
 ---
 
+> **Atualização de 14/09/2026 — leia antes.**
+>
+> - **Para diagnosticar um registro ou uma pasta**, use `06_EXEMPLOS/diagnosticar.py`
+>   — roda de qualquer diretório e traz seis exemplos com as saídas esperadas
+>   (`06_EXEMPLOS/README.md`, e o Apêndice A.7 do relatório).
+> - **Onde executar o resto:** os scripts de treino e análise procuram `dados/` e
+>   `models/` ao lado de si. Essa organização existe em `Python/`, não em
+>   `01_CODIGO/`, que é a cópia arquivada. Rode a partir de `Python/`.
+> - O `Teste_Final.py` quebra com graus fora da grade de 10 p.p. (`KeyError`);
+>   use modo cego (`degNA`) ou o `diagnosticar.py`.
+> - Os exemplos de `05_INTERCAMBIO/exemplos/` são anteriores à correção do
+>   simulador e dão 15–20 p.p. de erro com os modelos atuais.
+> - Para dados de celular, o modelo **genérico**: o sistema final não tolera ruído
+>   de sensor (1,6 → 14,6 p.p. a 300 µg/√Hz).
+
 ## 0. Ambiente (uma vez)
 
 ```bash

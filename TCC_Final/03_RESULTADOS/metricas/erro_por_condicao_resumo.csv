@@ -1,0 +1,9 @@
+metodo,erro_geral,vel_na_grade,vel_fora,saude_na_grade,saude_fora,erro_sem_20kmh,acerto_via,vies
+"Só assento, grade (Tabela 10)",23.700,2.797,48.783,23.715,23.682,25.763,100.000,14.385
+"Só assento, velocidade contínua",3.119,3.203,3.019,3.173,3.054,3.020,100.000,0.348
+Genérico (só assento),3.362,3.532,3.159,3.462,3.242,3.228,100.000,0.268
+Ridge MFCC (chassi + assento),7.839,2.366,14.406,7.840,7.836,8.352,100.000,-1.769
+PINN MFCC (chassi + assento),6.756,5.114,8.727,5.947,7.727,6.932,100.000,-0.021
+Ridge estatístico,16.295,18.388,13.784,16.951,15.509,15.520,100.000,5.789
+LSTM PhysicsAux,13.909,13.984,13.819,14.971,12.634,13.889,100.000,-1.556
+"Ridge MFCC, velocidade contínua (chassi + assento)",2.545,2.659,2.408,2.590,2.491,2.435,100.000,0.346

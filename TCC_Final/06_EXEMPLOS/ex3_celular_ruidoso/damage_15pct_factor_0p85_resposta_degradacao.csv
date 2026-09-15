@@ -1,0 +1,5 @@
+arquivo,formato,fs_hz,duracao_s,vel_kmh,via_predita,confianca_via,saude_pct,degradacao_pct,via_gabarito,saude_gabarito
+seat_accel_road_B_speed_6.200000e+01kmh.csv,celular,200.0,20.0,62.0,C,0.5455214072061847,2.7078037178202266,97.29219628217977,B,85.0
+seat_accel_road_B_speed_9.300000e+01kmh.csv,celular,200.0,20.0,93.0,B,0.7185777503844493,97.78650412319041,2.2134958768095885,B,85.0
+seat_accel_road_C_speed_1.040000e+02kmh.csv,celular,200.0,20.0,104.0,C,0.827352631153241,100.68684672160816,-0.6868467216081626,C,85.0
+seat_accel_road_C_speed_7.700000e+01kmh.csv,celular,200.0,20.0,77.0,C,0.8637271551998366,91.91250813315692,8.08749186684308,C,85.0

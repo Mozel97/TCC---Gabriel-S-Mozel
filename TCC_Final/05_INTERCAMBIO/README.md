@@ -3,6 +3,12 @@
 Formato simétrico para trocar simulações nas duas direções, e o teste final
 executado sobre simulações externas.
 
+> **Atenção (14/09/2026).** Os quatro arquivos de `exemplos/` foram gerados em
+> 03/09, **antes** das correções de `Kv` e `m13` no simulador. Os modelos atuais
+> foram retreinados depois delas, e esses arquivos dão 15–20 p.p. de erro por
+> descasamento de domínio. Para um exemplo atual do formato, use
+> `06_EXEMPLOS/ex4_formato_tcc/`. Execute o `Teste_Final.py` a partir de `Python/`.
+
 ---
 
 ## O formato

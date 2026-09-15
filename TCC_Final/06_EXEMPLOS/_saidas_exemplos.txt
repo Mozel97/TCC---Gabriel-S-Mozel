@@ -1,0 +1,229 @@
+# saidas geradas em 14/09/2026 22:48 com ../../Python/.venv/bin/python
+
+$ python diagnosticar.py ex1_arquivo_unico/seat_accel_road_B_speed_7.000000e+01kmh.csv
+modelo: generico   (03_RESULTADOS/modelos_treinados/modelo_generico)
+
+seat_accel_road_B_speed_7.000000e+01kmh.csv
+  formato celular | fs 1000,0 Hz | 30,0 s | 70,0 km/h
+  via predita : B   (confianca 96,4 %)   gabarito B
+  SAUDE       : 84,0 %   ->   DEGRADACAO 16,0 %
+
+$ python diagnosticar.py ex1_arquivo_unico/seat_accel_road_B_speed_7.000000e+01kmh.csv --modelo final
+modelo: final   (03_RESULTADOS/modelos_treinados/so_assento_mfcc_vcont)
+
+seat_accel_road_B_speed_7.000000e+01kmh.csv
+  formato celular | fs 1000,0 Hz | 30,0 s | 70,0 km/h
+  via predita : B   (confianca 83,4 %)   gabarito B
+  SAUDE       : 84,4 %   ->   DEGRADACAO 15,6 %
+  [atencao] classe da via incerta; cada 1 % de erro na via custa ~1 p.p. na saude
+
+$ python diagnosticar.py ex2_pasta_veiculo/damage_30pct_factor_0p70
+modelo: generico   (03_RESULTADOS/modelos_treinados/modelo_generico)
+
+seat_accel_road_A_speed_5.500000e+01kmh.csv
+  formato celular | fs 1000,0 Hz | 30,0 s | 55,0 km/h
+  via predita : A   (confianca 99,2 %)   gabarito A
+  SAUDE       : 69,3 %   ->   DEGRADACAO 30,7 %   gabarito 70,0 %  (erro 0,70 p.p.)
+
+seat_accel_road_B_speed_1.070000e+02kmh.csv
+  formato celular | fs 1000,0 Hz | 30,0 s | 107,0 km/h
+  via predita : B   (confianca 94,4 %)   gabarito B
+  SAUDE       : 77,3 %   ->   DEGRADACAO 22,7 %   gabarito 70,0 %  (erro 7,32 p.p.)
+
+seat_accel_road_B_speed_6.800000e+01kmh.csv
+  formato celular | fs 1000,0 Hz | 30,0 s | 68,0 km/h
+  via predita : B   (confianca 96,2 %)   gabarito B
+  SAUDE       : 76,7 %   ->   DEGRADACAO 23,3 %   gabarito 70,0 %  (erro 6,75 p.p.)
+
+seat_accel_road_C_speed_1.160000e+02kmh.csv
+  formato celular | fs 1000,0 Hz | 30,0 s | 116,0 km/h
+  via predita : C   (confianca 96,7 %)   gabarito C
+  SAUDE       : 70,4 %   ->   DEGRADACAO 29,6 %   gabarito 70,0 %  (erro 0,42 p.p.)
+
+seat_accel_road_C_speed_8.100000e+01kmh.csv
+  formato celular | fs 1000,0 Hz | 30,0 s | 81,0 km/h
+  via predita : C   (confianca 96,9 %)   gabarito C
+  SAUDE       : 79,9 %   ->   DEGRADACAO 20,1 %   gabarito 70,0 %  (erro 9,85 p.p.)
+
+seat_accel_road_D_speed_9.400000e+01kmh.csv
+  formato celular | fs 1000,0 Hz | 30,0 s | 94,0 km/h
+  via predita : D   (confianca 99,1 %)   gabarito D
+  SAUDE       : 69,8 %   ->   DEGRADACAO 30,2 %   gabarito 70,0 %  (erro 0,21 p.p.)
+
+==================================================================
+  6 registros | vias preditas: A=1, B=2, C=2, D=1
+  SAUDE MEDIA : 73,9 %   (desvio 4,59, IC 95 % da media 70,2 a 77,6 %)
+  DEGRADACAO  : 26,1 %
+  gabarito    : 70,0 % em 6 de 6 registros   (predito nesses 73,9 %; erro da media 3,90 p.p.; erro medio por registro 4,21 p.p.)
+==================================================================
+
+detalhamento por arquivo em ex2_pasta_veiculo/damage_30pct_factor_0p70_resposta_degradacao.csv
+
+$ python diagnosticar.py ex2_pasta_veiculo/damage_30pct_factor_0p70 --calibrar 1.0629,-8.535
+modelo: generico   (03_RESULTADOS/modelos_treinados/modelo_generico)
+
+seat_accel_road_A_speed_5.500000e+01kmh.csv
+  formato celular | fs 1000,0 Hz | 30,0 s | 55,0 km/h
+  via predita : A   (confianca 99,2 %)   gabarito A
+  SAUDE       : 65,1 %   ->   DEGRADACAO 34,9 %   gabarito 70,0 %  (erro 4,88 p.p.)
+
+seat_accel_road_B_speed_1.070000e+02kmh.csv
+  formato celular | fs 1000,0 Hz | 30,0 s | 107,0 km/h
+  via predita : B   (confianca 94,4 %)   gabarito B
+  SAUDE       : 73,6 %   ->   DEGRADACAO 26,4 %   gabarito 70,0 %  (erro 3,65 p.p.)
+
+seat_accel_road_B_speed_6.800000e+01kmh.csv
+  formato celular | fs 1000,0 Hz | 30,0 s | 68,0 km/h
+  via predita : B   (confianca 96,2 %)   gabarito B
+  SAUDE       : 73,0 %   ->   DEGRADACAO 27,0 %   gabarito 70,0 %  (erro 3,04 p.p.)
+
+seat_accel_road_C_speed_1.160000e+02kmh.csv
+  formato celular | fs 1000,0 Hz | 30,0 s | 116,0 km/h
+  via predita : C   (confianca 96,7 %)   gabarito C
+  SAUDE       : 66,3 %   ->   DEGRADACAO 33,7 %   gabarito 70,0 %  (erro 3,68 p.p.)
+
+seat_accel_road_C_speed_8.100000e+01kmh.csv
+  formato celular | fs 1000,0 Hz | 30,0 s | 81,0 km/h
+  via predita : C   (confianca 96,9 %)   gabarito C
+  SAUDE       : 76,3 %   ->   DEGRADACAO 23,7 %   gabarito 70,0 %  (erro 6,34 p.p.)
+
+seat_accel_road_D_speed_9.400000e+01kmh.csv
+  formato celular | fs 1000,0 Hz | 30,0 s | 94,0 km/h
+  via predita : D   (confianca 99,1 %)   gabarito D
+  SAUDE       : 65,6 %   ->   DEGRADACAO 34,4 %   gabarito 70,0 %  (erro 4,36 p.p.)
+
+==================================================================
+  6 registros | vias preditas: A=1, B=2, C=2, D=1
+  SAUDE MEDIA : 70,0 %   (desvio 4,88, IC 95 % da media 66,1 a 73,9 %)
+  DEGRADACAO  : 30,0 %
+  gabarito    : 70,0 % em 6 de 6 registros   (predito nesses 70,0 %; erro da media 0,02 p.p.; erro medio por registro 4,32 p.p.)
+==================================================================
+
+detalhamento por arquivo em ex2_pasta_veiculo/damage_30pct_factor_0p70_resposta_degradacao.csv
+
+$ python diagnosticar.py ex3_celular_ruidoso/damage_15pct_factor_0p85
+modelo: generico   (03_RESULTADOS/modelos_treinados/modelo_generico)
+
+seat_accel_road_B_speed_6.200000e+01kmh.csv
+  formato celular | fs 200,0 Hz | 20,0 s | 62,0 km/h
+  via predita : B   (confianca 96,9 %)   gabarito B
+  SAUDE       : 77,2 %   ->   DEGRADACAO 22,8 %   gabarito 85,0 %  (erro 7,78 p.p.)
+
+seat_accel_road_B_speed_9.300000e+01kmh.csv
+  formato celular | fs 200,0 Hz | 20,0 s | 93,0 km/h
+  via predita : B   (confianca 96,5 %)   gabarito B
+  SAUDE       : 83,9 %   ->   DEGRADACAO 16,1 %   gabarito 85,0 %  (erro 1,07 p.p.)
+
+seat_accel_road_C_speed_1.040000e+02kmh.csv
+  formato celular | fs 200,0 Hz | 20,0 s | 104,0 km/h
+  via predita : C   (confianca 96,8 %)   gabarito C
+  SAUDE       : 91,6 %   ->   DEGRADACAO 8,4 %   gabarito 85,0 %  (erro 6,56 p.p.)
+
+seat_accel_road_C_speed_7.700000e+01kmh.csv
+  formato celular | fs 200,0 Hz | 20,0 s | 77,0 km/h
+  via predita : C   (confianca 97,8 %)   gabarito C
+  SAUDE       : 86,9 %   ->   DEGRADACAO 13,1 %   gabarito 85,0 %  (erro 1,93 p.p.)
+
+==================================================================
+  4 registros | vias preditas: B=2, C=2
+  SAUDE MEDIA : 84,9 %   (desvio 6,01, IC 95 % da media 79,0 a 90,8 %)
+  DEGRADACAO  : 15,1 %
+  gabarito    : 85,0 % em 4 de 4 registros   (predito nesses 84,9 %; erro da media 0,09 p.p.; erro medio por registro 4,33 p.p.)
+==================================================================
+
+detalhamento por arquivo em ex3_celular_ruidoso/damage_15pct_factor_0p85_resposta_degradacao.csv
+
+$ python diagnosticar.py ex3_celular_ruidoso/damage_15pct_factor_0p85 --modelo final
+modelo: final   (03_RESULTADOS/modelos_treinados/so_assento_mfcc_vcont)
+
+seat_accel_road_B_speed_6.200000e+01kmh.csv
+  formato celular | fs 200,0 Hz | 20,0 s | 62,0 km/h
+  via predita : C   (confianca 54,6 %)   gabarito B
+  SAUDE       : 2,7 %   ->   DEGRADACAO 97,3 %   gabarito 85,0 %  (erro 82,29 p.p.)
+  [atencao] classe da via incerta; cada 1 % de erro na via custa ~1 p.p. na saude
+  [atencao] saude fora do intervalo de treino (50-100 %): leia como indicativo
+
+seat_accel_road_B_speed_9.300000e+01kmh.csv
+  formato celular | fs 200,0 Hz | 20,0 s | 93,0 km/h
+  via predita : B   (confianca 71,9 %)   gabarito B
+  SAUDE       : 97,8 %   ->   DEGRADACAO 2,2 %   gabarito 85,0 %  (erro 12,79 p.p.)
+  [atencao] classe da via incerta; cada 1 % de erro na via custa ~1 p.p. na saude
+
+seat_accel_road_C_speed_1.040000e+02kmh.csv
+  formato celular | fs 200,0 Hz | 20,0 s | 104,0 km/h
+  via predita : C   (confianca 82,7 %)   gabarito C
+  SAUDE       : 100,7 %   ->   DEGRADACAO -0,7 %   gabarito 85,0 %  (erro 15,69 p.p.)
+  [atencao] classe da via incerta; cada 1 % de erro na via custa ~1 p.p. na saude
+
+seat_accel_road_C_speed_7.700000e+01kmh.csv
+  formato celular | fs 200,0 Hz | 20,0 s | 77,0 km/h
+  via predita : C   (confianca 86,4 %)   gabarito C
+  SAUDE       : 91,9 %   ->   DEGRADACAO 8,1 %   gabarito 85,0 %  (erro 6,91 p.p.)
+  [atencao] classe da via incerta; cada 1 % de erro na via custa ~1 p.p. na saude
+
+==================================================================
+  4 registros | vias preditas: B=1, C=3
+  SAUDE MEDIA : 73,3 %   (desvio 47,19, IC 95 % da media 27,0 a 119,5 %)
+  DEGRADACAO  : 26,7 %
+  gabarito    : 85,0 % em 4 de 4 registros   (predito nesses 73,3 %; erro da media 11,73 p.p.; erro medio por registro 29,42 p.p.)
+==================================================================
+
+detalhamento por arquivo em ex3_celular_ruidoso/damage_15pct_factor_0p85_resposta_degradacao.csv
+
+$ python diagnosticar.py ex4_formato_tcc
+modelo: generico   (03_RESULTADOS/modelos_treinados/modelo_generico)
+
+sim_012_pistaC_vel080_deg060.csv
+  formato TCC | fs 1000,0 Hz | 30,0 s | 80,0 km/h
+  via predita : C   (confianca 97,4 %)   gabarito C
+  SAUDE       : 61,9 %   ->   DEGRADACAO 38,1 %   gabarito 60,0 %  (erro 1,92 p.p.)
+
+sim_013_pistaB_vel100_degNA.csv
+  formato TCC | fs 1000,0 Hz | 30,0 s | 100,0 km/h
+  via predita : B   (confianca 95,5 %)   gabarito B
+  SAUDE       : 84,5 %   ->   DEGRADACAO 15,5 %
+
+==================================================================
+  2 registros | vias preditas: B=1, C=1
+  SAUDE MEDIA : 73,2 %   (desvio 15,99, IC 95 % da media 51,1 a 95,4 %)
+  DEGRADACAO  : 26,8 %
+  gabarito    : 60,0 % em 1 de 2 registros   (predito nesses 61,9 %; erro da media 1,92 p.p.; erro medio por registro 1,92 p.p.)
+==================================================================
+
+detalhamento por arquivo em ex4_formato_tcc_resposta_degradacao.csv
+
+$ python diagnosticar.py ex5_teste_cego/veiculo_misterioso
+modelo: generico   (03_RESULTADOS/modelos_treinados/modelo_generico)
+
+seat_accel_road_A_speed_5.800000e+01kmh.csv
+  formato celular | fs 500,0 Hz | 25,0 s | 58,0 km/h
+  via predita : A   (confianca 98,9 %)   gabarito A
+  SAUDE       : 69,6 %   ->   DEGRADACAO 30,4 %
+
+seat_accel_road_B_speed_7.100000e+01kmh.csv
+  formato celular | fs 500,0 Hz | 25,0 s | 71,0 km/h
+  via predita : B   (confianca 97,3 %)   gabarito B
+  SAUDE       : 66,0 %   ->   DEGRADACAO 34,0 %
+
+seat_accel_road_B_speed_9.900000e+01kmh.csv
+  formato celular | fs 500,0 Hz | 25,0 s | 99,0 km/h
+  via predita : B   (confianca 95,6 %)   gabarito B
+  SAUDE       : 66,3 %   ->   DEGRADACAO 33,7 %
+
+seat_accel_road_C_speed_8.600000e+01kmh.csv
+  formato celular | fs 500,0 Hz | 25,0 s | 86,0 km/h
+  via predita : C   (confianca 97,3 %)   gabarito C
+  SAUDE       : 66,7 %   ->   DEGRADACAO 33,3 %
+
+seat_accel_road_D_speed_1.120000e+02kmh.csv
+  formato celular | fs 500,0 Hz | 25,0 s | 112,0 km/h
+  via predita : D   (confianca 97,9 %)   gabarito D
+  SAUDE       : 65,8 %   ->   DEGRADACAO 34,2 %
+
+==================================================================
+  5 registros | vias preditas: A=1, B=2, C=1, D=1
+  SAUDE MEDIA : 66,9 %   (desvio 1,54, IC 95 % da media 65,5 a 68,2 %)
+  DEGRADACAO  : 33,1 %
+==================================================================
+
+detalhamento por arquivo em ex5_teste_cego/veiculo_misterioso_resposta_degradacao.csv

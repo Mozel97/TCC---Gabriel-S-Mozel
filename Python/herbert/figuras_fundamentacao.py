@@ -195,7 +195,9 @@ def fig_varredura():
         eg, ec, vg, vc = [], [], [], []
         for cn in (2, 3):
             for saude in (70, 90):
-                a = simular(cn, float(vel), saude, 0.001, 20.0, True, 5152 + cn)
+                # 30 s, a mesma duracao do treino: com 20 s o modelo de extrator
+                # original erra 33 p.p. a 20 km/h so pela duracao (diario de 14/09)
+                a = simular(cn, float(vel), saude, 0.001, 30.0, True, 5152 + cn)
                 f = f20(a, 1000.0)
                 pg, dg = prev(GRADE, f, float(vel)); pc, dc = prev(CONT, f, float(vel))
                 eg.append(abs(dg - saude)); ec.append(abs(dc - saude))

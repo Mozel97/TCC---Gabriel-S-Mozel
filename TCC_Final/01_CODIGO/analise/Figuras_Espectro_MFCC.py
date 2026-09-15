@@ -157,13 +157,15 @@ def fig_espectro(dados, sweep):
     for c in dados:
         ax2.plot(f[z], c["P"][z] / esc, "-o", color=c["cor"], lw=1.8, ms=3,
                  zorder=3, label=f"{c['deg']} %")
-    for x, lab in [(1.2, "modo baixo"), (1.8, "modo alto")]:
+    f_baixo = pico(f, dados[-1]["P"], *BANDA_CORPO)[0]     # pico a 50 %
+    f_alto = pico(f, dados[0]["P"], *BANDA_CORPO)[0]       # pico a 100 %
+    for x, lab in [(f_baixo, "modo baixo"), (f_alto, "modo alto")]:
         ax2.axvline(x, color=GRID, lw=1.0, zorder=1)
         ax2.text(x, 1.30, lab, fontsize=7.5, color=CINZA, ha="center")
-    ax2.annotate("", xy=(1.26, 1.15), xytext=(1.74, 1.15),
+    ax2.annotate("", xy=(f_baixo + 0.06, 1.15), xytext=(f_alto - 0.06, 1.15),
                  arrowprops=dict(arrowstyle="-|>", color=CINZA, lw=1.3,
                                  shrinkA=0, shrinkB=0), zorder=6)
-    ax2.text(1.5, 1.185, "a energia migra", fontsize=8, color=CINZA, ha="center",
+    ax2.text((f_baixo + f_alto) / 2, 1.185, "a energia migra", fontsize=8, color=CINZA, ha="center",
              fontweight="bold")
     ax2.set_xlim(*BANDA_CORPO); ax2.set_ylim(0, 1.40)
     ax2.set_xlabel("Frequência [Hz]")
@@ -183,7 +185,7 @@ def fig_espectro(dados, sweep):
     cen = np.array([l["cen"] for l in sweep]); cen = cen / cen[0] * 100
     ax3.plot(deg, rms, "-o", color=LARANJA, lw=2, ms=6, zorder=4)
     ax3.plot(deg, cen, "-o", color=AZUL, lw=2, ms=6, zorder=4)
-    ax3.annotate(f"RMS do sinal\n{rms[-1] - 100:+.1f} % — e satura",
+    ax3.annotate(f"RMS do sinal\n{rms[-1] - 100:+.1f} %" + (" — e satura" if abs(rms[-1] - rms[-2]) < 0.05 else " — sem saturar"),
                  xy=(deg[-1], rms[-1]), xytext=(6, -1), textcoords="offset points",
                  fontsize=8, color=LARANJA, fontweight="bold", ha="left",
                  va="top")

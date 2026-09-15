@@ -1,0 +1,48 @@
+2026-09-14 23:05:04 [INFO] ##########################################################################
+  TESTE FINAL — simulações externas
+##########################################################################
+2026-09-14 23:05:04 [INFO] Entrada: /tmp/erro_cond_4cq7ugh0/C
+2026-09-14 23:05:04 [INFO] Estágio 1  : LSTM (6 features, seq=10) — época 26, val_loss=0.03754
+2026-09-14 23:05:04 [INFO] Só-assento : Estágio 1 (22 feat.) + Estágio 2 (26 feat.) — dispensa o chassi
+2026-09-14 23:05:04 [INFO] Estágio 2  : 4 modelos — Ridge MFCC, PINN MFCC, Ridge estatístico, LSTM PhysicsAux
+2026-09-14 23:05:04 [INFO] 121 arquivos a processar
+
+2026-09-14 23:05:06 [INFO]   processados 25/121
+2026-09-14 23:05:08 [INFO]   processados 50/121
+2026-09-14 23:05:10 [INFO]   processados 75/121
+2026-09-14 23:05:12 [INFO]   processados 100/121
+2026-09-14 23:05:13 [INFO]   processados 121/121
+2026-09-14 23:05:13 [INFO] 
+Predições gravadas em /tmp/erro_cond_4cq7ugh0/saida_C/predicoes.csv
+2026-09-14 23:05:13 [INFO] 
+==========================================================================
+  ESTÁGIO 1 — Classe da via (1=A … 4=D)
+==========================================================================
+  Acurácia            : 100.00 %
+  Dentro de ±1 classe : 100.00 %
+  F1 macro            : 1.0000
+
+  Matriz de confusão (linhas=real, colunas=predito):
+               1     2     3     4
+      1        0     0     0     0
+      2        0     0     0     0
+      3        0     0   121     0
+      4        0     0     0     0
+
+              precision    recall  f1-score   support
+
+           1     0.0000    0.0000    0.0000         0
+           2     0.0000    0.0000    0.0000         0
+           3     1.0000    1.0000    1.0000       121
+           4     0.0000    0.0000    0.0000         0
+
+    accuracy                         1.0000       121
+   macro avg     0.2500    0.2500    0.2500       121
+weighted avg     1.0000    1.0000    1.0000       121
+
+2026-09-14 23:05:13 [INFO] Confiança média do voto majoritário: 99.6 %
+2026-09-14 23:05:13 [INFO] 
+Teste CEGO: sem gabarito de degradação — só as predições foram gravadas.
+2026-09-14 23:05:13 [INFO] 
+Métricas em /tmp/erro_cond_4cq7ugh0/saida_C/metricas.json
+Log em /home/gabriel-s-mozel/Documentos/vscode/TCC---Gabriel-S-Mozel/Python/logs/Teste_Final/Teste_Final_2026-09-14_23-05-04.log
