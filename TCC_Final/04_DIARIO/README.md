@@ -20,12 +20,15 @@ de discussão do TCC e para entender **por que** cada escolha foi feita.
 | 10/09 | `2026-09-10_correcoes_simulador_e_grade_de_velocidades.md` | **Duas correções contra a base validada; defeito da grade de 6 velocidades; modelo genérico** |
 | 14/09 | `2026-09-14_revisao_critica_e_plano_de_testes.md` | **Revisão crítica; linhas de base e teste de permutação; catálogo de 40 testes de confiança** |
 | 14/09 | `2026-09-14_tutorial_exemplos_e_comparacao_por_condicao.md` | **Tutorial e exemplos; FFT por grau; 20 GL; oito métodos por velocidade, grau e via; robustez a ruído; efeito de borda corrigido** |
+| 15/09 | `2026-09-15_sabatina_banca_perguntas_respostas_referencias.md` | **Sabatina simulada: oito linhas de ataque com pergunta, resposta, referência e ação; o sistema não vê amortecedor gasto, lê nível a ~16 p.p./dB, e rugosidade entre classes custa 20–50 p.p.** |
 
 As três entradas de 02–03/09 contêm os achados metodológicos centrais do
 método; a de 10/09 corrige duas divergências do simulador contra a base
 validada e documenta um defeito de delineamento na grade de velocidades; a de
 14/09 submete tudo a uma leitura crítica, situa os resultados contra linhas de
-base triviais e organiza num só lugar os testes que ainda faltam.
+base triviais e organiza num só lugar os testes que ainda faltam. A de 15/09
+submete o trabalho a uma banca simulada e responde a cada ataque com número —
+e encontra três fraquezas que nenhuma revisão anterior havia medido.
 
 > **Correção a um registro anterior.** O diário de 01/09 afirma que a anomalia
 > da matriz `Kv` estava "presente identicamente em MATLAB e Python". Está
