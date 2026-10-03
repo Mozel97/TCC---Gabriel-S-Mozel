@@ -1,0 +1,32 @@
+{
+ "origem": "so_assento_mfcc_vcont",
+ "gerado_em": "2026-09-10 13:05:11.457066",
+ "n_atributos_estagio1": 22,
+ "n_atributos_estagio2": 26,
+ "alpha": 0.01,
+ "niveis_de_saude_no_treino": [
+  50,
+  60,
+  70,
+  80,
+  90,
+  100
+ ],
+ "sementes": {
+  "treino": 18,
+  "validacao": 6,
+  "teste": 6
+ },
+ "estagio1_teste": {
+  "acuracia_pct": 100.0,
+  "f1_macro": 1.0
+ },
+ "estagio2_teste": {
+  "erro_absoluto_medio_pp": 3.185625269992289,
+  "r2": 0.9492330935746561,
+  "spearman": 0.9785117956380884,
+  "acerto_exato_pct": 82.52314814814815,
+  "dentro_de_1_faixa_pct": 100.0
+ },
+ "n_registros_teste": 864
+}

@@ -1,0 +1,62 @@
+
+% Configuração dos glossários
+\renewcommand{\glossarysection}[2][]{}
+% Glossário dos símbolos gregos. As extensões slg, sls e slo são as que o
+% _latexmkrc já repassa ao makeglossaries.
+\newglossary[slg]{gregos}{sls}{slo}{Símbolos gregos}
+\makeglossaries
+\setlength{\glsdescwidth}{0.7\textwidth}
+\newcommand{\nomenclaturaname}{NOMENCLATURA}
+
+% Estilo da nomenclatura, conforme o modelo DOCX: tabela de três colunas
+% (símbolo, descrição e unidade) sem linhas de contorno, com recuo de 0,69 cm,
+% o nome do grupo na primeira linha e uma linha em branco ao fim de cada grupo.
+% A largura total e o recuo são os do modelo; as colunas, iguais no DOCX, foram
+% redistribuídas para que as descrições quebrem menos.
+\newcommand*{\nomenclaturagrupo}{}
+\newglossarystyle{nomenclatura}{
+	\renewenvironment{theglossary}
+	{\begin{longtable}[l]{@{\hspace{0.88cm}}m{2.5cm}@{\hspace{0.38cm}}>{\raggedright\arraybackslash}m{7.67cm}@{\hspace{0.38cm}}>{\raggedright\arraybackslash}m{4cm}@{}}}
+	{ & & \\ \end{longtable}}
+
+	\renewcommand*{\glossaryheader}{\multicolumn{3}{@{\hspace{0.88cm}}l@{}}{\nomenclaturagrupo} \\*}
+
+	\renewcommand*{\glossentry}[2]{
+		\glsentryname{##1} &
+		\glsentrydesc{##1} &
+		\glsentryuseri{##1} \\
+	}
+
+	\renewcommand*{\subglossentry}[3]{\glossentry{##2}{##3}}
+	\renewcommand*{\glsgroupheading}[1]{}
+	\renewcommand*{\glsgroupskip}{}
+}
+
+% \simboloseabreviacoes
+\newcommand{\simboloseabreviacoes}{
+	% Título como no DOCX: sem negrito, seguido de uma linha em branco.
+	\phantomsection
+	\addcontentsline{toc}{section}{\nomenclaturaname}
+	\noindent\MakeUppercase{\nomenclaturaname}\par
+	\vspace{\baselineskip}
+
+	\begingroup
+	\setstretch{1}
+	% As três listas formam uma única tabela contínua.
+	\setlength{\LTpre}{0pt}
+	\setlength{\LTpost}{0pt}
+
+	% O texto escreve os símbolos diretamente, sem \gls, então todas as entradas
+	% definidas em 1-pre-texto/04-nomenclatura.tex entram na lista.
+	\glsaddall
+
+	\renewcommand*{\nomenclaturagrupo}{Símbolos}
+	\printglossary[type=main,style=nomenclatura,nonumberlist]
+
+	\renewcommand*{\nomenclaturagrupo}{Símbolos gregos}
+	\printglossary[type=gregos,style=nomenclatura,nonumberlist]
+
+	\renewcommand*{\nomenclaturagrupo}{Abreviaturas e acrônimos}
+	\printglossary[type=\acronymtype,style=nomenclatura,nonumberlist]
+	\endgroup
+}

@@ -1,0 +1,53 @@
+\section{Introdução}
+
+% ---------------------------------------------------------------------------
+% Abertura escrita manualmente pelo autor, preservada sem alteração.
+% ---------------------------------------------------------------------------
+O estudo da dinâmica vertical veicular é um campo consolidado, entretanto vem
+apresentando contates evoluções frente à crescente digitalização da indústria e
+a crescente automatização dos meios automotivos buscam por mais sistemas de
+transporte mais inteligentes mas mantendo a competitividade. O presente trabalho
+fundamenta-se na análise dinâmica de vibrações em um sistema multicorpos,
+composto por um veículo completo (\emph{full car}) integrado a um modelo
+biomecânico acoplado, totalizando 20 graus de liberdade (GL)
+\cite{fedatto2019}. Este modelo é a base numérica de todo o trabalho.
+% ---------------------------------------------------------------------------
+% Fim do trecho preservado.
+% ---------------------------------------------------------------------------
+
+A suspensão concilia aderência, conforto e controle do veículo. Molas e
+amortecedores, porém, perdem desempenho de forma gradual e silenciosa, e a troca,
+decidida por quilometragem ou por inspeção subjetiva, ora descarta componentes
+ainda operacionais, ora mantém em serviço conjuntos comprometidos, com efeito sobre
+a dirigibilidade e a estabilidade do veículo \cite{guba2006,beduk2013}. Um
+indicador quantitativo obtido durante o uso contribuiria para estratégias de
+manutenção preditiva e para a identificação de degradações antes de níveis
+críticos.
+
+O monitoramento de condição por vibração é prática consolidada na indústria
+\cite{jardine2006,surucu2023}, e telefones celulares embarcam acelerômetros com
+taxas de amostragem da ordem de 100~Hz ou mais. Os trabalhos de diagnóstico de suspensão, porém, usam em
+sua maioria os sensores do próprio veículo, junto às rodas ou ao chassi, e
+classificam o estado do amortecedor em categorias discretas, ao passo que, em
+operação, a classe de via varia e não é conhecida de antemão. A questão de
+pesquisa é, portanto: é possível estimar o grau de degradação da suspensão de um
+veículo em movimento a partir da vibração medida em um único ponto, no assento do
+ocupante, sem conhecer a classe de rugosidade da via?
+
+O trabalho é numérico: todos os dados provêm de simulação, sem aquisição em
+veículo. A degradação investigada é um defeito idealizado, a perda simultânea de
+rigidez e de amortecimento de um único canto da suspensão
+(Seção~\ref{sec:degradacao}); o desgaste isolado de amortecedor não é identificado
+pelo sistema (Seção~\ref{sec:alcance}). O objetivo geral é estimar o grau de
+degradação da suspensão dianteira esquerda a partir de um único acelerômetro no
+assento, sem conhecimento prévio da via. Os objetivos específicos são:
+
+\begin{enumerate}
+    \item implementar o modelo de vinte graus de liberdade que gera os dados e
+    verificar a sua conversão a partir do código de origem;
+    \item gerar o banco de simulações sobre perfis de via normalizados e extrair do
+    sinal de aceleração os atributos candidatos;
+    \item treinar e comparar modelos de aprendizado de máquina de formulações
+    distintas sobre os mesmos dados e a mesma partição;
+    \item avaliar a estimativa da degradação em condições ausentes do treinamento.
+\end{enumerate}

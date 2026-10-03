@@ -722,6 +722,12 @@ Os itens 4, 6, 7 e 8 são o mesmo defeito: números de antes de 10/09 que
 sobreviveram à regeração. Vale uma busca por "4,06", "2,83", "3,98" e "2,58" no
 documento inteiro.
 
+> **Atualização, 15/09 à tarde.** Os itens 1, 2 e 4 a 9 foram corrigidos na
+> passada que fixou a versão definitiva dos resultados — ver
+> `2026-09-15_versao_definitiva_dos_resultados.md`. O sistema final passou a
+> ser reportado pela execução de velocidades contínuas (3,19 p.p.), e não pela
+> da grade (3,21). O item 3 (Seção 2.2.1) continua pendente.
+
 ---
 
 ## 5. Veredito da banca

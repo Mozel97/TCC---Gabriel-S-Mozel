@@ -1,0 +1,7 @@
+GABARITO DO TESTE CEGO
+======================
+Nao abra antes de rodar o diagnostico, se quiser fazer o teste as cegas.
+
+ex6_pistaC_vel048_cego.csv: via C, saude 60 % (degradacao 40 %), velocidade 48 km/h, semente de via 5006
+
+Os demais arquivos tem o gabarito nas colunas pista e deg_pct.

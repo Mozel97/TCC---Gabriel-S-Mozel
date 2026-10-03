@@ -6,7 +6,7 @@ Matrizes de confusao dos dois estagios do sistema final, no conjunto de teste
 (864 simulacoes, 6 campanhas cujos perfis de via nenhum modelo viu).
 
 Fonte dos dados, sem qualquer valor digitado a mao:
-    TCC_Final/03_RESULTADOS/metricas/so_assento_mfcc.json
+    TCC_Final/03_RESULTADOS/metricas/so_assento_mfcc_vcont.json (execucao definitiva, 10/09 13:05)
 
     fig20_modelo_final_assento.png
 
@@ -35,7 +35,7 @@ plt.rcParams.update({
     "figure.facecolor": "white", "axes.facecolor": "white",
 })
 
-d = json.loads((BASE / "metricas" / "so_assento_mfcc.json").read_text())
+d = json.loads((BASE / "metricas" / "so_assento_mfcc_vcont.json").read_text())
 e1 = d["estagio1"]["Teste"]
 e2 = d["estagio2"]["Teste — pista predita (cascata)"]
 niveis = d["niveis"]

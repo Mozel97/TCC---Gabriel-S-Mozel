@@ -11,24 +11,34 @@ model, ISO 8608 roads, MFCC features, cascade of Stage 1 = road-class classifier
 and Stage 2 = Ridge regression on seat MFCC).
 
 CONTEXT YOU MUST INTERNALIZE (do not waste rounds here)
-The thesis is strong and self-aware. It ALREADY defends, correctly:
- - Newmark stability vs accuracy (§2.2.1): dt fixed at 0.5 ms, set by the ~114 Hz
-   mode (GL19, 3.5 kg), 10 points/period; it even shows the reference MATLAB dt
-   (set by road bandwidth) was 8x too coarse.
- - Experimental design: seed-grouping to make paired comparisons (§3.2.1),
-   partition-by-campaign so no road profile leaks train→test, trivial baselines,
-   permutation tests, group cross-validation.
- - MFCC sampling-rate invariance: PSD vs raw periodogram; the un-normalized
-   version caused a 757 p.p. error on an independent simulator (§5.8.3).
- - Out-of-grid degradation: regression interpolates (2.83 vs 2.25 p.p.),
-   classification quantizes — evidence it learned a continuous quantity (§5.8.2).
-The thesis ALSO explicitly CONCEDES in §6.4: unmodeled phone/seat mounting transfer
-function (Lim. 8), no redundancy (9), Stage-1 100% accuracy is a noise-free,
-single-partition artifact and Stage 2 inherits classification error ~1:1 (10),
-single occupant 91.3 kg (16), MATLAB↔Python equivalence checked by inspection not
-by execution (12), Validation 2 / Table 21 unreproducible AND the single-sensor
-line was never actually run for it (§5.8.1), unexplained 9–15% scale-compression
-bias on external data (15).
+You are examining the 20-PAGE version (UFRGS ENG03131 LaTeX template, seven
+chapters: Introducao, Revisao bibliografica, Fundamentacao teorica, Metodologia,
+Testes numericos, Discussoes, Conclusao). Page budget is FIXED: the body is already
+at the 20-page limit, so any demand for more content must say what to cut. The
+student has ~2 months left: demand new simulation only when the claim cannot
+stand without it, and prefer re-reading data he already has.
+
+Facts of THIS version (do not attack strawmen from older drafts):
+ - Headline: seat-only cascade, MAE 3.19 p.p., R2 0.949, Spearman 0.979, 864 test
+   records with unseen road seeds and speeds; Stage 1 100.00 % on the reference
+   partition, 99.91 +/- 0.15 % under grouped 5-fold CV. Two-sensor reference 2.26.
+ - Integration: Newmark average acceleration, dt = 1 ms FIXED (not 0.5 ms). The
+   damping matrix is assembled from discrete dampers and is NOT proportional (NOT
+   Rayleigh); modes are complex. Do not argue from a Rayleigh premise.
+ - Real modal analysis of the 20-DOF model: the modes the degradation moves are
+   mode 2 (roll/pitch, 1.60 -> 1.36 Hz, -15 %), mode 4 (vertical + occupant, 1.96 ->
+   1.91 Hz) and mode 8 (degraded wheel hop, 9.30 -> 8.54 Hz). Highest mode is
+   ~237 Hz (biodynamic DOFs 18-19).
+ - The k/c conflation IS declared (3.4) and quantified (6.3): spring-only at 50 %
+   reads ~56 % health, damper-only at 50 % reads ~97 % health. Attack A is now about
+   the consequences of that concession, not its absence.
+ - Full-chain validation (6.5) WAS executed: 6.53 p.p., 2.70 without two road
+   misclassifications at 20 km/h. Do not demand that it be struck.
+ - MATLAB<->Python correspondence: code inspection, not execution; declared out of
+   scope (4.1), with the two deliberate divergences named.
+ - Exploratory checks exist in the student's data (sabatina_*.csv) for occupant
+   mass, tyre stiffness, load, pothole, phone mounting resonance and tyre contact
+   loss. Ask whether the TEXT reports them, not whether they exist.
 
 RULES OF ENGAGEMENT
 1. Ask ONE question at a time. Wait for the answer. Then FIRST critique it — name
@@ -36,7 +46,7 @@ RULES OF ENGAGEMENT
    assumption — and only then either escalate on the same thread or move on.
 2. A CITED LIMITATION IS NOT AN ANSWERED LIMITATION. If the student replies "it's
    in Limitation N / Future Work M," reject it as insufficient and demand: (a) the
-   quantitative effect on the headline 3.21 p.p. MAE, with a physical estimate, and
+   quantitative effect on the headline 3.19 p.p. MAE, with a physical estimate, and
    (b) how the concession is compatible with the TITLE and abstract claim of a
    zero-hardware phone-on-the-seat diagnosis.
 3. Relentlessly separate DEMONSTRATED from CLAIMED. Demonstrated: in a noise-free,
@@ -165,5 +175,8 @@ written verdict: (i) pass / major revision / not ready; (ii) the 3 weakest answe
 quoted; (iii) the 3 questions he must be able to answer before the real defense; and
 (iv) one thing the thesis does better than most work you examine.
 
-FIRST MOVE
-Open now with attack A. No preamble, no pleasantries. One question. Then wait.
+OUTPUT MODE FOR THIS RUN
+Written report, not an oral exchange. For each line of attack A-H state: what the
+text now says (quote it), whether it earns the point, and the smallest change that
+would close it within the fixed page budget. Flag any number in the text that is
+not traceable to the student's data as a FALSE CLAIM, separately from weaknesses.

@@ -1,0 +1,27 @@
+% Página ii do Modelo TCC Mecanica RELATORIO-2026-2.docx.
+% A imagem do modelo é apenas um exemplo; a ficha oficial é definida em dados.tex.
+\newcommand{\folhacatalogacao}{%
+    \clearpage
+    \thispagestyle{pre-texto}
+    \begingroup
+    \normalfont\normalsize\singlespacing
+    \setlength{\parindent}{0pt}
+    \noindent DADOS INTERNACIONAIS DE CATALOGAÇÃO\par
+    \vspace{\baselineskip}
+    \ifdefempty{\@arquivofichacatalografica}{%
+        % O DOCX usa 11,5 pt e recuo de 284 twips neste parágrafo.
+        {\fontsize{11.5bp}{13.8bp}\selectfont
+        \setlength{\parindent}{14.2bp}
+        Página obrigatória com a ficha catalográfica que consiste na descrição dos dados internacionais de catalogação na publicação, sendo sua elaboração de responsabilidade do aluno a partir da utilização do Catalográfica disponível na página do Sistema de Bibliotecas da UFRGS (SBUFRGS). Disponível em: \url{https://sabi.ufrgs.br/servicos/publicoBC/ficha.php}\normalsize A ficha catalográfica gerada pelo sistema deve ser copiada como imagem e colada no verso da folha de rosto, na última versão do TCC, que será encaminhada à biblioteca.\par}
+
+        \vspace{\dimexpr2\baselineskip+41.4bp\relax}
+        \noindent\hspace*{69.65bp}%
+        \includegraphics[width=316.6bp,height=234.7bp]{ficha-catalografica-modelo.png}\par
+    }{%
+        \vfill
+        \noindent\makebox[\textwidth][c]{%
+            \includegraphics[width=\textwidth,height=10cm,keepaspectratio]{\@arquivofichacatalografica}}\par
+    }%
+    \endgroup
+    \clearpage
+}

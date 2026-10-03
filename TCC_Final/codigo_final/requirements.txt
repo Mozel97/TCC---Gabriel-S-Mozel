@@ -1,0 +1,10 @@
+# Dependencias do pacote. Apenas tres, todas para a leitura do CSV e a
+# extracao de atributos; a predicao e numpy puro.
+numpy>=1.24
+pandas>=2.0
+scipy>=1.10
+
+# Opcionais, usados somente por verificar.py na conferencia contra os pickles
+# originais. O diagnostico funciona sem eles.
+# scikit-learn>=1.3
+# joblib>=1.3

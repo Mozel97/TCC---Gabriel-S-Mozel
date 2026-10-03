@@ -1,0 +1,51 @@
+{
+  // LaTeX Workshop: o TCC (Template_Monografia_TCC____Eng__MEC_UFRGS/main.tex) usa fontspec,
+  // então precisa de XeLaTeX. A receita padrão lê o _latexmkrc do template
+  // (saída em build/, BibTeX e glossários).
+  "latex-workshop.latex.recipe.default": "first",
+  "latex-workshop.latex.autoBuild.run": "onSave",
+  "latex-workshop.latex.outDir": "./build",
+
+  // Pré-visualização ao vivo: arquivos LaTeX são salvos sozinhos 1 s depois que a
+  // digitação para, o que dispara a compilação; o PDF ao lado recarrega e rola até
+  // o trecho em edição.
+  "[latex]": {
+    "files.autoSave": "afterDelay",
+    "files.autoSaveDelay": 1000
+  },
+  "latex-workshop.synctex.afterBuild.enabled": true,
+
+  "latex-workshop.latex.tools": [
+    {
+      "name": "latexmk-xelatex",
+      "command": "latexmk",
+      "args": [
+        "-xelatex",
+        "-r",
+        "_latexmkrc",
+        "-interaction=nonstopmode",
+        "-synctex=1",
+        "-file-line-error",
+        "-outdir=build",
+        "%DOC%"
+      ]
+    },
+    {
+      "name": "latexmk-pdflatex",
+      "command": "latexmk",
+      "args": [
+        "-pdf",
+        "-interaction=nonstopmode",
+        "-synctex=1",
+        "-file-line-error",
+        "-outdir=%OUTDIR%",
+        "%DOC%"
+      ]
+    }
+  ],
+
+  "latex-workshop.latex.recipes": [
+    { "name": "XeLaTeX (latexmk + _latexmkrc)", "tools": ["latexmk-xelatex"] },
+    { "name": "pdfLaTeX (latexmk)", "tools": ["latexmk-pdflatex"] }
+  ]
+}

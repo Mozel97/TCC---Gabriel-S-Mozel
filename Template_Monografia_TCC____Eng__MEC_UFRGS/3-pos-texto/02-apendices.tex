@@ -1,0 +1,30 @@
+\subsection{Normalização do espectro e pacote de software}
+
+O espectro de potência obtido por transformada de Fourier de um segmento de $N$
+amostras tem magnitude proporcional ao quadrado de $N$. Como o quadro de análise tem
+duração fixa, esse número é proporcional à taxa de amostragem, e os coeficientes
+cepstrais resultantes passariam a depender do hardware de aquisição e não apenas do
+sinal. Para que registros adquiridos a taxas distintas produzam descritores
+comparáveis, requisito de qualquer aplicação embarcada, o espectro é escalado para
+densidade espectral de potência, em unidades de aceleração ao quadrado por hertz,
+com aplicação do fator de correção da janela de Hann. A variante do sistema
+destinada a hardware desconhecido emprega essa normalização em conjunto com
+treinamento sob ruído, taxa e duração sorteados.
+
+O software do sistema final está organizado em pacote autocontido, com o modelo
+treinado, o extrator de atributos, exemplos de simulação e um verificador que
+confronta as métricas obtidas com as relatadas neste texto. A execução depende
+apenas das bibliotecas NumPy, pandas e SciPy \cite{harris2020,virtanen2020}, e a
+predição está implementada sem dependência da biblioteca de aprendizado utilizada no
+treinamento \cite{pedregosa2011}, de modo a permanecer executável em ambientes
+distintos daquele em que os modelos foram ajustados.
+
+\subsection{Parâmetros de referência da implementação}
+
+O modelo de vinte graus de liberdade emprega cerca de sessenta parâmetros
+concentrados, entre massas, rigidezes, coeficientes de amortecimento e distâncias
+geométricas, todos herdados da implementação de origem \cite{fedatto2019}. A tabela
+completa desses parâmetros, as matrizes montadas e os registros de verificação da
+conversão estão no repositório do trabalho. O ocupante tem massa total de 91,3~kg
+distribuída entre os treze graus de liberdade do modelo biodinâmico
+\cite{liang2006}.

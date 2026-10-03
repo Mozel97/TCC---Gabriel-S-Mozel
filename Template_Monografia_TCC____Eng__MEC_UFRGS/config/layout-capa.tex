@@ -1,0 +1,69 @@
+\newcommand{\capa}{
+  \begin{titlepage}
+    \thispagestyle{empty} % Garante sem número na capa
+
+    % CABEÇALHO
+    \begin{center}
+      \MakeUppercase{\@universidade{}}
+
+      \MakeUppercase{\@departamento{}} - CURSO DE \MakeUppercase{\@curso{}}
+
+      TRABALHO DE CONCLUSÃO DE CURSO
+    \end{center}
+
+    \vspace{3\baselineskip}
+
+    % TÍTULO
+    \begin{center}
+      \MakeUppercase{\@title{}}
+      \MakeUppercase{\@shortTitle{}}
+    \end{center}
+
+    % AUTOR
+    \begin{center}
+      por
+
+      \vspace{2\baselineskip}
+      {\@author{}}
+
+      \vspace{1\baselineskip}
+
+    \end{center}
+
+
+    \vspace{4\baselineskip}
+
+    \noindent
+    \hfill
+    % BLOCO DESCRITIVO (alinhado à direita)
+    \begin{minipage}{0.5\textwidth}
+      \setstretch{1}
+
+      Monografia apresentada ao Departamento de \@curso{} da \@departamento{} da \@universidade{}, como parte dos requisitos para obtenção do diploma de Engenheiro Mecânico.
+
+      % \par
+      % \vspace{\baselineskip}
+      % %Área de Concentração: \@areadeconcentracao{}
+      % \par
+      % \vspace{\baselineskip}
+      % Orientador: \@orientador{}
+
+      % \ifdefempty{\@coorientador}{}{
+      %   \vspace{1.5cm}
+
+      %   Coorientador: \@coorientador{}
+
+      %   \vspace{1.5cm}
+      % }
+
+    \end{minipage}
+
+    \vfill
+
+    % LOCAL E DATA
+    \begin{center}
+      \@cidade{}, \@date{}
+    \end{center}
+
+  \end{titlepage}
+}

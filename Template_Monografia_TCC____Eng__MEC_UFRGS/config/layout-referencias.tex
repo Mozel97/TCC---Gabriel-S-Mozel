@@ -1,0 +1,27 @@
+% \referenciaautor
+\newcommand{\referenciaautor}{
+	\begingroup
+	\edef\tempAuthor{\@author{}}
+	\getlastname{\tempAuthor}, \getfirstname{\tempAuthor}. 
+	\@title{}. 
+	\@ano{}. 
+	\pageref{LastPage}~p. 
+	\@disciplina{} em \@curso{} -- 
+	Curso de \@curso{}, \@universidade{}, 
+	\@cidade{}, \@ano{}.
+	\endgroup
+}
+
+% \referenciaautorEN
+\newcommand{\referenciaautorEN}{%
+	\begingroup
+	\edef\tempAuthor{\@author{}}
+	\getlastname{\tempAuthor}, \getfirstname{\tempAuthor}. 
+	\@titleEN{}. 
+	\@ano{}. 
+	\pageref{LastPage}~p. 
+	  \@disciplinaEN{} of the \@cursoEN{}, 
+	\@universidadeEN{}, 
+	\@cidade{}, \@ano{}.
+	\endgroup
+}

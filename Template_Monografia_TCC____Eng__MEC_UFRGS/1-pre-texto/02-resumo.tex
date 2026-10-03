@@ -1,0 +1,21 @@
+\resumo{
+A degradação de molas e amortecedores é gradual e silenciosa, levando à
+substituição prematura de componentes operacionais ou ao uso de conjuntos
+comprometidos. Como qualquer smartphone contém um acelerômetro, este trabalho
+estima o grau de degradação da suspensão dianteira esquerda de veículos em
+movimento a partir de um único acelerômetro no assento, sem conhecimento prévio
+da via. A degradação, quantificada pela redução proporcional de rigidez e
+amortecimento, desloca a resposta em frequência sem alterar sua amplitude. Um
+modelo de 20 graus de liberdade, que acopla veículo completo e biodinâmica do
+condutor, gera 14~400 simulações sobre perfis de via da ISO 8608. O sinal é
+descrito por coeficientes cepstrais em escala mel entre 0,5 e 50~Hz e processado
+em cascata: regressão logística identifica a classe de rugosidade da via e
+regressão de Ridge estima a degradação, condicionada à classe predita. Em 864
+simulações com perfis e velocidades inéditos, a via é identificada com 99,9~\%
+de acurácia e a degradação com erro absoluto médio de 3,19 pontos percentuais,
+com todas as predições dentro de uma faixa de 10 pontos percentuais. A cascata
+supera Random Forest, LSTM, NARX e redes informadas pela física.
+}
+
+\setpalavraschave{manutenção preditiva; dinâmica veicular; MFCC; aprendizado de
+máquina; ISO 8608}

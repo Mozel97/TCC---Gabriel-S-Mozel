@@ -1,5 +1,20 @@
 # 14 — Resultados Finais e Validação Externa
 
+> **VERSÃO DEFINITIVA, 15/09/2026.** O relatório passa a reportar o sistema final
+> por uma única execução: a da campanha de **velocidades contínuas**
+> (`metricas/so_assento_mfcc_vcont.json`, 10/09 13:05) — **3,19 p.p.**, R² 0,949,
+> ρ 0,979, 82,52 % exato, 100,00 % em ±1 faixa; Estágio 1 100,00 % no teste
+> (99,91 ± 0,15 % em validação cruzada). Referência de dois sensores na mesma
+> campanha: **2,26 p.p.** Fora da grade em saúde e velocidade, com os modelos
+> definitivos: **3,00 e 2,38 p.p.** (`metricas/teste_fora_da_grade_vcont.csv`). Os
+> valores de 3,21 p.p. abaixo são da campanha em grade e ficam como comparação
+> entre delineamentos. Ver `04_DIARIO/2026-09-15_versao_definitiva_dos_resultados.md`.
+>
+> **Validação 2 reexecutada (15/09)** sobre as mesmas 48 condições, regeradas pelo
+> simulador corrigido: final **6,53 p.p.** (2,70 sem duas vias trocadas a 20 km/h),
+> referência 4,75, genérico 3,42 (`metricas/validacao2_reexecucao_metricas.json`).
+> O 3,44 p.p. da Seção 14.3 abaixo é registro histórico **não verificado**.
+
 > **ATUALIZADO EM 10/09/2026.** Duas correções no simulador, conferidas contra
 > a base validada `Carro_biod.m`, tornaram obsoletos os números anteriores:
 > `Kv` linha 141 (`c3·w`/`c4·w` → `k3·w`/`k4·w`) e `m13` linha 113
@@ -11,7 +26,7 @@
 > | configuração | antes | depois |
 > |---|---|---|
 > | Sistema final — só assento, 10 p.p. | 4,06 p.p. | **3,21 p.p.** |
-> | Sistema final — só assento, 5 p.p. | 3,47 p.p. | **2,23 p.p.** |
+> | Sistema final — só assento, 5 p.p. | 3,47 p.p. | **2,66 p.p.** (2,23 é o erro após arredondamento) |
 > | Referência — dois sensores, 10 p.p. | 2,58 p.p. | **2,25 p.p.** |
 > | Referência — dois sensores, 5 p.p. | 2,33 p.p. | **2,10 p.p.** |
 > | Fora da grade — Ridge | 2,83 p.p. | **2,47 p.p.** |

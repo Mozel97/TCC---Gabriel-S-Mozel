@@ -1,0 +1,46 @@
+\newcommand{\folhaaprovacao}{%
+    \clearpage
+    \thispagestyle{pre-texto}
+    \begingroup
+    \normalfont\normalsize\singlespacing
+    \setlength{\parindent}{0pt}
+    {\centering\@author\par}
+    \vspace{2\baselineskip}
+    {\centering\MakeUppercase{\@title}\par}
+    \vspace{2\baselineskip}
+    % DOCX: tabela de uma célula, centralizada, 8361 twips e borda de 0,5 pt.
+    \setlength{\fboxrule}{0.5bp}
+    \setlength{\fboxsep}{3.5bp}
+    \noindent\makebox[\textwidth][c]{%
+        \fbox{\begin{minipage}{410.05bp}
+                \centering
+                \vspace{\baselineskip}
+                ESTA MONOGRAFIA FOI JULGADA ADEQUADA COMO PARTE DOS REQUISITOS PARA A OBTENÇÃO DO TÍTULO DE\par
+                \textbf{ENGENHEIRO MECÂNICO}\par
+                APROVADA EM SUA FORMA FINAL PELA BANCA EXAMINADORA DO\par
+                CURSO DE ENGENHARIA MECÂNICA\par
+                \vspace{\baselineskip}
+                \@coordenadorcurso\par
+                Coordenador do Curso de Engenharia Mecânica\par
+            \end{minipage}}}\par
+    \vspace{\baselineskip}
+    Área de Concentração: \@areadeconcentracao\par
+    \vspace{\baselineskip}
+    Orientador(a): \@orientador\par
+    \vspace{\baselineskip}
+    Comissão de Avaliação:\par
+    \vspace{\baselineskip}
+
+    \hspace*{70.8bp}\@membrobancaum\par
+    \vspace{\baselineskip}
+    \hspace*{70.8bp}\@membrobancadois\par
+    \vspace{\baselineskip}
+    \hspace*{70.8bp}\@membrobancatres\par
+    \vfill
+    {\centering\@cidade, \@date\par}
+    % DOCX: linha de base da data a 745,68 bp do topo da página.
+    % A reserva inferior mantém a data nessa altura, independentemente da banca.
+    \vspace*{\dimexpr\baselineskip+25.07bp\relax}
+    \endgroup
+    \clearpage
+}

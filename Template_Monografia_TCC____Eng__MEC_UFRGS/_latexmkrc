@@ -1,0 +1,24 @@
+# Compilador principal
+$pdf_mode = 5;
+
+$xelatex = 'xelatex -synctex=1 -interaction=nonstopmode -file-line-error %O %S';
+
+$out_dir = 'build';
+$aux_dir = 'build';
+
+$bibtex_use = 2;
+
+# Glossário — sem -d, o $_[0] já contém o caminho completo com build/
+add_cus_dep('glo', 'gls', 0, 'makeglossaries');
+sub makeglossaries {
+    my $dir  = dirname($_[0]);   # extrai só a pasta: "build"
+    my $base = basename($_[0]);  # extrai só o nome: "main"
+    system("makeglossaries -d \"$dir\" \"$base\"");
+}
+
+add_cus_dep('slo', 'sls', 0, 'makeglossaries'); # Símbolos gregos
+add_cus_dep('acn', 'acr', 0, 'makeglossaries');  # processa siglas também
+
+$clean_ext .= ' %R.glo %R.gls %R.glg %R.acn %R.acr %R.alg %R.slo %R.sls %R.slg';
+
+$postscript_mode = 0;

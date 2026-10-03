@@ -1,0 +1,60 @@
+\section{Metodologia}
+
+A metodologia segue um fluxo único, da verificação do modelo às métricas de
+avaliação.
+
+\subsection{Verificação da implementação}
+\label{sec:verificacao}
+
+O simulador converte para Python uma implementação anterior em MATLAB
+\cite{fedatto2019} e foi conferido parâmetro a parâmetro e matriz a matriz contra o
+código de origem, sem comparação das séries temporais das duas implementações. A
+conferência encontrou uma divergência da conversão na matriz de rigidez, com
+coeficientes de amortecimento onde deveriam constar rigidezes, cuja correção, somada
+à mudança de massa descrita a seguir, exigiu regerar todas as simulações e alterou
+em cerca de 15~\% o valor eficaz do assento. São deliberadas duas diferenças em
+relação à origem: o passo fixo de 1~ms e a massa de um segmento do ocupante, de 32,697~kg em lugar de 62,697~kg, pois só o primeiro valor
+fecha a massa declarada.
+
+\subsection{Geração dos dados e delineamento}
+
+Cada simulação produz 30~s de resposta a 1~kHz para uma combinação de classe de via,
+de A a D, velocidade, de 20 a 120~km/h, e saúde, de 50 a 100~\%. O banco principal
+soma 14~400 simulações, ou 120~h de sinal: a campanha A, com 1\,584 em onze
+realizações de via, usada na classificação da via; a B, com 144, na validação da
+correção do simulador; a C, com 4\,320 em trinta realizações e seis velocidades
+fixas, na comparação entre modelos; a D, com 7\,920 em grade de cinco pontos
+percentuais, em um estudo de resolução não reportado; e o teste fora da grade, com
+432 em níveis de saúde ausentes do treino. A campanha C e o teste fora da grade
+foram depois refeitos com velocidades sorteadas continuamente, sem outra alteração,
+e sustentam o sistema final (Seção~\ref{sec:robustez}). Na campanha C, os seis
+níveis de saúde de um mesmo par de classe e velocidade compartilham a realização de via: o delineamento é
+pareado, o que isola o efeito da degradação da variabilidade entre perfis, e as
+simulações de um mesmo grupo não são independentes.
+
+\subsection{Atributos, particionamento e validação}
+
+Foram avaliados descritores estatísticos por janela, como valor eficaz, curtose e
+fator de crista, e os dez coeficientes cepstrais da Seção~\ref{sec:mfcc}, ambos
+reduzidos à média e ao desvio padrão ao longo dos quadros. A partição é feita por
+realização de perfil de via: das trinta realizações da campanha C, dezoito vão ao
+treino, seis à validação e seis ao teste, isto é, 2\,592, 864 e 864 simulações; na
+versão de velocidades contínuas, nem o perfil nem a velocidade de um registro de
+teste aparecem no treino. Completam a avaliação linhas de
+base triviais, um teste de permutação dos rótulos, que verifica a ausência de
+vazamento, e validação cruzada em cinco dobras agrupadas por realização.
+
+\subsection{Arquitetura em cascata e métricas}
+\label{sec:cascata}
+
+O primeiro estágio recebe os vinte atributos cepstrais, a velocidade e seu quadrado
+e identifica a classe de via por regressão logística; o segundo recebe esses vinte e
+dois valores e a codificação da classe predita e estima a saúde por regressão de
+Ridge. Como a classe usada é a predita, o erro do primeiro estágio se propaga, como
+em operação. A configuração proposta usa só o acelerômetro do assento; a de
+referência acrescenta um no chassi. As métricas principais são o erro absoluto médio
+em pontos percentuais, o coeficiente de determinação e a correlação de Spearman; a
+discretização em seis faixas de dez pontos percentuais fornece acurácia, F1 macro e
+matriz de confusão, apenas complementares, para leitura por faixas. Os modelos
+lineares e o Random Forest usam a implementação de \citeonline{pedregosa2011}; as
+redes neurais, a de \citeonline{paszke2019}.

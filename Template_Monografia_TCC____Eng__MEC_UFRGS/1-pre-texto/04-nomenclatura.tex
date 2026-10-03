@@ -1,0 +1,304 @@
+% =========================
+% NOMENCLATURA
+% =========================
+% Uma entrada por símbolo ou sigla usado no texto. O campo sort define a ordem
+% na lista, user1 guarda a unidade e [-] indica grandeza adimensional. Os
+% símbolos gregos levam type = gregos.
+
+% =========================
+% SÍMBOLOS
+% =========================
+\newglossaryentry{c1}{
+  name = {$c_1$},
+  sort = {c1},
+  description = {Coeficiente de amortecimento da suspensão dianteira esquerda},
+  user1 = {[N s m\textsuperscript{−1}]}
+}
+
+\newglossaryentry{c1nom}{
+  name = {$c_{1,\mathrm{nom}}$},
+  sort = {c2},
+  description = {Valor nominal de $c_1$, do componente novo},
+  user1 = {[N s m\textsuperscript{−1}]}
+}
+
+\newglossaryentry{cq}{
+  name = {$c_q$},
+  sort = {c3},
+  description = {Coeficiente cepstral de ordem $q$},
+  user1 = {[-]}
+}
+
+\newglossaryentry{matC}{
+  name = {$[C]$},
+  sort = {c4},
+  description = {Matriz de amortecimento},
+  user1 = {[N s m\textsuperscript{−1}, N m s rad\textsuperscript{−1}]}
+}
+
+\newglossaryentry{Em}{
+  name = {$E_m$},
+  sort = {e1},
+  description = {Energia integrada no filtro mel de ordem $m$},
+  user1 = {[m\textsuperscript{2} s\textsuperscript{−4}]}
+}
+
+\newglossaryentry{f}{
+  name = {$f$},
+  sort = {f1},
+  description = {Frequência temporal},
+  user1 = {[Hz]}
+}
+
+\newglossaryentry{froda}{
+  name = {$f_{\mathrm{roda}}$},
+  sort = {f2},
+  description = {Frequência do modo de salto da roda degradada},
+  user1 = {[Hz]}
+}
+
+\newglossaryentry{vecF}{
+  name = {$\{F(t)\}$},
+  sort = {f3},
+  description = {Vetor das forças aplicadas},
+  user1 = {[N, N m]}
+}
+
+\newglossaryentry{Gd}{
+  name = {$G_d(n)$},
+  sort = {g1},
+  description = {Densidade espectral de potência do deslocamento vertical da via},
+  user1 = {[m\textsuperscript{3}]}
+}
+
+\newglossaryentry{Gdn0}{
+  name = {$G_d(n_0)$},
+  sort = {g2},
+  description = {Valor de $G_d$ na frequência espacial de referência, que define a classe da via},
+  user1 = {[m\textsuperscript{3}]}
+}
+
+\newglossaryentry{k1}{
+  name = {$k_1$},
+  sort = {k1},
+  description = {Rigidez da mola da suspensão dianteira esquerda},
+  user1 = {[N m\textsuperscript{−1}]}
+}
+
+\newglossaryentry{k1nom}{
+  name = {$k_{1,\mathrm{nom}}$},
+  sort = {k2},
+  description = {Valor nominal de $k_1$, do componente novo},
+  user1 = {[N m\textsuperscript{−1}]}
+}
+
+\newglossaryentry{kt}{
+  name = {$k_t$},
+  sort = {k3},
+  description = {Rigidez vertical do pneu},
+  user1 = {[N m\textsuperscript{−1}]}
+}
+
+\newglossaryentry{matK}{
+  name = {$[K]$},
+  sort = {k4},
+  description = {Matriz de rigidez},
+  user1 = {[N m\textsuperscript{−1}, N m rad\textsuperscript{−1}]}
+}
+
+\newglossaryentry{m}{
+  name = {$m$},
+  sort = {m1},
+  description = {Ordem do filtro mel},
+  user1 = {[-]}
+}
+
+\newglossaryentry{m1}{
+  name = {$m_1$},
+  sort = {m2},
+  description = {Massa não suspensa dianteira esquerda},
+  user1 = {[kg]}
+}
+
+\newglossaryentry{M}{
+  name = {$M$},
+  sort = {m3},
+  description = {Número de filtros do banco mel},
+  user1 = {[-]}
+}
+
+\newglossaryentry{matM}{
+  name = {$[M]$},
+  sort = {m4},
+  description = {Matriz de massa},
+  user1 = {[kg, kg m\textsuperscript{2}]}
+}
+
+\newglossaryentry{n}{
+  name = {$n$},
+  sort = {n1},
+  description = {Frequência espacial do perfil da via},
+  user1 = {[ciclo m\textsuperscript{−1}]}
+}
+
+\newglossaryentry{n0}{
+  name = {$n_0$},
+  sort = {n2},
+  description = {Frequência espacial de referência, igual a 0,1 ciclo por metro},
+  user1 = {[ciclo m\textsuperscript{−1}]}
+}
+
+\newglossaryentry{N}{
+  name = {$N$},
+  sort = {n3},
+  description = {Número de amostras do segmento de sinal},
+  user1 = {[-]}
+}
+
+\newglossaryentry{q}{
+  name = {$q$},
+  sort = {q1},
+  description = {Ordem do coeficiente cepstral},
+  user1 = {[-]}
+}
+
+\newglossaryentry{vecq}{
+  name = {$\{q\}$},
+  sort = {q2},
+  description = {Vetor dos graus de liberdade},
+  user1 = {[m, rad]}
+}
+
+\newglossaryentry{vecqd}{
+  name = {$\{\dot{q}\}$},
+  sort = {q3},
+  description = {Vetor das velocidades dos graus de liberdade},
+  user1 = {[m s\textsuperscript{−1}, rad s\textsuperscript{−1}]}
+}
+
+\newglossaryentry{vecqdd}{
+  name = {$\{\ddot{q}\}$},
+  sort = {q4},
+  description = {Vetor das acelerações dos graus de liberdade},
+  user1 = {[m s\textsuperscript{−2}, rad s\textsuperscript{−2}]}
+}
+
+\newglossaryentry{Q}{
+  name = {$Q$},
+  sort = {q5},
+  description = {Número de coeficientes cepstrais retidos},
+  user1 = {[-]}
+}
+
+\newglossaryentry{R2}{
+  name = {$R^2$},
+  sort = {r1},
+  description = {Coeficiente de determinação},
+  user1 = {[-]}
+}
+
+\newglossaryentry{s}{
+  name = {$s$},
+  sort = {s1},
+  description = {Saúde da suspensão, igual a 100 menos a degradação},
+  user1 = {[\%]}
+}
+
+\newglossaryentry{t}{
+  name = {$t$},
+  sort = {t1},
+  description = {Tempo},
+  user1 = {[s]}
+}
+
+\newglossaryentry{v}{
+  name = {$v$},
+  sort = {v1},
+  description = {Velocidade longitudinal do veículo},
+  user1 = {[m s\textsuperscript{−1}]}
+}
+
+\newglossaryentry{w}{
+  name = {$w$},
+  sort = {w1},
+  description = {Expoente de ondulação do perfil da via},
+  user1 = {[-]}
+}
+
+\newglossaryentry{X}{
+  name = {$X$},
+  sort = {x1},
+  description = {Matriz dos atributos de entrada da regressão de Ridge},
+  user1 = {[-]}
+}
+
+\newglossaryentry{y}{
+  name = {$y$},
+  sort = {y1},
+  description = {Vetor das saídas de referência da regressão de Ridge},
+  user1 = {[\%]}
+}
+
+% =========================
+% SÍMBOLOS GREGOS
+% =========================
+% O sort segue a posição da letra no alfabeto grego.
+\newglossaryentry{alpha}{
+  type = gregos,
+  name = {$\alpha$},
+  sort = {01},
+  description = {Parâmetro de regularização da regressão de Ridge},
+  user1 = {[-]}
+}
+
+\newglossaryentry{beta}{
+  type = gregos,
+  name = {$\beta$},
+  sort = {02},
+  description = {Vetor dos coeficientes da regressão de Ridge},
+  user1 = {[-]}
+}
+
+\newglossaryentry{varepsilon}{
+  type = gregos,
+  name = {$\varepsilon$},
+  sort = {05},
+  description = {Constante que evita o logaritmo de zero},
+  user1 = {[m\textsuperscript{2} s\textsuperscript{−4}]}
+}
+
+\newglossaryentry{zeta}{
+  type = gregos,
+  name = {$\zeta$},
+  sort = {06},
+  description = {Razão de amortecimento modal},
+  user1 = {[-]}
+}
+
+\newglossaryentry{phi}{
+  type = gregos,
+  name = {$\{\varphi\}$},
+  sort = {21},
+  description = {Vetor modal},
+  user1 = {[-]}
+}
+
+\newglossaryentry{omega}{
+  type = gregos,
+  name = {$\omega$},
+  sort = {24},
+  description = {Frequência natural circular},
+  user1 = {[rad s\textsuperscript{−1}]}
+}
+
+% =========================
+% ABREVIATURAS E ACRÔNIMOS
+% =========================
+\newacronym[sort={f1}]{f1}{F1}{Medida F1, média harmônica entre precisão e revocação}
+\newacronym[sort={gl}]{gl}{GL}{Grau de liberdade}
+\newacronym[sort={iso}]{iso}{ISO}{Organização Internacional de Normalização (\emph{International Organization for Standardization})}
+\newacronym[sort={lstm}]{lstm}{LSTM}{Rede de memória de longo e curto prazo (\emph{Long Short-Term Memory})}
+\newacronym[sort={mfcc}]{mfcc}{MFCC}{Coeficientes cepstrais em escala mel (\emph{Mel-Frequency Cepstral Coefficients})}
+\newacronym[sort={narx}]{narx}{NARX}{Modelo autorregressivo não linear com entrada exógena (\emph{Nonlinear AutoRegressive with eXogenous inputs})}
+\newacronym[sort={pinn}]{pinn}{PINN}{Rede neural informada pela física (\emph{Physics-Informed Neural Network})}
+\newacronym[sort={pp}]{pp}{p.p.}{Pontos percentuais}
