@@ -1,5 +1,5 @@
 {
-  // LaTeX Workshop: o TCC (Template_Monografia_TCC____Eng__MEC_UFRGS/main.tex) usa fontspec,
+  // LaTeX Workshop: o TCC (01-Documentacao/LaTeX/main.tex) usa fontspec,
   // então precisa de XeLaTeX. A receita padrão lê o _latexmkrc do template
   // (saída em build/, BibTeX e glossários).
   "latex-workshop.latex.recipe.default": "first",

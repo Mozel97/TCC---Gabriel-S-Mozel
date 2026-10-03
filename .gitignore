@@ -1,46 +1,38 @@
 # =============================================================================
-# .gitignore — TCC Gabriel S. Mozel
+# .gitignore, TCC Gabriel S. Mozel
 # =============================================================================
-# Regra do projeto: versiona-se TUDO — código, documentação, figuras, modelos
-# treinados, logs e métricas. Ignora-se apenas o que é DADO GERADO (recriável
-# rodando os scripts) e o ambiente Python.
-#
-# Para recriar o que está ignorado, ver TCC_Final/TUTORIAL.md e
-# TCC_Final/00_DOCUMENTACAO/07_replicacao.md.
+# Regra: versiona-se o que e necessario para reproduzir e conferir o trabalho:
+# codigo, documentacao, modelos treinados (~5 MB), metricas, logs, figuras e os
+# atributos processados das simulacoes (CSV, ~60 MB). Fica fora o que e grande e
+# regeravel, o que e de terceiros e a lixeira local. O README diz como recriar
+# cada item ignorado.
 # =============================================================================
 
 # -----------------------------------------------------------------------------
-# 1. Dados de simulação gerados  (~25 GB)
+# 1. Sinais brutos das simulacoes (~25 GB): um .npz por simulacao.
+#    Recriar: bash 02-Scripts/Shell/regerar_tudo.sh A B
+#    (dataset_ML.csv e doe_log.csv das mesmas pastas continuam versionados)
 # -----------------------------------------------------------------------------
-# Brutos: saída do Newmark-β, um .npz por simulação.
-#   recriar: python gerar_dataset_mfcc.py <seed_base> <seed_idx>
-TCC_Final/02_DADOS/brutos/
-
-# Processados: features de janela e MFCC extraídas dos brutos (~40 MB de CSV).
-#   recriar: mesmo comando acima
-TCC_Final/02_DADOS/processados/
-
-# Exemplos do formato de intercâmbio (~7 MB de CSV de simulação).
-#   recriar: python exportar_csv_intercambio.py <origem> <destino> --n 20
-#   o formato em si está documentado em TCC_Final/05_INTERCAMBIO/README.md
-TCC_Final/05_INTERCAMBIO/exemplos/
-
-# Área de trabalho do Python: symlinks para 02_DADOS mais dados avulsos
-Python/dados/
-Python/resultados_*/
-# só os dados: há scripts utilitários dentro de MATLAB/resultados/
-MATLAB/resultados/*.mat
-MATLAB/resultados/*.csv
-MATLAB/resultados/*.parquet
-
-# Extensões de dado bruto, onde quer que apareçam
 *.npz
 *.parquet
 
 # -----------------------------------------------------------------------------
-# 2. Ambiente Python  (~1,5 GB)
+# 2. Material de terceiros: so na copia local
 # -----------------------------------------------------------------------------
-Python/.venv/
+# datasets do orientador (~550 MB); origem em 02-Scripts/MATLAB/projeto_orientador
+02-Scripts/Python/dados/orientador/
+# artigos em PDF (direito autoral); lista completa no .bib do LaTeX
+01-Documentacao/Referencias/artigos/
+
+# -----------------------------------------------------------------------------
+# 3. Lixeira local: tudo o que saiu da estrutura na reorganizacao de 03/10/2026
+#    (ver 01-Documentacao/Markdown/mapa_antigo_novo.md)
+# -----------------------------------------------------------------------------
+99-Lixo/
+
+# -----------------------------------------------------------------------------
+# 4. Ambiente Python
+# -----------------------------------------------------------------------------
 .venv/
 venv/
 __pycache__/
@@ -48,8 +40,9 @@ __pycache__/
 .ipynb_checkpoints/
 
 # -----------------------------------------------------------------------------
-# 3. Auxiliares de LaTeX
+# 5. Saida de compilacao do LaTeX (o PDF de previa versionado fica na raiz do LaTeX)
 # -----------------------------------------------------------------------------
+01-Documentacao/LaTeX/build/
 *.aux
 *.fdb_latexmk
 *.fls
@@ -58,40 +51,13 @@ __pycache__/
 *.blg
 *.toc
 *.out
+*.xdv
 
 # -----------------------------------------------------------------------------
-# 4. Sistema operacional e editores
+# 6. Sistema operacional e editores
 # -----------------------------------------------------------------------------
 .DS_Store
 Thumbs.db
 *.swp
 *~
-
-# =============================================================================
-# Explicitamente VERSIONADOS (não remover das exceções abaixo)
-# =============================================================================
-# Modelos treinados são pequenos (~2,6 MB) e permitem rodar inferência sem
-# re-treinar; logs e métricas são a evidência dos resultados relatados.
-!TCC_Final/03_RESULTADOS/
-!TCC_Final/03_RESULTADOS/**
-!Python/models/
-!Python/models/**
-!Python/logs/
-!Python/logs/**
-# Metadados do DoE: pequenos e descrevem as campanhas de dados ignoradas.
-!TCC_Final/02_DADOS/metadados/
-!TCC_Final/02_DADOS/metadados/**
-!TCC_Final/02_DADOS/README.md
-
-# -----------------------------------------------------------------------------
-# 5. Material de terceiros — não redistribuir em repositório público
-# -----------------------------------------------------------------------------
-# Artigos e templates protegidos por direito autoral. As referências completas
-# estão em TCC_Final/00_DOCUMENTACAO/09_referencias.md; os arquivos ficam
-# apenas na cópia local. Para publicá-los mesmo assim, remova estas duas linhas.
-Referencias/**/*.pdf
-Referencias/**/*.docx
-
-# Notebooks do Databricks: contêm o caminho do workspace pessoal
-# (/Workspace/Users/<e-mail>/...). Mantidos apenas na cópia local.
-Databricks/
+.~lock.*#

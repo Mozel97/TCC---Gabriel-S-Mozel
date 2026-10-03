@@ -1,8 +1,0 @@
-numpy
-scipy
-pandas
-pyarrow
-torch
-scikit-learn
-joblib
-matplotlib

@@ -1,0 +1,22 @@
+# Ambiente que gerou todos os resultados do TCC (Python 3.14.4, Linux, CPU).
+# Instalação, a partir da raiz do repositório:
+#
+#   python3 -m venv .venv
+#   source .venv/bin/activate          # Windows: .venv\Scripts\activate
+#   pip install -r requirements.txt
+#
+# O índice extra abaixo instala o torch em versão CPU (cerca de 200 MB, em vez
+# dos ~2 GB da versão com CUDA). Os modelos são pequenos e a GPU não traz ganho.
+--extra-index-url https://download.pytorch.org/whl/cpu
+
+numpy==2.5.2
+scipy==1.18.1
+pandas==3.0.5
+scikit-learn==1.9.0
+joblib==1.6.0
+matplotlib==3.11.1
+torch==2.14.0
+
+# Opcional: só 02-Scripts/Python/7_documento/exportar_documento.py, que exporta o
+# relatório antigo de 85 páginas para DOCX.
+pypandoc_binary==1.17
