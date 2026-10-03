@@ -55,6 +55,21 @@ Com um `.venv` novo, criado do `requirements.txt`, na estrutura nova:
 O `venv` padrão falhou por falta do `ensurepip` (pacote `python3.X-venv`); o README descreve a
 alternativa com `get-pip.py`.
 
+## Troca de pastas
+
+A reorganização foi montada e conferida numa pasta ao lado, `TCC-Gabriel-Mozel/`. Em seguida
+foi pedido que a própria pasta de trabalho, `TCC---Gabriel-S-Mozel/`, ficasse organizada. Por
+isso as duas foram trocadas, com renomeações no mesmo disco e sem cópia:
+
+- a pasta organizada passou a ocupar o caminho original;
+- o conteúdo antigo inteiro foi para `99-Lixo/pasta_antiga_ate_2026-10-03/`, com o `.git`
+  antigo, o `.venv` antigo e os dados processados em `TCC_Final/02_DADOS/processados`.
+
+Antes da troca, o ramo remoto `origin/Databricks` do repositório antigo foi copiado para o
+novo. Nada mais ficou só na pasta antiga: não havia stash, tag nem arquivo fora do git que não
+tivesse sido levado. Os scripts do `.venv` guardam caminhos absolutos e foram ajustados ao
+caminho original.
+
 ## Onde estão as coisas
 
 Mapa completo antigo → novo: `01-Documentacao/Markdown/mapa_antigo_novo.md`. Índice do lixo:

@@ -1,6 +1,8 @@
 # Mapa da estrutura antiga para a nova (03/10/2026)
 
-A pasta antiga era `TCC---Gabriel-S-Mozel/`. Os arquivos rastreados mudaram de lugar por
+A estrutura antiga ocupava esta mesma pasta (`TCC---Gabriel-S-Mozel/`), e o conteúdo antigo
+inteiro, como estava em 03/10/2026, está em `99-Lixo/pasta_antiga_ate_2026-10-03/`. Os arquivos
+rastreados mudaram de lugar por
 `git mv`, e o histórico de cada um continua acessível com `git log --follow <caminho novo>`.
 "Lixo" significa `99-Lixo/<subpasta>`, fora do git e só na cópia local; o índice está em
 `99-Lixo/LEIA-ME.md`.

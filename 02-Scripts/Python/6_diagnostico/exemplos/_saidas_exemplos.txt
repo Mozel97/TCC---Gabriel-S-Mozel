@@ -1,4 +1,4 @@
-# saidas geradas em 03/10/2026 20:01 com /home/gabriel-s-mozel/Documentos/vscode/TCC-Gabriel-Mozel/.venv/bin/python
+# saidas geradas em 03/10/2026 20:23 com /home/gabriel-s-mozel/Documentos/vscode/TCC---Gabriel-S-Mozel/.venv/bin/python
 
 $ python diagnosticar.py ex1_arquivo_unico/seat_accel_road_B_speed_7.000000e+01kmh.csv
 modelo: generico   (02-Scripts/Python/modelos_treinados/modelo_generico)

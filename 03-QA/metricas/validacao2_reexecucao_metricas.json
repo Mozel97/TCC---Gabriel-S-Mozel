@@ -2,7 +2,7 @@
   "gerado_em": "2026-09-15 16:33:06.058487",
   "entrada": "/tmp/validacao2_t42ywyjl",
   "n_arquivos": 48,
-  "origem": "campanha B, fase fixa, semente 700, regerada em 10/09 (02_DADOS/brutos/campanha_B_fase_fixa/seed_700)",
+  "origem": "campanha B, fase fixa, semente 700, regerada em 10/09 (dados/resultados_fixedphase)",
   "modelos": {
     "final": {
       "n": 48,

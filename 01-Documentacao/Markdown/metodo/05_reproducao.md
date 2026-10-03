@@ -38,7 +38,7 @@ export TCC_MODELOS=/tmp/m TCC_METRICAS=/tmp/x TCC_LOGS=/tmp/l TCC_FIGURAS=/tmp/f
 
 Atenção: alguns scripts leem métricas de referência em `METRICAS` (por exemplo,
 `Vies_por_Nivel.py` confere o erro contra `so_assento_mfcc_vcont.json`). Ao desviar
-`TCC_METRICAS`, copie antes os arquivos de `03-QA/metricas` para a pasta nova.
+`TCC_METRICAS`, copie antes os arquivos de `03-QA/metricas` para a pasta temporária.
 
 ## 5.3 Reprodução rápida (sem simular)
 
