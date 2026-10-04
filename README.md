@@ -75,7 +75,7 @@ Detalhes em `01-Documentacao/Markdown/metodo/04_resultados.md`.
 │   │   ├── simulacao/           DoE e perfil de via em MATLAB
 │   │   ├── base_Fedatto/        Carro_biod.m (base validada) e auxiliares
 │   │   └── projeto_orientador/  projeto MATLAB do orientador (sem o dataset)
-│   └── Shell/                   reproduzir.sh, regerar_tudo.sh, rodar_exemplos.sh
+│   └── Shell/                   reproduzir.sh, compilar_tcc.sh, regerar_tudo.sh, rodar_exemplos.sh
 │
 ├── 03-QA/
 │   ├── verificacao/             conferir_base.py: simulador Python contra a base MATLAB
@@ -144,9 +144,13 @@ bash 02-Scripts/Shell/rodar_exemplos.sh          # os seis exemplos com as saíd
 **Compilar o TCC:**
 
 ```bash
-cd 01-Documentacao/LaTeX
-latexmk -r _latexmkrc main.tex                   # PDF em build/main.pdf
+bash 02-Scripts/Shell/compilar_tcc.sh            # compila e confere: corpo <= 15 p., pós-texto <= 5 p., avisos
+bash 02-Scripts/Shell/compilar_tcc.sh --final    # do zero, e copia para 01-Documentacao/LaTeX/TCC_Gabriel_Mozel.pdf
+cd 01-Documentacao/LaTeX && latexmk -r _latexmkrc main.tex   # só compilar; PDF em build/main.pdf
 ```
+
+Atalhos do VS Code, navegação entre código e PDF (SyncTeX), Overleaf e erros comuns estão em
+`01-Documentacao/LaTeX/LEIA-ME_COMPILACAO.md`.
 
 No Overleaf, envie a pasta `01-Documentacao/LaTeX/` e escolha o compilador XeLaTeX
 (`LEIA-ME_COMPILACAO.md`). O VS Code com LaTeX Workshop compila ao salvar (`.vscode/`).
