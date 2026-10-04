@@ -5,6 +5,8 @@ Tudo o que confere o trabalho ou sustenta um número do texto.
 | Pasta | Conteúdo |
 |---|---|
 | `revisoes/` | Prompts do revisor do texto e os relatórios de revisão (15/09 a 02/10/2026) |
+| `apresentacao/` | Slides da defesa (`.pptx` editável, com notas do apresentador), em revisão |
+| `understand-anything/` | Plugin Understand-Anything e o grafo interativo do código (`02-Scripts`), em revisão; ver o `LEIA-ME.md` da pasta |
 | `verificacao/` | `conferir_base.py`: simulador Python contra a base MATLAB `Carro_biod.m` |
 | `metricas/` | JSON e CSV gerados pelos scripts de `02-Scripts/Python`; cada número citado no texto aponta para um deles (ver `01-Documentacao/Markdown/metodo/04_resultados.md`) |
 | `metricas/orientador/` | Predições e relatórios sobre os dados do orientador |

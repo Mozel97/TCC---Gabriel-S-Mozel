@@ -46,6 +46,7 @@ Detalhes em `01-Documentacao/Markdown/metodo/04_resultados.md`.
 ├── README.md                    este arquivo
 ├── requirements.txt             ambiente Python com as versões exatas usadas
 ├── .gitignore
+├── .ua                          atalho para 03-QA/understand-anything/grafo (o plugin procura o grafo aqui)
 │
 ├── 01-Documentacao/
 │   ├── LaTeX/                   o TCC (template oficial UFRGS, XeLaTeX, 15 páginas de corpo)
@@ -80,6 +81,8 @@ Detalhes em `01-Documentacao/Markdown/metodo/04_resultados.md`.
 ├── 03-QA/
 │   ├── verificacao/             conferir_base.py: simulador Python contra a base MATLAB
 │   ├── revisoes/                prompts e relatórios de revisão do texto
+│   ├── apresentacao/            slides da defesa (.pptx editável), em revisão
+│   ├── understand-anything/     plugin e grafo interativo do código, em revisão
 │   ├── metricas/                todo número do texto tem aqui o seu arquivo
 │   ├── logs/                    logs de execução
 │   └── figuras/                 figuras geradas

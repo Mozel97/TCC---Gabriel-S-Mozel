@@ -1,0 +1,27 @@
+# Grafo focado no código do TCC (02-Scripts e o verificador do QA).
+# Sintaxe do .gitignore; '!' reinclui.
+
+# Texto, revisões e saídas: fora do grafo
+01-Documentacao/
+03-QA/*
+!03-QA/verificacao/
+
+# Dados, modelos treinados e material substituído ou de terceiros
+02-Scripts/Python/dados/
+02-Scripts/Python/modelos_treinados/
+02-Scripts/Python/versoes_antigas/
+02-Scripts/MATLAB/projeto_orientador/
+
+# Arquivos que não são código
+*.csv
+*.json
+*.md
+*.txt
+*.ipynb
+*.pkl
+*.pt
+*.mat
+*.png
+*.js
+.gitignore
+.vscode/

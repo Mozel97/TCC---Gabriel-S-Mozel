@@ -61,3 +61,17 @@ Thumbs.db
 *.swp
 *~
 .~lock.*#
+
+# -----------------------------------------------------------------------------
+# 7. Understand-Anything (03-QA/understand-anything): plugin e grafo do código
+#    Recriar: ver 03-QA/understand-anything/LEIA-ME.md
+#    Versiona-se o plugin, o grafo (grafo/knowledge-graph.json, meta.json,
+#    config.json, .understandignore) e o atalho .ua da raiz.
+# -----------------------------------------------------------------------------
+03-QA/understand-anything/understand-anything-plugin/**/node_modules/
+03-QA/understand-anything/understand-anything-plugin/packages/*/dist/
+03-QA/understand-anything/understand-anything-plugin/packages/viewer/bin/dist/
+03-QA/understand-anything/grafo/intermediate/
+03-QA/understand-anything/grafo/tmp/
+03-QA/understand-anything/grafo/.trash-*/
+03-QA/understand-anything/grafo/diff-overlay.json

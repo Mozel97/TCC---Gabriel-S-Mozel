@@ -1,0 +1,8181 @@
+{
+  "version": "1.0.0",
+  "gitCommitHash": "d2db5789432f3c75e94fa66be6e299729065a66b",
+  "generatedAt": "2026-10-04T19:21:31.464Z",
+  "files": {
+    "02-Scripts/MATLAB/base_Fedatto/Carro_biod.m": {
+      "filePath": "02-Scripts/MATLAB/base_Fedatto/Carro_biod.m",
+      "contentHash": "868198739c980bb00a3e4acde4809f0b45a5d36a6a474fcc576cadef33990301",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 457,
+      "hasStructuralAnalysis": false
+    },
+    "02-Scripts/MATLAB/base_Fedatto/Transmissibility_v2.m": {
+      "filePath": "02-Scripts/MATLAB/base_Fedatto/Transmissibility_v2.m",
+      "contentHash": "48669ae50be87327dff13baee9d7505a0efaaa405c7c23244eed92699822f819",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 184,
+      "hasStructuralAnalysis": false
+    },
+    "02-Scripts/MATLAB/base_Fedatto/afft.m": {
+      "filePath": "02-Scripts/MATLAB/base_Fedatto/afft.m",
+      "contentHash": "82e6760f2113d25150e31eb22e9fed7950fea40d2e71c3b8587ee2b2c8625463",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 78,
+      "hasStructuralAnalysis": false
+    },
+    "02-Scripts/MATLAB/base_Fedatto/myNeuralNetworkFunction.m": {
+      "filePath": "02-Scripts/MATLAB/base_Fedatto/myNeuralNetworkFunction.m",
+      "contentHash": "6f4a16699e5f2a47acdd81110c5e05248bf0e33c91c49df2b4147510d765d07e",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 153,
+      "hasStructuralAnalysis": false
+    },
+    "02-Scripts/MATLAB/base_Fedatto/myNeuralNetworkFunction_RNR.m": {
+      "filePath": "02-Scripts/MATLAB/base_Fedatto/myNeuralNetworkFunction_RNR.m",
+      "contentHash": "839a8a94c5649af79c4638c15879eb7b86919c4d245c86037d4eaa0290e354b1",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 153,
+      "hasStructuralAnalysis": false
+    },
+    "02-Scripts/MATLAB/base_Fedatto/myNeuralNetworkFunctionaaaa.m": {
+      "filePath": "02-Scripts/MATLAB/base_Fedatto/myNeuralNetworkFunctionaaaa.m",
+      "contentHash": "6b75bca1189dca27b197d5192df486e68421155517cc981910b7960275937da5",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 111,
+      "hasStructuralAnalysis": false
+    },
+    "02-Scripts/MATLAB/base_Fedatto/perfilestrada.m": {
+      "filePath": "02-Scripts/MATLAB/base_Fedatto/perfilestrada.m",
+      "contentHash": "c717af20b25d0e8c909c66b964983ca48b7df633efef913c12b7366aa5b4be2b",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 82,
+      "hasStructuralAnalysis": false
+    },
+    "02-Scripts/MATLAB/base_Fedatto/psdcross.m": {
+      "filePath": "02-Scripts/MATLAB/base_Fedatto/psdcross.m",
+      "contentHash": "319fc59a0275e6d9ae24ac01c19fe639b01a48622bece1bcdfcafbe3e0ce8dcb",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 70,
+      "hasStructuralAnalysis": false
+    },
+    "02-Scripts/MATLAB/base_Fedatto/psdfft.m": {
+      "filePath": "02-Scripts/MATLAB/base_Fedatto/psdfft.m",
+      "contentHash": "1eaa634794d11e7cf86591650689325928edebe31e6c99fc37522bdaa3bd2424",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 69,
+      "hasStructuralAnalysis": false
+    },
+    "02-Scripts/MATLAB/simulacao/DoE_Simulacoes.m": {
+      "filePath": "02-Scripts/MATLAB/simulacao/DoE_Simulacoes.m",
+      "contentHash": "fca2c417aae632ab996f0304caa051bf7105016a56c61b6effbaeba6ded1f621",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 397,
+      "hasStructuralAnalysis": false
+    },
+    "02-Scripts/MATLAB/simulacao/perfilestrada.m": {
+      "filePath": "02-Scripts/MATLAB/simulacao/perfilestrada.m",
+      "contentHash": "c717af20b25d0e8c909c66b964983ca48b7df633efef913c12b7366aa5b4be2b",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 82,
+      "hasStructuralAnalysis": false
+    },
+    "02-Scripts/Python/1_simulacao/DoE_Simulacoes.py": {
+      "filePath": "02-Scripts/Python/1_simulacao/DoE_Simulacoes.py",
+      "contentHash": "b33944342fd353bfbf257c26b1764d4ff69adb5005bbd09aa3435cb2fe437614",
+      "functions": [
+        {
+          "name": "rms",
+          "params": [
+            "x"
+          ],
+          "exported": true,
+          "lineCount": 2
+        },
+        {
+          "name": "build_matrices",
+          "params": [
+            "k1",
+            "c1"
+          ],
+          "exported": true,
+          "lineCount": 69
+        },
+        {
+          "name": "run_doe",
+          "params": [
+            "output_dir",
+            "seed_base",
+            "max_sims",
+            "sim_id_offset",
+            "seed_group_size"
+          ],
+          "exported": true,
+          "lineCount": 200
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "os",
+          "specifiers": [
+            "os"
+          ]
+        },
+        {
+          "source": "time",
+          "specifiers": [
+            "time"
+          ]
+        },
+        {
+          "source": "numpy",
+          "specifiers": [
+            "np"
+          ]
+        },
+        {
+          "source": "pandas",
+          "specifiers": [
+            "pd"
+          ]
+        },
+        {
+          "source": "scipy.io",
+          "specifiers": [
+            "savemat",
+            "loadmat"
+          ]
+        },
+        {
+          "source": "scipy.stats",
+          "specifiers": [
+            "scipy_kurtosis"
+          ]
+        },
+        {
+          "source": "perfilestrada",
+          "specifiers": [
+            "perfilestrada"
+          ]
+        }
+      ],
+      "exports": [
+        "rms",
+        "build_matrices",
+        "run_doe"
+      ],
+      "totalLines": 429,
+      "hasStructuralAnalysis": true
+    },
+    "02-Scripts/Python/1_simulacao/_driver_doe.py": {
+      "filePath": "02-Scripts/Python/1_simulacao/_driver_doe.py",
+      "contentHash": "36f27540488acf045bef33eba2d1a7f1b0cebc7eb9f1738bbe1c2394cfbc8b60",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "sys",
+          "specifiers": [
+            "sys"
+          ]
+        },
+        {
+          "source": "pathlib",
+          "specifiers": [
+            "Path"
+          ]
+        },
+        {
+          "source": "caminhos",
+          "specifiers": [
+            "caminhos"
+          ]
+        },
+        {
+          "source": "DoE_Simulacoes",
+          "specifiers": [
+            "doe"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 9,
+      "hasStructuralAnalysis": true
+    },
+    "02-Scripts/Python/1_simulacao/_driver_offgrid.py": {
+      "filePath": "02-Scripts/Python/1_simulacao/_driver_offgrid.py",
+      "contentHash": "db889f8ece01e123f5f1de1cf000305ab8a24a83e0d15b64940e0a08184e4954",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "sys",
+          "specifiers": [
+            "sys"
+          ]
+        },
+        {
+          "source": "pathlib",
+          "specifiers": [
+            "Path"
+          ]
+        },
+        {
+          "source": "caminhos",
+          "specifiers": [
+            "C"
+          ]
+        },
+        {
+          "source": "DoE_Simulacoes",
+          "specifiers": [
+            "doe"
+          ]
+        },
+        {
+          "source": "gerar_dataset_mfcc",
+          "specifiers": [
+            "gm"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 11,
+      "hasStructuralAnalysis": true
+    },
+    "02-Scripts/Python/1_simulacao/gerar_campanha_generica.py": {
+      "filePath": "02-Scripts/Python/1_simulacao/gerar_campanha_generica.py",
+      "contentHash": "83c1356f0daedf5558a8c6092e89d195c6111d939581999a2dc7766ce86f1f1b",
+      "functions": [
+        {
+          "name": "vista",
+          "params": [
+            "a8",
+            "rng",
+            "primeira"
+          ],
+          "exported": true,
+          "lineCount": 22
+        },
+        {
+          "name": "uma_semente",
+          "params": [
+            "semente"
+          ],
+          "exported": true,
+          "lineCount": 25
+        },
+        {
+          "name": "main",
+          "params": [],
+          "exported": true,
+          "lineCount": 20
+        },
+        {
+          "name": "n_sim_txt",
+          "params": [
+            "n"
+          ],
+          "exported": true,
+          "lineCount": 2
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "os",
+          "specifiers": [
+            "os"
+          ]
+        },
+        {
+          "source": "sys",
+          "specifiers": [
+            "sys"
+          ]
+        },
+        {
+          "source": "time",
+          "specifiers": [
+            "time"
+          ]
+        },
+        {
+          "source": "fractions",
+          "specifiers": [
+            "Fraction"
+          ]
+        },
+        {
+          "source": "multiprocessing",
+          "specifiers": [
+            "Pool"
+          ]
+        },
+        {
+          "source": "pathlib",
+          "specifiers": [
+            "Path"
+          ]
+        },
+        {
+          "source": "numpy",
+          "specifiers": [
+            "np"
+          ]
+        },
+        {
+          "source": "pandas",
+          "specifiers": [
+            "pd"
+          ]
+        },
+        {
+          "source": "scipy.signal",
+          "specifiers": [
+            "resample_poly"
+          ]
+        },
+        {
+          "source": "caminhos",
+          "specifiers": [
+            "C"
+          ]
+        },
+        {
+          "source": "DoE_Simulacoes",
+          "specifiers": [
+            "doe"
+          ]
+        },
+        {
+          "source": "experimento_controlado",
+          "specifiers": [
+            "simular"
+          ]
+        },
+        {
+          "source": "mfcc_generico",
+          "specifiers": [
+            "mg"
+          ]
+        }
+      ],
+      "exports": [
+        "vista",
+        "uma_semente",
+        "main",
+        "n_sim_txt"
+      ],
+      "totalLines": 152,
+      "hasStructuralAnalysis": true
+    },
+    "02-Scripts/Python/1_simulacao/gerar_campanha_vcont.py": {
+      "filePath": "02-Scripts/Python/1_simulacao/gerar_campanha_vcont.py",
+      "contentHash": "b1a05b7847ff1dd0cc3cf8a7679c9ce9a42a3fc48a227091779fafbe95a30e5a",
+      "functions": [
+        {
+          "name": "uma_semente",
+          "params": [
+            "args"
+          ],
+          "exported": true,
+          "lineCount": 18
+        },
+        {
+          "name": "main",
+          "params": [],
+          "exported": true,
+          "lineCount": 29
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "os",
+          "specifiers": [
+            "os"
+          ]
+        },
+        {
+          "source": "sys",
+          "specifiers": [
+            "sys"
+          ]
+        },
+        {
+          "source": "time",
+          "specifiers": [
+            "time"
+          ]
+        },
+        {
+          "source": "multiprocessing",
+          "specifiers": [
+            "Pool"
+          ]
+        },
+        {
+          "source": "pathlib",
+          "specifiers": [
+            "Path"
+          ]
+        },
+        {
+          "source": "numpy",
+          "specifiers": [
+            "np"
+          ]
+        },
+        {
+          "source": "caminhos",
+          "specifiers": [
+            "C"
+          ]
+        }
+      ],
+      "exports": [
+        "uma_semente",
+        "main"
+      ],
+      "totalLines": 97,
+      "hasStructuralAnalysis": true
+    },
+    "02-Scripts/Python/1_simulacao/perfilestrada.py": {
+      "filePath": "02-Scripts/Python/1_simulacao/perfilestrada.py",
+      "contentHash": "a3978d8e3bb9ea53f88e90af4fce82f5f36f7e3fec399772b904a66fbad5f491",
+      "functions": [
+        {
+          "name": "perfilestrada",
+          "params": [
+            "vel",
+            "ww",
+            "no0",
+            "Gn0",
+            "nls",
+            "tdef",
+            "T",
+            "n_pts",
+            "wmin",
+            "wmax",
+            "seed"
+          ],
+          "exported": true,
+          "lineCount": 70
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "numpy",
+          "specifiers": [
+            "np"
+          ]
+        }
+      ],
+      "exports": [
+        "perfilestrada"
+      ],
+      "totalLines": 79,
+      "hasStructuralAnalysis": true
+    },
+    "02-Scripts/Python/1_simulacao/regerar_tudo.py": {
+      "filePath": "02-Scripts/Python/1_simulacao/regerar_tudo.py",
+      "contentHash": "fd59460c4c999ff1cf5c44a6b1bf63e59467bf2f20925aed58070a5a20c440f6",
+      "functions": [
+        {
+          "name": "msg",
+          "params": [
+            "t"
+          ],
+          "exported": true,
+          "lineCount": 2
+        },
+        {
+          "name": "em_paralelo",
+          "params": [
+            "args_por_tarefa",
+            "script"
+          ],
+          "exported": true,
+          "lineCount": 20
+        },
+        {
+          "name": "campanha_C",
+          "params": [],
+          "exported": true,
+          "lineCount": 6
+        },
+        {
+          "name": "campanha_DEF",
+          "params": [],
+          "exported": true,
+          "lineCount": 18
+        },
+        {
+          "name": "campanha_G",
+          "params": [],
+          "exported": true,
+          "lineCount": 9
+        },
+        {
+          "name": "campanha_B",
+          "params": [],
+          "exported": true,
+          "lineCount": 8
+        },
+        {
+          "name": "campanha_A",
+          "params": [],
+          "exported": true,
+          "lineCount": 15
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "os",
+          "specifiers": [
+            "os"
+          ]
+        },
+        {
+          "source": "shutil",
+          "specifiers": [
+            "shutil"
+          ]
+        },
+        {
+          "source": "subprocess",
+          "specifiers": [
+            "subprocess"
+          ]
+        },
+        {
+          "source": "sys",
+          "specifiers": [
+            "sys"
+          ]
+        },
+        {
+          "source": "time",
+          "specifiers": [
+            "time"
+          ]
+        },
+        {
+          "source": "pathlib",
+          "specifiers": [
+            "Path"
+          ]
+        },
+        {
+          "source": "caminhos",
+          "specifiers": [
+            "C"
+          ]
+        }
+      ],
+      "exports": [
+        "msg",
+        "em_paralelo",
+        "campanha_C",
+        "campanha_DEF",
+        "campanha_G",
+        "campanha_B",
+        "campanha_A"
+      ],
+      "totalLines": 146,
+      "hasStructuralAnalysis": true
+    },
+    "02-Scripts/Python/2_atributos/gerar_dataset_mfcc.py": {
+      "filePath": "02-Scripts/Python/2_atributos/gerar_dataset_mfcc.py",
+      "contentHash": "b2fced1e9bc1af6e0acf9166894249ec747de47228876da11baf9cb710871ad1",
+      "functions": [
+        {
+          "name": "hz_to_mel",
+          "params": [
+            "f_hz"
+          ],
+          "exported": true,
+          "lineCount": 2
+        },
+        {
+          "name": "mel_to_hz",
+          "params": [
+            "m"
+          ],
+          "exported": true,
+          "lineCount": 2
+        },
+        {
+          "name": "build_mel_filterbank",
+          "params": [
+            "n_fft",
+            "fs"
+          ],
+          "returnType": "np.ndarray",
+          "exported": true,
+          "lineCount": 14
+        },
+        {
+          "name": "mfcc_frames",
+          "params": [
+            "sinal",
+            "fs",
+            "fb",
+            "frame_pts",
+            "hop_pts"
+          ],
+          "returnType": "np.ndarray",
+          "exported": true,
+          "lineCount": 16
+        },
+        {
+          "name": "simular",
+          "params": [
+            "pista_idx",
+            "vel_kmh",
+            "deg_pct",
+            "road_seed"
+          ],
+          "exported": true,
+          "lineCount": 57
+        },
+        {
+          "name": "gerar",
+          "params": [
+            "seed_base",
+            "seed_idx",
+            "out_dirs",
+            "frames_s"
+          ],
+          "exported": true,
+          "lineCount": 73
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "os",
+          "specifiers": [
+            "os"
+          ]
+        },
+        {
+          "source": "sys",
+          "specifiers": [
+            "sys"
+          ]
+        },
+        {
+          "source": "time",
+          "specifiers": [
+            "time"
+          ]
+        },
+        {
+          "source": "pathlib",
+          "specifiers": [
+            "Path"
+          ]
+        },
+        {
+          "source": "numpy",
+          "specifiers": [
+            "np"
+          ]
+        },
+        {
+          "source": "pandas",
+          "specifiers": [
+            "pd"
+          ]
+        },
+        {
+          "source": "scipy.fft",
+          "specifiers": [
+            "dct"
+          ]
+        },
+        {
+          "source": "caminhos",
+          "specifiers": [
+            "C"
+          ]
+        },
+        {
+          "source": "DoE_Simulacoes",
+          "specifiers": [
+            "doe"
+          ]
+        },
+        {
+          "source": "perfilestrada",
+          "specifiers": [
+            "perfilestrada"
+          ]
+        }
+      ],
+      "exports": [
+        "hz_to_mel",
+        "mel_to_hz",
+        "build_mel_filterbank",
+        "mfcc_frames",
+        "simular",
+        "gerar"
+      ],
+      "totalLines": 280,
+      "hasStructuralAnalysis": true
+    },
+    "02-Scripts/Python/2_atributos/mfcc_generico.py": {
+      "filePath": "02-Scripts/Python/2_atributos/mfcc_generico.py",
+      "contentHash": "85e8f17cb88451522d40df4c4c7d9282adc1013fa408e77fcd8c635523fde7c8",
+      "functions": [
+        {
+          "name": "mfcc_frames_psd",
+          "params": [
+            "sinal",
+            "fs",
+            "fb",
+            "frame_pts",
+            "hop_pts"
+          ],
+          "exported": true,
+          "lineCount": 15
+        },
+        {
+          "name": "atributos20",
+          "params": [
+            "a8",
+            "fs"
+          ],
+          "exported": true,
+          "lineCount": 11
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "sys",
+          "specifiers": [
+            "sys"
+          ]
+        },
+        {
+          "source": "pathlib",
+          "specifiers": [
+            "Path"
+          ]
+        },
+        {
+          "source": "numpy",
+          "specifiers": [
+            "np"
+          ]
+        },
+        {
+          "source": "scipy.fft",
+          "specifiers": [
+            "dct"
+          ]
+        },
+        {
+          "source": "caminhos",
+          "specifiers": [
+            "caminhos"
+          ]
+        },
+        {
+          "source": "gerar_dataset_mfcc",
+          "specifiers": [
+            "gm"
+          ]
+        }
+      ],
+      "exports": [
+        "mfcc_frames_psd",
+        "atributos20"
+      ],
+      "totalLines": 78,
+      "hasStructuralAnalysis": true
+    },
+    "02-Scripts/Python/3_modelos/Comparacao_Modelos.py": {
+      "filePath": "02-Scripts/Python/3_modelos/Comparacao_Modelos.py",
+      "contentHash": "72dc02ac76b21877e09b66e1a38e70d9ac4d06b4839a2bf92f02cd7da31d0386",
+      "functions": [
+        {
+          "name": "carregar",
+          "params": [
+            "subdir"
+          ],
+          "exported": true,
+          "lineCount": 5
+        },
+        {
+          "name": "preparar",
+          "params": [
+            "df"
+          ],
+          "exported": true,
+          "lineCount": 16
+        },
+        {
+          "name": "metricas",
+          "params": [
+            "pred",
+            "y_true",
+            "passo"
+          ],
+          "exported": true,
+          "lineCount": 9
+        },
+        {
+          "name": "para_classe",
+          "params": [
+            "pred_cont",
+            "niveis"
+          ],
+          "exported": true,
+          "lineCount": 2
+        },
+        {
+          "name": "avaliar_tabulares",
+          "params": [
+            "subdir",
+            "passo",
+            "rotulo"
+          ],
+          "exported": true,
+          "lineCount": 49
+        },
+        {
+          "name": "resultados_pinn",
+          "params": [
+            "subdir",
+            "passo",
+            "rotulo"
+          ],
+          "exported": true,
+          "lineCount": 19
+        },
+        {
+          "name": "fig_comparacao_modelos",
+          "params": [
+            "tab"
+          ],
+          "exported": true,
+          "lineCount": 29
+        },
+        {
+          "name": "fig_erro_pp",
+          "params": [
+            "tab"
+          ],
+          "exported": true,
+          "lineCount": 20
+        },
+        {
+          "name": "fig_overfitting",
+          "params": [
+            "tab"
+          ],
+          "exported": true,
+          "lineCount": 20
+        },
+        {
+          "name": "fig_matriz",
+          "params": [
+            "cm",
+            "niveis",
+            "titulo",
+            "arquivo"
+          ],
+          "exported": true,
+          "lineCount": 16
+        },
+        {
+          "name": "fig_escala_dados",
+          "params": [],
+          "exported": true,
+          "lineCount": 21
+        },
+        {
+          "name": "fig_quadro_mfcc",
+          "params": [],
+          "exported": true,
+          "lineCount": 23
+        },
+        {
+          "name": "fig_dispersao_ridge",
+          "params": [],
+          "exported": true,
+          "lineCount": 29
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "glob",
+          "specifiers": [
+            "glob"
+          ]
+        },
+        {
+          "source": "json",
+          "specifiers": [
+            "json"
+          ]
+        },
+        {
+          "source": "pathlib",
+          "specifiers": [
+            "Path"
+          ]
+        },
+        {
+          "source": "numpy",
+          "specifiers": [
+            "np"
+          ]
+        },
+        {
+          "source": "pandas",
+          "specifiers": [
+            "pd"
+          ]
+        },
+        {
+          "source": "matplotlib",
+          "specifiers": [
+            "matplotlib"
+          ]
+        },
+        {
+          "source": "matplotlib.pyplot",
+          "specifiers": [
+            "plt"
+          ]
+        },
+        {
+          "source": "matplotlib.colors",
+          "specifiers": [
+            "LinearSegmentedColormap"
+          ]
+        },
+        {
+          "source": "sklearn.linear_model",
+          "specifiers": [
+            "RidgeCV",
+            "LogisticRegression"
+          ]
+        },
+        {
+          "source": "sklearn.ensemble",
+          "specifiers": [
+            "RandomForestRegressor",
+            "RandomForestClassifier"
+          ]
+        },
+        {
+          "source": "sklearn.preprocessing",
+          "specifiers": [
+            "StandardScaler",
+            "OneHotEncoder"
+          ]
+        },
+        {
+          "source": "sklearn.metrics",
+          "specifiers": [
+            "accuracy_score",
+            "f1_score",
+            "confusion_matrix"
+          ]
+        },
+        {
+          "source": "scipy.stats",
+          "specifiers": [
+            "spearmanr"
+          ]
+        },
+        {
+          "source": "sys",
+          "specifiers": [
+            "sys"
+          ]
+        },
+        {
+          "source": "caminhos",
+          "specifiers": [
+            "C"
+          ]
+        }
+      ],
+      "exports": [
+        "carregar",
+        "preparar",
+        "metricas",
+        "para_classe",
+        "avaliar_tabulares",
+        "resultados_pinn",
+        "fig_comparacao_modelos",
+        "fig_erro_pp",
+        "fig_overfitting",
+        "fig_matriz",
+        "fig_escala_dados",
+        "fig_quadro_mfcc",
+        "fig_dispersao_ridge"
+      ],
+      "totalLines": 388,
+      "hasStructuralAnalysis": true
+    },
+    "02-Scripts/Python/3_modelos/Degradacao_Classificador_Pipeline.py": {
+      "filePath": "02-Scripts/Python/3_modelos/Degradacao_Classificador_Pipeline.py",
+      "contentHash": "acb597505665335b091c471c15b0837b8ce8bacf9af27e96a5901a4d3a977f7f",
+      "functions": [
+        {
+          "name": "_excepthook",
+          "params": [
+            "exc_type",
+            "exc_value",
+            "exc_tb"
+          ],
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "load_and_aggregate",
+          "params": [
+            "csv_path"
+          ],
+          "returnType": "pd.DataFrame",
+          "exported": true,
+          "lineCount": 8
+        },
+        {
+          "name": "split_by_degradation",
+          "params": [
+            "agg"
+          ],
+          "exported": true,
+          "lineCount": 15
+        },
+        {
+          "name": "build_features",
+          "params": [
+            "agg",
+            "ohe",
+            "fit"
+          ],
+          "exported": true,
+          "lineCount": 16
+        },
+        {
+          "name": "deg_to_class",
+          "params": [
+            "deg_values"
+          ],
+          "returnType": "np.ndarray",
+          "exported": true,
+          "lineCount": 2
+        },
+        {
+          "name": "continuous_to_class",
+          "params": [
+            "pred_continuous"
+          ],
+          "returnType": "np.ndarray",
+          "exported": true,
+          "lineCount": 4
+        },
+        {
+          "name": "evaluate",
+          "params": [
+            "pred_deg_raw",
+            "true_deg_raw",
+            "label"
+          ],
+          "exported": true,
+          "lineCount": 41
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "json",
+          "specifiers": [
+            "json"
+          ]
+        },
+        {
+          "source": "logging",
+          "specifiers": [
+            "logging"
+          ]
+        },
+        {
+          "source": "sys",
+          "specifiers": [
+            "sys"
+          ]
+        },
+        {
+          "source": "joblib",
+          "specifiers": [
+            "joblib"
+          ]
+        },
+        {
+          "source": "datetime",
+          "specifiers": [
+            "datetime"
+          ]
+        },
+        {
+          "source": "pathlib",
+          "specifiers": [
+            "Path"
+          ]
+        },
+        {
+          "source": "numpy",
+          "specifiers": [
+            "np"
+          ]
+        },
+        {
+          "source": "pandas",
+          "specifiers": [
+            "pd"
+          ]
+        },
+        {
+          "source": "sklearn.linear_model",
+          "specifiers": [
+            "RidgeCV"
+          ]
+        },
+        {
+          "source": "sklearn.preprocessing",
+          "specifiers": [
+            "OneHotEncoder",
+            "StandardScaler"
+          ]
+        },
+        {
+          "source": "sklearn.metrics",
+          "specifiers": [
+            "accuracy_score",
+            "f1_score",
+            "confusion_matrix",
+            "classification_report",
+            "r2_score"
+          ]
+        },
+        {
+          "source": "caminhos",
+          "specifiers": [
+            "C"
+          ]
+        }
+      ],
+      "exports": [
+        "_excepthook",
+        "load_and_aggregate",
+        "split_by_degradation",
+        "build_features",
+        "deg_to_class",
+        "continuous_to_class",
+        "evaluate"
+      ],
+      "totalLines": 334,
+      "hasStructuralAnalysis": true
+    },
+    "02-Scripts/Python/3_modelos/LSTM_PhysicsAux_Pipeline.py": {
+      "filePath": "02-Scripts/Python/3_modelos/LSTM_PhysicsAux_Pipeline.py",
+      "contentHash": "039a6b7ad3903d7bcbd544675c3418d3f453662f1b0561d75076363306248d78",
+      "functions": [
+        {
+          "name": "_excepthook",
+          "params": [
+            "exc_type",
+            "exc_value",
+            "exc_tb"
+          ],
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "load_dataset",
+          "params": [
+            "csv_path"
+          ],
+          "returnType": "pd.DataFrame",
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "split_by_degradation",
+          "params": [
+            "df"
+          ],
+          "exported": true,
+          "lineCount": 20
+        },
+        {
+          "name": "fit_scalers",
+          "params": [
+            "df_train"
+          ],
+          "exported": true,
+          "lineCount": 18
+        },
+        {
+          "name": "apply_scalers",
+          "params": [
+            "df",
+            "scaler_X1",
+            "scaler_X2",
+            "scaler_rms"
+          ],
+          "exported": true,
+          "lineCount": 5
+        },
+        {
+          "name": "build_sequences_s1",
+          "params": [
+            "df",
+            "X_feat",
+            "sim_ids",
+            "seq_len"
+          ],
+          "exported": true,
+          "lineCount": 27
+        },
+        {
+          "name": "build_sequences_s2",
+          "params": [
+            "df",
+            "X_feat",
+            "deg_raw_col",
+            "rms_norm_col",
+            "sim_ids",
+            "seq_len"
+          ],
+          "exported": true,
+          "lineCount": 40
+        },
+        {
+          "name": "make_loader_s1",
+          "params": [
+            "X",
+            "y",
+            "shuffle"
+          ],
+          "exported": true,
+          "lineCount": 2
+        },
+        {
+          "name": "make_loader_s2",
+          "params": [
+            "X",
+            "y_deg",
+            "y_pis",
+            "y_rms",
+            "shuffle"
+          ],
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "feature_separation_loss",
+          "params": [
+            "c",
+            "y_deg_norm",
+            "tr_sim",
+            "eps"
+          ],
+          "exported": true,
+          "lineCount": 25
+        },
+        {
+          "name": "augment_multiplicative",
+          "params": [
+            "x",
+            "p"
+          ],
+          "returnType": "torch.Tensor",
+          "exported": true,
+          "lineCount": 10
+        },
+        {
+          "name": "train_stage1",
+          "params": [
+            "model",
+            "train_loader",
+            "val_loader",
+            "ckpt_path",
+            "n_epochs",
+            "patience"
+          ],
+          "exported": true,
+          "lineCount": 50
+        },
+        {
+          "name": "train_stage2",
+          "params": [
+            "model",
+            "train_loader",
+            "val_loader",
+            "ckpt_path",
+            "n_epochs",
+            "patience"
+          ],
+          "exported": true,
+          "lineCount": 89
+        },
+        {
+          "name": "evaluate_classifier",
+          "params": [
+            "model",
+            "X",
+            "y_true",
+            "label"
+          ],
+          "exported": true,
+          "lineCount": 23
+        },
+        {
+          "name": "evaluate_regressor",
+          "params": [
+            "model",
+            "X",
+            "y_true_raw",
+            "scaler_y",
+            "label"
+          ],
+          "exported": true,
+          "lineCount": 17
+        },
+        {
+          "name": "evaluate_aux_pista_head",
+          "params": [
+            "model",
+            "X",
+            "y_true_raw",
+            "label"
+          ],
+          "exported": true,
+          "lineCount": 11
+        }
+      ],
+      "classes": [
+        {
+          "name": "SeqDatasetS1",
+          "methods": [
+            "__init__",
+            "__len__",
+            "__getitem__"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 10
+        },
+        {
+          "name": "SeqDatasetS2",
+          "methods": [
+            "__init__",
+            "__len__",
+            "__getitem__"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 13
+        },
+        {
+          "name": "LSTMClassifier",
+          "methods": [
+            "__init__",
+            "forward"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 16
+        },
+        {
+          "name": "PhysicsAuxRegressor",
+          "methods": [
+            "__init__",
+            "encode",
+            "forward"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 40
+        }
+      ],
+      "imports": [
+        {
+          "source": "json",
+          "specifiers": [
+            "json"
+          ]
+        },
+        {
+          "source": "logging",
+          "specifiers": [
+            "logging"
+          ]
+        },
+        {
+          "source": "sys",
+          "specifiers": [
+            "sys"
+          ]
+        },
+        {
+          "source": "joblib",
+          "specifiers": [
+            "joblib"
+          ]
+        },
+        {
+          "source": "datetime",
+          "specifiers": [
+            "datetime"
+          ]
+        },
+        {
+          "source": "pathlib",
+          "specifiers": [
+            "Path"
+          ]
+        },
+        {
+          "source": "numpy",
+          "specifiers": [
+            "np"
+          ]
+        },
+        {
+          "source": "pandas",
+          "specifiers": [
+            "pd"
+          ]
+        },
+        {
+          "source": "torch",
+          "specifiers": [
+            "torch"
+          ]
+        },
+        {
+          "source": "torch.nn",
+          "specifiers": [
+            "nn"
+          ]
+        },
+        {
+          "source": "torch.utils.data",
+          "specifiers": [
+            "Dataset",
+            "DataLoader"
+          ]
+        },
+        {
+          "source": "sklearn.preprocessing",
+          "specifiers": [
+            "MinMaxScaler"
+          ]
+        },
+        {
+          "source": "sklearn.metrics",
+          "specifiers": [
+            "accuracy_score",
+            "f1_score",
+            "confusion_matrix",
+            "classification_report",
+            "mean_squared_error",
+            "mean_absolute_error",
+            "r2_score"
+          ]
+        },
+        {
+          "source": "caminhos",
+          "specifiers": [
+            "C"
+          ]
+        }
+      ],
+      "exports": [
+        "_excepthook",
+        "load_dataset",
+        "split_by_degradation",
+        "fit_scalers",
+        "apply_scalers",
+        "build_sequences_s1",
+        "build_sequences_s2",
+        "SeqDatasetS1",
+        "SeqDatasetS2",
+        "make_loader_s1",
+        "make_loader_s2",
+        "LSTMClassifier",
+        "PhysicsAuxRegressor",
+        "feature_separation_loss",
+        "augment_multiplicative",
+        "train_stage1",
+        "train_stage2",
+        "evaluate_classifier",
+        "evaluate_regressor",
+        "evaluate_aux_pista_head"
+      ],
+      "totalLines": 805,
+      "hasStructuralAnalysis": true
+    },
+    "02-Scripts/Python/3_modelos/LSTM_Pipeline.py": {
+      "filePath": "02-Scripts/Python/3_modelos/LSTM_Pipeline.py",
+      "contentHash": "5c5fffd0a210403519d9d5d6a5d0120ff3f5c1e4cda40417e7f4864464476b4f",
+      "functions": [
+        {
+          "name": "_excepthook",
+          "params": [
+            "exc_type",
+            "exc_value",
+            "exc_tb"
+          ],
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "load_dataset",
+          "params": [
+            "csv_paths"
+          ],
+          "returnType": "pd.DataFrame",
+          "exported": true,
+          "lineCount": 7
+        },
+        {
+          "name": "split_by_degradation",
+          "params": [
+            "df"
+          ],
+          "exported": true,
+          "lineCount": 30
+        },
+        {
+          "name": "fit_scalers",
+          "params": [
+            "df_train"
+          ],
+          "exported": true,
+          "lineCount": 11
+        },
+        {
+          "name": "apply_scalers",
+          "params": [
+            "df",
+            "scaler_X",
+            "scaler_p",
+            "scaler_y"
+          ],
+          "exported": true,
+          "lineCount": 5
+        },
+        {
+          "name": "build_lstm_sequences",
+          "params": [
+            "df",
+            "X_feat",
+            "sim_ids",
+            "seq_len"
+          ],
+          "exported": true,
+          "lineCount": 46
+        },
+        {
+          "name": "build_lstm_sequences_s2",
+          "params": [
+            "df",
+            "X_norm",
+            "pista_norm",
+            "scaler_y",
+            "sim_ids",
+            "seq_len"
+          ],
+          "exported": true,
+          "lineCount": 19
+        },
+        {
+          "name": "make_loader",
+          "params": [
+            "X",
+            "y",
+            "dtype_y",
+            "shuffle"
+          ],
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "train_model",
+          "params": [
+            "model",
+            "train_loader",
+            "val_loader",
+            "criterion",
+            "ckpt_path",
+            "stage_name",
+            "n_epochs",
+            "patience"
+          ],
+          "returnType": "nn.Module",
+          "exported": true,
+          "lineCount": 96
+        },
+        {
+          "name": "evaluate_classifier",
+          "params": [
+            "model",
+            "X",
+            "y_true",
+            "label"
+          ],
+          "returnType": "np.ndarray",
+          "exported": true,
+          "lineCount": 35
+        },
+        {
+          "name": "evaluate_regressor",
+          "params": [
+            "model",
+            "X",
+            "y_true_raw",
+            "scaler_y",
+            "label"
+          ],
+          "returnType": "np.ndarray",
+          "exported": true,
+          "lineCount": 27
+        },
+        {
+          "name": "majority_vote_per_sim",
+          "params": [
+            "df_split",
+            "sim_ids_split",
+            "seq_preds",
+            "seq_len"
+          ],
+          "exported": true,
+          "lineCount": 12
+        }
+      ],
+      "classes": [
+        {
+          "name": "SeqDataset",
+          "methods": [
+            "__init__",
+            "__len__",
+            "__getitem__"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 10
+        },
+        {
+          "name": "LSTMClassifier",
+          "methods": [
+            "__init__",
+            "forward"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 29
+        },
+        {
+          "name": "LSTMRegressor",
+          "methods": [
+            "__init__",
+            "forward"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 27
+        }
+      ],
+      "imports": [
+        {
+          "source": "os",
+          "specifiers": [
+            "os"
+          ]
+        },
+        {
+          "source": "json",
+          "specifiers": [
+            "json"
+          ]
+        },
+        {
+          "source": "logging",
+          "specifiers": [
+            "logging"
+          ]
+        },
+        {
+          "source": "sys",
+          "specifiers": [
+            "sys"
+          ]
+        },
+        {
+          "source": "joblib",
+          "specifiers": [
+            "joblib"
+          ]
+        },
+        {
+          "source": "datetime",
+          "specifiers": [
+            "datetime"
+          ]
+        },
+        {
+          "source": "pathlib",
+          "specifiers": [
+            "Path"
+          ]
+        },
+        {
+          "source": "numpy",
+          "specifiers": [
+            "np"
+          ]
+        },
+        {
+          "source": "pandas",
+          "specifiers": [
+            "pd"
+          ]
+        },
+        {
+          "source": "torch",
+          "specifiers": [
+            "torch"
+          ]
+        },
+        {
+          "source": "torch.nn",
+          "specifiers": [
+            "nn"
+          ]
+        },
+        {
+          "source": "torch.utils.data",
+          "specifiers": [
+            "Dataset",
+            "DataLoader"
+          ]
+        },
+        {
+          "source": "sklearn.preprocessing",
+          "specifiers": [
+            "MinMaxScaler"
+          ]
+        },
+        {
+          "source": "sklearn.metrics",
+          "specifiers": [
+            "accuracy_score",
+            "f1_score",
+            "confusion_matrix",
+            "classification_report",
+            "mean_squared_error",
+            "mean_absolute_error",
+            "r2_score"
+          ]
+        },
+        {
+          "source": "caminhos",
+          "specifiers": [
+            "C"
+          ]
+        }
+      ],
+      "exports": [
+        "_excepthook",
+        "load_dataset",
+        "split_by_degradation",
+        "fit_scalers",
+        "apply_scalers",
+        "build_lstm_sequences",
+        "build_lstm_sequences_s2",
+        "SeqDataset",
+        "make_loader",
+        "LSTMClassifier",
+        "LSTMRegressor",
+        "train_model",
+        "evaluate_classifier",
+        "evaluate_regressor",
+        "majority_vote_per_sim"
+      ],
+      "totalLines": 730,
+      "hasStructuralAnalysis": true
+    },
+    "02-Scripts/Python/3_modelos/NARX_Pipeline.py": {
+      "filePath": "02-Scripts/Python/3_modelos/NARX_Pipeline.py",
+      "contentHash": "771160b0e4abb05209f16b9238fe325bc95095130cf5bb13b11bdae72530dc42",
+      "functions": [
+        {
+          "name": "_excepthook",
+          "params": [
+            "exc_type",
+            "exc_value",
+            "exc_tb"
+          ],
+          "exported": true,
+          "lineCount": 4
+        },
+        {
+          "name": "load_dataset",
+          "params": [
+            "csv_paths"
+          ],
+          "returnType": "pd.DataFrame",
+          "exported": true,
+          "lineCount": 7
+        },
+        {
+          "name": "split_by_degradation",
+          "params": [
+            "df"
+          ],
+          "exported": true,
+          "lineCount": 30
+        },
+        {
+          "name": "fit_scalers",
+          "params": [
+            "df_train"
+          ],
+          "exported": true,
+          "lineCount": 17
+        },
+        {
+          "name": "apply_scalers",
+          "params": [
+            "df",
+            "scaler_X",
+            "scaler_p",
+            "scaler_y"
+          ],
+          "exported": true,
+          "lineCount": 6
+        },
+        {
+          "name": "build_narx_sequences",
+          "params": [
+            "df",
+            "X_norm",
+            "sim_ids",
+            "delay"
+          ],
+          "exported": true,
+          "lineCount": 36
+        },
+        {
+          "name": "build_narx_sequences_s2",
+          "params": [
+            "df",
+            "X_norm",
+            "pista_norm",
+            "sim_ids",
+            "delay"
+          ],
+          "exported": true,
+          "lineCount": 16
+        },
+        {
+          "name": "make_loader",
+          "params": [
+            "X",
+            "y",
+            "dtype_y",
+            "shuffle"
+          ],
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "train_model",
+          "params": [
+            "model",
+            "train_loader",
+            "val_loader",
+            "criterion",
+            "ckpt_path",
+            "n_epochs",
+            "patience"
+          ],
+          "returnType": "nn.Module",
+          "exported": true,
+          "lineCount": 78
+        },
+        {
+          "name": "evaluate_classifier",
+          "params": [
+            "model",
+            "X",
+            "y_true",
+            "label"
+          ],
+          "exported": true,
+          "lineCount": 33
+        },
+        {
+          "name": "evaluate_regressor",
+          "params": [
+            "model",
+            "X",
+            "y_true_raw",
+            "scaler_y",
+            "label"
+          ],
+          "exported": true,
+          "lineCount": 22
+        },
+        {
+          "name": "build_s2_from_ordered",
+          "params": [
+            "X_norm_ord",
+            "p_norm_ord",
+            "n_windows",
+            "delay"
+          ],
+          "exported": true,
+          "lineCount": 29
+        }
+      ],
+      "classes": [
+        {
+          "name": "NARXDataset",
+          "methods": [
+            "__init__",
+            "__len__",
+            "__getitem__"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 10
+        },
+        {
+          "name": "NARXClassifier",
+          "methods": [
+            "__init__",
+            "forward"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 21
+        },
+        {
+          "name": "NARXRegressor",
+          "methods": [
+            "__init__",
+            "forward"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 21
+        }
+      ],
+      "imports": [
+        {
+          "source": "os",
+          "specifiers": [
+            "os"
+          ]
+        },
+        {
+          "source": "json",
+          "specifiers": [
+            "json"
+          ]
+        },
+        {
+          "source": "logging",
+          "specifiers": [
+            "logging"
+          ]
+        },
+        {
+          "source": "sys",
+          "specifiers": [
+            "sys"
+          ]
+        },
+        {
+          "source": "joblib",
+          "specifiers": [
+            "joblib"
+          ]
+        },
+        {
+          "source": "datetime",
+          "specifiers": [
+            "datetime"
+          ]
+        },
+        {
+          "source": "pathlib",
+          "specifiers": [
+            "Path"
+          ]
+        },
+        {
+          "source": "numpy",
+          "specifiers": [
+            "np"
+          ]
+        },
+        {
+          "source": "pandas",
+          "specifiers": [
+            "pd"
+          ]
+        },
+        {
+          "source": "torch",
+          "specifiers": [
+            "torch"
+          ]
+        },
+        {
+          "source": "torch.nn",
+          "specifiers": [
+            "nn"
+          ]
+        },
+        {
+          "source": "torch.utils.data",
+          "specifiers": [
+            "Dataset",
+            "DataLoader"
+          ]
+        },
+        {
+          "source": "sklearn.preprocessing",
+          "specifiers": [
+            "MinMaxScaler"
+          ]
+        },
+        {
+          "source": "sklearn.metrics",
+          "specifiers": [
+            "accuracy_score",
+            "f1_score",
+            "confusion_matrix",
+            "classification_report",
+            "mean_squared_error",
+            "mean_absolute_error",
+            "r2_score"
+          ]
+        },
+        {
+          "source": "caminhos",
+          "specifiers": [
+            "C"
+          ]
+        }
+      ],
+      "exports": [
+        "_excepthook",
+        "load_dataset",
+        "split_by_degradation",
+        "fit_scalers",
+        "apply_scalers",
+        "build_narx_sequences",
+        "build_narx_sequences_s2",
+        "NARXDataset",
+        "make_loader",
+        "NARXClassifier",
+        "NARXRegressor",
+        "train_model",
+        "evaluate_classifier",
+        "evaluate_regressor",
+        "build_s2_from_ordered"
+      ],
+      "totalLines": 681,
+      "hasStructuralAnalysis": true
+    },
+    "02-Scripts/Python/3_modelos/PINN_Degradacao_Pipeline.py": {
+      "filePath": "02-Scripts/Python/3_modelos/PINN_Degradacao_Pipeline.py",
+      "contentHash": "c2346409dd28ca989e12be714b729f90e38fd6b985c22315016bc03b795da484",
+      "functions": [
+        {
+          "name": "_excepthook",
+          "params": [
+            "exc_type",
+            "exc_value",
+            "exc_tb"
+          ],
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "load_all_seeds",
+          "params": [
+            "data_dir"
+          ],
+          "returnType": "pd.DataFrame",
+          "exported": true,
+          "lineCount": 9
+        },
+        {
+          "name": "mfcc_columns",
+          "params": [
+            "df"
+          ],
+          "returnType": "list",
+          "exported": true,
+          "lineCount": 2
+        },
+        {
+          "name": "build_features",
+          "params": [
+            "df",
+            "mfcc_cols",
+            "ohe",
+            "fit"
+          ],
+          "exported": true,
+          "lineCount": 10
+        },
+        {
+          "name": "deg_to_class",
+          "params": [
+            "deg_values"
+          ],
+          "returnType": "np.ndarray",
+          "exported": true,
+          "lineCount": 2
+        },
+        {
+          "name": "_k_idx",
+          "params": [],
+          "returnType": "torch.Tensor",
+          "exported": true,
+          "lineCount": 4
+        },
+        {
+          "name": "_deg_tensor",
+          "params": [],
+          "returnType": "torch.Tensor",
+          "exported": true,
+          "lineCount": 2
+        },
+        {
+          "name": "ordinal_loss",
+          "params": [
+            "logits",
+            "y"
+          ],
+          "returnType": "torch.Tensor",
+          "exported": true,
+          "lineCount": 20
+        },
+        {
+          "name": "physics_residual",
+          "params": [
+            "logits",
+            "s_pred"
+          ],
+          "returnType": "torch.Tensor",
+          "exported": true,
+          "lineCount": 10
+        },
+        {
+          "name": "train_model",
+          "params": [
+            "model",
+            "train_loader",
+            "val_loader",
+            "ckpt_path",
+            "lambda_ord",
+            "lambda_phys",
+            "lambda_res",
+            "n_epochs",
+            "patience",
+            "tag"
+          ],
+          "exported": true,
+          "lineCount": 74
+        },
+        {
+          "name": "evaluate",
+          "params": [
+            "model",
+            "X",
+            "y_cls",
+            "label"
+          ],
+          "exported": true,
+          "lineCount": 44
+        },
+        {
+          "name": "treinar_config",
+          "params": [
+            "nome",
+            "l_ord",
+            "l_phys",
+            "l_res",
+            "avaliar_teste",
+            "init_seed"
+          ],
+          "exported": true,
+          "lineCount": 12
+        }
+      ],
+      "classes": [
+        {
+          "name": "MFCCDataset",
+          "methods": [
+            "__init__",
+            "__len__",
+            "__getitem__"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 11
+        },
+        {
+          "name": "PINNDegradacao",
+          "methods": [
+            "__init__",
+            "forward"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 20
+        }
+      ],
+      "imports": [
+        {
+          "source": "json",
+          "specifiers": [
+            "json"
+          ]
+        },
+        {
+          "source": "logging",
+          "specifiers": [
+            "logging"
+          ]
+        },
+        {
+          "source": "sys",
+          "specifiers": [
+            "sys"
+          ]
+        },
+        {
+          "source": "joblib",
+          "specifiers": [
+            "joblib"
+          ]
+        },
+        {
+          "source": "datetime",
+          "specifiers": [
+            "datetime"
+          ]
+        },
+        {
+          "source": "pathlib",
+          "specifiers": [
+            "Path"
+          ]
+        },
+        {
+          "source": "numpy",
+          "specifiers": [
+            "np"
+          ]
+        },
+        {
+          "source": "pandas",
+          "specifiers": [
+            "pd"
+          ]
+        },
+        {
+          "source": "torch",
+          "specifiers": [
+            "torch"
+          ]
+        },
+        {
+          "source": "torch.nn",
+          "specifiers": [
+            "nn"
+          ]
+        },
+        {
+          "source": "torch.utils.data",
+          "specifiers": [
+            "Dataset",
+            "DataLoader"
+          ]
+        },
+        {
+          "source": "sklearn.preprocessing",
+          "specifiers": [
+            "StandardScaler",
+            "OneHotEncoder"
+          ]
+        },
+        {
+          "source": "sklearn.metrics",
+          "specifiers": [
+            "accuracy_score",
+            "f1_score",
+            "confusion_matrix",
+            "classification_report"
+          ]
+        },
+        {
+          "source": "caminhos",
+          "specifiers": [
+            "C"
+          ]
+        }
+      ],
+      "exports": [
+        "_excepthook",
+        "load_all_seeds",
+        "mfcc_columns",
+        "build_features",
+        "deg_to_class",
+        "MFCCDataset",
+        "PINNDegradacao",
+        "_k_idx",
+        "_deg_tensor",
+        "ordinal_loss",
+        "physics_residual",
+        "train_model",
+        "evaluate",
+        "treinar_config"
+      ],
+      "totalLines": 631,
+      "hasStructuralAnalysis": true
+    },
+    "02-Scripts/Python/3_modelos/Pipeline_SoAssento.py": {
+      "filePath": "02-Scripts/Python/3_modelos/Pipeline_SoAssento.py",
+      "contentHash": "e5d4fc7162334c6a7e76f9b66b328f85c07252810d675dda52f23be7aee5d196",
+      "functions": [
+        {
+          "name": "carregar",
+          "params": [],
+          "exported": true,
+          "lineCount": 8
+        },
+        {
+          "name": "colunas_assento",
+          "params": [
+            "df"
+          ],
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "X_estagio1",
+          "params": [
+            "df",
+            "cols"
+          ],
+          "exported": true,
+          "lineCount": 5
+        },
+        {
+          "name": "X_estagio2",
+          "params": [
+            "df",
+            "cols",
+            "pista",
+            "ohe"
+          ],
+          "exported": true,
+          "lineCount": 4
+        },
+        {
+          "name": "para_classe",
+          "params": [
+            "cont"
+          ],
+          "exported": true,
+          "lineCount": 2
+        },
+        {
+          "name": "relatar_classificacao",
+          "params": [
+            "y",
+            "p",
+            "rotulos",
+            "titulo"
+          ],
+          "exported": true,
+          "lineCount": 14
+        },
+        {
+          "name": "relatar_regressao",
+          "params": [
+            "cont",
+            "y",
+            "titulo"
+          ],
+          "exported": true,
+          "lineCount": 27
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "json",
+          "specifiers": [
+            "json"
+          ]
+        },
+        {
+          "source": "logging",
+          "specifiers": [
+            "logging"
+          ]
+        },
+        {
+          "source": "sys",
+          "specifiers": [
+            "sys"
+          ]
+        },
+        {
+          "source": "warnings",
+          "specifiers": [
+            "warnings"
+          ]
+        },
+        {
+          "source": "datetime",
+          "specifiers": [
+            "datetime"
+          ]
+        },
+        {
+          "source": "pathlib",
+          "specifiers": [
+            "Path"
+          ]
+        },
+        {
+          "source": "joblib",
+          "specifiers": [
+            "joblib"
+          ]
+        },
+        {
+          "source": "numpy",
+          "specifiers": [
+            "np"
+          ]
+        },
+        {
+          "source": "pandas",
+          "specifiers": [
+            "pd"
+          ]
+        },
+        {
+          "source": "sklearn.linear_model",
+          "specifiers": [
+            "LogisticRegression",
+            "RidgeCV"
+          ]
+        },
+        {
+          "source": "sklearn.preprocessing",
+          "specifiers": [
+            "StandardScaler",
+            "OneHotEncoder"
+          ]
+        },
+        {
+          "source": "sklearn.metrics",
+          "specifiers": [
+            "accuracy_score",
+            "f1_score",
+            "confusion_matrix",
+            "classification_report",
+            "r2_score"
+          ]
+        },
+        {
+          "source": "scipy.stats",
+          "specifiers": [
+            "spearmanr"
+          ]
+        },
+        {
+          "source": "caminhos",
+          "specifiers": [
+            "C"
+          ]
+        }
+      ],
+      "exports": [
+        "carregar",
+        "colunas_assento",
+        "X_estagio1",
+        "X_estagio2",
+        "para_classe",
+        "relatar_classificacao",
+        "relatar_regressao"
+      ],
+      "totalLines": 249,
+      "hasStructuralAnalysis": true
+    },
+    "02-Scripts/Python/3_modelos/Regressao_Degradacao_Pipeline.py": {
+      "filePath": "02-Scripts/Python/3_modelos/Regressao_Degradacao_Pipeline.py",
+      "contentHash": "3ed5df118f46622653206bad56944c453edf9b6ef8eef448d320357765ac30d2",
+      "functions": [
+        {
+          "name": "carregar",
+          "params": [
+            "data_dir"
+          ],
+          "returnType": "pd.DataFrame",
+          "exported": true,
+          "lineCount": 5
+        },
+        {
+          "name": "split_por_rodada",
+          "params": [
+            "df"
+          ],
+          "exported": true,
+          "lineCount": 5
+        },
+        {
+          "name": "montar_features",
+          "params": [
+            "df",
+            "cols_mfcc",
+            "ohe",
+            "fit"
+          ],
+          "exported": true,
+          "lineCount": 6
+        },
+        {
+          "name": "para_classe",
+          "params": [
+            "pred_continuo"
+          ],
+          "returnType": "np.ndarray",
+          "exported": true,
+          "lineCount": 4
+        },
+        {
+          "name": "avaliar",
+          "params": [
+            "pred_cont",
+            "y_true",
+            "rotulo"
+          ],
+          "exported": true,
+          "lineCount": 41
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "json",
+          "specifiers": [
+            "json"
+          ]
+        },
+        {
+          "source": "logging",
+          "specifiers": [
+            "logging"
+          ]
+        },
+        {
+          "source": "sys",
+          "specifiers": [
+            "sys"
+          ]
+        },
+        {
+          "source": "joblib",
+          "specifiers": [
+            "joblib"
+          ]
+        },
+        {
+          "source": "datetime",
+          "specifiers": [
+            "datetime"
+          ]
+        },
+        {
+          "source": "pathlib",
+          "specifiers": [
+            "Path"
+          ]
+        },
+        {
+          "source": "numpy",
+          "specifiers": [
+            "np"
+          ]
+        },
+        {
+          "source": "pandas",
+          "specifiers": [
+            "pd"
+          ]
+        },
+        {
+          "source": "sklearn.linear_model",
+          "specifiers": [
+            "RidgeCV"
+          ]
+        },
+        {
+          "source": "sklearn.preprocessing",
+          "specifiers": [
+            "StandardScaler",
+            "OneHotEncoder"
+          ]
+        },
+        {
+          "source": "sklearn.metrics",
+          "specifiers": [
+            "accuracy_score",
+            "f1_score",
+            "confusion_matrix",
+            "classification_report",
+            "r2_score"
+          ]
+        },
+        {
+          "source": "scipy.stats",
+          "specifiers": [
+            "spearmanr"
+          ]
+        },
+        {
+          "source": "caminhos",
+          "specifiers": [
+            "C"
+          ]
+        }
+      ],
+      "exports": [
+        "carregar",
+        "split_por_rodada",
+        "montar_features",
+        "para_classe",
+        "avaliar"
+      ],
+      "totalLines": 203,
+      "hasStructuralAnalysis": true
+    },
+    "02-Scripts/Python/3_modelos/comparacao_so_assento.py": {
+      "filePath": "02-Scripts/Python/3_modelos/comparacao_so_assento.py",
+      "contentHash": "e153b3107b4fc38e00548c154d620a14e366a6b51c53693d4a5e2e1645ed512e",
+      "functions": [
+        {
+          "name": "carregar",
+          "params": [],
+          "exported": true,
+          "lineCount": 5
+        },
+        {
+          "name": "particionar",
+          "params": [
+            "df"
+          ],
+          "exported": true,
+          "lineCount": 6
+        },
+        {
+          "name": "montar",
+          "params": [
+            "df",
+            "ohe",
+            "fit"
+          ],
+          "exported": true,
+          "lineCount": 7
+        },
+        {
+          "name": "para_classe",
+          "params": [
+            "cont",
+            "niveis"
+          ],
+          "exported": true,
+          "lineCount": 2
+        },
+        {
+          "name": "metricas",
+          "params": [
+            "pred_cls",
+            "y",
+            "niveis",
+            "cont"
+          ],
+          "exported": true,
+          "lineCount": 9
+        },
+        {
+          "name": "main",
+          "params": [],
+          "exported": true,
+          "lineCount": 110
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "re",
+          "specifiers": [
+            "re"
+          ]
+        },
+        {
+          "source": "sys",
+          "specifiers": [
+            "sys"
+          ]
+        },
+        {
+          "source": "time",
+          "specifiers": [
+            "time"
+          ]
+        },
+        {
+          "source": "pathlib",
+          "specifiers": [
+            "Path"
+          ]
+        },
+        {
+          "source": "numpy",
+          "specifiers": [
+            "np"
+          ]
+        },
+        {
+          "source": "pandas",
+          "specifiers": [
+            "pd"
+          ]
+        },
+        {
+          "source": "torch",
+          "specifiers": [
+            "torch"
+          ]
+        },
+        {
+          "source": "sklearn.ensemble",
+          "specifiers": [
+            "RandomForestClassifier",
+            "RandomForestRegressor"
+          ]
+        },
+        {
+          "source": "sklearn.linear_model",
+          "specifiers": [
+            "LogisticRegression",
+            "RidgeCV"
+          ]
+        },
+        {
+          "source": "sklearn.metrics",
+          "specifiers": [
+            "f1_score"
+          ]
+        },
+        {
+          "source": "sklearn.preprocessing",
+          "specifiers": [
+            "OneHotEncoder",
+            "StandardScaler"
+          ]
+        },
+        {
+          "source": "caminhos",
+          "specifiers": [
+            "C"
+          ]
+        }
+      ],
+      "exports": [
+        "carregar",
+        "particionar",
+        "montar",
+        "para_classe",
+        "metricas",
+        "main"
+      ],
+      "totalLines": 199,
+      "hasStructuralAnalysis": true
+    },
+    "02-Scripts/Python/3_modelos/reconstruir_chassi.py": {
+      "filePath": "02-Scripts/Python/3_modelos/reconstruir_chassi.py",
+      "contentHash": "0f629f252638b264ea5f746d0067d75fe53e63d6f7024794a7cd73d97d08ae1c",
+      "functions": [
+        {
+          "name": "carregar",
+          "params": [],
+          "exported": true,
+          "lineCount": 7
+        },
+        {
+          "name": "main",
+          "params": [],
+          "exported": true,
+          "lineCount": 71
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "glob",
+          "specifiers": [
+            "glob"
+          ]
+        },
+        {
+          "source": "sys",
+          "specifiers": [
+            "sys"
+          ]
+        },
+        {
+          "source": "pathlib",
+          "specifiers": [
+            "Path"
+          ]
+        },
+        {
+          "source": "joblib",
+          "specifiers": [
+            "joblib"
+          ]
+        },
+        {
+          "source": "numpy",
+          "specifiers": [
+            "np"
+          ]
+        },
+        {
+          "source": "pandas",
+          "specifiers": [
+            "pd"
+          ]
+        },
+        {
+          "source": "sklearn.linear_model",
+          "specifiers": [
+            "RidgeCV"
+          ]
+        },
+        {
+          "source": "sklearn.preprocessing",
+          "specifiers": [
+            "StandardScaler"
+          ]
+        },
+        {
+          "source": "caminhos",
+          "specifiers": [
+            "C"
+          ]
+        }
+      ],
+      "exports": [
+        "carregar",
+        "main"
+      ],
+      "totalLines": 136,
+      "hasStructuralAnalysis": true
+    },
+    "02-Scripts/Python/3_modelos/treinar_generico.py": {
+      "filePath": "02-Scripts/Python/3_modelos/treinar_generico.py",
+      "contentHash": "5220926144cd66ce8be5898010dc28b4ac2b843b7c1370aec37a831b236243fd",
+      "functions": [
+        {
+          "name": "X1",
+          "params": [
+            "d"
+          ],
+          "exported": true,
+          "lineCount": 2
+        },
+        {
+          "name": "treinar",
+          "params": [
+            "df",
+            "sementes_treino"
+          ],
+          "exported": true,
+          "lineCount": 9
+        },
+        {
+          "name": "prever",
+          "params": [
+            "f20",
+            "vel",
+            "m"
+          ],
+          "exported": true,
+          "lineCount": 6
+        },
+        {
+          "name": "ler_professor",
+          "params": [],
+          "exported": true,
+          "lineCount": 14
+        },
+        {
+          "name": "avaliar_professor",
+          "params": [
+            "m",
+            "dados",
+            "titulo"
+          ],
+          "exported": true,
+          "lineCount": 23
+        },
+        {
+          "name": "main",
+          "params": [],
+          "exported": true,
+          "lineCount": 38
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "re",
+          "specifiers": [
+            "re"
+          ]
+        },
+        {
+          "source": "sys",
+          "specifiers": [
+            "sys"
+          ]
+        },
+        {
+          "source": "pathlib",
+          "specifiers": [
+            "Path"
+          ]
+        },
+        {
+          "source": "joblib",
+          "specifiers": [
+            "joblib"
+          ]
+        },
+        {
+          "source": "numpy",
+          "specifiers": [
+            "np"
+          ]
+        },
+        {
+          "source": "pandas",
+          "specifiers": [
+            "pd"
+          ]
+        },
+        {
+          "source": "scipy.signal",
+          "specifiers": [
+            "resample_poly"
+          ]
+        },
+        {
+          "source": "sklearn.linear_model",
+          "specifiers": [
+            "LogisticRegression",
+            "RidgeCV"
+          ]
+        },
+        {
+          "source": "sklearn.preprocessing",
+          "specifiers": [
+            "OneHotEncoder",
+            "StandardScaler"
+          ]
+        },
+        {
+          "source": "caminhos",
+          "specifiers": [
+            "C"
+          ]
+        },
+        {
+          "source": "mfcc_generico",
+          "specifiers": [
+            "mg"
+          ]
+        }
+      ],
+      "exports": [
+        "X1",
+        "treinar",
+        "prever",
+        "ler_professor",
+        "avaliar_professor",
+        "main"
+      ],
+      "totalLines": 157,
+      "hasStructuralAnalysis": true
+    },
+    "02-Scripts/Python/4_avaliacao/Analise_Modal.py": {
+      "filePath": "02-Scripts/Python/4_avaliacao/Analise_Modal.py",
+      "contentHash": "370949fd26678dcf756364563d643987b75263cc514e7eca7946c17d57adc470",
+      "functions": [
+        {
+          "name": "matrizes",
+          "params": [
+            "s",
+            "massa_ocupante"
+          ],
+          "exported": true,
+          "lineCount": 10
+        },
+        {
+          "name": "modos",
+          "params": [
+            "M",
+            "K"
+          ],
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "mac",
+          "params": [
+            "a",
+            "b",
+            "M"
+          ],
+          "exported": true,
+          "lineCount": 2
+        },
+        {
+          "name": "zeta",
+          "params": [
+            "M",
+            "K",
+            "C",
+            "phis"
+          ],
+          "exported": true,
+          "lineCount": 17
+        },
+        {
+          "name": "main",
+          "params": [],
+          "exported": true,
+          "lineCount": 21
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "sys",
+          "specifiers": [
+            "sys"
+          ]
+        },
+        {
+          "source": "pathlib",
+          "specifiers": [
+            "Path"
+          ]
+        },
+        {
+          "source": "numpy",
+          "specifiers": [
+            "np"
+          ]
+        },
+        {
+          "source": "pandas",
+          "specifiers": [
+            "pd"
+          ]
+        },
+        {
+          "source": "scipy.linalg",
+          "specifiers": [
+            "eigh",
+            "eig"
+          ]
+        },
+        {
+          "source": "sys",
+          "specifiers": [
+            "sys"
+          ]
+        },
+        {
+          "source": "caminhos",
+          "specifiers": [
+            "C"
+          ]
+        },
+        {
+          "source": "DoE_Simulacoes",
+          "specifiers": [
+            "doe"
+          ]
+        }
+      ],
+      "exports": [
+        "matrizes",
+        "modos",
+        "mac",
+        "zeta",
+        "main"
+      ],
+      "totalLines": 100,
+      "hasStructuralAnalysis": true
+    },
+    "02-Scripts/Python/4_avaliacao/Erro_por_Condicao.py": {
+      "filePath": "02-Scripts/Python/4_avaliacao/Erro_por_Condicao.py",
+      "contentHash": "e6e58287a6659a735d97b222f39d62185075e145e734fac11030032a11f75abd",
+      "functions": [
+        {
+          "name": "plano",
+          "params": [],
+          "exported": true,
+          "lineCount": 9
+        },
+        {
+          "name": "simular",
+          "params": [
+            "c"
+          ],
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "gravar_intercambio",
+          "params": [
+            "pasta",
+            "c",
+            "a1",
+            "a8"
+          ],
+          "exported": true,
+          "lineCount": 9
+        },
+        {
+          "name": "main",
+          "params": [],
+          "exported": true,
+          "lineCount": 90
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "argparse",
+          "specifiers": [
+            "argparse"
+          ]
+        },
+        {
+          "source": "shutil",
+          "specifiers": [
+            "shutil"
+          ]
+        },
+        {
+          "source": "subprocess",
+          "specifiers": [
+            "subprocess"
+          ]
+        },
+        {
+          "source": "sys",
+          "specifiers": [
+            "sys"
+          ]
+        },
+        {
+          "source": "tempfile",
+          "specifiers": [
+            "tempfile"
+          ]
+        },
+        {
+          "source": "time",
+          "specifiers": [
+            "time"
+          ]
+        },
+        {
+          "source": "multiprocessing",
+          "specifiers": [
+            "Pool"
+          ]
+        },
+        {
+          "source": "pathlib",
+          "specifiers": [
+            "Path"
+          ]
+        },
+        {
+          "source": "joblib",
+          "specifiers": [
+            "joblib"
+          ]
+        },
+        {
+          "source": "numpy",
+          "specifiers": [
+            "np"
+          ]
+        },
+        {
+          "source": "pandas",
+          "specifiers": [
+            "pd"
+          ]
+        },
+        {
+          "source": "caminhos",
+          "specifiers": [
+            "C"
+          ]
+        },
+        {
+          "source": "gerar_dataset_mfcc",
+          "specifiers": [
+            "gm"
+          ]
+        },
+        {
+          "source": "diagnosticar",
+          "specifiers": [
+            "dg"
+          ]
+        }
+      ],
+      "exports": [
+        "plano",
+        "simular",
+        "gravar_intercambio",
+        "main"
+      ],
+      "totalLines": 190,
+      "hasStructuralAnalysis": true
+    },
+    "02-Scripts/Python/4_avaliacao/Inferencia_Dados.py": {
+      "filePath": "02-Scripts/Python/4_avaliacao/Inferencia_Dados.py",
+      "contentHash": "c4880c57b93157bc5d6b48c31a65a0d6ce2d0c43290c95616f83c03113d6f4e7",
+      "functions": [
+        {
+          "name": "load_model",
+          "params": [
+            "ckpt_path",
+            "model_class",
+            "**kwargs"
+          ],
+          "exported": true,
+          "lineCount": 7
+        },
+        {
+          "name": "load_all_models",
+          "params": [],
+          "exported": true,
+          "lineCount": 49
+        },
+        {
+          "name": "build_narx_sequences",
+          "params": [
+            "df",
+            "X_norm",
+            "sim_ids",
+            "delay"
+          ],
+          "exported": true,
+          "lineCount": 22
+        },
+        {
+          "name": "build_narx_s2",
+          "params": [
+            "df",
+            "X_norm",
+            "pista_norm",
+            "sim_ids",
+            "delay"
+          ],
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "build_lstm_sequences",
+          "params": [
+            "df",
+            "X_feat",
+            "sim_ids",
+            "seq_len"
+          ],
+          "exported": true,
+          "lineCount": 21
+        },
+        {
+          "name": "build_lstm_s2",
+          "params": [
+            "df",
+            "X_norm",
+            "pista_norm",
+            "sim_ids",
+            "seq_len"
+          ],
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "eval_classifier",
+          "params": [
+            "model",
+            "X",
+            "y_true",
+            "label"
+          ],
+          "exported": true,
+          "lineCount": 23
+        },
+        {
+          "name": "eval_regressor",
+          "params": [
+            "model",
+            "X",
+            "y_true_raw",
+            "scaler_y",
+            "label"
+          ],
+          "exported": true,
+          "lineCount": 15
+        },
+        {
+          "name": "run_inference",
+          "params": [
+            "csv_path",
+            "models_tuple",
+            "label"
+          ],
+          "exported": true,
+          "lineCount": 100
+        }
+      ],
+      "classes": [
+        {
+          "name": "NARXClassifier",
+          "methods": [
+            "__init__",
+            "forward"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 8
+        },
+        {
+          "name": "NARXRegressor",
+          "methods": [
+            "__init__",
+            "forward"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 8
+        },
+        {
+          "name": "LSTMClassifier",
+          "methods": [
+            "__init__",
+            "forward"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 11
+        },
+        {
+          "name": "LSTMRegressor",
+          "methods": [
+            "__init__",
+            "forward"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 11
+        }
+      ],
+      "imports": [
+        {
+          "source": "os",
+          "specifiers": [
+            "os"
+          ]
+        },
+        {
+          "source": "sys",
+          "specifiers": [
+            "sys"
+          ]
+        },
+        {
+          "source": "glob",
+          "specifiers": [
+            "glob"
+          ]
+        },
+        {
+          "source": "json",
+          "specifiers": [
+            "json"
+          ]
+        },
+        {
+          "source": "logging",
+          "specifiers": [
+            "logging"
+          ]
+        },
+        {
+          "source": "datetime",
+          "specifiers": [
+            "datetime"
+          ]
+        },
+        {
+          "source": "pathlib",
+          "specifiers": [
+            "Path"
+          ]
+        },
+        {
+          "source": "numpy",
+          "specifiers": [
+            "np"
+          ]
+        },
+        {
+          "source": "pandas",
+          "specifiers": [
+            "pd"
+          ]
+        },
+        {
+          "source": "joblib",
+          "specifiers": [
+            "joblib"
+          ]
+        },
+        {
+          "source": "torch",
+          "specifiers": [
+            "torch"
+          ]
+        },
+        {
+          "source": "torch.nn",
+          "specifiers": [
+            "nn"
+          ]
+        },
+        {
+          "source": "sklearn.metrics",
+          "specifiers": [
+            "accuracy_score",
+            "f1_score",
+            "confusion_matrix",
+            "classification_report",
+            "mean_squared_error",
+            "mean_absolute_error",
+            "r2_score"
+          ]
+        },
+        {
+          "source": "caminhos",
+          "specifiers": [
+            "C"
+          ]
+        }
+      ],
+      "exports": [
+        "NARXClassifier",
+        "NARXRegressor",
+        "LSTMClassifier",
+        "LSTMRegressor",
+        "load_model",
+        "load_all_models",
+        "build_narx_sequences",
+        "build_narx_s2",
+        "build_lstm_sequences",
+        "build_lstm_s2",
+        "eval_classifier",
+        "eval_regressor",
+        "run_inference"
+      ],
+      "totalLines": 444,
+      "hasStructuralAnalysis": true
+    },
+    "02-Scripts/Python/4_avaliacao/Robustez_Aquisicao.py": {
+      "filePath": "02-Scripts/Python/4_avaliacao/Robustez_Aquisicao.py",
+      "contentHash": "7679eb06750738e63822ce180a72e93d0df387258de0ddc7766874ece727b994",
+      "functions": [
+        {
+          "name": "main",
+          "params": [],
+          "exported": true,
+          "lineCount": 23
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "sys",
+          "specifiers": [
+            "sys"
+          ]
+        },
+        {
+          "source": "pathlib",
+          "specifiers": [
+            "Path"
+          ]
+        },
+        {
+          "source": "numpy",
+          "specifiers": [
+            "np"
+          ]
+        },
+        {
+          "source": "pandas",
+          "specifiers": [
+            "pd"
+          ]
+        },
+        {
+          "source": "caminhos",
+          "specifiers": [
+            "C"
+          ]
+        },
+        {
+          "source": "gerar_dataset_mfcc",
+          "specifiers": [
+            "gm"
+          ]
+        },
+        {
+          "source": "diagnosticar",
+          "specifiers": [
+            "dg"
+          ]
+        },
+        {
+          "source": "gerar_exemplos",
+          "specifiers": [
+            "ge"
+          ]
+        }
+      ],
+      "exports": [
+        "main"
+      ],
+      "totalLines": 64,
+      "hasStructuralAnalysis": true
+    },
+    "02-Scripts/Python/4_avaliacao/Sabatina_Confundidores.py": {
+      "filePath": "02-Scripts/Python/4_avaliacao/Sabatina_Confundidores.py",
+      "contentHash": "f6108c1a087a4f3d421eed4a3d07fac875dc597e3d344acd5f1d4433d093d407",
+      "functions": [
+        {
+          "name": "ajustar",
+          "params": [
+            "occ_kg",
+            "kt_fator",
+            "carga_kg"
+          ],
+          "exported": true,
+          "lineCount": 7
+        },
+        {
+          "name": "matrizes",
+          "params": [
+            "kf",
+            "cf"
+          ],
+          "exported": true,
+          "lineCount": 2
+        },
+        {
+          "name": "peso",
+          "params": [],
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "modos_nd",
+          "params": [
+            "kf",
+            "cf"
+          ],
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "modos_amort",
+          "params": [
+            "kf",
+            "cf"
+          ],
+          "exported": true,
+          "lineCount": 10
+        },
+        {
+          "name": "simular",
+          "params": [
+            "pista_idx",
+            "vel_kmh",
+            "kf",
+            "cf",
+            "seed",
+            "buraco",
+            "cn"
+          ],
+          "exported": true,
+          "lineCount": 37
+        },
+        {
+          "name": "montagem",
+          "params": [
+            "a8",
+            "fn",
+            "zeta",
+            "fs"
+          ],
+          "exported": true,
+          "lineCount": 5
+        },
+        {
+          "name": "diagnosticar",
+          "params": [
+            "x",
+            "vel",
+            "mods"
+          ],
+          "exported": true,
+          "lineCount": 6
+        },
+        {
+          "name": "bloco_modal",
+          "params": [],
+          "exported": true,
+          "lineCount": 29
+        },
+        {
+          "name": "bloco_dlc",
+          "params": [],
+          "exported": true,
+          "lineCount": 35
+        },
+        {
+          "name": "resumir",
+          "params": [
+            "t",
+            "nome"
+          ],
+          "exported": true,
+          "lineCount": 9
+        },
+        {
+          "name": "bloco_sim",
+          "params": [
+            "mods"
+          ],
+          "exported": true,
+          "lineCount": 20
+        },
+        {
+          "name": "bloco_extra",
+          "params": [
+            "mods"
+          ],
+          "exported": true,
+          "lineCount": 18
+        },
+        {
+          "name": "bloco_via",
+          "params": [
+            "mods"
+          ],
+          "exported": true,
+          "lineCount": 20
+        },
+        {
+          "name": "main",
+          "params": [],
+          "exported": true,
+          "lineCount": 14
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "sys",
+          "specifiers": [
+            "sys"
+          ]
+        },
+        {
+          "source": "pathlib",
+          "specifiers": [
+            "Path"
+          ]
+        },
+        {
+          "source": "numpy",
+          "specifiers": [
+            "np"
+          ]
+        },
+        {
+          "source": "pandas",
+          "specifiers": [
+            "pd"
+          ]
+        },
+        {
+          "source": "scipy",
+          "specifiers": [
+            "signal"
+          ]
+        },
+        {
+          "source": "scipy.stats",
+          "specifiers": [
+            "norm"
+          ]
+        },
+        {
+          "source": "caminhos",
+          "specifiers": [
+            "C"
+          ]
+        },
+        {
+          "source": "DoE_Simulacoes",
+          "specifiers": [
+            "doe"
+          ]
+        },
+        {
+          "source": "diagnosticar",
+          "specifiers": [
+            "dg"
+          ]
+        },
+        {
+          "source": "perfilestrada",
+          "specifiers": [
+            "perfilestrada"
+          ]
+        }
+      ],
+      "exports": [
+        "ajustar",
+        "matrizes",
+        "peso",
+        "modos_nd",
+        "modos_amort",
+        "simular",
+        "montagem",
+        "diagnosticar",
+        "bloco_modal",
+        "bloco_dlc",
+        "resumir",
+        "bloco_sim",
+        "bloco_extra",
+        "bloco_via",
+        "main"
+      ],
+      "totalLines": 318,
+      "hasStructuralAnalysis": true
+    },
+    "02-Scripts/Python/4_avaliacao/Sensibilidade_Passo.py": {
+      "filePath": "02-Scripts/Python/4_avaliacao/Sensibilidade_Passo.py",
+      "contentHash": "e61ab97cfbfa417483ee3f05108e1fa037d12e7202c45cb09044b2d113a367b2",
+      "functions": [
+        {
+          "name": "saude",
+          "params": [
+            "a",
+            "dt"
+          ],
+          "exported": true,
+          "lineCount": 6
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "sys",
+          "specifiers": [
+            "sys"
+          ]
+        },
+        {
+          "source": "time",
+          "specifiers": [
+            "time"
+          ]
+        },
+        {
+          "source": "numpy",
+          "specifiers": [
+            "np"
+          ]
+        },
+        {
+          "source": "fractions",
+          "specifiers": [
+            "Fraction"
+          ]
+        },
+        {
+          "source": "scipy.signal",
+          "specifiers": [
+            "resample_poly"
+          ]
+        },
+        {
+          "source": "pathlib",
+          "specifiers": [
+            "Path"
+          ]
+        },
+        {
+          "source": "caminhos",
+          "specifiers": [
+            "C"
+          ]
+        },
+        {
+          "source": "pandas",
+          "specifiers": [
+            "pd"
+          ]
+        },
+        {
+          "source": "experimento_controlado",
+          "specifiers": [
+            "simular"
+          ]
+        },
+        {
+          "source": "mfcc",
+          "specifiers": [
+            "mfcc"
+          ]
+        },
+        {
+          "source": "modelo_final",
+          "specifiers": [
+            "ModeloFinal"
+          ]
+        }
+      ],
+      "exports": [
+        "saude"
+      ],
+      "totalLines": 56,
+      "hasStructuralAnalysis": true
+    },
+    "02-Scripts/Python/4_avaliacao/Teste_Final.py": {
+      "filePath": "02-Scripts/Python/4_avaliacao/Teste_Final.py",
+      "contentHash": "cd7015b1bf233c63d8bb52ef9fd7e178386b20bf68669946f676b6e45f468741",
+      "functions": [
+        {
+          "name": "features_janela",
+          "params": [
+            "a1",
+            "a8",
+            "fs"
+          ],
+          "exported": true,
+          "lineCount": 25
+        },
+        {
+          "name": "features_mfcc",
+          "params": [
+            "a1",
+            "a8",
+            "fs"
+          ],
+          "exported": true,
+          "lineCount": 15
+        },
+        {
+          "name": "carregar_modelos",
+          "params": [
+            "log"
+          ],
+          "exported": true,
+          "lineCount": 68
+        },
+        {
+          "name": "_sequencias",
+          "params": [
+            "X",
+            "seq_len"
+          ],
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "_mfcc_assento",
+          "params": [
+            "a8",
+            "fs"
+          ],
+          "exported": true,
+          "lineCount": 9
+        },
+        {
+          "name": "predizer_so_assento",
+          "params": [
+            "sim",
+            "sa"
+          ],
+          "exported": true,
+          "lineCount": 8
+        },
+        {
+          "name": "predizer",
+          "params": [
+            "sim",
+            "mods"
+          ],
+          "exported": true,
+          "lineCount": 71
+        },
+        {
+          "name": "matriz_confusao",
+          "params": [
+            "y_true",
+            "y_pred",
+            "rotulos",
+            "titulo",
+            "log",
+            "unidade"
+          ],
+          "exported": true,
+          "lineCount": 20
+        },
+        {
+          "name": "main",
+          "params": [],
+          "exported": true,
+          "lineCount": 79
+        }
+      ],
+      "classes": [
+        {
+          "name": "LSTMClassifier",
+          "methods": [
+            "__init__",
+            "forward"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 11
+        },
+        {
+          "name": "PhysicsAuxRegressor",
+          "methods": [
+            "__init__",
+            "forward"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 18
+        },
+        {
+          "name": "PINNDegradacao",
+          "methods": [
+            "__init__",
+            "forward"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 12
+        }
+      ],
+      "imports": [
+        {
+          "source": "argparse",
+          "specifiers": [
+            "argparse"
+          ]
+        },
+        {
+          "source": "json",
+          "specifiers": [
+            "json"
+          ]
+        },
+        {
+          "source": "logging",
+          "specifiers": [
+            "logging"
+          ]
+        },
+        {
+          "source": "sys",
+          "specifiers": [
+            "sys"
+          ]
+        },
+        {
+          "source": "warnings",
+          "specifiers": [
+            "warnings"
+          ]
+        },
+        {
+          "source": "datetime",
+          "specifiers": [
+            "datetime"
+          ]
+        },
+        {
+          "source": "pathlib",
+          "specifiers": [
+            "Path"
+          ]
+        },
+        {
+          "source": "joblib",
+          "specifiers": [
+            "joblib"
+          ]
+        },
+        {
+          "source": "numpy",
+          "specifiers": [
+            "np"
+          ]
+        },
+        {
+          "source": "pandas",
+          "specifiers": [
+            "pd"
+          ]
+        },
+        {
+          "source": "torch",
+          "specifiers": [
+            "torch"
+          ]
+        },
+        {
+          "source": "torch.nn",
+          "specifiers": [
+            "nn"
+          ]
+        },
+        {
+          "source": "scipy.stats",
+          "specifiers": [
+            "scipy_kurtosis"
+          ]
+        },
+        {
+          "source": "sklearn.metrics",
+          "specifiers": [
+            "accuracy_score",
+            "f1_score",
+            "confusion_matrix",
+            "classification_report"
+          ]
+        },
+        {
+          "source": "caminhos",
+          "specifiers": [
+            "C"
+          ]
+        },
+        {
+          "source": "gerar_dataset_mfcc",
+          "specifiers": [
+            "gm"
+          ]
+        },
+        {
+          "source": "interop_csv",
+          "specifiers": [
+            "ic"
+          ]
+        }
+      ],
+      "exports": [
+        "features_janela",
+        "features_mfcc",
+        "LSTMClassifier",
+        "PhysicsAuxRegressor",
+        "PINNDegradacao",
+        "carregar_modelos",
+        "_sequencias",
+        "_mfcc_assento",
+        "predizer_so_assento",
+        "predizer",
+        "matriz_confusao",
+        "main"
+      ],
+      "totalLines": 453,
+      "hasStructuralAnalysis": true
+    },
+    "02-Scripts/Python/4_avaliacao/Teste_ForaDaGrade.py": {
+      "filePath": "02-Scripts/Python/4_avaliacao/Teste_ForaDaGrade.py",
+      "contentHash": "a4d7df7cecdd63a2101c10d849519fb4d31c1e41c83ca10bb689037ee0302047",
+      "functions": [
+        {
+          "name": "predizer_todos",
+          "params": [
+            "df"
+          ],
+          "exported": true,
+          "lineCount": 36
+        },
+        {
+          "name": "fig_resposta",
+          "params": [
+            "df"
+          ],
+          "exported": true,
+          "lineCount": 28
+        },
+        {
+          "name": "fig_erro",
+          "params": [
+            "df",
+            "erro_grade"
+          ],
+          "exported": true,
+          "lineCount": 24
+        }
+      ],
+      "classes": [
+        {
+          "name": "PINNDegradacao",
+          "methods": [
+            "__init__",
+            "forward"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 10
+        }
+      ],
+      "imports": [
+        {
+          "source": "glob",
+          "specifiers": [
+            "glob"
+          ]
+        },
+        {
+          "source": "json",
+          "specifiers": [
+            "json"
+          ]
+        },
+        {
+          "source": "sys",
+          "specifiers": [
+            "sys"
+          ]
+        },
+        {
+          "source": "warnings",
+          "specifiers": [
+            "warnings"
+          ]
+        },
+        {
+          "source": "pathlib",
+          "specifiers": [
+            "Path"
+          ]
+        },
+        {
+          "source": "joblib",
+          "specifiers": [
+            "joblib"
+          ]
+        },
+        {
+          "source": "numpy",
+          "specifiers": [
+            "np"
+          ]
+        },
+        {
+          "source": "pandas",
+          "specifiers": [
+            "pd"
+          ]
+        },
+        {
+          "source": "torch",
+          "specifiers": [
+            "torch"
+          ]
+        },
+        {
+          "source": "torch.nn",
+          "specifiers": [
+            "nn"
+          ]
+        },
+        {
+          "source": "matplotlib",
+          "specifiers": [
+            "matplotlib"
+          ]
+        },
+        {
+          "source": "matplotlib.pyplot",
+          "specifiers": [
+            "plt"
+          ]
+        },
+        {
+          "source": "caminhos",
+          "specifiers": [
+            "C"
+          ]
+        }
+      ],
+      "exports": [
+        "PINNDegradacao",
+        "predizer_todos",
+        "fig_resposta",
+        "fig_erro"
+      ],
+      "totalLines": 208,
+      "hasStructuralAnalysis": true
+    },
+    "02-Scripts/Python/4_avaliacao/Teste_ForaDaGrade_vcont.py": {
+      "filePath": "02-Scripts/Python/4_avaliacao/Teste_ForaDaGrade_vcont.py",
+      "contentHash": "e91de6736bf0f9d5c64dd3b5968882c4edffd251bf906685c0acac23b8552445",
+      "functions": [
+        {
+          "name": "main",
+          "params": [],
+          "exported": true,
+          "lineCount": 35
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "sys",
+          "specifiers": [
+            "sys"
+          ]
+        },
+        {
+          "source": "pathlib",
+          "specifiers": [
+            "Path"
+          ]
+        },
+        {
+          "source": "joblib",
+          "specifiers": [
+            "joblib"
+          ]
+        },
+        {
+          "source": "numpy",
+          "specifiers": [
+            "np"
+          ]
+        },
+        {
+          "source": "pandas",
+          "specifiers": [
+            "pd"
+          ]
+        },
+        {
+          "source": "caminhos",
+          "specifiers": [
+            "C"
+          ]
+        },
+        {
+          "source": "diagnosticar",
+          "specifiers": [
+            "dg"
+          ]
+        }
+      ],
+      "exports": [
+        "main"
+      ],
+      "totalLines": 76,
+      "hasStructuralAnalysis": true
+    },
+    "02-Scripts/Python/4_avaliacao/Validacao2_Reexecucao.py": {
+      "filePath": "02-Scripts/Python/4_avaliacao/Validacao2_Reexecucao.py",
+      "contentHash": "850cba5b4246327a0baffad3f140fdeb5e92c4c0c8bb70de00377c74c17e7264",
+      "functions": [
+        {
+          "name": "entrada",
+          "params": [],
+          "exported": true,
+          "lineCount": 8
+        },
+        {
+          "name": "ler_intercambio",
+          "params": [
+            "caminho"
+          ],
+          "exported": true,
+          "lineCount": 6
+        },
+        {
+          "name": "para_faixa",
+          "params": [
+            "cont"
+          ],
+          "exported": true,
+          "lineCount": 2
+        },
+        {
+          "name": "metricas",
+          "params": [
+            "y",
+            "cont",
+            "via_ok"
+          ],
+          "exported": true,
+          "lineCount": 11
+        },
+        {
+          "name": "main",
+          "params": [],
+          "exported": true,
+          "lineCount": 50
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "json",
+          "specifiers": [
+            "json"
+          ]
+        },
+        {
+          "source": "sys",
+          "specifiers": [
+            "sys"
+          ]
+        },
+        {
+          "source": "tempfile",
+          "specifiers": [
+            "tempfile"
+          ]
+        },
+        {
+          "source": "datetime",
+          "specifiers": [
+            "datetime"
+          ]
+        },
+        {
+          "source": "pathlib",
+          "specifiers": [
+            "Path"
+          ]
+        },
+        {
+          "source": "joblib",
+          "specifiers": [
+            "joblib"
+          ]
+        },
+        {
+          "source": "numpy",
+          "specifiers": [
+            "np"
+          ]
+        },
+        {
+          "source": "pandas",
+          "specifiers": [
+            "pd"
+          ]
+        },
+        {
+          "source": "scipy.stats",
+          "specifiers": [
+            "spearmanr"
+          ]
+        },
+        {
+          "source": "sklearn.metrics",
+          "specifiers": [
+            "accuracy_score",
+            "confusion_matrix",
+            "f1_score",
+            "r2_score"
+          ]
+        },
+        {
+          "source": "caminhos",
+          "specifiers": [
+            "C"
+          ]
+        },
+        {
+          "source": "diagnosticar",
+          "specifiers": [
+            "dg"
+          ]
+        },
+        {
+          "source": "gerar_dataset_mfcc",
+          "specifiers": [
+            "gm"
+          ]
+        }
+      ],
+      "exports": [
+        "entrada",
+        "ler_intercambio",
+        "para_faixa",
+        "metricas",
+        "main"
+      ],
+      "totalLines": 144,
+      "hasStructuralAnalysis": true
+    },
+    "02-Scripts/Python/4_avaliacao/Vies_por_Nivel.py": {
+      "filePath": "02-Scripts/Python/4_avaliacao/Vies_por_Nivel.py",
+      "contentHash": "d13649ce5e6a75ef09f39efa6c34a13c960aac28db84d4ed4bf04f010311ae77",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "json",
+          "specifiers": [
+            "json"
+          ]
+        },
+        {
+          "source": "sys",
+          "specifiers": [
+            "sys"
+          ]
+        },
+        {
+          "source": "pathlib",
+          "specifiers": [
+            "Path"
+          ]
+        },
+        {
+          "source": "joblib",
+          "specifiers": [
+            "joblib"
+          ]
+        },
+        {
+          "source": "numpy",
+          "specifiers": [
+            "np"
+          ]
+        },
+        {
+          "source": "pandas",
+          "specifiers": [
+            "pd"
+          ]
+        },
+        {
+          "source": "caminhos",
+          "specifiers": [
+            "C"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 57,
+      "hasStructuralAnalysis": true
+    },
+    "02-Scripts/Python/4_avaliacao/convergencia_dt.py": {
+      "filePath": "02-Scripts/Python/4_avaliacao/convergencia_dt.py",
+      "contentHash": "8f875e9734c868868f10353d322eef73d226316d4a13a52d4848a2ff31d492bb",
+      "functions": [
+        {
+          "name": "para_1000",
+          "params": [
+            "x",
+            "fs"
+          ],
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "main",
+          "params": [],
+          "exported": true,
+          "lineCount": 28
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "sys",
+          "specifiers": [
+            "sys"
+          ]
+        },
+        {
+          "source": "fractions",
+          "specifiers": [
+            "Fraction"
+          ]
+        },
+        {
+          "source": "pathlib",
+          "specifiers": [
+            "Path"
+          ]
+        },
+        {
+          "source": "numpy",
+          "specifiers": [
+            "np"
+          ]
+        },
+        {
+          "source": "scipy.signal",
+          "specifiers": [
+            "resample_poly"
+          ]
+        },
+        {
+          "source": "caminhos",
+          "specifiers": [
+            "C"
+          ]
+        },
+        {
+          "source": "DoE_Simulacoes",
+          "specifiers": [
+            "doe"
+          ]
+        },
+        {
+          "source": "gerar_dataset_mfcc",
+          "specifiers": [
+            "gm"
+          ]
+        },
+        {
+          "source": "experimento_controlado",
+          "specifiers": [
+            "simular",
+            "mfcc20"
+          ]
+        }
+      ],
+      "exports": [
+        "para_1000",
+        "main"
+      ],
+      "totalLines": 73,
+      "hasStructuralAnalysis": true
+    },
+    "02-Scripts/Python/4_avaliacao/linhas_de_base.py": {
+      "filePath": "02-Scripts/Python/4_avaliacao/linhas_de_base.py",
+      "contentHash": "16ef7c7b83beb6807a0f4548ac67bafc95ff8c2a7a7babafae146451b22fb9f4",
+      "functions": [
+        {
+          "name": "carregar",
+          "params": [],
+          "exported": true,
+          "lineCount": 5
+        },
+        {
+          "name": "X1",
+          "params": [
+            "d",
+            "cols"
+          ],
+          "exported": true,
+          "lineCount": 2
+        },
+        {
+          "name": "ajustar",
+          "params": [
+            "tr",
+            "cols",
+            "y"
+          ],
+          "exported": true,
+          "lineCount": 10
+        },
+        {
+          "name": "avaliar",
+          "params": [
+            "m",
+            "te",
+            "cols"
+          ],
+          "exported": true,
+          "lineCount": 11
+        },
+        {
+          "name": "particao",
+          "params": [
+            "seeds"
+          ],
+          "exported": true,
+          "lineCount": 4
+        },
+        {
+          "name": "main",
+          "params": [],
+          "exported": true,
+          "lineCount": 102
+        },
+        {
+          "name": "figura",
+          "params": [
+            "res",
+            "destino"
+          ],
+          "exported": true,
+          "lineCount": 70
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "json",
+          "specifiers": [
+            "json"
+          ]
+        },
+        {
+          "source": "pathlib",
+          "specifiers": [
+            "Path"
+          ]
+        },
+        {
+          "source": "numpy",
+          "specifiers": [
+            "np"
+          ]
+        },
+        {
+          "source": "pandas",
+          "specifiers": [
+            "pd"
+          ]
+        },
+        {
+          "source": "sklearn.linear_model",
+          "specifiers": [
+            "LogisticRegression",
+            "RidgeCV"
+          ]
+        },
+        {
+          "source": "sklearn.preprocessing",
+          "specifiers": [
+            "OneHotEncoder",
+            "StandardScaler"
+          ]
+        },
+        {
+          "source": "sys",
+          "specifiers": [
+            "sys"
+          ]
+        },
+        {
+          "source": "caminhos",
+          "specifiers": [
+            "C"
+          ]
+        }
+      ],
+      "exports": [
+        "carregar",
+        "X1",
+        "ajustar",
+        "avaliar",
+        "particao",
+        "main",
+        "figura"
+      ],
+      "totalLines": 266,
+      "hasStructuralAnalysis": true
+    },
+    "02-Scripts/Python/4_avaliacao/testar_todos_modelos.py": {
+      "filePath": "02-Scripts/Python/4_avaliacao/testar_todos_modelos.py",
+      "contentHash": "349460d999aa56a4a806f228d0acf7bbcbf22d0d0575c467e0ca1191d70fadd2",
+      "functions": [
+        {
+          "name": "carregar",
+          "params": [
+            "pasta"
+          ],
+          "exported": true,
+          "lineCount": 6
+        },
+        {
+          "name": "atributos",
+          "params": [
+            "a8",
+            "fs",
+            "extrator",
+            "quadro_s"
+          ],
+          "exported": true,
+          "lineCount": 10
+        },
+        {
+          "name": "referencia",
+          "params": [
+            "pasta"
+          ],
+          "exported": true,
+          "lineCount": 16
+        },
+        {
+          "name": "ler",
+          "params": [
+            "caminho"
+          ],
+          "exported": true,
+          "lineCount": 10
+        },
+        {
+          "name": "main",
+          "params": [],
+          "exported": true,
+          "lineCount": 54
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "json",
+          "specifiers": [
+            "json"
+          ]
+        },
+        {
+          "source": "re",
+          "specifiers": [
+            "re"
+          ]
+        },
+        {
+          "source": "sys",
+          "specifiers": [
+            "sys"
+          ]
+        },
+        {
+          "source": "pathlib",
+          "specifiers": [
+            "Path"
+          ]
+        },
+        {
+          "source": "joblib",
+          "specifiers": [
+            "joblib"
+          ]
+        },
+        {
+          "source": "numpy",
+          "specifiers": [
+            "np"
+          ]
+        },
+        {
+          "source": "pandas",
+          "specifiers": [
+            "pd"
+          ]
+        },
+        {
+          "source": "caminhos",
+          "specifiers": [
+            "C"
+          ]
+        },
+        {
+          "source": "gerar_dataset_mfcc",
+          "specifiers": [
+            "gm"
+          ]
+        },
+        {
+          "source": "mfcc_generico",
+          "specifiers": [
+            "mg"
+          ]
+        }
+      ],
+      "exports": [
+        "carregar",
+        "atributos",
+        "referencia",
+        "ler",
+        "main"
+      ],
+      "totalLines": 164,
+      "hasStructuralAnalysis": true
+    },
+    "02-Scripts/Python/5_figuras/Figura_FFT_Degradacao.py": {
+      "filePath": "02-Scripts/Python/5_figuras/Figura_FFT_Degradacao.py",
+      "contentHash": "73ac0a7d03fc9682be2d8a133f9a7ea224cfcf50b23411d87d3397b1dc15df88",
+      "functions": [
+        {
+          "name": "potencia_por_quadro",
+          "params": [
+            "a",
+            "fs"
+          ],
+          "exported": true,
+          "lineCount": 6
+        },
+        {
+          "name": "frequencias_naturais",
+          "params": [
+            "saude"
+          ],
+          "exported": true,
+          "lineCount": 7
+        },
+        {
+          "name": "nulos_entre_eixos",
+          "params": [
+            "vel_kmh",
+            "fmax"
+          ],
+          "exported": true,
+          "lineCount": 8
+        },
+        {
+          "name": "mascara_vales",
+          "params": [
+            "f",
+            "A",
+            "nulos",
+            "meia",
+            "frac"
+          ],
+          "exported": true,
+          "lineCount": 16
+        },
+        {
+          "name": "main",
+          "params": [],
+          "exported": true,
+          "lineCount": 58
+        },
+        {
+          "name": "figura",
+          "params": [
+            "f",
+            "res",
+            "niveis",
+            "args",
+            "destino"
+          ],
+          "exported": true,
+          "lineCount": 65
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "argparse",
+          "specifiers": [
+            "argparse"
+          ]
+        },
+        {
+          "source": "sys",
+          "specifiers": [
+            "sys"
+          ]
+        },
+        {
+          "source": "pathlib",
+          "specifiers": [
+            "Path"
+          ]
+        },
+        {
+          "source": "numpy",
+          "specifiers": [
+            "np"
+          ]
+        },
+        {
+          "source": "pandas",
+          "specifiers": [
+            "pd"
+          ]
+        },
+        {
+          "source": "scipy.linalg",
+          "specifiers": [
+            "eigh"
+          ]
+        },
+        {
+          "source": "caminhos",
+          "specifiers": [
+            "C"
+          ]
+        },
+        {
+          "source": "DoE_Simulacoes",
+          "specifiers": [
+            "doe"
+          ]
+        },
+        {
+          "source": "gerar_dataset_mfcc",
+          "specifiers": [
+            "gm"
+          ]
+        }
+      ],
+      "exports": [
+        "potencia_por_quadro",
+        "frequencias_naturais",
+        "nulos_entre_eixos",
+        "mascara_vales",
+        "main",
+        "figura"
+      ],
+      "totalLines": 221,
+      "hasStructuralAnalysis": true
+    },
+    "02-Scripts/Python/5_figuras/Figura_Fluxograma_Campo.py": {
+      "filePath": "02-Scripts/Python/5_figuras/Figura_Fluxograma_Campo.py",
+      "contentHash": "7f28480a60e06f866be661c73e4bae3bbab3fcc13e0ede15f3acb4d690e5610a",
+      "functions": [
+        {
+          "name": "caixa",
+          "params": [
+            "ax",
+            "x",
+            "y",
+            "w",
+            "h",
+            "texto",
+            "fc",
+            "ec",
+            "fs",
+            "peso"
+          ],
+          "exported": true,
+          "lineCount": 6
+        },
+        {
+          "name": "losango",
+          "params": [
+            "ax",
+            "x",
+            "y",
+            "w",
+            "h",
+            "texto",
+            "fs"
+          ],
+          "exported": true,
+          "lineCount": 5
+        },
+        {
+          "name": "seta",
+          "params": [
+            "ax",
+            "xy0",
+            "xy1",
+            "cor",
+            "texto",
+            "ls",
+            "lado",
+            "conn"
+          ],
+          "exported": true,
+          "lineCount": 9
+        },
+        {
+          "name": "main",
+          "params": [],
+          "exported": true,
+          "lineCount": 88
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "pathlib",
+          "specifiers": [
+            "Path"
+          ]
+        },
+        {
+          "source": "matplotlib",
+          "specifiers": [
+            "matplotlib"
+          ]
+        },
+        {
+          "source": "matplotlib.pyplot",
+          "specifiers": [
+            "plt"
+          ]
+        },
+        {
+          "source": "matplotlib.patches",
+          "specifiers": [
+            "FancyBboxPatch",
+            "Polygon"
+          ]
+        },
+        {
+          "source": "sys",
+          "specifiers": [
+            "sys"
+          ]
+        },
+        {
+          "source": "caminhos",
+          "specifiers": [
+            "C"
+          ]
+        }
+      ],
+      "exports": [
+        "caixa",
+        "losango",
+        "seta",
+        "main"
+      ],
+      "totalLines": 150,
+      "hasStructuralAnalysis": true
+    },
+    "02-Scripts/Python/5_figuras/Figura_Graus_Liberdade.py": {
+      "filePath": "02-Scripts/Python/5_figuras/Figura_Graus_Liberdade.py",
+      "contentHash": "88607350daeba21b1d0bf8e1d791f1124188f4c891fb0c2826448c5c4b24e397",
+      "functions": [
+        {
+          "name": "modos",
+          "params": [
+            "saude"
+          ],
+          "exported": true,
+          "lineCount": 5
+        },
+        {
+          "name": "painel_planta",
+          "params": [
+            "ax",
+            "K"
+          ],
+          "exported": true,
+          "lineCount": 46
+        },
+        {
+          "name": "painel_ocupante",
+          "params": [
+            "ax",
+            "M",
+            "K"
+          ],
+          "exported": true,
+          "lineCount": 22
+        },
+        {
+          "name": "painel_modo",
+          "params": [
+            "ax",
+            "e",
+            "f100",
+            "f50",
+            "idx",
+            "titulo"
+          ],
+          "exported": true,
+          "lineCount": 14
+        },
+        {
+          "name": "main",
+          "params": [],
+          "exported": true,
+          "lineCount": 24
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "sys",
+          "specifiers": [
+            "sys"
+          ]
+        },
+        {
+          "source": "pathlib",
+          "specifiers": [
+            "Path"
+          ]
+        },
+        {
+          "source": "numpy",
+          "specifiers": [
+            "np"
+          ]
+        },
+        {
+          "source": "pandas",
+          "specifiers": [
+            "pd"
+          ]
+        },
+        {
+          "source": "scipy.linalg",
+          "specifiers": [
+            "eigh"
+          ]
+        },
+        {
+          "source": "matplotlib",
+          "specifiers": [
+            "matplotlib"
+          ]
+        },
+        {
+          "source": "matplotlib.pyplot",
+          "specifiers": [
+            "plt"
+          ]
+        },
+        {
+          "source": "matplotlib.patches",
+          "specifiers": [
+            "FancyBboxPatch",
+            "Rectangle",
+            "FancyArrowPatch"
+          ]
+        },
+        {
+          "source": "caminhos",
+          "specifiers": [
+            "C"
+          ]
+        },
+        {
+          "source": "DoE_Simulacoes",
+          "specifiers": [
+            "d"
+          ]
+        }
+      ],
+      "exports": [
+        "modos",
+        "painel_planta",
+        "painel_ocupante",
+        "painel_modo",
+        "main"
+      ],
+      "totalLines": 161,
+      "hasStructuralAnalysis": true
+    },
+    "02-Scripts/Python/5_figuras/Figura_ModeloFinal_SoAssento.py": {
+      "filePath": "02-Scripts/Python/5_figuras/Figura_ModeloFinal_SoAssento.py",
+      "contentHash": "065c0642bbb6ed62bb28f9081eea796050321b02177c081bf94979c58816023f",
+      "functions": [
+        {
+          "name": "matriz",
+          "params": [
+            "ax",
+            "cm",
+            "rotulos",
+            "titulo",
+            "cmap"
+          ],
+          "exported": true,
+          "lineCount": 22
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "json",
+          "specifiers": [
+            "json"
+          ]
+        },
+        {
+          "source": "pathlib",
+          "specifiers": [
+            "Path"
+          ]
+        },
+        {
+          "source": "numpy",
+          "specifiers": [
+            "np"
+          ]
+        },
+        {
+          "source": "matplotlib",
+          "specifiers": [
+            "matplotlib"
+          ]
+        },
+        {
+          "source": "matplotlib.pyplot",
+          "specifiers": [
+            "plt"
+          ]
+        },
+        {
+          "source": "sys",
+          "specifiers": [
+            "sys"
+          ]
+        },
+        {
+          "source": "caminhos",
+          "specifiers": [
+            "C"
+          ]
+        }
+      ],
+      "exports": [
+        "matriz"
+      ],
+      "totalLines": 88,
+      "hasStructuralAnalysis": true
+    },
+    "02-Scripts/Python/5_figuras/Figuras_Erro_por_Condicao.py": {
+      "filePath": "02-Scripts/Python/5_figuras/Figuras_Erro_por_Condicao.py",
+      "contentHash": "6598e13467f8e90c23f7bbf350ef20e6a5252c82afe5444d5ee17228667f9a58",
+      "functions": [
+        {
+          "name": "base_trivial",
+          "params": [
+            "t"
+          ],
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "eixo_log",
+          "params": [
+            "ax",
+            "vmin",
+            "vmax"
+          ],
+          "exported": true,
+          "lineCount": 8
+        },
+        {
+          "name": "series",
+          "params": [
+            "ax",
+            "t",
+            "col",
+            "xs"
+          ],
+          "exported": true,
+          "lineCount": 6
+        },
+        {
+          "name": "legenda",
+          "params": [
+            "fig",
+            "ax"
+          ],
+          "exported": true,
+          "lineCount": 4
+        },
+        {
+          "name": "fig_velocidade",
+          "params": [
+            "t",
+            "ref"
+          ],
+          "exported": true,
+          "lineCount": 17
+        },
+        {
+          "name": "fig_degradacao",
+          "params": [
+            "t",
+            "ref"
+          ],
+          "exported": true,
+          "lineCount": 30
+        },
+        {
+          "name": "fig_via",
+          "params": [
+            "t",
+            "ref"
+          ],
+          "exported": true,
+          "lineCount": 19
+        },
+        {
+          "name": "resumo",
+          "params": [
+            "t"
+          ],
+          "exported": true,
+          "lineCount": 14
+        },
+        {
+          "name": "main",
+          "params": [],
+          "exported": true,
+          "lineCount": 14
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "pathlib",
+          "specifiers": [
+            "Path"
+          ]
+        },
+        {
+          "source": "numpy",
+          "specifiers": [
+            "np"
+          ]
+        },
+        {
+          "source": "pandas",
+          "specifiers": [
+            "pd"
+          ]
+        },
+        {
+          "source": "matplotlib",
+          "specifiers": [
+            "matplotlib"
+          ]
+        },
+        {
+          "source": "matplotlib.pyplot",
+          "specifiers": [
+            "plt"
+          ]
+        },
+        {
+          "source": "matplotlib.ticker",
+          "specifiers": [
+            "FixedLocator",
+            "FuncFormatter",
+            "NullLocator"
+          ]
+        },
+        {
+          "source": "sys",
+          "specifiers": [
+            "sys"
+          ]
+        },
+        {
+          "source": "caminhos",
+          "specifiers": [
+            "C"
+          ]
+        }
+      ],
+      "exports": [
+        "base_trivial",
+        "eixo_log",
+        "series",
+        "legenda",
+        "fig_velocidade",
+        "fig_degradacao",
+        "fig_via",
+        "resumo",
+        "main"
+      ],
+      "totalLines": 186,
+      "hasStructuralAnalysis": true
+    },
+    "02-Scripts/Python/5_figuras/Figuras_Espectro_MFCC.py": {
+      "filePath": "02-Scripts/Python/5_figuras/Figuras_Espectro_MFCC.py",
+      "contentHash": "f43dce416cdfd1717f10be4c57f7e7f046ca0bd188341c4aa7364d2a3ff2ae33",
+      "functions": [
+        {
+          "name": "psd_welch",
+          "params": [
+            "sinal"
+          ],
+          "exported": true,
+          "lineCount": 11
+        },
+        {
+          "name": "carregar",
+          "params": [],
+          "exported": true,
+          "lineCount": 12
+        },
+        {
+          "name": "pico",
+          "params": [
+            "f",
+            "P",
+            "lo",
+            "hi"
+          ],
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "centroide",
+          "params": [
+            "f",
+            "P",
+            "lo",
+            "hi"
+          ],
+          "exported": true,
+          "lineCount": 6
+        },
+        {
+          "name": "varredura",
+          "params": [],
+          "exported": true,
+          "lineCount": 13
+        },
+        {
+          "name": "fig_espectro",
+          "params": [
+            "dados",
+            "sweep"
+          ],
+          "exported": true,
+          "lineCount": 81
+        },
+        {
+          "name": "fig_pipeline",
+          "params": [
+            "dados"
+          ],
+          "exported": true,
+          "lineCount": 97
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "sys",
+          "specifiers": [
+            "sys"
+          ]
+        },
+        {
+          "source": "pathlib",
+          "specifiers": [
+            "Path"
+          ]
+        },
+        {
+          "source": "numpy",
+          "specifiers": [
+            "np"
+          ]
+        },
+        {
+          "source": "matplotlib",
+          "specifiers": [
+            "matplotlib"
+          ]
+        },
+        {
+          "source": "matplotlib.pyplot",
+          "specifiers": [
+            "plt"
+          ]
+        },
+        {
+          "source": "caminhos",
+          "specifiers": [
+            "C"
+          ]
+        },
+        {
+          "source": "gerar_dataset_mfcc",
+          "specifiers": [
+            "build_mel_filterbank",
+            "mfcc_frames",
+            "hz_to_mel",
+            "mel_to_hz",
+            "N_MELS",
+            "N_MFCC",
+            "F_MIN",
+            "F_MAX"
+          ]
+        }
+      ],
+      "exports": [
+        "psd_welch",
+        "carregar",
+        "pico",
+        "centroide",
+        "varredura",
+        "fig_espectro",
+        "fig_pipeline"
+      ],
+      "totalLines": 331,
+      "hasStructuralAnalysis": true
+    },
+    "02-Scripts/Python/5_figuras/Figuras_Esquemas.py": {
+      "filePath": "02-Scripts/Python/5_figuras/Figuras_Esquemas.py",
+      "contentHash": "c61db29c7b9102cd2f8634400ed7cc0bb63e4887671e276ebb4d6e36f3ca33a2",
+      "functions": [
+        {
+          "name": "caixa",
+          "params": [
+            "ax",
+            "x",
+            "y",
+            "w",
+            "h",
+            "txt",
+            "fc",
+            "ec",
+            "fs",
+            "lw",
+            "peso"
+          ],
+          "exported": true,
+          "lineCount": 5
+        },
+        {
+          "name": "seta",
+          "params": [
+            "ax",
+            "p0",
+            "p1",
+            "cor",
+            "lw",
+            "estilo"
+          ],
+          "exported": true,
+          "lineCount": 4
+        },
+        {
+          "name": "mola",
+          "params": [
+            "ax",
+            "x",
+            "y0",
+            "y1",
+            "n",
+            "larg",
+            "cor",
+            "lw"
+          ],
+          "exported": true,
+          "lineCount": 4
+        },
+        {
+          "name": "amortecedor",
+          "params": [
+            "ax",
+            "x",
+            "y0",
+            "y1",
+            "larg",
+            "cor",
+            "lw"
+          ],
+          "exported": true,
+          "lineCount": 7
+        },
+        {
+          "name": "limpa",
+          "params": [
+            "ax"
+          ],
+          "exported": true,
+          "lineCount": 4
+        },
+        {
+          "name": "fig_modelo",
+          "params": [],
+          "exported": true,
+          "lineCount": 82
+        },
+        {
+          "name": "fig_pipeline",
+          "params": [],
+          "exported": true,
+          "lineCount": 52
+        },
+        {
+          "name": "fig_teoria",
+          "params": [],
+          "exported": true,
+          "lineCount": 46
+        },
+        {
+          "name": "fig_arquiteturas",
+          "params": [],
+          "exported": true,
+          "lineCount": 78
+        },
+        {
+          "name": "fig_delineamento",
+          "params": [],
+          "exported": true,
+          "lineCount": 35
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "sys",
+          "specifiers": [
+            "sys"
+          ]
+        },
+        {
+          "source": "pathlib",
+          "specifiers": [
+            "Path"
+          ]
+        },
+        {
+          "source": "numpy",
+          "specifiers": [
+            "np"
+          ]
+        },
+        {
+          "source": "matplotlib",
+          "specifiers": [
+            "matplotlib"
+          ]
+        },
+        {
+          "source": "matplotlib.pyplot",
+          "specifiers": [
+            "plt"
+          ]
+        },
+        {
+          "source": "matplotlib.patches",
+          "specifiers": [
+            "FancyBboxPatch",
+            "FancyArrowPatch",
+            "Rectangle",
+            "Circle"
+          ]
+        },
+        {
+          "source": "caminhos",
+          "specifiers": [
+            "C"
+          ]
+        }
+      ],
+      "exports": [
+        "caixa",
+        "seta",
+        "mola",
+        "amortecedor",
+        "limpa",
+        "fig_modelo",
+        "fig_pipeline",
+        "fig_teoria",
+        "fig_arquiteturas",
+        "fig_delineamento"
+      ],
+      "totalLines": 401,
+      "hasStructuralAnalysis": true
+    },
+    "02-Scripts/Python/5_figuras/Figuras_LaTeX.py": {
+      "filePath": "02-Scripts/Python/5_figuras/Figuras_LaTeX.py",
+      "contentHash": "eced950e11146b7d8da571aaf36d5d63409d638a6412e26aeae56d313d65b66c",
+      "functions": [
+        {
+          "name": "ajusta_texto",
+          "params": [
+            "s"
+          ],
+          "exported": true,
+          "lineCount": 14
+        },
+        {
+          "name": "ajuste_fig13",
+          "params": [
+            "fig"
+          ],
+          "exported": true,
+          "lineCount": 7
+        },
+        {
+          "name": "ajuste_fig15",
+          "params": [
+            "fig"
+          ],
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "salvar_latex",
+          "params": [
+            "fname",
+            "*a",
+            "**k"
+          ],
+          "exported": true,
+          "lineCount": 20
+        },
+        {
+          "name": "fig_cascata",
+          "params": [],
+          "exported": true,
+          "lineCount": 43
+        },
+        {
+          "name": "fig_matriz_estagio2",
+          "params": [],
+          "exported": true,
+          "lineCount": 29
+        },
+        {
+          "name": "fig_varredura",
+          "params": [],
+          "exported": true,
+          "lineCount": 28
+        },
+        {
+          "name": "fig_fora_da_grade",
+          "params": [],
+          "exported": true,
+          "lineCount": 10
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "glob",
+          "specifiers": [
+            "glob"
+          ]
+        },
+        {
+          "source": "json",
+          "specifiers": [
+            "json"
+          ]
+        },
+        {
+          "source": "locale",
+          "specifiers": [
+            "locale"
+          ]
+        },
+        {
+          "source": "re",
+          "specifiers": [
+            "re"
+          ]
+        },
+        {
+          "source": "sys",
+          "specifiers": [
+            "sys"
+          ]
+        },
+        {
+          "source": "pathlib",
+          "specifiers": [
+            "Path"
+          ]
+        },
+        {
+          "source": "numpy",
+          "specifiers": [
+            "np"
+          ]
+        },
+        {
+          "source": "pandas",
+          "specifiers": [
+            "pd"
+          ]
+        },
+        {
+          "source": "matplotlib",
+          "specifiers": [
+            "matplotlib"
+          ]
+        },
+        {
+          "source": "matplotlib.pyplot",
+          "specifiers": [
+            "plt"
+          ]
+        },
+        {
+          "source": "matplotlib.figure",
+          "specifiers": [
+            "Figure"
+          ]
+        },
+        {
+          "source": "matplotlib.text",
+          "specifiers": [
+            "Text"
+          ]
+        },
+        {
+          "source": "caminhos",
+          "specifiers": [
+            "C"
+          ]
+        },
+        {
+          "source": "Figuras_Espectro_MFCC",
+          "specifiers": [
+            "fe"
+          ]
+        },
+        {
+          "source": "Figuras_Esquemas",
+          "specifiers": [
+            "fx"
+          ]
+        },
+        {
+          "source": "Teste_ForaDaGrade",
+          "specifiers": [
+            "tf"
+          ]
+        }
+      ],
+      "exports": [
+        "ajusta_texto",
+        "ajuste_fig13",
+        "ajuste_fig15",
+        "salvar_latex",
+        "fig_cascata",
+        "fig_matriz_estagio2",
+        "fig_varredura",
+        "fig_fora_da_grade"
+      ],
+      "totalLines": 278,
+      "hasStructuralAnalysis": true
+    },
+    "02-Scripts/Python/5_figuras/figuras_fundamentacao.py": {
+      "filePath": "02-Scripts/Python/5_figuras/figuras_fundamentacao.py",
+      "contentHash": "f7bbeae257695a7232bfb0e080df9f538a0840c7d75be87402adac695f2ddbaf",
+      "functions": [
+        {
+          "name": "para",
+          "params": [
+            "x",
+            "fs",
+            "alvo"
+          ],
+          "exported": true,
+          "lineCount": 5
+        },
+        {
+          "name": "mfcc_cru",
+          "params": [
+            "x",
+            "fs"
+          ],
+          "exported": true,
+          "lineCount": 6
+        },
+        {
+          "name": "mfcc_psd",
+          "params": [
+            "x",
+            "fs"
+          ],
+          "exported": true,
+          "lineCount": 11
+        },
+        {
+          "name": "fig_convergencia",
+          "params": [],
+          "exported": true,
+          "lineCount": 43
+        },
+        {
+          "name": "fig_invariancia",
+          "params": [],
+          "exported": true,
+          "lineCount": 30
+        },
+        {
+          "name": "fig_varredura",
+          "params": [],
+          "exported": true,
+          "lineCount": 70
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "sys",
+          "specifiers": [
+            "sys"
+          ]
+        },
+        {
+          "source": "fractions",
+          "specifiers": [
+            "Fraction"
+          ]
+        },
+        {
+          "source": "pathlib",
+          "specifiers": [
+            "Path"
+          ]
+        },
+        {
+          "source": "joblib",
+          "specifiers": [
+            "joblib"
+          ]
+        },
+        {
+          "source": "numpy",
+          "specifiers": [
+            "np"
+          ]
+        },
+        {
+          "source": "pandas",
+          "specifiers": [
+            "pd"
+          ]
+        },
+        {
+          "source": "matplotlib",
+          "specifiers": [
+            "matplotlib"
+          ]
+        },
+        {
+          "source": "matplotlib.pyplot",
+          "specifiers": [
+            "plt"
+          ]
+        },
+        {
+          "source": "scipy.fft",
+          "specifiers": [
+            "dct"
+          ]
+        },
+        {
+          "source": "scipy.signal",
+          "specifiers": [
+            "resample_poly"
+          ]
+        },
+        {
+          "source": "caminhos",
+          "specifiers": [
+            "C"
+          ]
+        },
+        {
+          "source": "DoE_Simulacoes",
+          "specifiers": [
+            "doe"
+          ]
+        },
+        {
+          "source": "gerar_dataset_mfcc",
+          "specifiers": [
+            "gm"
+          ]
+        },
+        {
+          "source": "mfcc_generico",
+          "specifiers": [
+            "mg"
+          ]
+        },
+        {
+          "source": "experimento_controlado",
+          "specifiers": [
+            "simular"
+          ]
+        }
+      ],
+      "exports": [
+        "para",
+        "mfcc_cru",
+        "mfcc_psd",
+        "fig_convergencia",
+        "fig_invariancia",
+        "fig_varredura"
+      ],
+      "totalLines": 243,
+      "hasStructuralAnalysis": true
+    },
+    "02-Scripts/Python/6_diagnostico/exemplos/diagnosticar.py": {
+      "filePath": "02-Scripts/Python/6_diagnostico/exemplos/diagnosticar.py",
+      "contentHash": "1d8d23a65a9f28b5bef3891bbba9a04b10a2d9fd7e4b0b75ea28d6064c70163c",
+      "functions": [
+        {
+          "name": "carregar_modelo",
+          "params": [
+            "qual"
+          ],
+          "exported": true,
+          "lineCount": 9
+        },
+        {
+          "name": "gabarito_do_nome",
+          "params": [
+            "caminho"
+          ],
+          "exported": true,
+          "lineCount": 13
+        },
+        {
+          "name": "ler",
+          "params": [
+            "csv",
+            "vel_cli"
+          ],
+          "exported": true,
+          "lineCount": 36
+        },
+        {
+          "name": "atributos",
+          "params": [
+            "a",
+            "fs",
+            "qual"
+          ],
+          "exported": true,
+          "lineCount": 11
+        },
+        {
+          "name": "prever",
+          "params": [
+            "f20",
+            "vel",
+            "m"
+          ],
+          "exported": true,
+          "lineCount": 7
+        },
+        {
+          "name": "fmt",
+          "params": [
+            "x",
+            "casas"
+          ],
+          "exported": true,
+          "lineCount": 2
+        },
+        {
+          "name": "main",
+          "params": [],
+          "exported": true,
+          "lineCount": 80
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "argparse",
+          "specifiers": [
+            "argparse"
+          ]
+        },
+        {
+          "source": "re",
+          "specifiers": [
+            "re"
+          ]
+        },
+        {
+          "source": "sys",
+          "specifiers": [
+            "sys"
+          ]
+        },
+        {
+          "source": "warnings",
+          "specifiers": [
+            "warnings"
+          ]
+        },
+        {
+          "source": "fractions",
+          "specifiers": [
+            "Fraction"
+          ]
+        },
+        {
+          "source": "pathlib",
+          "specifiers": [
+            "Path"
+          ]
+        },
+        {
+          "source": "joblib",
+          "specifiers": [
+            "joblib"
+          ]
+        },
+        {
+          "source": "numpy",
+          "specifiers": [
+            "np"
+          ]
+        },
+        {
+          "source": "pandas",
+          "specifiers": [
+            "pd"
+          ]
+        },
+        {
+          "source": "scipy.signal",
+          "specifiers": [
+            "resample_poly"
+          ]
+        },
+        {
+          "source": "caminhos",
+          "specifiers": [
+            "C"
+          ]
+        },
+        {
+          "source": "gerar_dataset_mfcc",
+          "specifiers": [
+            "gm"
+          ]
+        },
+        {
+          "source": "mfcc_generico",
+          "specifiers": [
+            "mg"
+          ]
+        }
+      ],
+      "exports": [
+        "carregar_modelo",
+        "gabarito_do_nome",
+        "ler",
+        "atributos",
+        "prever",
+        "fmt",
+        "main"
+      ],
+      "totalLines": 247,
+      "hasStructuralAnalysis": true
+    },
+    "02-Scripts/Python/6_diagnostico/exemplos/gerar_exemplos.py": {
+      "filePath": "02-Scripts/Python/6_diagnostico/exemplos/gerar_exemplos.py",
+      "contentHash": "cb996d4d24fd1d6bbd8eb6a10e8530f31659ad1bfee09e8d2cc521a00a51ca4f",
+      "functions": [
+        {
+          "name": "como_celular",
+          "params": [
+            "a8",
+            "fs_alvo",
+            "ruido_ug",
+            "rng"
+          ],
+          "exported": true,
+          "lineCount": 9
+        },
+        {
+          "name": "main",
+          "params": [],
+          "exported": true,
+          "lineCount": 34
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "sys",
+          "specifiers": [
+            "sys"
+          ]
+        },
+        {
+          "source": "fractions",
+          "specifiers": [
+            "Fraction"
+          ]
+        },
+        {
+          "source": "pathlib",
+          "specifiers": [
+            "Path"
+          ]
+        },
+        {
+          "source": "numpy",
+          "specifiers": [
+            "np"
+          ]
+        },
+        {
+          "source": "pandas",
+          "specifiers": [
+            "pd"
+          ]
+        },
+        {
+          "source": "scipy.signal",
+          "specifiers": [
+            "resample_poly"
+          ]
+        },
+        {
+          "source": "caminhos",
+          "specifiers": [
+            "C"
+          ]
+        },
+        {
+          "source": "gerar_dataset_mfcc",
+          "specifiers": [
+            "gm"
+          ]
+        }
+      ],
+      "exports": [
+        "como_celular",
+        "main"
+      ],
+      "totalLines": 103,
+      "hasStructuralAnalysis": true
+    },
+    "02-Scripts/Python/6_diagnostico/intercambio/exportar_csv_intercambio.py": {
+      "filePath": "02-Scripts/Python/6_diagnostico/intercambio/exportar_csv_intercambio.py",
+      "contentHash": "c767441515e148071a892e2ed91fcd3ff41955d2bcb8f9b2b57c25e2990a62d7",
+      "functions": [
+        {
+          "name": "exportar",
+          "params": [
+            "pasta_npz",
+            "pasta_saida",
+            "n",
+            "cego"
+          ],
+          "exported": true,
+          "lineCount": 31
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "argparse",
+          "specifiers": [
+            "argparse"
+          ]
+        },
+        {
+          "source": "sys",
+          "specifiers": [
+            "sys"
+          ]
+        },
+        {
+          "source": "pathlib",
+          "specifiers": [
+            "Path"
+          ]
+        },
+        {
+          "source": "numpy",
+          "specifiers": [
+            "np"
+          ]
+        },
+        {
+          "source": "caminhos",
+          "specifiers": [
+            "C"
+          ]
+        },
+        {
+          "source": "interop_csv",
+          "specifiers": [
+            "ic"
+          ]
+        }
+      ],
+      "exports": [
+        "exportar"
+      ],
+      "totalLines": 81,
+      "hasStructuralAnalysis": true
+    },
+    "02-Scripts/Python/6_diagnostico/intercambio/interop_csv.py": {
+      "filePath": "02-Scripts/Python/6_diagnostico/intercambio/interop_csv.py",
+      "contentHash": "e6821cdfc545b71d6e5468668f283fb0b4984d540787511935e0f534b3d2189d",
+      "functions": [
+        {
+          "name": "montar_nome",
+          "params": [
+            "sim_id",
+            "pista",
+            "vel_kmh",
+            "deg_pct"
+          ],
+          "exported": true,
+          "lineCount": 5
+        },
+        {
+          "name": "parse_nome",
+          "params": [
+            "caminho"
+          ],
+          "exported": true,
+          "lineCount": 9
+        },
+        {
+          "name": "salvar_csv",
+          "params": [
+            "caminho",
+            "a1",
+            "a8",
+            "vel_kmh",
+            "pista",
+            "deg_pct",
+            "fs",
+            "compacto"
+          ],
+          "exported": true,
+          "lineCount": 48
+        },
+        {
+          "name": "carregar_csv",
+          "params": [
+            "caminho"
+          ],
+          "exported": true,
+          "lineCount": 91
+        },
+        {
+          "name": "listar",
+          "params": [
+            "pasta",
+            "padrao"
+          ],
+          "exported": true,
+          "lineCount": 2
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "gzip",
+          "specifiers": [
+            "gzip"
+          ]
+        },
+        {
+          "source": "re",
+          "specifiers": [
+            "re"
+          ]
+        },
+        {
+          "source": "pathlib",
+          "specifiers": [
+            "Path"
+          ]
+        },
+        {
+          "source": "numpy",
+          "specifiers": [
+            "np"
+          ]
+        },
+        {
+          "source": "pandas",
+          "specifiers": [
+            "pd"
+          ]
+        }
+      ],
+      "exports": [
+        "montar_nome",
+        "parse_nome",
+        "salvar_csv",
+        "carregar_csv",
+        "listar"
+      ],
+      "totalLines": 223,
+      "hasStructuralAnalysis": true
+    },
+    "02-Scripts/Python/6_diagnostico/pacote_banca/diagnosticar.py": {
+      "filePath": "02-Scripts/Python/6_diagnostico/pacote_banca/diagnosticar.py",
+      "contentHash": "15fd609d151347bdacc114b53092e18953ee6db1ed77a380926acc528cbfe1af",
+      "functions": [
+        {
+          "name": "num",
+          "params": [
+            "x",
+            "casas"
+          ],
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "arquivos_de",
+          "params": [
+            "caminho"
+          ],
+          "exported": true,
+          "lineCount": 12
+        },
+        {
+          "name": "diagnosticar_um",
+          "params": [
+            "csv",
+            "modelo"
+          ],
+          "exported": true,
+          "lineCount": 10
+        },
+        {
+          "name": "imprimir",
+          "params": [
+            "r",
+            "modelo"
+          ],
+          "exported": true,
+          "lineCount": 20
+        },
+        {
+          "name": "main",
+          "params": [],
+          "exported": true,
+          "lineCount": 49
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "pathlib",
+          "specifiers": [
+            "Path"
+          ]
+        },
+        {
+          "source": "numpy",
+          "specifiers": [
+            "np"
+          ]
+        },
+        {
+          "source": "pandas",
+          "specifiers": [
+            "pd"
+          ]
+        },
+        {
+          "source": "leitura",
+          "specifiers": [
+            "leitura"
+          ]
+        },
+        {
+          "source": "mfcc",
+          "specifiers": [
+            "mfcc"
+          ]
+        },
+        {
+          "source": "modelo_final",
+          "specifiers": [
+            "ModeloFinal"
+          ]
+        }
+      ],
+      "exports": [
+        "num",
+        "arquivos_de",
+        "diagnosticar_um",
+        "imprimir",
+        "main"
+      ],
+      "totalLines": 153,
+      "hasStructuralAnalysis": true
+    },
+    "02-Scripts/Python/6_diagnostico/pacote_banca/leitura.py": {
+      "filePath": "02-Scripts/Python/6_diagnostico/pacote_banca/leitura.py",
+      "contentHash": "22a68b5a3fd70a4d9d1dd96d15f9175d810c08926c497fdd295257cc9b48cec0",
+      "functions": [
+        {
+          "name": "_coluna",
+          "params": [
+            "colunas",
+            "nome"
+          ],
+          "exported": true,
+          "lineCount": 5
+        },
+        {
+          "name": "ler_csv",
+          "params": [
+            "caminho"
+          ],
+          "exported": true,
+          "lineCount": 42
+        },
+        {
+          "name": "para_taxa_do_treino",
+          "params": [
+            "sinal",
+            "fs"
+          ],
+          "exported": true,
+          "lineCount": 6
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "fractions",
+          "specifiers": [
+            "Fraction"
+          ]
+        },
+        {
+          "source": "pathlib",
+          "specifiers": [
+            "Path"
+          ]
+        },
+        {
+          "source": "numpy",
+          "specifiers": [
+            "np"
+          ]
+        },
+        {
+          "source": "pandas",
+          "specifiers": [
+            "pd"
+          ]
+        },
+        {
+          "source": "scipy.signal",
+          "specifiers": [
+            "resample_poly"
+          ]
+        },
+        {
+          "source": "mfcc",
+          "specifiers": [
+            "mfcc"
+          ]
+        }
+      ],
+      "exports": [
+        "_coluna",
+        "ler_csv",
+        "para_taxa_do_treino"
+      ],
+      "totalLines": 97,
+      "hasStructuralAnalysis": true
+    },
+    "02-Scripts/Python/6_diagnostico/pacote_banca/mfcc.py": {
+      "filePath": "02-Scripts/Python/6_diagnostico/pacote_banca/mfcc.py",
+      "contentHash": "d13daa7cb84f7bd6227fa4161b773d65f731ae64c34c3d9181b97415749da388",
+      "functions": [
+        {
+          "name": "hz_to_mel",
+          "params": [
+            "f_hz"
+          ],
+          "exported": true,
+          "lineCount": 2
+        },
+        {
+          "name": "mel_to_hz",
+          "params": [
+            "m"
+          ],
+          "exported": true,
+          "lineCount": 2
+        },
+        {
+          "name": "build_mel_filterbank",
+          "params": [
+            "n_fft",
+            "fs"
+          ],
+          "exported": true,
+          "lineCount": 14
+        },
+        {
+          "name": "mfcc_frames",
+          "params": [
+            "sinal",
+            "fs",
+            "fb",
+            "frame_pts",
+            "hop_pts"
+          ],
+          "exported": true,
+          "lineCount": 12
+        },
+        {
+          "name": "atributos",
+          "params": [
+            "sinal",
+            "fs"
+          ],
+          "exported": true,
+          "lineCount": 19
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "numpy",
+          "specifiers": [
+            "np"
+          ]
+        },
+        {
+          "source": "scipy.fft",
+          "specifiers": [
+            "dct"
+          ]
+        }
+      ],
+      "exports": [
+        "hz_to_mel",
+        "mel_to_hz",
+        "build_mel_filterbank",
+        "mfcc_frames",
+        "atributos"
+      ],
+      "totalLines": 100,
+      "hasStructuralAnalysis": true
+    },
+    "02-Scripts/Python/6_diagnostico/pacote_banca/modelo_final.py": {
+      "filePath": "02-Scripts/Python/6_diagnostico/pacote_banca/modelo_final.py",
+      "contentHash": "94d9142604ea6632ce79703ddb2f1906ae7903ff06e983fc9f2e69cd7119fe26",
+      "functions": [],
+      "classes": [
+        {
+          "name": "ModeloFinal",
+          "methods": [
+            "__init__",
+            "prever",
+            "avisos"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 63
+        }
+      ],
+      "imports": [
+        {
+          "source": "json",
+          "specifiers": [
+            "json"
+          ]
+        },
+        {
+          "source": "pathlib",
+          "specifiers": [
+            "Path"
+          ]
+        },
+        {
+          "source": "numpy",
+          "specifiers": [
+            "np"
+          ]
+        }
+      ],
+      "exports": [
+        "ModeloFinal"
+      ],
+      "totalLines": 105,
+      "hasStructuralAnalysis": true
+    },
+    "02-Scripts/Python/6_diagnostico/pacote_banca/verificar.py": {
+      "filePath": "02-Scripts/Python/6_diagnostico/pacote_banca/verificar.py",
+      "contentHash": "d736a8975c18dfcda7d72c6cc2b4a05e39e8fe408fbdf753f58bb51c03c48b52",
+      "functions": [
+        {
+          "name": "cabecalho",
+          "params": [
+            "t"
+          ],
+          "exported": true,
+          "lineCount": 4
+        },
+        {
+          "name": "parte1_numpy_contra_sklearn",
+          "params": [
+            "modelo",
+            "casos"
+          ],
+          "exported": true,
+          "lineCount": 45
+        },
+        {
+          "name": "parte2_exemplos",
+          "params": [
+            "modelo",
+            "casos",
+            "metadados"
+          ],
+          "exported": true,
+          "lineCount": 23
+        },
+        {
+          "name": "parte3_metricas",
+          "params": [],
+          "exported": true,
+          "lineCount": 22
+        },
+        {
+          "name": "main",
+          "params": [],
+          "exported": true,
+          "lineCount": 23
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "json",
+          "specifiers": [
+            "json"
+          ]
+        },
+        {
+          "source": "pathlib",
+          "specifiers": [
+            "Path"
+          ]
+        },
+        {
+          "source": "numpy",
+          "specifiers": [
+            "np"
+          ]
+        },
+        {
+          "source": "pandas",
+          "specifiers": [
+            "pd"
+          ]
+        },
+        {
+          "source": "leitura",
+          "specifiers": [
+            "leitura"
+          ]
+        },
+        {
+          "source": "mfcc",
+          "specifiers": [
+            "mfcc"
+          ]
+        },
+        {
+          "source": "modelo_final",
+          "specifiers": [
+            "ModeloFinal"
+          ]
+        }
+      ],
+      "exports": [
+        "cabecalho",
+        "parte1_numpy_contra_sklearn",
+        "parte2_exemplos",
+        "parte3_metricas",
+        "main"
+      ],
+      "totalLines": 169,
+      "hasStructuralAnalysis": true
+    },
+    "02-Scripts/Python/6_diagnostico/responder_pasta.py": {
+      "filePath": "02-Scripts/Python/6_diagnostico/responder_pasta.py",
+      "contentHash": "c12c77fb037da5f8e855a13330280ce8db4d9cf9cac0d4bb8800eebee2872c27",
+      "functions": [
+        {
+          "name": "carregar_modelo",
+          "params": [
+            "qual"
+          ],
+          "exported": true,
+          "lineCount": 10
+        },
+        {
+          "name": "prever",
+          "params": [
+            "csv",
+            "m"
+          ],
+          "exported": true,
+          "lineCount": 23
+        },
+        {
+          "name": "main",
+          "params": [],
+          "exported": true,
+          "lineCount": 91
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "argparse",
+          "specifiers": [
+            "argparse"
+          ]
+        },
+        {
+          "source": "re",
+          "specifiers": [
+            "re"
+          ]
+        },
+        {
+          "source": "sys",
+          "specifiers": [
+            "sys"
+          ]
+        },
+        {
+          "source": "fractions",
+          "specifiers": [
+            "Fraction"
+          ]
+        },
+        {
+          "source": "pathlib",
+          "specifiers": [
+            "Path"
+          ]
+        },
+        {
+          "source": "joblib",
+          "specifiers": [
+            "joblib"
+          ]
+        },
+        {
+          "source": "numpy",
+          "specifiers": [
+            "np"
+          ]
+        },
+        {
+          "source": "pandas",
+          "specifiers": [
+            "pd"
+          ]
+        },
+        {
+          "source": "scipy.signal",
+          "specifiers": [
+            "resample_poly"
+          ]
+        },
+        {
+          "source": "caminhos",
+          "specifiers": [
+            "C"
+          ]
+        },
+        {
+          "source": "mfcc_generico",
+          "specifiers": [
+            "mg"
+          ]
+        }
+      ],
+      "exports": [
+        "carregar_modelo",
+        "prever",
+        "main"
+      ],
+      "totalLines": 180,
+      "hasStructuralAnalysis": true
+    },
+    "02-Scripts/Python/7_documento/exportar_documento.py": {
+      "filePath": "02-Scripts/Python/7_documento/exportar_documento.py",
+      "contentHash": "d3708f99335134822681e39ac3afd10b2a8282f681451b92276e787bab969700",
+      "functions": [
+        {
+          "name": "preparar_para_pdf",
+          "params": [
+            "html"
+          ],
+          "returnType": "str",
+          "exported": true,
+          "lineCount": 4
+        },
+        {
+          "name": "gerar_pdf",
+          "params": [
+            "html",
+            "destino"
+          ],
+          "exported": true,
+          "lineCount": 18
+        },
+        {
+          "name": "preparar_para_docx",
+          "params": [
+            "html"
+          ],
+          "returnType": "str",
+          "exported": true,
+          "lineCount": 21
+        },
+        {
+          "name": "gerar_docx",
+          "params": [
+            "html",
+            "destino"
+          ],
+          "exported": true,
+          "lineCount": 15
+        },
+        {
+          "name": "main",
+          "params": [],
+          "exported": true,
+          "lineCount": 13
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "base64",
+          "specifiers": [
+            "base64"
+          ]
+        },
+        {
+          "source": "re",
+          "specifiers": [
+            "re"
+          ]
+        },
+        {
+          "source": "shutil",
+          "specifiers": [
+            "shutil"
+          ]
+        },
+        {
+          "source": "subprocess",
+          "specifiers": [
+            "subprocess"
+          ]
+        },
+        {
+          "source": "sys",
+          "specifiers": [
+            "sys"
+          ]
+        },
+        {
+          "source": "tempfile",
+          "specifiers": [
+            "tempfile"
+          ]
+        },
+        {
+          "source": "pathlib",
+          "specifiers": [
+            "Path"
+          ]
+        },
+        {
+          "source": "caminhos",
+          "specifiers": [
+            "C"
+          ]
+        }
+      ],
+      "exports": [
+        "preparar_para_pdf",
+        "gerar_pdf",
+        "preparar_para_docx",
+        "gerar_docx",
+        "main"
+      ],
+      "totalLines": 148,
+      "hasStructuralAnalysis": true
+    },
+    "02-Scripts/Python/7_documento/formulas_inline_para_texto.py": {
+      "filePath": "02-Scripts/Python/7_documento/formulas_inline_para_texto.py",
+      "contentHash": "07bff5129e3678a91cc6b9b25980b18fea064973ff5621fa74685e22bc46e1a8",
+      "functions": [
+        {
+          "name": "converte",
+          "params": [
+            "f"
+          ],
+          "exported": true,
+          "lineCount": 2
+        },
+        {
+          "name": "plano_alt",
+          "params": [
+            "f"
+          ],
+          "exported": true,
+          "lineCount": 2
+        },
+        {
+          "name": "main",
+          "params": [],
+          "exported": true,
+          "lineCount": 40
+        }
+      ],
+      "classes": [
+        {
+          "name": "Conv",
+          "methods": [
+            "__init__",
+            "grupo",
+            "pular",
+            "um_token",
+            "tokens",
+            "plano",
+            "junta"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 113
+        }
+      ],
+      "imports": [
+        {
+          "source": "re",
+          "specifiers": [
+            "re"
+          ]
+        },
+        {
+          "source": "sys",
+          "specifiers": [
+            "sys"
+          ]
+        },
+        {
+          "source": "collections",
+          "specifiers": [
+            "Counter"
+          ]
+        },
+        {
+          "source": "pathlib",
+          "specifiers": [
+            "Path"
+          ]
+        },
+        {
+          "source": "caminhos",
+          "specifiers": [
+            "C"
+          ]
+        }
+      ],
+      "exports": [
+        "Conv",
+        "converte",
+        "plano_alt",
+        "main"
+      ],
+      "totalLines": 196,
+      "hasStructuralAnalysis": true
+    },
+    "02-Scripts/Python/7_documento/gerar_preview.py": {
+      "filePath": "02-Scripts/Python/7_documento/gerar_preview.py",
+      "contentHash": "f84277add4086175b4ab9d8ba2a7a2e92144914c3b600d24ca0a493c6f13c5aa",
+      "functions": [
+        {
+          "name": "parse_bib",
+          "params": [],
+          "exported": true,
+          "lineCount": 10
+        },
+        {
+          "name": "limpa_tex",
+          "params": [
+            "s"
+          ],
+          "exported": true,
+          "lineCount": 4
+        },
+        {
+          "name": "fmt_autores",
+          "params": [
+            "a"
+          ],
+          "exported": true,
+          "lineCount": 14
+        },
+        {
+          "name": "ref_html",
+          "params": [
+            "tipo",
+            "c"
+          ],
+          "exported": true,
+          "lineCount": 23
+        },
+        {
+          "name": "chave_ord",
+          "params": [
+            "k"
+          ],
+          "exported": true,
+          "lineCount": 4
+        },
+        {
+          "name": "inline",
+          "params": [
+            "s"
+          ],
+          "exported": true,
+          "lineCount": 33
+        },
+        {
+          "name": "conv_tabela",
+          "params": [
+            "bloco"
+          ],
+          "exported": true,
+          "lineCount": 29
+        },
+        {
+          "name": "conv_figura",
+          "params": [
+            "bloco"
+          ],
+          "exported": true,
+          "lineCount": 14
+        },
+        {
+          "name": "numerar",
+          "params": [],
+          "exported": true,
+          "lineCount": 38
+        },
+        {
+          "name": "converter",
+          "params": [],
+          "exported": true,
+          "lineCount": 46
+        },
+        {
+          "name": "paragrafos",
+          "params": [
+            "t"
+          ],
+          "exported": true,
+          "lineCount": 23
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "re",
+          "specifiers": [
+            "re"
+          ]
+        },
+        {
+          "source": "html",
+          "specifiers": [
+            "html"
+          ]
+        },
+        {
+          "source": "base64",
+          "specifiers": [
+            "base64"
+          ]
+        },
+        {
+          "source": "pathlib",
+          "specifiers": [
+            "pathlib"
+          ]
+        },
+        {
+          "source": "sys",
+          "specifiers": [
+            "sys"
+          ]
+        },
+        {
+          "source": "caminhos",
+          "specifiers": [
+            "C"
+          ]
+        }
+      ],
+      "exports": [
+        "parse_bib",
+        "limpa_tex",
+        "fmt_autores",
+        "ref_html",
+        "chave_ord",
+        "inline",
+        "conv_tabela",
+        "conv_figura",
+        "numerar",
+        "converter",
+        "paragrafos"
+      ],
+      "totalLines": 517,
+      "hasStructuralAnalysis": true
+    },
+    "02-Scripts/Python/caminhos.py": {
+      "filePath": "02-Scripts/Python/caminhos.py",
+      "contentHash": "f5ce1304551aa602cde57336721f6f250af996dbb3d80337cc35f1b9cc2d3af0",
+      "functions": [
+        {
+          "name": "_pasta",
+          "params": [
+            "variavel",
+            "padrao"
+          ],
+          "exported": true,
+          "lineCount": 2
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "os",
+          "specifiers": [
+            "os"
+          ]
+        },
+        {
+          "source": "sys",
+          "specifiers": [
+            "sys"
+          ]
+        },
+        {
+          "source": "pathlib",
+          "specifiers": [
+            "Path"
+          ]
+        }
+      ],
+      "exports": [
+        "_pasta"
+      ],
+      "totalLines": 80,
+      "hasStructuralAnalysis": true
+    },
+    "02-Scripts/Python/dados_orientador/avaliar_herbert.py": {
+      "filePath": "02-Scripts/Python/dados_orientador/avaliar_herbert.py",
+      "contentHash": "7dbb2bb3ded5737cfa4d42d28e99fc11f12b9df3e34a240bcf554512a77d34a8",
+      "functions": [
+        {
+          "name": "carregar_modelos",
+          "params": [],
+          "exported": true,
+          "lineCount": 6
+        },
+        {
+          "name": "mfcc20",
+          "params": [
+            "a8",
+            "fs"
+          ],
+          "exported": true,
+          "lineCount": 10
+        },
+        {
+          "name": "avaliar",
+          "params": [],
+          "exported": true,
+          "lineCount": 66
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "sys",
+          "specifiers": [
+            "sys"
+          ]
+        },
+        {
+          "source": "pathlib",
+          "specifiers": [
+            "Path"
+          ]
+        },
+        {
+          "source": "joblib",
+          "specifiers": [
+            "joblib"
+          ]
+        },
+        {
+          "source": "numpy",
+          "specifiers": [
+            "np"
+          ]
+        },
+        {
+          "source": "pandas",
+          "specifiers": [
+            "pd"
+          ]
+        },
+        {
+          "source": "caminhos",
+          "specifiers": [
+            "C"
+          ]
+        },
+        {
+          "source": "interop_csv",
+          "specifiers": [
+            "io_csv"
+          ]
+        },
+        {
+          "source": "gerar_dataset_mfcc",
+          "specifiers": [
+            "gm"
+          ]
+        }
+      ],
+      "exports": [
+        "carregar_modelos",
+        "mfcc20",
+        "avaliar"
+      ],
+      "totalLines": 122,
+      "hasStructuralAnalysis": true
+    },
+    "02-Scripts/Python/dados_orientador/conversao_manual.py": {
+      "filePath": "02-Scripts/Python/dados_orientador/conversao_manual.py",
+      "contentHash": "e1c5cf861e8d638a300d6041076a4a36e9958cc9fca82e55cfab4718ad64d45f",
+      "functions": [
+        {
+          "name": "processar_e_converter",
+          "params": [
+            "pasta_origem",
+            "pasta_destino",
+            "deg_pct"
+          ],
+          "exported": true,
+          "lineCount": 68
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "os",
+          "specifiers": [
+            "os"
+          ]
+        },
+        {
+          "source": "re",
+          "specifiers": [
+            "re"
+          ]
+        },
+        {
+          "source": "pathlib",
+          "specifiers": [
+            "Path"
+          ]
+        },
+        {
+          "source": "pandas",
+          "specifiers": [
+            "pd"
+          ]
+        }
+      ],
+      "exports": [
+        "processar_e_converter"
+      ],
+      "totalLines": 84,
+      "hasStructuralAnalysis": true
+    },
+    "02-Scripts/Python/dados_orientador/converter_herbert.py": {
+      "filePath": "02-Scripts/Python/dados_orientador/converter_herbert.py",
+      "contentHash": "3efcf9547274acc85f2bcfc4e6b36b29f8262f81e95512ee7ed07f6716c8d275",
+      "functions": [
+        {
+          "name": "mapa_fator_por_pasta",
+          "params": [
+            "manifest"
+          ],
+          "returnType": "dict",
+          "exported": true,
+          "lineCount": 17
+        },
+        {
+          "name": "reamostrar",
+          "params": [
+            "sinal",
+            "fs_orig"
+          ],
+          "returnType": "np.ndarray",
+          "exported": true,
+          "lineCount": 6
+        },
+        {
+          "name": "converter",
+          "params": [],
+          "exported": true,
+          "lineCount": 77
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "re",
+          "specifiers": [
+            "re"
+          ]
+        },
+        {
+          "source": "sys",
+          "specifiers": [
+            "sys"
+          ]
+        },
+        {
+          "source": "fractions",
+          "specifiers": [
+            "Fraction"
+          ]
+        },
+        {
+          "source": "pathlib",
+          "specifiers": [
+            "Path"
+          ]
+        },
+        {
+          "source": "numpy",
+          "specifiers": [
+            "np"
+          ]
+        },
+        {
+          "source": "pandas",
+          "specifiers": [
+            "pd"
+          ]
+        },
+        {
+          "source": "scipy.signal",
+          "specifiers": [
+            "resample_poly"
+          ]
+        },
+        {
+          "source": "caminhos",
+          "specifiers": [
+            "C"
+          ]
+        },
+        {
+          "source": "interop_csv",
+          "specifiers": [
+            "io_csv"
+          ]
+        }
+      ],
+      "exports": [
+        "mapa_fator_por_pasta",
+        "reamostrar",
+        "converter"
+      ],
+      "totalLines": 161,
+      "hasStructuralAnalysis": true
+    },
+    "02-Scripts/Python/dados_orientador/experimento_controlado.py": {
+      "filePath": "02-Scripts/Python/dados_orientador/experimento_controlado.py",
+      "contentHash": "512fca04ecca9529611e1c1cb6f33b545a6e5002e7d84d0e5c3e0cf97cb32719",
+      "functions": [
+        {
+          "name": "build_matrices",
+          "params": [
+            "k1",
+            "c1",
+            "corrigir_kv"
+          ],
+          "exported": true,
+          "lineCount": 11
+        },
+        {
+          "name": "simular",
+          "params": [
+            "pista_cn",
+            "vel_kmh",
+            "saude_pct",
+            "dt",
+            "T",
+            "corrigir_kv",
+            "road_seed"
+          ],
+          "exported": true,
+          "lineCount": 36
+        },
+        {
+          "name": "mfcc20",
+          "params": [
+            "a8",
+            "fs"
+          ],
+          "exported": true,
+          "lineCount": 6
+        },
+        {
+          "name": "para_1000",
+          "params": [
+            "sinal",
+            "fs"
+          ],
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "rodar",
+          "params": [
+            "pasta",
+            "arquivo",
+            "saude_pct"
+          ],
+          "exported": true,
+          "lineCount": 38
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "sys",
+          "specifiers": [
+            "sys"
+          ]
+        },
+        {
+          "source": "fractions",
+          "specifiers": [
+            "Fraction"
+          ]
+        },
+        {
+          "source": "pathlib",
+          "specifiers": [
+            "Path"
+          ]
+        },
+        {
+          "source": "numpy",
+          "specifiers": [
+            "np"
+          ]
+        },
+        {
+          "source": "pandas",
+          "specifiers": [
+            "pd"
+          ]
+        },
+        {
+          "source": "scipy.signal",
+          "specifiers": [
+            "resample_poly"
+          ]
+        },
+        {
+          "source": "caminhos",
+          "specifiers": [
+            "C"
+          ]
+        },
+        {
+          "source": "DoE_Simulacoes",
+          "specifiers": [
+            "doe"
+          ]
+        },
+        {
+          "source": "perfilestrada",
+          "specifiers": [
+            "perfilestrada"
+          ]
+        },
+        {
+          "source": "gerar_dataset_mfcc",
+          "specifiers": [
+            "gm"
+          ]
+        }
+      ],
+      "exports": [
+        "build_matrices",
+        "simular",
+        "mfcc20",
+        "para_1000",
+        "rodar"
+      ],
+      "totalLines": 155,
+      "hasStructuralAnalysis": true
+    },
+    "02-Scripts/Python/dados_orientador/gerar_campanha_herbert.py": {
+      "filePath": "02-Scripts/Python/dados_orientador/gerar_campanha_herbert.py",
+      "contentHash": "1407b9e12d0203d08d7ae0173c8f99594d939fd26ecf903c0d4ff0883848419d",
+      "functions": [
+        {
+          "name": "mfcc20_1000",
+          "params": [
+            "a8",
+            "fs"
+          ],
+          "exported": true,
+          "lineCount": 10
+        },
+        {
+          "name": "uma_semente",
+          "params": [
+            "semente"
+          ],
+          "exported": true,
+          "lineCount": 20
+        },
+        {
+          "name": "main",
+          "params": [],
+          "exported": true,
+          "lineCount": 15
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "os",
+          "specifiers": [
+            "os"
+          ]
+        },
+        {
+          "source": "sys",
+          "specifiers": [
+            "sys"
+          ]
+        },
+        {
+          "source": "time",
+          "specifiers": [
+            "time"
+          ]
+        },
+        {
+          "source": "fractions",
+          "specifiers": [
+            "Fraction"
+          ]
+        },
+        {
+          "source": "multiprocessing",
+          "specifiers": [
+            "Pool"
+          ]
+        },
+        {
+          "source": "pathlib",
+          "specifiers": [
+            "Path"
+          ]
+        },
+        {
+          "source": "numpy",
+          "specifiers": [
+            "np"
+          ]
+        },
+        {
+          "source": "pandas",
+          "specifiers": [
+            "pd"
+          ]
+        },
+        {
+          "source": "scipy.signal",
+          "specifiers": [
+            "resample_poly"
+          ]
+        },
+        {
+          "source": "caminhos",
+          "specifiers": [
+            "C"
+          ]
+        },
+        {
+          "source": "DoE_Simulacoes",
+          "specifiers": [
+            "doe"
+          ]
+        },
+        {
+          "source": "gerar_dataset_mfcc",
+          "specifiers": [
+            "gm"
+          ]
+        },
+        {
+          "source": "experimento_controlado",
+          "specifiers": [
+            "simular"
+          ]
+        }
+      ],
+      "exports": [
+        "mfcc20_1000",
+        "uma_semente",
+        "main"
+      ],
+      "totalLines": 107,
+      "hasStructuralAnalysis": true
+    },
+    "02-Scripts/Python/dados_orientador/replicar_rf_professor.py": {
+      "filePath": "02-Scripts/Python/dados_orientador/replicar_rf_professor.py",
+      "contentHash": "4cfdf202496fceacf63cc6727bf49a63e13ac9ef4bae8fdfeaa1a9a4a6483e96",
+      "functions": [
+        {
+          "name": "banco_mel",
+          "params": [
+            "n_fft",
+            "fs"
+          ],
+          "exported": true,
+          "lineCount": 13
+        },
+        {
+          "name": "features_professor",
+          "params": [
+            "sinal",
+            "fs"
+          ],
+          "exported": true,
+          "lineCount": 21
+        },
+        {
+          "name": "carregar",
+          "params": [],
+          "exported": true,
+          "lineCount": 15
+        },
+        {
+          "name": "main",
+          "params": [],
+          "exported": true,
+          "lineCount": 41
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "re",
+          "specifiers": [
+            "re"
+          ]
+        },
+        {
+          "source": "sys",
+          "specifiers": [
+            "sys"
+          ]
+        },
+        {
+          "source": "pathlib",
+          "specifiers": [
+            "Path"
+          ]
+        },
+        {
+          "source": "numpy",
+          "specifiers": [
+            "np"
+          ]
+        },
+        {
+          "source": "pandas",
+          "specifiers": [
+            "pd"
+          ]
+        },
+        {
+          "source": "scipy.fft",
+          "specifiers": [
+            "dct"
+          ]
+        },
+        {
+          "source": "sklearn.ensemble",
+          "specifiers": [
+            "RandomForestClassifier"
+          ]
+        },
+        {
+          "source": "sklearn.metrics",
+          "specifiers": [
+            "accuracy_score",
+            "f1_score"
+          ]
+        },
+        {
+          "source": "sklearn.model_selection",
+          "specifiers": [
+            "GroupShuffleSplit",
+            "train_test_split"
+          ]
+        },
+        {
+          "source": "caminhos",
+          "specifiers": [
+            "C"
+          ]
+        }
+      ],
+      "exports": [
+        "banco_mel",
+        "features_professor",
+        "carregar",
+        "main"
+      ],
+      "totalLines": 142,
+      "hasStructuralAnalysis": true
+    },
+    "02-Scripts/Python/dados_orientador/treinar_dominio_herbert.py": {
+      "filePath": "02-Scripts/Python/dados_orientador/treinar_dominio_herbert.py",
+      "contentHash": "757e32bcc10cb3f07a642d963e85443c2afb7e74355d1b3f56c6e6c255fdaaca",
+      "functions": [
+        {
+          "name": "mfcc20",
+          "params": [
+            "a8",
+            "fs"
+          ],
+          "exported": true,
+          "lineCount": 6
+        },
+        {
+          "name": "main",
+          "params": [],
+          "exported": true,
+          "lineCount": 58
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "sys",
+          "specifiers": [
+            "sys"
+          ]
+        },
+        {
+          "source": "pathlib",
+          "specifiers": [
+            "Path"
+          ]
+        },
+        {
+          "source": "joblib",
+          "specifiers": [
+            "joblib"
+          ]
+        },
+        {
+          "source": "numpy",
+          "specifiers": [
+            "np"
+          ]
+        },
+        {
+          "source": "pandas",
+          "specifiers": [
+            "pd"
+          ]
+        },
+        {
+          "source": "sklearn.linear_model",
+          "specifiers": [
+            "LogisticRegression",
+            "RidgeCV"
+          ]
+        },
+        {
+          "source": "sklearn.preprocessing",
+          "specifiers": [
+            "OneHotEncoder",
+            "StandardScaler"
+          ]
+        },
+        {
+          "source": "caminhos",
+          "specifiers": [
+            "C"
+          ]
+        },
+        {
+          "source": "interop_csv",
+          "specifiers": [
+            "io_csv"
+          ]
+        },
+        {
+          "source": "gerar_dataset_mfcc",
+          "specifiers": [
+            "gm"
+          ]
+        }
+      ],
+      "exports": [
+        "mfcc20",
+        "main"
+      ],
+      "totalLines": 108,
+      "hasStructuralAnalysis": true
+    },
+    "02-Scripts/Shell/compilar_tcc.sh": {
+      "filePath": "02-Scripts/Shell/compilar_tcc.sh",
+      "contentHash": "027fd1072405645823484327e55cba6322a11ca1b0501b3e2765c5099a91bb5c",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 79,
+      "hasStructuralAnalysis": false
+    },
+    "02-Scripts/Shell/regerar_tudo.sh": {
+      "filePath": "02-Scripts/Shell/regerar_tudo.sh",
+      "contentHash": "3a22ba0fcab75bf2e1ff0b8f51d2089a75b007e270c31b7457bc219b0a591ac5",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 36,
+      "hasStructuralAnalysis": false
+    },
+    "02-Scripts/Shell/reproduzir.sh": {
+      "filePath": "02-Scripts/Shell/reproduzir.sh",
+      "contentHash": "d396089e412fa5503f81c89b9c02ba90ce2d00036cb2519298ca6a22f1c40b6c",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 62,
+      "hasStructuralAnalysis": false
+    },
+    "02-Scripts/Shell/rodar_exemplos.sh": {
+      "filePath": "02-Scripts/Shell/rodar_exemplos.sh",
+      "contentHash": "08e4b5480b0c6782e5e7da9c45ec8cedf5ba36c5e6c21007a07d53a6801de2be",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 38,
+      "hasStructuralAnalysis": false
+    },
+    "03-QA/verificacao/conferir_base.py": {
+      "filePath": "03-QA/verificacao/conferir_base.py",
+      "contentHash": "c7a7499dff28709703cbf48963427d440d643988aed978925ebcdc1a4ac140d9",
+      "functions": [
+        {
+          "name": "ler_professor",
+          "params": [],
+          "exported": true,
+          "lineCount": 10
+        },
+        {
+          "name": "kv_base",
+          "params": [
+            "k1"
+          ],
+          "exported": true,
+          "lineCount": 16
+        },
+        {
+          "name": "main",
+          "params": [],
+          "exported": true,
+          "lineCount": 65
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "re",
+          "specifiers": [
+            "re"
+          ]
+        },
+        {
+          "source": "sys",
+          "specifiers": [
+            "sys"
+          ]
+        },
+        {
+          "source": "pathlib",
+          "specifiers": [
+            "Path"
+          ]
+        },
+        {
+          "source": "numpy",
+          "specifiers": [
+            "np"
+          ]
+        },
+        {
+          "source": "caminhos",
+          "specifiers": [
+            "C"
+          ]
+        },
+        {
+          "source": "DoE_Simulacoes",
+          "specifiers": [
+            "doe"
+          ]
+        }
+      ],
+      "exports": [
+        "ler_professor",
+        "kv_base",
+        "main"
+      ],
+      "totalLines": 157,
+      "hasStructuralAnalysis": true
+    }
+  }
+}

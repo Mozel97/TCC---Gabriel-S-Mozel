@@ -5,19 +5,123 @@ Projeto preenchido sobre o template oficial da disciplina ENG03131 (UFRGS). Comp
 computador: TeX Live 2026 instalado em `~/texlive` (comandos em `~/.local/bin`, já no PATH),
 VS Code com LaTeX Workshop 10.19 e Times New Roman em `~/.local/share/fonts`.
 
-## Resumo rápido
+## Guia rápido
 
-| Quero... | VS Code (LaTeX Workshop) | Terminal (nesta pasta) | Overleaf |
+### 1. Atalhos de teclado (VS Code com LaTeX Workshop)
+
+Funcionam com um arquivo `.tex` aberto e o cursor nele. Atalhos como `Ctrl+L Ctrl+B` são em
+sequência: aperte `Ctrl+L`, solte e aperte `Ctrl+B`.
+
+**Compilar e ver o PDF**
+
+| Atalho | O que faz |
+|---|---|
+| `Ctrl+S` | salva **e compila** (o arquivo também se salva sozinho 1 s depois que você para de digitar) |
+| `Ctrl+Alt+B` | compila o projeto |
+| `Ctrl+Alt+V` | abre o PDF numa aba ao lado |
+| `Ctrl+Alt+C` | apaga os arquivos auxiliares da compilação |
+| `Ctrl+Alt+X` | abre a barra lateral do LaTeX Workshop (estrutura do texto, comandos, logs) |
+| `Ctrl+Shift+M` | painel de problemas: erros e avisos da compilação, com o arquivo e a linha |
+| `` Ctrl+` `` | abre o terminal integrado, para os comandos da seção 2 |
+
+**Navegar entre o código e o PDF (SyncTeX)**
+
+| Atalho | O que faz |
+|---|---|
+| `Ctrl+Alt+J` | do código para o PDF: mostra no PDF o trecho onde está o cursor |
+| `Ctrl+clique` no PDF | do PDF para o código: abre o `.tex` na linha clicada (só no PDF aberto por `Ctrl+Alt+V`) |
+
+**Escrever** (com texto selecionado, envolve a seleção; sem seleção, insere o comando)
+
+| Atalho | Insere |
+|---|---|
+| `Ctrl+L Ctrl+B` | `\textbf{}` (negrito) |
+| `Ctrl+L Ctrl+I` | `\textit{}` (itálico) |
+| `Ctrl+L Ctrl+E` | `\emph{}` (ênfase) |
+| `Ctrl+L Ctrl+U` | `\underline{}` (sublinhado) |
+| `Ctrl+L Ctrl+Enter` | `\item` (novo item de lista) |
+| `Ctrl+L Ctrl+W` | envolve a seleção com um comando escolhido na lista |
+| `Ctrl+M Ctrl+B` / `Ctrl+M Ctrl+R` | `\mathbf{}` / `\mathrm{}` (dentro de fórmulas) |
+| `Ctrl+Alt+M` | painel de prévia da fórmula sob o cursor (passar o mouse também mostra) |
+
+**Gerais do VS Code**
+
+| Atalho | O que faz |
+|---|---|
+| `Ctrl+/` | comenta ou descomenta a linha (põe ou tira o `%`) |
+| `Ctrl+F` / `Ctrl+H` | busca / substitui no arquivo |
+| `Ctrl+Shift+F` | busca em todos os arquivos (por exemplo, onde um `\ref` é citado) |
+| `Ctrl+P` | abre um arquivo pelo nome (`04-metodologia`, `dados.tex`...) |
+| `Ctrl+Shift+P` | paleta de comandos ("LaTeX Workshop: Kill LaTeX compiler process" para parar uma compilação travada) |
+| `Ctrl+K Ctrl+S` | lista de todos os atalhos (busque `latex-workshop` para ver ou trocar) |
+
+Os atalhos acima são os padrões da extensão e não ficam em nenhum arquivo do projeto. Se
+algum for trocado pelo `Ctrl+K Ctrl+S`, a troca fica em `~/.config/Code/User/keybindings.json`.
+
+### 2. Compilar o arquivo final
+
+Da raiz do repositório (no VS Code, abra o terminal com `` Ctrl+` ``):
+
+```bash
+bash 02-Scripts/Shell/compilar_tcc.sh --final --abrir
+```
+
+De qualquer pasta, com o caminho completo:
+
+```bash
+bash ~/Documentos/vscode/TCC---Gabriel-S-Mozel/02-Scripts/Shell/compilar_tcc.sh --final --abrir
+```
+
+Se aparecer `Arquivo ou diretório inexistente`, o terminal não está na raiz do projeto. Isso
+acontece, por exemplo, num terminal aberto antes da reorganização de 03/10/2026, que fica preso
+na pasta antiga `Template_Monografia_TCC____Eng__MEC_UFRGS`. Feche esse terminal e abra outro
+com `` Ctrl+` ``, ou rode:
+
+```bash
+deactivate                                       # sai do ambiente Python antigo, se o (.venv) estiver ativo
+cd ~/Documentos/vscode/TCC---Gabriel-S-Mozel     # vai para a raiz do projeto
+source .venv/bin/activate                        # ativa o ambiente novo
+bash 02-Scripts/Shell/compilar_tcc.sh --final --abrir
+```
+
+Esse comando apaga os auxiliares, compila do zero (XeLaTeX, BibTeX e nomenclatura), copia o
+resultado para `TCC_Gabriel_Mozel.pdf` e abre o PDF. No fim mostra:
+
+```
+PDF        : 01-Documentacao/LaTeX/build/main.pdf (27 paginas)
+corpo      : 15 paginas, da Introducao a Conclusao (limite 15): ok
+pos-texto  : 4 paginas, referencias e apendices (limite 5): ok
+avisos     : 0 linhas estourando a margem | 0 referencias e 0 citacoes indefinidas
+dados.tex  : 5 campos ainda marcados em amarelo (orientador, banca, data)
+PDF final  : 01-Documentacao/LaTeX/TCC_Gabriel_Mozel.pdf
+```
+
+Para entregar, a última linha de aviso (campos em amarelo) não pode aparecer. O passo a passo
+completo, com o que preencher antes, está na seção "Gerar o PDF final", mais abaixo.
+
+Outras formas de compilar:
+
+| Onde | Como | Resultado |
+|---|---|---|
+| VS Code | salvar (`Ctrl+S`) ou `Ctrl+Alt+B` | `build/main.pdf` |
+| Terminal, nesta pasta | `latexmk -r _latexmkrc main.tex` | `build/main.pdf` |
+| Terminal, da raiz | `bash 02-Scripts/Shell/compilar_tcc.sh` | `build/main.pdf`, com a conferência de páginas |
+| Overleaf | `Ctrl+Enter` ou botão Recompile; depois Download PDF | arquivo na sua pasta de downloads |
+
+### 3. Onde fica salvo
+
+| Arquivo (em `01-Documentacao/LaTeX/`) | O que é | Quando é gerado | Vai para o git? |
 |---|---|---|---|
-| compilar / atualizar o PDF | salvar o arquivo (`Ctrl+S`) ou `Ctrl+Alt+B` | `latexmk -r _latexmkrc main.tex` | `Ctrl+Enter` ou botão Recompile |
-| ver o PDF | `Ctrl+Alt+V` | `xdg-open build/main.pdf` | painel da direita |
-| ir do código para o PDF | `Ctrl+Alt+J` com o cursor no trecho | (sem equivalente) | seta → entre o código e o PDF |
-| ir do PDF para o código | `Ctrl+clique` no PDF | (sem equivalente) | clique duplo no PDF |
-| apagar auxiliares | `Ctrl+Alt+C` | `latexmk -r _latexmkrc -c main.tex` | Logs and output files → Clear cached files |
-| ver erros | `Ctrl+Shift+M` (Problemas) | `grep -nE "^\./.*:[0-9]+:\|^! " build/main.log` | ícone de log ao lado do Recompile |
-| gerar o PDF final, conferido | (terminal) | `bash ../../02-Scripts/Shell/compilar_tcc.sh --final` | Download PDF |
+| `build/main.pdf` | o PDF de trabalho | a cada compilação, por qualquer caminho | não |
+| `TCC_Gabriel_Mozel.pdf` | o PDF final, para entregar | só com `compilar_tcc.sh --final` | sim (faça o commit) |
+| `PREVIA_compilada_XeLaTeX.pdf` | prévia de 02/10/2026 | não é atualizada sozinha | sim |
+| `build/main.log` | log completo do XeLaTeX (erros e avisos) | a cada compilação | não |
+| `build/main.blg` | log do BibTeX (erros nas referências) | a cada compilação | não |
+| `build/compilar_tcc.txt` | saída do `latexmk` quando se usa o script | a cada uso do script | não |
+| `build/main.synctex.gz` | ligação entre o PDF e o código (SyncTeX) | a cada compilação | não |
 
-O PDF compilado sai em `build/main.pdf`. A pasta `build/` não vai para o git.
+Os demais arquivos de `build/` (`.aux`, `.toc`, `.bbl`, `.glo`...) são intermediários: podem ser
+apagados a qualquer momento com `Ctrl+Alt+C`, e a próxima compilação os recria.
 
 ## O que tem nesta pasta
 
@@ -44,17 +148,7 @@ Abra **a raiz do repositório** (`TCC---Gabriel-S-Mozel`) no VS Code: as configu
 - **PDF segue o cursor:** depois de cada compilação, o PDF rola até o trecho em edição.
 - **Receita:** XeLaTeX via `latexmk` + `_latexmkrc`, com saída em `build/`.
 
-| Ação | Atalho | Também em |
-|---|---|---|
-| Compilar | `Ctrl+Alt+B` | botão ▷ "Build LaTeX project" no canto superior direito do editor, ou botão direito no texto |
-| Abrir o PDF numa aba ao lado | `Ctrl+Alt+V` | botão "View LaTeX PDF file" (ícone de prévia), ao lado do ▷ |
-| Código → PDF (SyncTeX) | `Ctrl+Alt+J` | botão direito no texto → "SyncTeX from cursor" |
-| PDF → código (SyncTeX reverso) | `Ctrl+clique` no PDF | |
-| Apagar auxiliares | `Ctrl+Alt+C` | barra TeX → Clean up auxiliary files |
-| Barra lateral do LaTeX Workshop | `Ctrl+Alt+X` | (estrutura do documento, comandos, logs) |
-| Prévia de fórmula | `Ctrl+Alt+M` | passe o mouse sobre a fórmula |
-| Ver erros e avisos | `Ctrl+Shift+M` | `Ctrl+Shift+P` → "LaTeX Workshop: View LaTeX compiler logs" |
-| Parar uma compilação travada | `Ctrl+Shift+P` → "LaTeX Workshop: Kill LaTeX compiler process" | |
+Todos os atalhos estão no Guia rápido, seção 1. Os comandos também aparecem como botões: ▷ "Build LaTeX project" e "View LaTeX PDF file" no canto superior direito do editor, e "SyncTeX from cursor" no botão direito do mouse sobre o texto.
 
 Abra o PDF pelo `Ctrl+Alt+V`: é o visualizador do LaTeX Workshop, que tem SyncTeX. Clicar em
 `main.pdf` no explorador pode abri-lo em outro visualizador (a extensão vscode-pdf está
@@ -151,6 +245,7 @@ receita, que funciona com o XeLaTeX escolhido no passo 2. A pasta `build/` não 
 | `File 'xxx.png' not found` | A figura precisa estar em `0-figuras/`, chamada só pelo nome do arquivo. |
 | Compilação travada no VS Code | `Ctrl+Shift+P` → "LaTeX Workshop: Kill LaTeX compiler process", depois `Ctrl+Alt+C` e compile. |
 | PDF não abre ou não atualiza no VS Code | Feche a aba do PDF e reabra com `Ctrl+Alt+V`. |
+| `bash: 02-Scripts/Shell/compilar_tcc.sh: Arquivo ou diretório inexistente` | O terminal não está na raiz do projeto. Use `cd ~/Documentos/vscode/TCC---Gabriel-S-Mozel` ou o caminho completo do script (Guia rápido, seção 2). |
 
 ## Atualizar o TeX Live
 
