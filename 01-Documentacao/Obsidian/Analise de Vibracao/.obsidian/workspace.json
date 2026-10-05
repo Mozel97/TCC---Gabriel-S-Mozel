@@ -1,0 +1,270 @@
+{
+  "main": {
+    "id": "28894c9a1c6cf716",
+    "type": "split",
+    "children": [
+      {
+        "id": "9d74cefcd66a0514",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "76ad8757f113609e",
+            "type": "leaf",
+            "state": {
+              "type": "canvas",
+              "state": {
+                "file": "Sem título.canvas",
+                "viewState": {
+                  "x": 0,
+                  "y": 0,
+                  "zoom": 0
+                }
+              },
+              "icon": "lucide-layout-dashboard",
+              "title": "Sem título"
+            }
+          },
+          {
+            "id": "719da918e7037825",
+            "type": "leaf",
+            "state": {
+              "type": "empty",
+              "state": {},
+              "icon": "lucide-file",
+              "title": "Nova aba"
+            }
+          }
+        ]
+      },
+      {
+        "id": "d379bb8713145730",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "10e41f6bfc68108c",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "03-Fundamentacao Teorica/3.5 MFCC.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "3.5 MFCC"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "vertical"
+  },
+  "left": {
+    "id": "30d9f91dd386f479",
+    "type": "split",
+    "children": [
+      {
+        "id": "e9e875cc79300b89",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "0fa62033a24af938",
+            "type": "leaf",
+            "state": {
+              "type": "file-explorer",
+              "state": {
+                "sortOrder": "alphabetical",
+                "autoReveal": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-folder-closed",
+              "title": "Explorador de arquivos"
+            }
+          },
+          {
+            "id": "4550399fbd2997ea",
+            "type": "leaf",
+            "state": {
+              "type": "search",
+              "state": {
+                "query": "tag:tcc/metodologia",
+                "matchingCase": false,
+                "explainSearch": false,
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical"
+              },
+              "icon": "lucide-search",
+              "title": "Procurar"
+            }
+          },
+          {
+            "id": "99ceb4506407aab6",
+            "type": "leaf",
+            "state": {
+              "type": "bookmarks",
+              "state": {
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-bookmark",
+              "title": "Marcadores"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300
+  },
+  "right": {
+    "id": "958aeda160ab0c16",
+    "type": "split",
+    "children": [
+      {
+        "id": "a4087d214454f333",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "4c1992c27150524b",
+            "type": "leaf",
+            "state": {
+              "type": "backlink",
+              "state": {
+                "file": "01-Revisao Bibliografica/Nota teste.md",
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical",
+                "showSearch": false,
+                "searchQuery": "",
+                "backlinkCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-coming-in",
+              "title": "Links inversos"
+            }
+          },
+          {
+            "id": "5403dc2de4504ab2",
+            "type": "leaf",
+            "state": {
+              "type": "outgoing-link",
+              "state": {
+                "file": "01-Revisao Bibliografica/Nota teste.md",
+                "linksCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-going-out",
+              "title": "Links de saída"
+            }
+          },
+          {
+            "id": "abf23286087b4df1",
+            "type": "leaf",
+            "state": {
+              "type": "tag",
+              "state": {
+                "sortOrder": "frequency",
+                "useHierarchy": true,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-tags",
+              "title": "Etiquetas"
+            }
+          },
+          {
+            "id": "7cfb64ba594cac00",
+            "type": "leaf",
+            "state": {
+              "type": "all-properties",
+              "state": {
+                "sortOrder": "frequency",
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-archive",
+              "title": "Todas as propriedades"
+            }
+          },
+          {
+            "id": "4b23ba9b94516bc3",
+            "type": "leaf",
+            "state": {
+              "type": "outline",
+              "state": {
+                "file": "01-Revisao Bibliografica/Nota teste.md",
+                "followCursor": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-list",
+              "title": "Sumário"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300,
+    "collapsed": true
+  },
+  "left-ribbon": {
+    "hiddenItems": {
+      "switcher:Abrir a troca rápida": false,
+      "canvas:Criar novo canvas": false,
+      "daily-notes:Abrir a nota de hoje": false,
+      "templates:Inserir modelo": false,
+      "command-palette:Abrir paleta de comandos": false,
+      "bases:Criar nova base": false,
+      "graph:Abrir visualização em gráfico": false
+    }
+  },
+  "active": "76ad8757f113609e",
+  "lastOpenFiles": [
+    "2026-10-05.md",
+    "Sem título.canvas",
+    "Sem título.base",
+    "03-Fundamentacao Teorica/3.5 MFCC.md",
+    "08-Apendices/C - Campanhas de simulacao.md",
+    "08-Apendices/B - Parametros de referencia.md",
+    "08-Apendices/B - Parametros de referencia.md.tmp.425347.bb46baaa9a55",
+    "08-Apendices/A - Normalizacao do espectro e pacote.md",
+    "08-Apendices/A - Normalizacao do espectro e pacote.md.tmp.425347.d812c71cbf9a",
+    "07-Conclusao/Trabalhos futuros.md",
+    "07-Conclusao/Trabalhos futuros.md.tmp.425347.4468c43f75ee",
+    "07-Conclusao/07-Conclusao.md",
+    "07-Conclusao/07-Conclusao.md.tmp.425347.7ffc3a7c2fa2",
+    "00-Pre-texto/Nomenclatura.md",
+    "06-Discussoes/6.6 Limitacoes.md",
+    "06-Discussoes/6.6 Limitacoes.md.tmp.425347.9cfa0d2a69f7",
+    "06-Discussoes/6.5 Comparacao com a literatura.md",
+    "06-Discussoes/6.5 Comparacao com a literatura.md.tmp.425347.3a8705d78f0d",
+    "06-Discussoes/6.4 Cadeia completa.md",
+    "06-Discussoes/6.4 Cadeia completa.md.tmp.425347.835942cffbfb",
+    "06-Discussoes/6.3 Implicacoes do delineamento.md",
+    "06-Discussoes/6.3 Implicacoes do delineamento.md.tmp.425347.46098479a6ff",
+    "06-Discussoes/6.2 Alcance do descritor.md.tmp.425347.e163225d4bd2",
+    "04-Metodologia/4.3 Atributos, particao e validacao.md",
+    "06-Discussoes/6.2 Alcance do descritor.md",
+    "06-Discussoes/6.1 Desempenho da regressao regularizada.md",
+    "06-Discussoes/06-Discussoes.md",
+    "05-Resultados/5.8 Robustez e delineamento.md",
+    "05-Resultados/5.7 Saude fora da grade.md",
+    "05-Resultados/5.6 Linhas de base e validacao cruzada.md",
+    "05-Resultados/5.5 Sistema final.md",
+    "05-Resultados/5.4 Comparacao entre modelos.md",
+    "05-Resultados/5.3 Efeito da representacao.md",
+    "05-Resultados/5.2 Estagio 1 - classe de via.md",
+    "05-Resultados/5.1 Assinatura espectral.md",
+    "05-Resultados/05-Resultados.md",
+    "Z-Banco de Dados/Img/fig23_varredura_velocidade.png",
+    "Z-Banco de Dados/Img/fig20_modelo_final_assento.png",
+    "Z-Banco de Dados/Img/fig16_pipeline.png",
+    "Z-Banco de Dados/Img/fig15_modelo_20gl.png",
+    "Z-Banco de Dados/Img/fig14_pipeline_mfcc.png",
+    "Z-Banco de Dados/Img/fig13_espectro_degradacao.png",
+    "Z-Banco de Dados/Img/fig11_resposta_fora_da_grade.png"
+  ]
+}

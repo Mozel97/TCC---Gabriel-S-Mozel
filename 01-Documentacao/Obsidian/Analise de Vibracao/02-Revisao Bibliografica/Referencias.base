@@ -1,0 +1,42 @@
+filters:
+  and:
+    - file.inFolder("02-Revisao Bibliografica")
+    - note.tipo == "referencia"
+properties:
+  file.name:
+    displayName: Nota
+  note.chave:
+    displayName: Chave
+  note.ano:
+    displayName: Ano
+  note.tema:
+    displayName: Tema
+  note.citada_em:
+    displayName: Citada em
+  note.pdf:
+    displayName: PDF
+views:
+  - type: table
+    name: Por tema
+    groupBy:
+      property: note.tema
+      direction: ASC
+    order:
+      - file.name
+      - note.chave
+      - note.ano
+      - note.citada_em
+      - note.pdf
+    sort:
+      - property: note.ano
+        direction: ASC
+  - type: table
+    name: Por ano
+    order:
+      - file.name
+      - note.chave
+      - note.tema
+      - note.citada_em
+    sort:
+      - property: note.ano
+        direction: ASC
