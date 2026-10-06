@@ -131,6 +131,7 @@
 \RequirePackage{array}             % Dá mais controle sobre o formato das colunas das tabelas
 \RequirePackage{float}			   % Permite usar [H] para posicionar figuras e tabelas exatamente onde foram inseridas
 \newcolumntype{C}[1]{>{\centering\arraybackslash}m{#1}}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}} % Texto alinhado à esquerda, sem espaços esticados
 \AtBeginEnvironment{tabular}{\setlength{\arrayrulewidth}{0.5pt}\setlength{\tabcolsep}{3.5pt}\renewcommand{\arraystretch}{1}}
 \graphicspath{{0-figuras/}}        % Define o diretório padrão para as figuras
 
@@ -330,9 +331,9 @@
 }
 
 \captionsetup[table]{
-	position=top,
+	position=top,            % Legenda acima da tabela (figuras: legenda abaixo)
 	justification=centering,
-	singlelinecheck=false,  % Define que a legenda da tabela fica acima da tabela
+	singlelinecheck=false,
 	labelsep=endash % Usa espaço entre o nome da tabela e o texto da legenda
 }
 

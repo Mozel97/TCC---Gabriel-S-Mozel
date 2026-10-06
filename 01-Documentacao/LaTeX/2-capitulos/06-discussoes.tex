@@ -5,7 +5,7 @@
 Contra a expectativa inicial, um modelo linear regularizado supera arquiteturas
 recorrentes e conjuntos de árvores sobre os mesmos dados, e três fatores contribuem
 para isso. O primeiro é a razão entre a dimensão dos atributos e o número de amostras: o treino
-tem 2\,592 registros, 108 por combinação de classe de via e nível de saúde, regime em
+tem 2.592 registros, 108 por combinação de classe de via e nível de saúde, regime em
 que a penalização quadrática reduz a variância do estimador mais do que introduz
 viés, enquanto modelos de maior capacidade ajustam particularidades das realizações
 de perfil do treino. O segundo é a representação: a migração de energia da
@@ -14,7 +14,7 @@ centroide espectral, e a estrutura temporal do registro, que as redes recorrente
 poderiam explorar, pouco acrescenta, pois a excitação é estacionária em cada
 simulação; as mesmas redes fracassam sobre descritores estatísticos, que não
 carregam a informação espectral (Tabela~\ref{tab:representacao}). O terceiro é o
-sobreajuste: o Random Forest classificador cai de F1 1,000 no treino para 0,687 no teste, enquanto a regressão
+sobreajuste: o \textit{Random Forest} classificador cai de F1 1,000 no treino para 0,687 no teste, enquanto a regressão
 regularizada tem F1 de teste maior que o de treino (Tabela~\ref{tab:comparacao});
 como a partição é por realização de via, essa diferença mede a transferência para
 perfis inéditos.
@@ -27,13 +27,13 @@ pelo usuário, e não fixado nas fronteiras das classes de treinamento.
 \subsection{Alcance do descritor: o que é medido e o que não é medido}
 \label{sec:alcance}
 
-Como a Equação~\ref{eq:degradacao} reduz rigidez e amortecimento juntos e a
-Equação~\ref{eq:omegan} mostra que a frequência depende da rigidez, resta saber
+Como a Equação~\eqref{eq:degradacao} reduz rigidez e amortecimento juntos e a
+Equação~\eqref{eq:omegan} mostra que a frequência depende da rigidez, resta saber
 quanto do desempenho vem de cada perda. Uma verificação exploratória, com 12 a 18
 registros por condição nas vias B e C, degradou um parâmetro por vez e submeteu o
-resultado ao sistema treinado. Com só a rigidez a 50~\%, o sistema estima 56,1~\% de
-saúde; com só o amortecimento a 50~\%, 97,2~\%, sem identificar a degradação. A 75~\%,
-as estimativas são de 77,0 e de 95,4~\%. Em relação à suspensão íntegra, o
+resultado ao sistema treinado. Com só a rigidez a 50~\%, o sistema estima 56,106~\% de
+saúde; com só o amortecimento a 50~\%, 97,230~\%, sem identificar a degradação. A 75~\%,
+as estimativas são de 76,985~\% e de 95,444~\%. Em relação à suspensão íntegra, o
 amortecimento reduzido a 50~\% eleva o valor eficaz do assento em 16~\%, e a rigidez
 reduzida o diminui em 14~\%. O descritor responde, portanto, principalmente à perda
 de rigidez, e o sistema não deve ser apresentado como detector de amortecedor
@@ -69,11 +69,11 @@ condições vistas, e não em condição arbitrária.
 \subsection{Avaliação da cadeia completa}
 
 Submetidas ao sistema só com as acelerações e a velocidade, sem informação de via ou
-de saúde, 48 simulações inéditas em formato de intercâmbio deram erro de 6,53 pontos
-percentuais com sensor único e de 4,75 na referência. A diferença em relação ao
+de saúde, 48 simulações inéditas em formato de intercâmbio deram erro de 6,530 pontos
+percentuais com sensor único e de 4,751 na referência. A diferença em relação ao
 teste tem causa identificada: em duas condições, ambas a 20~km/h, o primeiro estágio
 errou a classe de via, e o segundo errou mais de 90 pontos percentuais em cada uma;
-sem elas, o erro do sensor único é de 2,70. A cascata depende, portanto, do primeiro
+sem elas, o erro do sensor único é de 2,703. A cascata depende, portanto, do primeiro
 estágio, e essa dependência se concentra no extremo inferior da faixa de
 velocidade.
 
@@ -85,7 +85,7 @@ em categorias discretas, e \citeonline{baicoianu2022} constroem um modelo
 substituto, de modo que nenhum reporta erro na unidade estimada aqui. Além disso,
 \citeonline{ott2025} validam o diagnóstico em veículo real, o que este trabalho não
 faz. O resultado situa a ordem de grandeza alcançável em simulação, sob a hipótese da
-Equação~\ref{eq:degradacao}, sem estabelecer superioridade sobre os métodos
+Equação~\eqref{eq:degradacao}, sem estabelecer superioridade sobre os métodos
 existentes.
 
 \subsection{Limitações}
@@ -103,15 +103,15 @@ existentes.
     \item O modelo é linear, com contato permanente entre pneu e via: na classe D, a
     força de contato calculada fica negativa em até 5~\% do tempo, a 120~km/h e com
     saúde de 50~\%, condição que um pneu real não sustenta; nas classes A a C, em no
-    máximo 0,06~\%.
+    máximo 0,060~\%.
     \item A via é gaussiana e estacionária, e a agregação dos quadros por média não
     rejeita eventos impulsivos: um buraco de 3~cm por 1~m no registro deslocou a
     estimativa em 1 a 6 pontos percentuais e, em 2 de 18 registros, ambos na via B e
     com saúde de 100~\%, levou o primeiro estágio a errar a classe, com erro de cerca
     de 90 a 100 pontos percentuais.
-    \item O treinamento cobre 50 a 100~\% de saúde e 20 a 120~km/h, e a rugosidade
+    \item O treinamento cobre de 50~\% a 100~\% de saúde e 20 a 120~km/h, e a rugosidade
     intermediária entre classes não foi avaliada.
-    \item Emprega-se um único veículo e um único ocupante, de 91,3~kg, em trajetória
+    \item Emprega-se um único veículo e um único ocupante, de 91,308~kg, em trajetória
     retilínea; curvas excitam diretamente a rolagem, componente do modo mais sensível
     à degradação, e não foram simuladas.
 \end{itemize}

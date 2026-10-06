@@ -304,6 +304,8 @@ decimal e sem travessões.
   (`fig20_modelo_final_assento.png`).
 - **Mantidas:** as demais mantêm o conteúdo das figuras do relatório.
 - **Sem uso:** `fig1_comparacao_modelos_10pp.png` não é usada no texto.
+- **Apêndice D:** `fig24_iso8608_classes.png` (classes A a H da ISO 8608 com quatro perfis
+  simulados) vem de um script próprio: `python 02-Scripts/Python/5_figuras/Figura_ISO8608_Classes.py`.
 
 ## Arquivos de apoio
 

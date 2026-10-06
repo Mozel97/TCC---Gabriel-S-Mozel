@@ -11,17 +11,14 @@
             "id": "76ad8757f113609e",
             "type": "leaf",
             "state": {
-              "type": "canvas",
+              "type": "markdown",
               "state": {
-                "file": "Sem título.canvas",
-                "viewState": {
-                  "x": 0,
-                  "y": 0,
-                  "zoom": 0
-                }
+                "file": "03-Fundamentacao Teorica/Modelos/Random Forest, RF.md",
+                "mode": "source",
+                "source": false
               },
-              "icon": "lucide-layout-dashboard",
-              "title": "Sem título"
+              "icon": "lucide-file",
+              "title": "Random Forest, RF"
             }
           },
           {
@@ -88,7 +85,7 @@
             "state": {
               "type": "search",
               "state": {
-                "query": "tag:tcc/metodologia",
+                "query": "ridge",
                 "matchingCase": false,
                 "explainSearch": false,
                 "collapseAll": false,
@@ -112,7 +109,8 @@
               "title": "Marcadores"
             }
           }
-        ]
+        ],
+        "currentTab": 1
       }
     ],
     "direction": "horizontal",
@@ -223,8 +221,16 @@
   },
   "active": "76ad8757f113609e",
   "lastOpenFiles": [
-    "2026-10-05.md",
+    "03-Fundamentacao Teorica/Modelos/Regressao de Ridge.md",
+    "Z-Banco de Dados/Img/ridge_ex2_validacao_alfa.png",
+    "Z-Banco de Dados/Img/ridge_tcc_contribuicoes.png",
+    "Z-Banco de Dados/Img/ridge_tcc_coeficientes.png",
+    "Z-Banco de Dados/Img/ridge_tcc_dados_3d.png",
+    "Z-Banco de Dados/Img/ridge_ex2_caminho_alfa.png",
+    "Z-Banco de Dados/Img/ridge_ex2_planos_3d.png",
+    "Z-Banco de Dados/Img/ridge_ex1_retas.png",
     "Sem título.canvas",
+    "2026-10-05.md",
     "Sem título.base",
     "03-Fundamentacao Teorica/3.5 MFCC.md",
     "08-Apendices/C - Campanhas de simulacao.md",
@@ -261,10 +267,6 @@
     "05-Resultados/05-Resultados.md",
     "Z-Banco de Dados/Img/fig23_varredura_velocidade.png",
     "Z-Banco de Dados/Img/fig20_modelo_final_assento.png",
-    "Z-Banco de Dados/Img/fig16_pipeline.png",
-    "Z-Banco de Dados/Img/fig15_modelo_20gl.png",
-    "Z-Banco de Dados/Img/fig14_pipeline_mfcc.png",
-    "Z-Banco de Dados/Img/fig13_espectro_degradacao.png",
-    "Z-Banco de Dados/Img/fig11_resposta_fora_da_grade.png"
+    "Z-Banco de Dados/Img/fig16_pipeline.png"
   ]
 }

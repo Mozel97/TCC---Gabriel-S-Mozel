@@ -8,7 +8,7 @@ de aprendizado de máquina nesse contexto. No grupo de pesquisa deste trabalho,
 \citeonline{menegazzo2021} classifica anomalias de um componente industrial a partir
 de gravações sonoras, e \citeonline{folz2021}, defeitos de máquinas rotativas a
 partir de vibração e de som. Ambos extraem coeficientes cepstrais em escala mel e os
-submetem a classificadores como o Random Forest, precedente direto para o uso desse
+submetem a classificadores como o \textit{Random Forest}, precedente direto para o uso desse
 descritor em diagnóstico mecânico. Nos dois casos, porém, o sinal é tomado em pontos
 definidos do equipamento, e não em um veículo cuja excitação varia com a via e com a
 velocidade.
@@ -36,7 +36,7 @@ para reconhecimento de fala, sobre a escala perceptual de \citeonline{stevens193
 \citeonline{abdul2022} revisam aplicações fora do áudio, entre elas a detecção de
 falhas em rolamentos e engrenagens por vibração. A compactação do envelope espectral
 em uma dezena de coeficientes permite ajustar modelos com poucas amostras por
-condição. A regressão de Ridge \cite{hoerl1970} trata a colinearidade, esperada entre
+condição. A regressão de \textit{Ridge} \cite{hoerl1970} trata a colinearidade, esperada entre
 coeficientes vizinhos, e \citeonline{hastie2009} situam o compromisso entre viés e
 variância que favorece modelos de menor capacidade nesse regime. As alternativas
 avaliadas na Seção~\ref{sec:testes} incluem redes recorrentes \cite{hochreiter1997}, modelos
@@ -48,26 +48,30 @@ como em \citeonline{ott2025}.
     \caption{Síntese dos trabalhos que propõem diagnóstico ou descritor}
     \label{tab:literatura}
     \footnotesize
-    \begin{tabular}{p{2.7cm} p{2.7cm} p{2.2cm} p{2.4cm} p{3.2cm}}
+    \begin{tabular}{L{3.5cm} L{3.1cm} L{2.5cm} L{2.6cm} L{3.0cm}}
         \toprule
         \textbf{Trabalho} & \textbf{Sinal de entrada} & \textbf{Representação} &
         \textbf{Saída} & \textbf{Diferença em relação a este trabalho} \\
         \midrule
-        \citeonline{zehelein2020} & sensores do controle de estabilidade & rede
-        convolucional & defeito do amortecedor & classes discretas \\
+        \citeonline{zehelein2020} & sensores do controle de estabilidade &
+        rede convolucional & defeito do amortecedor & classes discretas \\
+        \addlinespace
         \citeonline{baicoianu2022} & modelo de suspensão simulado & rede neural &
         curso, velocidade e aceleração & modelo substituto; não estima estado \\
+        \addlinespace
         \citeonline{menegazzo2021} & som de componente industrial & MFCC & anomalia &
         máquina, não veículo \\
-        \citeonline{folz2021} & vibração e som de rotativas & MFCC & classe de defeito
-        & pontos fixos na máquina \\
+        \addlinespace
+        \citeonline{folz2021} & vibração e som de máquinas rotativas & MFCC &
+        classe de defeito & pontos fixos na máquina \\
+        \addlinespace
         \citeonline{ott2025} & velocidade das rodas & espectro e perdas físicas &
         estado do amortecedor & classes discretas \\
-        Este trabalho & aceleração no assento & MFCC de 0,5 a 50~Hz & degradação
-        contínua & dados de simulação \\
+        \midrule
+        \textbf{Este trabalho} & aceleração no assento & MFCC de 0,500 a 50~Hz &
+        degradação contínua & dados de simulação \\
         \bottomrule
     \end{tabular}
-    \source{Elaborada pelo autor.}
 \end{table}
 
 Nenhum dos trabalhos da Tabela~\ref{tab:literatura} reúne a estimativa contínua da

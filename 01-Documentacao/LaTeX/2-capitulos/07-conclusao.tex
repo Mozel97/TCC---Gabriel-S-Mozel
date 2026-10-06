@@ -5,18 +5,18 @@ movimento pode ser estimado a partir da vibração medida em um único ponto, no
 assento, sem conhecer a classe de rugosidade da via. Nos cenários numéricos
 avaliados, a resposta é afirmativa. Com simulações de um modelo de vinte graus de
 liberdade, o sinal do assento, descrito por coeficientes cepstrais em escala mel
-adaptada à banda de 0,5 a 50~Hz, é processado em cascata: regressão logística para a
-classe de via e regressão de Ridge para a saúde, condicionada à classe predita.
+adaptada à banda de 0,500 a 50~Hz, é processado em cascata: regressão logística para a
+classe de via e regressão de \textit{Ridge} para a saúde, condicionada à classe predita.
 
 No teste de 864 simulações, com perfis e velocidades ausentes do treinamento, a
-classe de via foi identificada sem erros observados (99,91~\% na validação cruzada
-agrupada), e a saúde, com erro absoluto médio de 3,19 pontos percentuais e
+classe de via foi identificada sem erros observados (99,907~\% na validação cruzada
+agrupada), e a saúde, com erro absoluto médio de 3,186 pontos percentuais e
 coeficiente de determinação de 0,949, sem que nenhuma estimativa, após
 discretização em seis faixas, ficasse a mais de uma faixa da classe correspondente.
-Dispensar o acelerômetro do chassi custa 0,93 ponto percentual, e em níveis de saúde
-fora da grade o erro foi de 3,00. Na cadeia completa a partir do sinal bruto, o erro
-subiu para 6,53 pontos percentuais, por duas condições a 20~km/h nas quais o primeiro
-estágio errou a classe de via; sem elas, foi de 2,70. As contribuições são a
+Dispensar o acelerômetro do chassi custa 0,921 ponto percentual, e em níveis de saúde
+fora da grade o erro foi de 3,002. Na cadeia completa a partir do sinal bruto, o erro
+subiu para 6,530 pontos percentuais, por duas condições a 20~km/h nas quais o primeiro
+estágio errou a classe de via; sem elas, foi de 2,703. As contribuições são a
 escala mel reescalada para a banda veicular, sobre a qual um modelo linear estimou a
 saúde que os descritores estatísticos não permitiram estimar
 (Tabela~\ref{tab:representacao}); a constatação de que o desempenho medido sobre uma
@@ -34,7 +34,7 @@ pneu, condição que a via D já viola em parte do tempo.
 
 A arquitetura dispensa a instalação de sensores dedicados no chassi ou na
 suspensão, pois requer apenas um acelerômetro rigidamente acoplado ao assento, como
-o de um telefone celular, e a velocidade, e foi organizada como pacote de software
+o de um telefone celular, e a velocidade, e foi organizada como pacote de \textit{software}
 autocontido, descrito no Apêndice A. A conclusão vale no âmbito simulado: a
 transposição para campo depende de validação com veículo real, ocupantes de massas
 distintas e perfis de via medidos, e do tratamento da sensibilidade ao nível e à
