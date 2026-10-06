@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "09-Defesa/Apontamentos da banca.md",
+                "file": "03-Fundamentacao Teorica/Modelos/Regressao Logistica.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "Apontamentos da banca"
+              "title": "Regressao Logistica"
             }
           },
           {
@@ -220,15 +220,23 @@
   },
   "active": "76ad8757f113609e",
   "lastOpenFiles": [
+    "03-Fundamentacao Teorica/Modelos/Regressao Logistica.md.tmp.5182.67d2dc64fe5c",
+    "Z-Banco de Dados/Img/logistica_tcc_regularizacao.png",
+    "Z-Banco de Dados/Img/logistica_tcc_c_contra_d.png",
+    "Z-Banco de Dados/Img/logistica_tcc_3d.png",
+    "Z-Banco de Dados/Img/logistica_tcc_dados.png",
+    "Z-Banco de Dados/Img/logistica_ex2_prob_3d.png",
+    "Z-Banco de Dados/Img/logistica_ex2_regioes.png",
+    "Z-Banco de Dados/Img/logistica_ex1_convergencia.png",
+    "Z-Banco de Dados/Img/logistica_ex1_sigmoide.png",
     "03-Fundamentacao Teorica/Modelos/Regressao de Ridge.md",
+    "X-Agenda/Linha do tempo.md",
+    "Z-Banco de Dados/Campanhas/Campanha A.md",
+    "09-Defesa/Sabatina.md",
+    "09-Defesa/Apontamentos da banca.md",
     "03-Fundamentacao Teorica/Modelos/Random Forest, RF.md",
     "Z-Banco de Dados/Img/ridge_ex2_validacao_alfa.png",
     "Z-Banco de Dados/Img/ridge_tcc_contribuicoes.png",
-    "Z-Banco de Dados/Img/ridge_tcc_coeficientes.png",
-    "Z-Banco de Dados/Img/ridge_tcc_dados_3d.png",
-    "Z-Banco de Dados/Img/ridge_ex2_caminho_alfa.png",
-    "Z-Banco de Dados/Img/ridge_ex2_planos_3d.png",
-    "Z-Banco de Dados/Img/ridge_ex1_retas.png",
     "Sem título.canvas",
     "2026-10-05.md",
     "Sem título.base",
@@ -258,14 +266,6 @@
     "06-Discussoes/06-Discussoes.md",
     "05-Resultados/5.8 Robustez e delineamento.md",
     "05-Resultados/5.7 Saude fora da grade.md",
-    "05-Resultados/5.6 Linhas de base e validacao cruzada.md",
-    "05-Resultados/5.5 Sistema final.md",
-    "05-Resultados/5.4 Comparacao entre modelos.md",
-    "05-Resultados/5.3 Efeito da representacao.md",
-    "05-Resultados/5.2 Estagio 1 - classe de via.md",
-    "05-Resultados/5.1 Assinatura espectral.md",
-    "Z-Banco de Dados/Img/fig23_varredura_velocidade.png",
-    "Z-Banco de Dados/Img/fig20_modelo_final_assento.png",
-    "Z-Banco de Dados/Img/fig16_pipeline.png"
+    "05-Resultados/5.6 Linhas de base e validacao cruzada.md"
   ]
 }

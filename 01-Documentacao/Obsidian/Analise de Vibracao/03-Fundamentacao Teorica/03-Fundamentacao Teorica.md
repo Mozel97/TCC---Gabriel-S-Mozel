@@ -29,7 +29,7 @@ O capítulo vai do modelo físico que gera os dados até o descritor e os modelo
 ## Modelos
 
 - [[Regressao de Ridge]], Estágio 2 do sistema final, com um exemplo de cálculo passo a passo e uma simulação do teste calculada do começo ao fim
-- [[Regressao Logistica]], Estágio 1 do sistema final
+- [[Regressao Logistica]], Estágio 1 do sistema final, com o mesmo tipo de exemplo passo a passo e a mesma simulação do teste
 - [[Random Forest, RF]]
 - [[Long Short-Term Memory, LSTM]]
 - [[Autorregressivo Nao Linear, NARX]]
