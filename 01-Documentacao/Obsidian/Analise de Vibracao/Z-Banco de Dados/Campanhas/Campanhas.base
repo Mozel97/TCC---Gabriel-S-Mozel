@@ -1,0 +1,36 @@
+filters:
+  and:
+    - file.inFolder("Z-Banco de Dados/Campanhas")
+    - note.tipo == "campanha"
+properties:
+  file.name:
+    displayName: Nota
+  note.simulacoes:
+    displayName: Simulações
+  note.por_classe:
+    displayName: Por classe de via
+  note.sementes:
+    displayName: Sementes
+  note.velocidades:
+    displayName: Velocidades
+  note.saude:
+    displayName: Saúde
+  note.uso:
+    displayName: Uso
+  note.pasta:
+    displayName: Pasta
+views:
+  - type: table
+    name: Campanhas
+    order:
+      - file.name
+      - note.simulacoes
+      - note.por_classe
+      - note.sementes
+      - note.velocidades
+      - note.saude
+      - note.uso
+      - note.pasta
+    sort:
+      - property: file.name
+        direction: ASC

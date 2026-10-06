@@ -28,7 +28,7 @@ O capítulo vai do modelo físico que gera os dados até o descritor e os modelo
 
 ## Modelos
 
-- [[Regressao de Ridge]], Estágio 2 do sistema final
+- [[Regressao de Ridge]], Estágio 2 do sistema final, com um exemplo de cálculo passo a passo e uma simulação do teste calculada do começo ao fim
 - [[Regressao Logistica]], Estágio 1 do sistema final
 - [[Random Forest, RF]]
 - [[Long Short-Term Memory, LSTM]]
@@ -49,4 +49,4 @@ O capítulo vai do modelo físico que gera os dados até o descritor e os modelo
 Símbolos e unidades em [[Nomenclatura]].
 
 > [!warning] Apontamentos da banca
-> Itens 8 (equações sem a descrição dos termos com unidade), 20 (Figura 2 sem discussão), 21 (símbolos da Figura 1), 26 (repetição com a Seção 2.3), 37 e 38 (Tabela 2). Ver [[Apontamentos da banca]].
+> Itens 20 (Figura 2 sem discussão), 21 (símbolos da Figura 1), 26 (repetição com a Seção 2.3), 37 e 38 (Tabela 2). O item 8 (equações sem a descrição dos termos com unidade) foi resolvido em 05/10. Ver [[Apontamentos da banca]].

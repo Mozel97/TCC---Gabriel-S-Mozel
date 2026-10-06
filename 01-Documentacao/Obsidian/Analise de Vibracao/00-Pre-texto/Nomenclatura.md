@@ -65,7 +65,7 @@ Tabela gerada a partir das entradas `\newglossaryentry` do LaTeX, na ordem do ca
 
 ## Siglas usadas no texto
 
-O TCC não tem lista de siglas: o espaço para ela existe no layout (`config/layout-nomenclatura.tex`), mas nenhuma sigla foi definida. As siglas abaixo aparecem no texto, nas tabelas ou nas figuras.
+Desde 05/10, o TCC tem uma lista de siglas com oito entradas (F1, GL, ISO, LSTM, MFCC, NARX, PINN e p.p.), definidas com `\newacronym`. A tabela abaixo reúne as siglas que aparecem no texto, nas tabelas ou nas figuras; MEMS e RMS ainda não estão na lista do TCC.
 
 | Sigla | Significado | Onde aparece |
 |---|---|---|
