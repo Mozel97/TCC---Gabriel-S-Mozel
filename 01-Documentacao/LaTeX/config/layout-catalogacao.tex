@@ -5,10 +5,10 @@
     \thispagestyle{pre-texto}
     \begingroup
     \normalfont\normalsize\singlespacing
-    \setlength{\parindent}{0pt}
-    \noindent DADOS INTERNACIONAIS DE CATALOGAÇÃO\par
-    \vspace{\baselineskip}
+    % \setlength{\parindent}{0pt}
     \ifdefempty{\@arquivofichacatalografica}{%
+        \noindent DADOS INTERNACIONAIS DE CATALOGAÇÃO\par
+        \vspace{\baselineskip}
         % O DOCX usa 11,5 pt e recuo de 284 twips neste parágrafo.
         {\fontsize{11.5bp}{13.8bp}\selectfont
         \setlength{\parindent}{14.2bp}
@@ -18,9 +18,12 @@
         \noindent\hspace*{69.65bp}%
         \includegraphics[width=316.6bp,height=234.7bp]{ficha-catalografica-modelo.png}\par
     }{%
-        \vfill
+        % Sem título na página: \vspace* evita que o espaço seja descartado no topo.
+        \vspace*{\fill}
         \noindent\makebox[\textwidth][c]{%
-            \includegraphics[width=\textwidth,height=10cm,keepaspectratio]{\@arquivofichacatalografica}}\par
+            \includegraphics{\@arquivofichacatalografica}}\par
+        % Ficha em tamanho original (12,5 cm); a reserva afasta-a do número da página.
+        \vspace*{\baselineskip}
     }%
     \endgroup
     \clearpage

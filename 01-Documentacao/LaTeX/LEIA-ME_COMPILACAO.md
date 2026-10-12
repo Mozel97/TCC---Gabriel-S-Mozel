@@ -3,7 +3,8 @@
 Projeto preenchido sobre o template oficial da disciplina ENG03131 (UFRGS). Compila com
 **XeLaTeX** (por causa da fonte Times New Roman via `fontspec`). Tudo abaixo foi testado neste
 computador: TeX Live 2026 instalado em `~/texlive` (comandos em `~/.local/bin`, já no PATH),
-VS Code com LaTeX Workshop 10.19 e Times New Roman em `~/.local/share/fonts`.
+VS Code com LaTeX Workshop 10.19 e Times New Roman em `~/.local/share/fonts`. Para montar o
+mesmo ambiente em outro computador, veja a seção "Instalar pelo terminal".
 
 ## Guia rápido
 
@@ -246,6 +247,169 @@ receita, que funciona com o XeLaTeX escolhido no passo 2. A pasta `build/` não 
 | Compilação travada no VS Code | `Ctrl+Shift+P` → "LaTeX Workshop: Kill LaTeX compiler process", depois `Ctrl+Alt+C` e compile. |
 | PDF não abre ou não atualiza no VS Code | Feche a aba do PDF e reabra com `Ctrl+Alt+V`. |
 | `bash: 02-Scripts/Shell/compilar_tcc.sh: Arquivo ou diretório inexistente` | O terminal não está na raiz do projeto. Use `cd ~/Documentos/vscode/TCC---Gabriel-S-Mozel` ou o caminho completo do script (Guia rápido, seção 2). |
+| `latexmk: comando não encontrado` (num terminal novo ou no VS Code) | `~/.local/bin` não está no PATH. Saia e entre de novo na sessão do Linux (seção "Instalar pelo terminal", passo 1). |
+
+## Instalar pelo terminal
+
+Monta em outro computador o mesmo ambiente deste, sem `sudo`: TeX Live em `~/texlive`,
+comandos em `~/.local/bin` e Times New Roman em `~/.local/share/fonts`. Vale para Linux 64 bits
+(Ubuntu ou Debian). Depois de instalado, o TeX Live ocupa cerca de 1,3 GB. Os passos 1 e 2
+repetem o que foi feito neste computador em 02/10/2026. Em 09/10/2026 foram conferidos de novo
+o download e o checksum do instalador, o perfil gerado (igual ao da instalação daqui) e a
+extração da fonte.
+
+| O que | Para que serve |
+|---|---|
+| TeX Live 2024 ou mais novo | XeLaTeX, `latexmk`, BibTeX, `makeglossaries` e os pacotes do template (`abntex2`, `glossaries`, `newtx`...) |
+| Times New Roman | fonte do texto (`\setmainfont{Times New Roman}` em `main.tex`) |
+| Perl | roda o `latexmk` e o `makeglossaries`; já vem no Ubuntu (confira com `perl -v`) |
+| VS Code com LaTeX Workshop | compilação ao salvar e SyncTeX; opcional, o terminal basta para compilar |
+
+### 1. TeX Live
+
+Baixe e confira o instalador:
+
+```bash
+mkdir -p ~/instalar-latex && cd ~/instalar-latex
+curl -LO https://mirror.ctan.org/systems/texlive/tlnet/install-tl-unx.tar.gz
+curl -LO https://mirror.ctan.org/systems/texlive/tlnet/install-tl-unx.tar.gz.sha512
+sha512sum -c install-tl-unx.tar.gz.sha512        # tem que responder "OK"
+tar xzf install-tl-unx.tar.gz
+ANO=$(sed -n 's/.*version \([0-9]\{4\}\).*/\1/p' install-tl-2*/release-texlive.txt | head -1)
+echo $ANO                                        # versão do TeX Live, por exemplo 2026
+```
+
+Crie o perfil da instalação, com as mesmas coleções deste computador, e instale. Rode no mesmo
+terminal do bloco anterior, porque o perfil usa a variável `$ANO`:
+
+```bash
+cat > texlive.profile <<EOF
+selected_scheme scheme-custom
+TEXDIR $HOME/texlive/$ANO
+TEXMFLOCAL $HOME/texlive/texmf-local
+TEXMFSYSCONFIG $HOME/texlive/$ANO/texmf-config
+TEXMFSYSVAR $HOME/texlive/$ANO/texmf-var
+TEXMFHOME ~/texmf
+TEXMFCONFIG ~/.texlive$ANO/texmf-config
+TEXMFVAR ~/.texlive$ANO/texmf-var
+binary_x86_64-linux 1
+collection-basic 1
+collection-latex 1
+collection-latexrecommended 1
+collection-latexextra 1
+collection-xetex 1
+collection-langportuguese 1
+collection-langenglish 1
+collection-fontsrecommended 1
+collection-pictures 1
+collection-mathscience 1
+collection-binextra 1
+collection-plaingeneric 1
+instopt_adjustpath 0
+instopt_adjustrepo 1
+instopt_letter 0
+instopt_portable 0
+instopt_write18_restricted 1
+tlpdbopt_autobackup 1
+tlpdbopt_backupdir tlpkg/backups
+tlpdbopt_create_formats 1
+tlpdbopt_desktop_integration 0
+tlpdbopt_file_assocs 0
+tlpdbopt_generate_updmap 0
+tlpdbopt_install_docfiles 0
+tlpdbopt_install_srcfiles 0
+tlpdbopt_post_code 1
+tlpdbopt_sys_bin $HOME/.local/bin
+tlpdbopt_sys_info $HOME/.local/share/info
+tlpdbopt_sys_man $HOME/.local/share/man
+EOF
+cd install-tl-2* && perl ./install-tl --profile=../texlive.profile --location https://mirror.ctan.org/systems/texlive/tlnet
+```
+
+O download leva alguns minutos. No fim, o instalador pede para pôr a pasta `bin` no PATH; é o
+que faz o `tlmgr path add` abaixo. Ainda no mesmo terminal, crie os atalhos dos comandos em
+`~/.local/bin` e instale os dois pacotes que não vêm nas coleções:
+
+```bash
+mkdir -p ~/.local/bin
+~/texlive/$ANO/bin/x86_64-linux/tlmgr path add   # cria os links de xelatex, latexmk, tlmgr... em ~/.local/bin
+export PATH="$HOME/.local/bin:$PATH"             # vale só para este terminal (veja a nota abaixo)
+tlmgr install abntex2 newtx                      # citações ABNT (abntex2cite) e fonte matemática (newtxmath)
+```
+
+O `~/.profile` do Ubuntu só põe `~/.local/bin` no PATH quando você entra na sessão. Se essa
+pasta não existia antes, **saia e entre de novo na sessão do Linux**; sem isso, os outros
+terminais e o VS Code não encontram o `latexmk`.
+
+Para conferir:
+
+```bash
+xelatex --version | head -1                      # XeTeX ... (TeX Live 2026)
+which latexmk bibtex makeglossaries              # os três em ~/.local/bin
+kpsewhich abntex2cite.sty newtxmath.sty          # dois caminhos dentro de ~/texlive
+```
+
+### 2. Times New Roman
+
+Com senha de administrador, basta `sudo apt install ttf-mscorefonts-installer` (aceite a
+licença com `Tab` e `Enter`). Sem `sudo`, faça como foi feito aqui. O bloco baixa o pacote
+oficial da Microsoft (`times32.exe`) e confere o checksum. Depois extrai as quatro variantes da
+fonte com o `cabextract`, que também é só baixado, sem ser instalado:
+
+```bash
+mkdir -p ~/instalar-latex/fonte && cd ~/instalar-latex/fonte
+apt download cabextract libmspack0t64            # baixa os .deb sem instalar (Ubuntu 22.04 e Debian 12: libmspack0)
+for d in *.deb; do dpkg-deb -x "$d" x; done
+curl -L -o times32.exe https://downloads.sourceforge.net/corefonts/times32.exe
+echo "db56595ec6ef5d3de5c24994f001f03b2a13e37cee27bc25c58f6f43e8f807ab  times32.exe" | sha256sum -c -
+LD_LIBRARY_PATH=x/usr/lib/x86_64-linux-gnu x/usr/bin/cabextract -q -L -d ttf times32.exe
+F=~/.local/share/fonts/msttcorefonts && mkdir -p $F
+install -m 644 ttf/times.ttf   $F/Times_New_Roman.ttf
+install -m 644 ttf/timesbd.ttf $F/Times_New_Roman_Bold.ttf
+install -m 644 ttf/timesi.ttf  $F/Times_New_Roman_Italic.ttf
+install -m 644 ttf/timesbi.ttf $F/Times_New_Roman_Bold_Italic.ttf
+fc-cache -f ~/.local/share/fonts
+fc-list | grep -c "Times New Roman"              # tem que dar 4
+```
+
+### 3. VS Code e LaTeX Workshop
+
+Baixe o VS Code em <https://code.visualstudio.com> (o `.deb` instala com
+`sudo apt install ./code_*.deb`) e instale a extensão:
+
+```bash
+code --install-extension james-yu.latex-workshop
+```
+
+Abra a raiz do repositório no VS Code. A receita de compilação já está em `.vscode/settings.json`.
+
+### 4. Opcionais
+
+```bash
+tlmgr install luaxml                             # exportar o texto para .odt com make4ht
+which pdfinfo pdftotext || sudo apt install poppler-utils   # contagem de páginas do compilar_tcc.sh
+```
+
+### 5. Testar e limpar
+
+```bash
+cd <raiz do repositório>/01-Documentacao/LaTeX
+latexmk -r _latexmkrc main.tex                   # termina com build/main.pdf
+rm -rf ~/instalar-latex                          # apaga os instaladores baixados
+```
+
+Se der erro, veja "Erros comuns" acima.
+
+### Alternativa com `sudo` (apt)
+
+```bash
+sudo apt install texlive-xetex texlive-latex-extra texlive-lang-portuguese texlive-publishers \
+  texlive-fonts-extra texlive-science texlive-pictures latexmk ttf-mscorefonts-installer poppler-utils
+```
+
+É mais curto, mas só funciona a partir do Ubuntu 24.10 ou do Debian 13. O Ubuntu 24.04 traz o
+TeX Live 2023, que trava no `datatool-base` (veja "Erros comuns"). Este caminho não foi testado
+neste computador.
 
 ## Atualizar o TeX Live
 
