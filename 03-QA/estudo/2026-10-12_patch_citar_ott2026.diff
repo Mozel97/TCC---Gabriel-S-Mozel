@@ -1,0 +1,91 @@
+--- a/01-Documentacao/LaTeX/2-capitulos/01-introducao.tex
++++ b/01-Documentacao/LaTeX/2-capitulos/01-introducao.tex
+@@ -28,7 +28,8 @@
+ \cite{jardine2006,surucu2023}, e telefones celulares embarcam acelerômetros com
+ taxas de amostragem da ordem de 100~Hz ou mais. Os trabalhos de diagnóstico de suspensão, porém, usam em
+ sua maioria os sensores do próprio veículo, junto às rodas ou ao chassi, e
+-classificam o estado do amortecedor em categorias discretas, ao passo que, em
++classificam o estado do amortecedor em categorias discretas ou o comparam ao do
++amortecedor vizinho, ao passo que, em
+ operação, a classe de via varia e não é conhecida de antemão. A questão de
+ pesquisa é, portanto: é possível estimar o grau de degradação da suspensão de um
+ veículo em movimento a partir da vibração medida em um único ponto, no assento do
+--- a/01-Documentacao/LaTeX/2-capitulos/02-revisao-bibliografica.tex
++++ b/01-Documentacao/LaTeX/2-capitulos/02-revisao-bibliografica.tex
+@@ -23,11 +23,15 @@
+ sensores do veículo, e \citeonline{ott2025} usam esse conhecimento para acrescentar
+ perdas auxiliares informadas pela física a um classificador do estado do
+ amortecedor, alimentado pela velocidade das rodas e testado em veículo real.
++Em seguida, \citeonline{ott2026} trocam a classe por uma distância contínua entre os
++estados de dois amortecedores vizinhos, estimada por uma rede siamesa sobre conceitos
++espectrais definidos com o modelo físico, e a avaliam em um veículo ausente do
++treinamento.
+ \citeonline{baicoianu2022}, por outro lado, treinam uma rede neural com dados de um
+ modelo de suspensão simulado para prever curso, velocidade e aceleração, um modelo
+ substituto da resposta e não um diagnóstico. Os trabalhos de diagnóstico têm em
+-comum a classificação entre estados discretos e o uso dos sensores do próprio
+-veículo.
++comum o uso dos sensores do próprio veículo, e nenhum estima a degradação em
++escala absoluta.
+ 
+ \subsection{Descritores cepstrais e modelos de aprendizado}
+ 
+@@ -67,6 +71,9 @@
+         \addlinespace
+         \citeonline{ott2025} & velocidade das rodas & espectro e perdas físicas &
+         estado do amortecedor & classes discretas \\
++        \addlinespace
++        \citeonline{ott2026} & velocidade das rodas, aos pares & conceitos espectrais e
++        rede siamesa & severidade relativa ao vizinho & relativa, sem escala absoluta \\
+         \midrule
+         \textbf{Este trabalho} & aceleração no assento & MFCC de 0,500 a 50~Hz &
+         degradação contínua & dados de simulação \\
+@@ -74,7 +81,7 @@
+     \end{tabular}
+ \end{table}
+ 
+-Nenhum dos trabalhos da Tabela~\ref{tab:literatura} reúne a estimativa contínua da
+-degradação, a medição em um único ponto afastado da suspensão, o desconhecimento
+-prévio da via e a variação contínua de velocidade, combinação que este trabalho
+-investiga em simulação.
++Nenhum dos trabalhos da Tabela~\ref{tab:literatura} reúne a estimativa contínua e
++absoluta da degradação, a medição em um único ponto afastado da suspensão, o
++desconhecimento prévio da via e a variação contínua de velocidade, combinação que
++este trabalho investiga em simulação.
+--- a/01-Documentacao/LaTeX/2-capitulos/06-discussoes.tex
++++ b/01-Documentacao/LaTeX/2-capitulos/06-discussoes.tex
+@@ -81,10 +81,12 @@
+ 
+ A comparação direta com a Tabela~\ref{tab:literatura} é limitada:
+ \citeonline{zehelein2020} e \citeonline{ott2025} classificam o estado do amortecedor
+-em categorias discretas, e \citeonline{baicoianu2022} constroem um modelo
++em categorias discretas, \citeonline{ott2026} estimam uma distância normalizada
++entre dois amortecedores, e \citeonline{baicoianu2022} constroem um modelo
+ substituto, de modo que nenhum reporta erro na unidade estimada aqui. Além disso,
+-\citeonline{ott2025} validam o diagnóstico em veículo real, o que este trabalho não
+-faz. O resultado situa a ordem de grandeza alcançável em simulação, sob a hipótese da
++\citeonline{ott2025} e \citeonline{ott2026} validam o diagnóstico em veículo real,
++o segundo em um veículo ausente do treinamento, o que este trabalho não faz. O
++resultado situa a ordem de grandeza alcançável em simulação, sob a hipótese da
+ Equação~\eqref{eq:degradacao}, sem estabelecer superioridade sobre os métodos
+ existentes.
+ 
+--- a/01-Documentacao/LaTeX/3-pos-texto/01-referencias.bib
++++ b/01-Documentacao/LaTeX/3-pos-texto/01-referencias.bib
+@@ -316,3 +316,16 @@
+   pages   = {8024--8035},
+   year    = {2019}
+ }
++
++@article{ott2026,
++  author  = {Ott, Lorenz and Gr{\"a}ber, Torben and Unterreiner, Michael and
++             Edelmann, Johannes and Pl{\"o}chl, Manfred},
++  title   = {Physics-Guided {Siamese} Neural Networks for Continuous Degradation
++             Severity Evaluation of Vehicle Suspension Dampers With a Minimal
++             Sensor Set},
++  journal = {IEEE Access},
++  volume  = {14},
++  pages   = {124948--124959},
++  year    = {2026},
++  doi     = {10.1109/ACCESS.2026.3719349}
++}

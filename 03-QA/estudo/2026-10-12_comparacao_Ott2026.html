@@ -1,0 +1,502 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TCC × Ott 2026</title>
+<meta name="description" content="Resumo do artigo de Ott et al. (2026), comparação com o TCC, fronteira do conhecimento e recomendação sobre citá-lo.">
+<style>
+  :root {
+    --bg: #f7f6f2; --surface: #ffffff; --surface-2: #f0eee8; --text: #1d1d1b; --muted: #5f5d57;
+    --border: #dedbd2; --accent: #1f5f8b; --accent-soft: #e3eef6;
+    --tcc: #1f5f8b; --tcc-bg: #e3eef6; --ott: #8a5a12; --ott-bg: #f8ead6;
+    --ok: #2f6f4f; --ok-bg: #e2f1e8; --warn: #7a4b12; --warn-bg: #fff4dc; --warn-border: #e2b54d;
+    --del-bg: #f7e1e4; --del: #8a2f3c; --ins-bg: #e2f1e8; --ins: #2f6f4f;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #161614; --surface: #1f1f1c; --surface-2: #2a2a26; --text: #ecebe6; --muted: #a9a69c;
+      --border: #3a3934; --accent: #7db8e0; --accent-soft: #1d3342;
+      --tcc: #7db8e0; --tcc-bg: #1d3342; --ott: #e7b77a; --ott-bg: #3a2b19;
+      --ok: #8fd3ad; --ok-bg: #1d3227; --warn: #e7b77a; --warn-bg: #3a2f17; --warn-border: #a8842f;
+      --del-bg: #3d2228; --del: #ec9ba7; --ins-bg: #1d3227; --ins: #8fd3ad;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #161614; --surface: #1f1f1c; --surface-2: #2a2a26; --text: #ecebe6; --muted: #a9a69c;
+    --border: #3a3934; --accent: #7db8e0; --accent-soft: #1d3342;
+    --tcc: #7db8e0; --tcc-bg: #1d3342; --ott: #e7b77a; --ott-bg: #3a2b19;
+    --ok: #8fd3ad; --ok-bg: #1d3227; --warn: #e7b77a; --warn-bg: #3a2f17; --warn-border: #a8842f;
+    --del-bg: #3d2228; --del: #ec9ba7; --ins-bg: #1d3227; --ins: #8fd3ad;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font: 16px/1.6 "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif; }
+  .wrap { max-width: 920px; margin: 0 auto; padding: 32px 16px 64px; }
+  a { color: var(--accent); }
+  header h1 { font-size: 1.9rem; line-height: 1.2; margin: 0 0 8px; letter-spacing: -0.01em; }
+  header .sub { color: var(--muted); margin: 0; }
+  header .sub strong { color: var(--text); font-weight: 600; }
+  nav.toc { margin: 20px 0 0; display: flex; flex-wrap: wrap; gap: 6px; }
+  nav.toc a { font-size: 0.85rem; text-decoration: none; background: var(--surface); border: 1px solid var(--border);
+    border-radius: 999px; padding: 3px 11px; color: var(--text); }
+  nav.toc a:hover { border-color: var(--accent); }
+  h2 { font-size: 1.3rem; margin: 44px 0 12px; scroll-margin-top: 16px; }
+  h3 { font-size: 1.02rem; margin: 22px 0 6px; }
+  p { margin: 0 0 12px; }
+  .panel { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 20px; }
+  .panel > :last-child { margin-bottom: 0; }
+  .verdict { border-left: 4px solid var(--accent); }
+  .verdict ul { margin: 0; padding-left: 20px; }
+  .verdict li + li { margin-top: 10px; }
+  .muted { color: var(--muted); }
+  .small { font-size: 0.88rem; }
+  .tag { display: inline-block; font-size: 0.75rem; font-weight: 700; padding: 1px 9px; border-radius: 999px; vertical-align: 1px; }
+  .tag.tcc { color: var(--tcc); background: var(--tcc-bg); }
+  .tag.ott { color: var(--ott); background: var(--ott-bg); }
+  dl.ficha { display: grid; grid-template-columns: 150px 1fr; gap: 6px 14px; margin: 0; }
+  dl.ficha dt { color: var(--muted); font-size: 0.9rem; }
+  dl.ficha dd { margin: 0; }
+  ol.passos { margin: 0; padding-left: 22px; }
+  ol.passos li + li { margin-top: 10px; }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; margin: 14px 0; }
+  .stat { background: var(--surface-2); border-radius: 10px; padding: 10px 14px; }
+  .stat b { display: block; font-size: 1.3rem; font-variant-numeric: tabular-nums; line-height: 1.2; }
+  .stat span { font-size: 0.82rem; color: var(--muted); }
+  table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+  th, td { text-align: left; vertical-align: top; padding: 8px 10px; border-bottom: 1px solid var(--border); }
+  th { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  td.num { white-space: nowrap; }
+  table.res th.num { width: 7.5em; }
+  table.res tr.sub td { font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em;
+    color: var(--muted); padding-top: 14px; }
+  table.cmp td:first-child { color: var(--muted); font-weight: 600; width: 22%; }
+  table.cmp th.tcc { color: var(--tcc); } table.cmp th.ott { color: var(--ott); }
+  .table-scroll { overflow-x: auto; }
+  .map { display: grid; grid-template-columns: 110px repeat(3, 1fr); gap: 8px; }
+  .map .hd { font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted);
+    align-self: end; padding: 0 4px; }
+  .map .rh { font-weight: 700; font-size: 0.9rem; align-self: center; }
+  .cell { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 10px; min-height: 84px;
+    display: flex; flex-direction: column; gap: 6px; justify-content: center; }
+  .cell .pos { display: none; font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+  .cell.vazio { color: var(--muted); align-items: center; }
+  .cell.fronteira { border: 2px dashed var(--accent); background: var(--accent-soft); color: var(--accent); font-weight: 600;
+    font-size: 0.9rem; text-align: center; }
+  .w { border-radius: 8px; padding: 6px 9px; font-size: 0.88rem; line-height: 1.35; background: var(--surface-2); }
+  .w small { display: block; color: var(--muted); font-size: 0.76rem; }
+  .w.tcc { background: var(--tcc-bg); color: var(--tcc); font-weight: 600; }
+  .w.ott { background: var(--ott-bg); color: var(--ott); font-weight: 600; }
+  .w.tcc small, .w.ott small { font-weight: 400; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
+  .card h3 { margin: 0 0 8px; }
+  .card p { font-size: 0.93rem; }
+  .card > :last-child { margin-bottom: 0; }
+  .ev { font-size: 0.88rem; margin: 0 0 6px; padding-left: 10px; border-left: 3px solid var(--border); }
+  .ev.tcc { border-color: var(--tcc); } .ev.ott { border-color: var(--ott); }
+  .implica { font-size: 0.9rem; background: var(--surface-2); border-radius: 8px; padding: 8px 10px; margin-top: 8px; }
+  .front { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .front .col { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
+  .front .col h3 { margin: 0 0 10px; font-size: 0.95rem; }
+  .front ul, .front ol { margin: 0; padding-left: 18px; font-size: 0.92rem; }
+  .front li + li { margin-top: 8px; }
+  .front .aberto { border: 2px dashed var(--accent); }
+  .qa { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px 18px; }
+  .qa + .qa { margin-top: 10px; }
+  .qa .q { font-weight: 700; margin: 0 0 6px; }
+  .qa .a { margin: 0; font-size: 0.95rem; }
+  .rec { border: 2px solid var(--ok); background: var(--ok-bg); border-radius: 12px; padding: 18px 20px; }
+  .rec h3 { margin: 0 0 8px; color: var(--ok); font-size: 1.1rem; }
+  .rec > :last-child { margin-bottom: 0; }
+  .note { background: var(--warn-bg); border: 1px solid var(--warn-border); border-radius: 12px; padding: 14px 18px; }
+  .note > :last-child { margin-bottom: 0; }
+  .edit { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; }
+  .edit + .edit { margin-top: 10px; }
+  .edit .onde { font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); margin: 0 0 8px; }
+  .edit p { margin: 0 0 6px; font-size: 0.93rem; }
+  del { background: var(--del-bg); color: var(--del); text-decoration: line-through; border-radius: 3px; padding: 0 2px; }
+  ins { background: var(--ins-bg); color: var(--ins); text-decoration: none; border-radius: 3px; padding: 0 2px; }
+  pre { background: var(--surface-2); border-radius: 8px; padding: 12px 14px; overflow-x: auto; font-size: 0.85rem; margin: 8px 0; }
+  code { font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; font-size: 0.88em; }
+  footer { margin-top: 44px; color: var(--muted); font-size: 0.85rem; }
+  .theme-toggle { float: right; border: 1px solid var(--border); background: var(--surface); color: var(--text);
+    border-radius: 999px; padding: 4px 11px; font: inherit; font-size: 0.82rem; cursor: pointer; }
+  @media (max-width: 640px) {
+    header h1 { font-size: 1.5rem; }
+    dl.ficha { grid-template-columns: 1fr; gap: 2px; }
+    dl.ficha dd { margin-bottom: 8px; }
+    .front { grid-template-columns: 1fr; }
+    .map { grid-template-columns: 1fr; }
+    .map .hd, .map .rh, .map .corner { display: none; }
+    .cell .pos { display: block; }
+    .cell { min-height: 0; }
+    table.cmp thead { display: none; }
+    table.cmp, table.cmp tbody, table.cmp tr, table.cmp td { display: block; width: 100%; }
+    table.cmp tr { border: 1px solid var(--border); border-radius: 10px; margin-bottom: 10px; background: var(--surface); }
+    table.cmp td { border: 0; padding: 6px 12px; }
+    table.cmp td:first-child { width: 100%; padding-top: 10px; }
+    table.cmp td[data-l]::before { content: attr(data-l); display: block; font-size: 0.75rem; font-weight: 700; }
+    table.cmp td.tcc::before { color: var(--tcc); } table.cmp td.ott::before { color: var(--ott); }
+    table.res th.num { width: 4.8em; }
+    table.res th, table.res td { padding: 8px 6px; }
+    table.stack thead { display: none; }
+    table.stack, table.stack tbody, table.stack tr { display: block; width: 100%; }
+    table.stack tr { border-bottom: 1px solid var(--border); padding: 8px 0; }
+    table.stack td { display: flex; justify-content: space-between; gap: 12px; border: 0; padding: 2px 0; text-align: left; }
+    table.stack td:first-child { font-weight: 700; }
+    table.stack td[data-l]::before { content: attr(data-l); color: var(--muted); font-size: 0.85rem; flex: none; }
+    table.stack td[data-l="Situação"] { display: block; }
+    table.stack td[data-l="Situação"]::before { display: block; }
+  }
+  @media print {
+    body { background: #fff; color: #000; font-size: 10.5pt; }
+    nav.toc, .theme-toggle { display: none; }
+    .panel, .card, .qa, .edit, .rec, .note, .cell, .front .col { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <button class="theme-toggle" id="themeToggle" type="button">Tema</button>
+  <h1>TCC × Ott et al. (2026)</h1>
+  <p class="sub"><strong>Physics-Guided Siamese Neural Networks for Continuous Degradation Severity Evaluation of Vehicle Suspension Dampers With a Minimal Sensor Set</strong><br>
+  IEEE Access, v. 14, p. 124948–124959, publicado em 3/8/2026 ·
+  <a href="https://doi.org/10.1109/ACCESS.2026.3719349" target="_blank" rel="noopener">doi:10.1109/ACCESS.2026.3719349</a><br>
+  Comparado com o TCC na versão de 12/10/2026 · análise feita em 12/10/2026</p>
+  <nav class="toc" aria-label="Seções">
+    <a href="#resposta">Resposta curta</a><a href="#artigo">O artigo</a><a href="#lado">Lado a lado</a>
+    <a href="#mapa">Onde cada um está</a><a href="#concordam">Onde concordam</a><a href="#divergem">Onde divergem</a>
+    <a href="#fronteira">A fronteira</a><a href="#banca">Para a banca</a><a href="#citar">Vale citar?</a>
+  </nav>
+</header>
+
+<h2 id="resposta">Resposta curta</h2>
+<section class="panel verdict">
+  <ul>
+    <li><strong>O artigo não invalida o TCC.</strong> Os dois tratam de problemas vizinhos, mas diferentes. Ott et al. detectam, em carros reais, a perda de óleo do amortecedor pelas velocidades das rodas e estimam a <em>diferença</em> de degradação entre os dois amortecedores de um mesmo eixo. O TCC estima, em simulação, a saúde <em>absoluta</em> de um canto, com rigidez e amortecimento caindo juntos, a partir de um acelerômetro no assento.</li>
+    <li><strong>Mas ele desatualiza duas frases do TCC.</strong> A Introdução e a Seção 2.2 afirmam que os trabalhos de diagnóstico classificam o amortecedor em categorias discretas. Este artigo foi escrito justamente para abandonar as categorias e produzir uma saída contínua.</li>
+    <li><strong>E reforça o achado central do TCC.</strong> Nos dois trabalhos, chegando por caminhos independentes, a representação espectral do sinal pesou mais que a arquitetura do modelo.</li>
+    <li><strong>Recomendação: citar, com uma alteração mínima.</strong> Testei numa cópia do LaTeX: as alterações compilam e mantêm as 15 páginas de corpo e as 5 de pós-texto. Em compensação, ocupam a última folga da página 15. O patch está pronto (<a href="#citar">detalhes</a>).</li>
+  </ul>
+</section>
+
+<h2 id="artigo">O artigo em resumo</h2>
+<section class="panel">
+  <dl class="ficha">
+    <dt>Autores</dt><dd>Lorenz Ott, Torben Gräber, Michael Unterreiner, Johannes Edelmann e Manfred Plöchl</dd>
+    <dt>Instituições</dt><dd>TU Wien (Áustria), CARIAD SE (empresa de software do grupo Volkswagen) e Porsche AG</dd>
+    <dt>Publicação</dt><dd>IEEE Access, seção da IEEE Reliability Society. Recebido em 26/6/2026, aceito em 19/7/2026, publicado em 3/8/2026. Acesso aberto (CC BY 4.0)</dd>
+    <dt>Linha de pesquisa</dt><dd>É o terceiro artigo do mesmo grupo sobre o tema. O de 2024 simula o efeito da degradação nos sinais; o de 2025 é a referência mais citada do TCC (7 vezes) e classifica o amortecedor com perdas auxiliares informadas pela física. Este, de 2026, passa a uma saída contínua</dd>
+  </dl>
+
+  <h3>O problema</h3>
+  <p>Diagnosticar a bordo a degradação de amortecedores usando só os sensores do controle eletrônico de estabilidade, que todo carro moderno tem: os quatro sensores de velocidade das rodas e os acelerômetros longitudinal e lateral. A dificuldade é que o efeito da degradação aparece misturado ao da rugosidade da via, da velocidade, da rigidez do pneu e do desbalanceamento das rodas, quase sempre desconhecidos durante a condução.</p>
+
+  <h3>A ideia</h3>
+  <p>Usar a física para guiar o aprendizado de máquina, sem treinar o diagnóstico com dados simulados. Um modelo físico mostra onde e quando a degradação aparece no sinal. Esse conhecimento orienta a coleta de dados reais, um filtro que só deixa diagnosticar em condições favoráveis e a escolha de alguns "conceitos" espectrais. Sobre esses conceitos, uma rede siamesa compara os dois amortecedores de um eixo e devolve uma distância contínua entre seus estados.</p>
+
+  <h3>Como fazem</h3>
+  <ol class="passos">
+    <li><strong>Modelo físico.</strong> Quarto de carro estendido com a rotação da roda, o grau longitudinal da massa não suspensa e o deslizamento transitório do pneu. A via é estocástica, com ondulação 2 e rugosidade de 2 a 40 × 10⁻⁶ m³, e a degradação é um fator de 0,7 na força do amortecedor. Os parâmetros foram medidos em bancada, e as frequências naturais batem com as medidas a ± 0,5 Hz.
+      <br><span class="small muted">A lacuna entre simulação e realidade é declarada. O efeito principal, perto do salto da roda (≈ 11–16 Hz), é reproduzido. Já o efeito previsto perto da frequência da carroceria (≈ 1,4 Hz) <strong>não aparece nas medições</strong>, e efeitos medidos entre 3 e 11 Hz não aparecem na simulação. Os autores concluem que o diagnóstico não pode ser projetado direto com dados simulados.</span></li>
+    <li><strong>Análise de sensibilidade.</strong> O pico da roda depende sobretudo da massa não suspensa (≈ 4 %) e da rigidez do pneu (≈ 10 %). Via, pneu e velocidade agem na mesma faixa de frequência que a degradação, e é preciso um mínimo de excitação e de velocidade para o efeito aparecer.</li>
+    <li><strong>Coleta de dados guiada pela física.</strong> Foram cerca de 4.030 km com três carros (dois SUVs e um sedã), em vias boas e ruins, com neve, pneus com ± 20 % de rigidez e velocidades de 5,5 a 37 m/s (≈ 20 a 133 km/h). A degradação foi feita retirando óleo de um único amortecedor. O teste usa um carro que não entrou no treino (SUV-2, 320 km), com a degradação em cantos diferentes dos de treino.</li>
+    <li><strong>Filtro de condições ("ambiente de inferência").</strong> Só se diagnostica quando a rugosidade estimada, o deslizamento, as acelerações e a velocidade estão dentro de faixas definidas pelo modelo físico.</li>
+    <li><strong>Conceitos espectrais.</strong> Janelas de 1,28 s a 100 Hz, filtro notch contra o desbalanceamento e FFT com resolução de 0,78 Hz, com média de 10 espectros. Para cada roda saem 6 números: energia e frequência de pico nas duas bandas afetadas (≈ 1,4 Hz e ≈ 11–16 Hz) e a energia em duas bandas de controle.</li>
+    <li><strong>Rede siamesa.</strong> Uma mesma rede pequena (MLP) transforma os conceitos de cada roda do eixo num vetor de 3 dimensões, e uma cabeça de regressão devolve a "distância de degradação" entre −1 e 1. O treino combina o erro quadrático da distância com uma perda de classificação binária. Há modelos separados para os eixos dianteiro e traseiro.</li>
+  </ol>
+
+  <h3>Resultados no carro não visto</h3>
+  <div class="stats">
+    <div class="stat"><b>0,86</b><span>taxa de verdadeiros positivos (degradado detectado)</span></div>
+    <div class="stat"><b>1,00</b><span>taxa de verdadeiros negativos (nenhum alarme falso)</span></div>
+    <div class="stat"><b>0,94</b><span>ROC-AUC</span></div>
+    <div class="stat"><b>0,88</b><span>PR-AUC</span></div>
+  </div>
+  <table class="res">
+    <thead><tr><th>No carro de teste, limiar 0,1</th><th class="num">Detecção</th><th class="num">Acerto nos saudáveis</th></tr></thead>
+    <tbody>
+      <tr><td>Rede siamesa guiada pela física (proposta)</td><td class="num">0,86</td><td class="num">1,00</td></tr>
+      <tr><td>CNN sobre espectros (Zehelein, 2021)*</td><td class="num">0,36</td><td class="num">0,98</td></tr>
+      <tr><td>Método físico com árvore de decisão (Jautze, 2002)</td><td class="num">0,24</td><td class="num">0,94</td></tr>
+      <tr class="sub"><td colspan="3">Ablação: variação em relação ao método completo</td></tr>
+      <tr><td>Sem os conceitos espectrais (rede fim a fim)</td><td class="num">−0,26</td><td class="num">−0,10</td></tr>
+      <tr><td>Sem o filtro de condições</td><td class="num">−0,20</td><td class="num">−0,08</td></tr>
+    </tbody>
+  </table>
+  <p class="small muted" style="margin-top:8px">"Detecção" é a taxa de verdadeiros positivos (amortecedores degradados reconhecidos), e "acerto nos saudáveis" é a de verdadeiros negativos. * A CNN vem da tese de doutorado de Zehelein (2021), mesmo autor do artigo de 2020 que o TCC cita. Por nível de perda de óleo, a detecção é de 0,75 (30 %), 0,83 (40 %) e 1,00 (50 %), e o 0,86 é a média simples dos três. A mediana da distância prevista sobe de ≈ 0 (0 %) para 0,17 (30 %), 0,37 (40 %) e 0,46 (50 %), com dispersão crescente: as distribuições de 40 % e 50 % se sobrepõem bastante.</p>
+
+  <h3>Limitações declaradas pelos autores</h3>
+  <p>Por ser relativo, o método não distingue dois amortecedores igualmente degradados de dois amortecedores saudáveis. Amortecedores semiativos e ativos ficam para trabalho futuro.</p>
+
+  <h3>Ressalvas da minha leitura</h3>
+  <ul class="small">
+    <li><strong>Os níveis de perda de óleo não batem dentro do próprio artigo.</strong> O texto da Seção V cita 20, 40 e 50 %, a Tabela 2 diz "0–40 %" no treino e no teste, e os resultados (Figura 8, Tabela 5) usam 30, 40 e 50 %.</li>
+    <li><strong>"Contínuo" quer dizer saída contínua e ordenada, não estimativa calibrada.</strong> O teste tem só quatro níveis discretos. Não há teste com níveis intermediários ausentes do treino nem erro numa unidade física; a avaliação é por gráficos de violino e métricas binárias.</li>
+    <li><strong>A escala da saída não é informada.</strong> Esta é uma inferência minha: como os rótulos de "degradado" exigem distância verdadeira de pelo menos 0,9, o nível máximo deve corresponder a ≈ 1, e as medianas previstas (0,17 a 0,46) ficam bem abaixo disso. A saída ordena a severidade, mas não a mede.</li>
+    <li><strong>Algumas amostras de teste são pequenas.</strong> O próprio artigo diz que o nível de 30 % tem 9 trechos.</li>
+  </ul>
+</section>
+
+<h2 id="lado">Lado a lado</h2>
+<div class="table-scroll">
+<table class="cmp">
+  <thead><tr><th></th><th class="tcc">Este TCC</th><th class="ott">Ott et al. (2026)</th></tr></thead>
+  <tbody>
+    <tr><td>Pergunta</td><td class="tcc" data-l="TCC">Qual o grau de degradação de um canto, sem conhecer a via?</td><td class="ott" data-l="Ott et al. (2026)">Quão diferente é a degradação de dois amortecedores vizinhos?</td></tr>
+    <tr><td>Defeito</td><td class="tcc" data-l="TCC">Rigidez e amortecimento reduzidos juntos (idealizado), de 100 a 50 % de saúde</td><td class="ott" data-l="Ott et al. (2026)">Perda de óleo do amortecedor (só amortecimento), feita em amortecedores reais</td></tr>
+    <tr><td>Dados</td><td class="tcc" data-l="TCC">14.400 simulações (120 h), 1 veículo, 1 ocupante</td><td class="ott" data-l="Ott et al. (2026)">≈ 4.030 km medidos, 3 veículos</td></tr>
+    <tr><td>Sensor</td><td class="tcc" data-l="TCC">1 acelerômetro no assento, como o de um celular, mais a velocidade. Não depende do carro</td><td class="ott" data-l="Ott et al. (2026)">4 sensores de velocidade das rodas e 2 acelerômetros do controle de estabilidade, todos do próprio veículo (exige acesso aos dados do carro)</td></tr>
+    <tr><td>Onde mede</td><td class="tcc" data-l="TCC">Longe da suspensão: o sinal passa pela carroceria, pelo assento e pelo corpo</td><td class="ott" data-l="Ott et al. (2026)">Na própria roda</td></tr>
+    <tr><td>Via desconhecida</td><td class="tcc" data-l="TCC">Classe identificada pelo estágio 1 (A a D). Exige rótulo de via no treino, que a simulação dá de graça</td><td class="ott" data-l="Ott et al. (2026)">Rugosidade estimada só para filtrar as condições, e a comparação entre os dois lados cancela o que é comum. Exige só rótulos de saúde</td></tr>
+    <tr><td>Velocidade</td><td class="tcc" data-l="TCC">20 a 120 km/h, sorteada continuamente (lição da grade fixa)</td><td class="ott" data-l="Ott et al. (2026)">≈ 20 a 133 km/h, em condução real</td></tr>
+    <tr><td>Representação</td><td class="tcc" data-l="TCC">10 coeficientes cepstrais (0,5 a 50 Hz, escala mel × 160), com média e desvio: 20 atributos</td><td class="ott" data-l="Ott et al. (2026)">6 conceitos: energia e frequência de pico em bandas escolhidas pelo modelo físico</td></tr>
+    <tr><td>Modelo</td><td class="tcc" data-l="TCC">Cascata de regressão logística (via) e regressão de Ridge (saúde)</td><td class="ott" data-l="Ott et al. (2026)">Rede siamesa (MLP compartilhada e cabeça de regressão)</td></tr>
+    <tr><td>Papel da física</td><td class="tcc" data-l="TCC">Gera todos os dados (modelo de 20 graus de liberdade)</td><td class="ott" data-l="Ott et al. (2026)">Não gera dados de treino; guia a coleta, o filtro de condições e as bandas</td></tr>
+    <tr><td>Saída</td><td class="tcc" data-l="TCC">Saúde absoluta, em %</td><td class="ott" data-l="Ott et al. (2026)">Distância normalizada entre −1 e 1, relativa ao vizinho</td></tr>
+    <tr><td>Generalização testada</td><td class="tcc" data-l="TCC">Perfis de via e velocidades inéditos; níveis de saúde fora da grade</td><td class="ott" data-l="Ott et al. (2026)">Um veículo inteiro fora do treino, com degradação em outros cantos</td></tr>
+    <tr><td>Resultado principal</td><td class="tcc" data-l="TCC">Erro absoluto médio de 3,186 p.p.; R² = 0,949; 3,002 p.p. em níveis não vistos</td><td class="ott" data-l="Ott et al. (2026)">0,86 de detecção, 1,00 sem alarme falso; ROC-AUC 0,94</td></tr>
+    <tr><td>Supera</td><td class="tcc" data-l="TCC">Random Forest, LSTM, NARX e rede informada pela física</td><td class="ott" data-l="Ott et al. (2026)">Método físico (Jautze) e CNN (Zehelein)</td></tr>
+    <tr><td>Limite principal</td><td class="tcc" data-l="TCC">Só simulação; não detecta perda isolada de amortecimento; sensível ao ganho e à fixação do sensor</td><td class="ott" data-l="Ott et al. (2026)">Relativo, então degradação simétrica passa despercebida; sem escala absoluta; só amortecedor passivo</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2 id="mapa">Onde cada um está</h2>
+<p>Dois eixos separam os trabalhos de diagnóstico. Um é a origem dos dados, simulação ou veículo real. O outro é o que a saída diz: uma classe, uma severidade relativa e ordenada, ou uma severidade absoluta e calibrada.</p>
+<div class="map" role="table" aria-label="Posição dos trabalhos">
+  <div class="corner"></div>
+  <div class="hd">Classe discreta</div>
+  <div class="hd">Severidade relativa, ordenada</div>
+  <div class="hd">Severidade absoluta, calibrada</div>
+
+  <div class="rh">Veículo real</div>
+  <div class="cell"><span class="pos">Veículo real · classe discreta</span>
+    <div class="w">Ott et al. (2025)<small>velocidade das rodas</small></div></div>
+  <div class="cell"><span class="pos">Veículo real · severidade relativa</span>
+    <div class="w ott">Ott et al. (2026)<small>velocidade das rodas, aos pares</small></div></div>
+  <div class="cell fronteira"><span class="pos">Veículo real · severidade absoluta</span>Nenhum destes trabalhos.<br>Esta é a fronteira.</div>
+
+  <div class="rh">Simulação</div>
+  <div class="cell vazio"><span class="pos">Simulação · classe discreta</span>—</div>
+  <div class="cell vazio"><span class="pos">Simulação · severidade relativa</span>—</div>
+  <div class="cell"><span class="pos">Simulação · severidade absoluta</span>
+    <div class="w tcc">Este TCC<small>um acelerômetro no assento</small></div></div>
+</div>
+<p class="small muted" style="margin-top:10px">Ficaram fora do mapa: Băicoianu, Stănoiu e Velea (2022), porque constroem um modelo substituto da resposta, não um diagnóstico; Ott et al. (2024), porque estudam em simulação o efeito da degradação nos sinais; e Zehelein, Hemmert-Pottmann e Lienkamp (2020), que classificam o defeito (coluna "classe discreta") a partir dos sinais do controle de estabilidade, mas cujo resumo não deixa claro se os dados são medidos ou simulados.</p>
+<p>O TCC e Ott et al. (2026) avançam em direções perpendiculares. Ott sai da classe para a severidade relativa e já está em dados reais. O TCC chega à severidade absoluta e calibrada, mas só em simulação. Nenhum destes trabalhos ocupa o canto que une as duas coisas.</p>
+<p>Os dois trabalhos também partem da mesma literatura: <strong>têm 7 referências em comum</strong> (Jardine et al., 2006; Guba et al., 2006; Bedük et al., 2013; Pacejka, 2006; Mastinu e Plöchl, 2014; Ott et al., 2024 e 2025). Plöchl, coautor de Ott (2026), organizou o manual que o TCC cita na Seção 3.1.</p>
+
+<h2 id="concordam">Onde concordam</h2>
+<div class="cards">
+  <div class="card">
+    <h3>A representação pesa mais que o modelo</h3>
+    <p class="ev tcc"><span class="tag tcc">TCC</span> Sobre descritores estatísticos, nem LSTM nem NARX estimam a saúde (R² ≈ 0); sobre coeficientes cepstrais, um modelo linear estima (Tabela 4). "A limitação estava na representação."</p>
+    <p class="ev ott"><span class="tag ott">Ott</span> Tirar os conceitos espectrais é o que mais derruba o desempenho: −0,26 na detecção e −0,10 nos verdadeiros negativos. A CNN sobre espectros brutos fica em 0,36.</p>
+    <p class="implica">Para o TCC, é uma confirmação independente, e em dados reais, do achado central.</p>
+  </div>
+  <div class="card">
+    <h3>Modelo pequeno sobre atributos espectrais vence fim a fim</h3>
+    <p class="ev tcc"><span class="tag tcc">TCC</span> A regressão de Ridge erra de seis a oito vezes menos que as alternativas (Tabela 5).</p>
+    <p class="ev ott"><span class="tag ott">Ott</span> A cabeça de regressão tem "pequena capacidade de propósito", e 6 conceitos bastam.</p>
+    <p class="implica">Uma terceira fonte, já citada no TCC, diz o mesmo: segundo o resumo de Zehelein, Hemmert-Pottmann e Lienkamp (2020), pré-processamento simples por FFT e redes pequenas bastam para uma alta taxa de detecção.</p>
+  </div>
+  <div class="card">
+    <h3>Pneu e via são os grandes confundidores</h3>
+    <p class="ev tcc"><span class="tag tcc">TCC</span> Pneu 20 % menos rígido desloca a estimativa em −15 p.p.; carga de 150 kg, em −9 p.p. (Seção 6.2). A via exige um estágio só para ela.</p>
+    <p class="ev ott"><span class="tag ott">Ott</span> A rigidez do pneu muda o pico da roda em ≈ 10 %, e a via afeta toda a banda, na mesma faixa de frequência da degradação.</p>
+  </div>
+  <div class="card">
+    <h3>Só diagnosticar quando o sinal permite</h3>
+    <p class="ev tcc"><span class="tag tcc">TCC</span> As falhas se concentram a 20 km/h (Seção 6.4) e em buracos (Seção 6.6). A conclusão propõe usar o giroscópio do celular para descartar curvas e frenagens.</p>
+    <p class="ev ott"><span class="tag ott">Ott</span> O "ambiente de inferência" faz exatamente isso, com limites de rugosidade, velocidade e aceleração. Sem ele, a detecção cai 0,20.</p>
+    <p class="implica">O que o TCC propõe como trabalho futuro, Ott mostra funcionando em dados reais.</p>
+  </div>
+</div>
+
+<h2 id="divergem">Onde divergem e o que isso significa para o TCC</h2>
+<div class="cards">
+  <div class="card">
+    <h3>Treinar com simulação</h3>
+    <p>O TCC treina e testa em simulação. Ott afirma que, pela lacuna entre simulação e realidade, o diagnóstico não pode ser projetado direto com dados simulados, e usa a simulação só para extrair conhecimento.</p>
+    <p>Um ponto merece atenção: o efeito que a simulação de Ott previa perto de 1,4 Hz <strong>não apareceu nas medições</strong>, e a assinatura principal do TCC está justamente na região dos modos da carroceria (energia migrando de ≈ 1,8 para ≈ 1,4 Hz).</p>
+    <p class="implica">Isso não refuta o TCC: em Ott a degradação é só de amortecimento e o sinal é a velocidade da roda, enquanto no TCC a migração vem da perda de rigidez, medida no assento. Mas é o primeiro ponto que uma validação experimental do TCC precisa conferir.</p>
+  </div>
+  <div class="card">
+    <h3>O defeito que um vê e o outro não</h3>
+    <p>Ott detecta exatamente o defeito que o TCC não detecta: a perda isolada de amortecimento. Com só o amortecimento a 50 %, o sistema do TCC estima 97,2 % de saúde (Seção 6.2).</p>
+    <p>Os dois modelos físicos concordam sobre onde está o efeito: perto da ressonância da roda. Em Ott, o efeito fica entre 11 e 16 Hz. No TCC, a razão de amortecimento do modo de salto da roda cai de 0,206 para 0,111 (Tabela 2).</p>
+    <p class="implica">No assento, a perda de amortecimento aparece sobretudo como aumento de nível (valor eficaz +16 %, Seção 6.2), e nível é justamente o que o TCC mostrou se confundir com o ganho do sensor, o pneu e a carga (16 p.p. por dB). Por isso continua em aberto se o assento enxerga esse defeito: há sinal, mas ele se mistura com o que não é suspensão.</p>
+  </div>
+  <div class="card">
+    <h3>Absoluto ou relativo</h3>
+    <p>Ott compara os dois lados do eixo. Isso cancela o que é comum aos dois (via, velocidade, carga), mas deixa passar a degradação simétrica. O TCC estima o valor absoluto de um canto e enxerga qualquer degradação dele, mas carrega todos os confundidores.</p>
+    <p class="implica">Uma ideia que a comparação sugere (não testada): degradar um único canto cria assimetria, e o modo mais sensível no TCC é o de rolagem e arfagem (modo 2, −15 %). A taxa de rolagem do giroscópio do celular poderia dar ao TCC uma medida relativa, análoga à comparação esquerda-direita de Ott.</p>
+  </div>
+  <div class="card">
+    <h3>Rótulo de via</h3>
+    <p>O estágio 1 do TCC precisa da classe de via no treino, o que a simulação dá de graça e o mundo real cobra caro. Ott (2026) diz ter resolvido justamente essa limitação do próprio artigo de 2025, que exigia rótulos de rugosidade.</p>
+    <p class="implica">Para levar o TCC a dados reais, a classe de via precisaria ser estimada sem rótulo ou substituída por um filtro de condições como o de Ott.</p>
+  </div>
+  <div class="card">
+    <h3>Que generalização se testa</h3>
+    <p>Ott testa num carro inteiro que não entrou no treino. O TCC testa vias e velocidades inéditas, mas com um único veículo e um único ocupante.</p>
+    <p class="implica">A generalização entre veículos é a limitação do TCC que o artigo deixa mais visível.</p>
+  </div>
+</div>
+
+<h2 id="fronteira">A fronteira do conhecimento em outubro de 2026</h2>
+<p class="small muted">Escopo: a fronteira aqui é traçada a partir do TCC, das 31 referências dele e de Ott et al. (2026). Não fiz uma busca sistemática na literatura. Na defesa, prefira dizer "entre os trabalhos que encontrei" a "ninguém fez".</p>
+<div class="front">
+  <div class="col">
+    <h3>Mostrado em veículo real <span class="tag ott">Ott 2026</span></h3>
+    <ul>
+      <li>Detectar a perda de óleo de um amortecedor pelas velocidades das rodas, num carro fora do treino, sem alarmes falsos no teste.</li>
+      <li>Ordenar a severidade (0, 30, 40 e 50 % de óleo a menos) por uma saída contínua e relativa.</li>
+      <li>Usar a simulação para escolher dados, condições e bandas, e não para treinar.</li>
+    </ul>
+  </div>
+  <div class="col">
+    <h3>Mostrado só em simulação <span class="tag tcc">TCC</span></h3>
+    <ul>
+      <li>Estimar a saúde absoluta de um canto com erro de ≈ 3 p.p., inclusive em níveis não vistos, com um único acelerômetro no assento e via desconhecida.</li>
+      <li>Identificar a classe de via pelo próprio sinal do assento.</li>
+      <li>Mostrar que uma grade fixa de velocidades falha entre seus pontos (76 p.p. de erro).</li>
+    </ul>
+  </div>
+  <div class="col aberto">
+    <h3>Em aberto</h3>
+    <ol>
+      <li>Severidade absoluta e calibrada em veículo real, com níveis intermediários não vistos.</li>
+      <li>Diagnóstico em dados reais com um sensor independente do carro, como um celular no assento.</li>
+      <li>Detectar pelo assento a perda isolada de amortecimento.</li>
+      <li>Degradação simétrica ou de vários cantos ao mesmo tempo (limite dos dois trabalhos).</li>
+      <li>Generalização entre veículos para um sensor no assento.</li>
+      <li>Amortecedores semiativos e ativos.</li>
+    </ol>
+  </div>
+</div>
+
+<h2 id="banca">Para a banca</h2>
+<p class="muted small">Respostas apoiadas no texto do TCC e no artigo, para o caso de alguém da banca trazer o artigo, citado ou não.</p>
+<div class="qa">
+  <p class="q">Já existe estimativa contínua da degradação de amortecedores?</p>
+  <p class="a">Sim, em Ott et al. (2026), mas ela é relativa: uma distância normalizada entre os dois amortecedores de um eixo, restrita à perda de óleo e sem unidade física. O TCC estima um valor absoluto de saúde, com erro em pontos percentuais, a partir de um sensor que não depende do veículo. A diferença é que o TCC faz isso só em simulação.</p>
+</div>
+<div class="qa">
+  <p class="q">O TCC resolve o problema da rugosidade desconhecida que Ott enfrenta?</p>
+  <p class="a">Em parte, e só em simulação. Ott et al. (2026) não dizem que a rugosidade os impede. Dizem que ela é um confundidor desconhecido na condução real e a contornam de dois jeitos: estimam a rugosidade de forma grosseira, só para decidir quando diagnosticar, e comparam os dois lados do eixo para cancelar o que é comum. O preço dessa escolha é a limitação que eles mesmos declaram: a saída é relativa, e a degradação simétrica passa despercebida. O TCC segue o caminho oposto: identifica a classe de via a partir do próprio sinal e condiciona a estimativa a ela, e é isso que permite um valor absoluto. Há três ressalvas. A identificação foi fácil na simulação (classes que diferem por um fator dois, sem ruído). Ela exige rótulos de via no treino. E, quando erra a via, o erro da saúde passa de 90 p.p. (Seção 6.4).</p>
+</div>
+<div class="qa">
+  <p class="q">Ott mostra que não se deve treinar só com simulação. Por que o TCC faz isso?</p>
+  <p class="a">O TCC não afirma o contrário: ele mede a ordem de grandeza alcançável em simulação e põe a validação experimental como condição para levar o método a campo (Seções 6.6 e 7). O artigo sugere o caminho: usar a simulação para escolher as bandas, as condições de diagnóstico e o plano de coleta, e treinar com dados medidos.</p>
+</div>
+<div class="qa">
+  <p class="q">O seu sistema detectaria o defeito que Ott detecta?</p>
+  <p class="a">Como está, não. Com só o amortecimento a 50 %, ele estima 97 % de saúde (Seção 6.2), e isso já está declarado como limitação. A comparação ajuda a explicar: no assento, a perda de amortecimento aparece sobretudo como mudança de nível, que se confunde com o ganho do sensor, o pneu e a carga.</p>
+</div>
+<div class="qa">
+  <p class="q">Por que não comparar os números com os de Ott?</p>
+  <p class="a">Porque as métricas não têm unidade comum. Ott reporta taxas de acerto de uma decisão binária e distâncias normalizadas; o TCC reporta erro absoluto em pontos percentuais de saúde.</p>
+</div>
+
+<h2 id="citar">Vale a pena citar agora?</h2>
+<div class="rec">
+  <h3>Sim, com o pacote mínimo abaixo</h3>
+  <p><strong>Por que citar:</strong></p>
+  <ul>
+    <li><strong>O texto atual ficou desatualizado.</strong> Desde 3/8/2026, a frase "os trabalhos de diagnóstico têm em comum a classificação entre estados discretos" (Seção 2.2) deixou de ser verdadeira. A Introdução repete a ideia.</li>
+    <li><strong>A banca tende a encontrar o artigo.</strong> Ele é do mesmo grupo da referência mais citada do TCC, está em acesso aberto e divide 7 referências com o trabalho. Numa busca no Crossref pelo artigo de 2024 de Ott, ele apareceu como segundo resultado.</li>
+    <li><strong>Ele fortalece o TCC.</strong> Confirma em dados reais que a representação espectral é o que mais pesa, e deixa mais nítido o que, entre esses trabalhos, só o TCC faz: estimativa absoluta, sensor fora do veículo e via desconhecida.</li>
+  </ul>
+  <p><strong>Custo, medido e não estimado:</strong> apliquei as alterações numa cópia do LaTeX no scratchpad e compilei com a mesma conferência de <code>compilar_tcc.sh</code>.</p>
+  <table class="stack">
+    <thead><tr><th>Versão</th><th class="num">Páginas</th><th class="num">Corpo (limite 15)</th><th class="num">Pós-texto (limite 5)</th><th>Situação</th></tr></thead>
+    <tbody>
+      <tr><td>Atual (12/10)</td><td class="num" data-l="Páginas">28</td><td class="num" data-l="Corpo (limite 15)">15</td><td class="num" data-l="Pós-texto (limite 5)">5</td><td data-l="Situação">p. 15 com 2 a 3 linhas livres</td></tr>
+      <tr><td><strong>Com o pacote mínimo</strong></td><td class="num" data-l="Páginas">28</td><td class="num" data-l="Corpo (limite 15)">15</td><td class="num" data-l="Pós-texto (limite 5)">5</td><td data-l="Situação"><strong>cabe</strong>; p. 15 fica cheia; sem linhas estourando nem citações indefinidas</td></tr>
+      <tr><td>Mínimo + frase de convergência na §6.1</td><td class="num" data-l="Páginas">29</td><td class="num" data-l="Corpo (limite 15)">16</td><td class="num" data-l="Pós-texto (limite 5)">5</td><td data-l="Situação">estoura o corpo</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="note" style="margin-top:14px">
+  <p><strong>O que você precisa saber antes de aplicar</strong></p>
+  <ul class="small" style="margin:0;padding-left:20px">
+    <li>O pacote <strong>usa a última folga do corpo</strong>. Se o orientador pedir mais texto depois, será preciso cortar algo. Os candidatos a corte já estão listados em <code>03-QA/revisoes/2026-10-04_revisao_banca_modelo_V8.md</code> (seção 4, limite de páginas).</li>
+    <li>A frase de convergência ficou de fora porque estoura o limite: "<em>…em dados reais, a ablação de Ott et al. (2026) também aponta a representação espectral como o componente de maior efeito</em>". Ela só entra se algo de cerca de 2 linhas sair do corpo.</li>
+    <li>Na lista de referências, a ordem fica Ott 2024, 2026, 2025. Isso vem do estilo <code>abntex2-alf</code>, que ordena pela lista completa de autores: em 2024 e 2026 o segundo autor é Gräber, em 2025 é Schels. Não precisa mexer.</li>
+    <li>Depois de aplicar, a página de referências e o audiolivro desta pasta ficam desatualizados (31 → 32 referências).</li>
+  </ul>
+</div>
+
+<h3>Como aplicar</h3>
+<pre><code>cd ~/Documentos/vscode/TCC---Gabriel-S-Mozel
+git apply 03-QA/estudo/2026-10-12_patch_citar_ott2026.diff
+bash 02-Scripts/Shell/compilar_tcc.sh --final
+
+# para desfazer:
+git apply -R 03-QA/estudo/2026-10-12_patch_citar_ott2026.diff</code></pre>
+
+<h3>As alterações, como aparecem no PDF</h3>
+<div class="edit">
+  <p class="onde">1 · Introdução, 3º parágrafo</p>
+  <p>…junto às rodas ou ao chassi, e classificam o estado do amortecedor em categorias discretas<ins> ou o comparam ao do amortecedor vizinho</ins>, ao passo que, em operação, a classe de via varia…</p>
+</div>
+<div class="edit">
+  <p class="onde">2 · Seção 2.2, nova frase depois de Ott et al. (2025)</p>
+  <p><ins>Em seguida, Ott et al. (2026) trocam a classe por uma distância contínua entre os estados de dois amortecedores vizinhos, estimada por uma rede siamesa sobre conceitos espectrais definidos com o modelo físico, e a avaliam em um veículo ausente do treinamento.</ins></p>
+</div>
+<div class="edit">
+  <p class="onde">3 · Seção 2.2, frase final</p>
+  <p>Os trabalhos de diagnóstico têm em comum <del>a classificação entre estados discretos e</del> o uso dos sensores do próprio veículo<ins>, e nenhum estima a degradação em escala absoluta</ins>.</p>
+</div>
+<div class="edit">
+  <p class="onde">4 · Tabela 1, nova linha antes de "Este trabalho"</p>
+  <dl class="ficha small">
+    <dt>Trabalho</dt><dd><ins>Ott et al. (2026)</ins></dd>
+    <dt>Sinal de entrada</dt><dd><ins>velocidade das rodas, aos pares</ins></dd>
+    <dt>Representação</dt><dd><ins>conceitos espectrais e rede siamesa</ins></dd>
+    <dt>Saída</dt><dd><ins>severidade relativa ao vizinho</ins></dd>
+    <dt>Diferença</dt><dd><ins>relativa, sem escala absoluta</ins></dd>
+  </dl>
+</div>
+<div class="edit">
+  <p class="onde">5 · Seção 2.3, último parágrafo</p>
+  <p>Nenhum dos trabalhos da Tabela 1 reúne a estimativa contínua<ins> e absoluta</ins> da degradação, a medição em um único ponto afastado da suspensão, o desconhecimento prévio da via e a variação contínua de velocidade…</p>
+</div>
+<div class="edit">
+  <p class="onde">6 · Seção 6.5, primeira frase</p>
+  <p>…Zehelein, Hemmert-Pottmann e Lienkamp (2020) e Ott et al. (2025) classificam o estado do amortecedor em categorias discretas, <ins>Ott et al. (2026) estimam uma distância normalizada entre dois amortecedores, </ins>e Băicoianu, Stănoiu e Velea (2022) constroem um modelo substituto, de modo que nenhum reporta erro na unidade estimada aqui.</p>
+</div>
+<div class="edit">
+  <p class="onde">7 · Seção 6.5, segunda frase</p>
+  <p>Além disso, Ott et al. (2025) <ins>e Ott et al. (2026) </ins>validam o diagnóstico em veículo real, <ins>o segundo em um veículo ausente do treinamento, </ins>o que este trabalho não faz.</p>
+</div>
+<div class="edit">
+  <p class="onde">8 · Referências, nova entrada no <code>.bib</code> (chave <code>ott2026</code>)</p>
+  <p><ins>OTT, L. et al. Physics-guided Siamese neural networks for continuous degradation severity evaluation of vehicle suspension dampers with a minimal sensor set. <strong>IEEE Access</strong>, v. 14, p. 124948–124959, 2026.</ins></p>
+</div>
+
+<footer>
+  <p>Fontes: o artigo completo (12 páginas), com as tabelas e figuras conferidas nas páginas renderizadas; o PDF do TCC de 12/10/2026 e os fontes <code>.tex</code>. O teste de páginas foi feito numa cópia do LaTeX no scratchpad; a cópia sem alterações reproduziu o PDF oficial palavra por palavra. O patch foi conferido com <code>git apply --check</code> e não foi aplicado. Nada fora de <code>03-QA/estudo/</code> foi alterado.</p>
+</footer>
+</div>
+<script>
+  const root = document.documentElement;
+  function applyTheme(t) { if (t) root.setAttribute("data-theme", t); else root.removeAttribute("data-theme"); }
+  try { applyTheme(localStorage.getItem("tcc-ott-theme")); } catch (e) {}
+  document.getElementById("themeToggle").addEventListener("click", () => {
+    const cur = root.getAttribute("data-theme");
+    const dark = cur ? cur === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+    const next = dark ? "light" : "dark";
+    applyTheme(next);
+    try { localStorage.setItem("tcc-ott-theme", next); } catch (e) {}
+  });
+</script>
+</body>
+</html>

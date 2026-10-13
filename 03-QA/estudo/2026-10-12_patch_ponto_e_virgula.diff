@@ -1,0 +1,10 @@
+--- a/01-Documentacao/LaTeX/config/configuracoes.cls
++++ b/01-Documentacao/LaTeX/config/configuracoes.cls
+@@ -80,6 +80,7 @@
+ \RequirePackage{newtxmath} % Símbolos matemáticos compatíveis com a família Times
+ \RequirePackage[no-math]{fontspec}
+ \setmainfont{Times New Roman}
++\XeTeXgenerateactualtext=1 % texto copiável correto (sem isso o ; vira U+037E)
+ \RequirePackage[protrusion=true,expansion=false]{microtype}
+ 
+ 

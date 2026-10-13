@@ -1,0 +1,387 @@
+[FAIXA 00 | Abertura]
+
+Audiolivro de estudo. Análise de vibrações utilizando machine learning para detecção de degradação de suspensão veicular.
+
+Trabalho de Conclusão de Curso de Gabriel Silva Mozel, em Engenharia Mecânica, na Universidade Federal do Rio Grande do Sul. Orientador: professor Herbert Martins Gomes. Comissão de avaliação: professora Letícia Fleck Fadel Miguel, professor Juan Pablo Raggio Quintas, professor Eduardo André Perondi e professor Walter Jesus Paucar Casas. Porto Alegre, outubro de 2026.
+
+Este audiolivro acompanha o texto do trabalho, capítulo por capítulo, adaptado para ser ouvido. As equações são descritas em palavras, as tabelas são resumidas pelos números que importam e as figuras são descritas. Alguns números secundários foram arredondados para facilitar a escuta. Os resultados principais aparecem com o valor exato do texto.
+
+A faixa um traz o resumo do trabalho. Da faixa dois à faixa oito estão os sete capítulos, da introdução à conclusão. A faixa nove cobre os apêndices. A faixa dez é uma revisão para a defesa, com os números principais e as perguntas mais prováveis da banca. No fim de cada capítulo há um resumo curto dos pontos para lembrar.
+
+[FAIXA 01 | Resumo do trabalho]
+
+Resumo do trabalho.
+
+A degradação de molas e amortecedores é gradual e silenciosa. Por isso, ou se trocam componentes que ainda funcionam, ou se continua usando conjuntos já comprometidos. Como qualquer telefone celular tem um acelerômetro, o trabalho estima o grau de degradação da suspensão dianteira esquerda de um veículo em movimento a partir de um único acelerômetro no assento, sem conhecer a via de antemão.
+
+A degradação é quantificada pela redução proporcional da rigidez e do amortecimento. Ela desloca a resposta em frequência sem alterar muito a amplitude. Um modelo de vinte graus de liberdade, que acopla o veículo completo à biodinâmica do condutor, gera catorze mil e quatrocentas simulações sobre perfis de via da norma ISO 8608.
+
+O sinal é descrito por coeficientes cepstrais em escala mel, entre meio hertz e cinquenta hertz, e processado em cascata. Uma regressão logística identifica a classe de rugosidade da via. Depois, uma regressão de Ridge estima a degradação, condicionada à classe prevista.
+
+Em oitocentas e sessenta e quatro simulações com perfis e velocidades inéditos, a via é identificada com noventa e nove vírgula novecentos e sete por cento de acurácia. Esse número vem da validação cruzada; no conjunto de teste propriamente dito, não houve nenhum erro de via. A degradação é estimada com erro absoluto médio de três vírgula cento e oitenta e seis pontos percentuais, e todas as predições ficam dentro de uma faixa de dez pontos percentuais. A cascata supera o Random Forest, as redes LSTM, os modelos NARX e as redes informadas pela física.
+
+Palavras-chave: manutenção preditiva, dinâmica veicular, coeficientes cepstrais em escala mel, aprendizado de máquina e ISO 8608.
+
+[FAIXA 02 | Capítulo 1, Introdução]
+
+Capítulo um. Introdução.
+
+O estudo da dinâmica vertical de veículos é um campo consolidado, mas continua evoluindo com a digitalização da indústria e com a busca por sistemas de transporte mais inteligentes. O trabalho se baseia na análise de vibrações de um sistema multicorpos: um veículo completo integrado a um modelo biomecânico do condutor, com vinte graus de liberdade ao todo. Esse modelo vem da dissertação de Fedatto, de 2019, e é a base numérica de todo o trabalho.
+
+A suspensão concilia três coisas: aderência, conforto e controle do veículo. Molas e amortecedores, porém, perdem desempenho de forma gradual e silenciosa. A troca, decidida por quilometragem ou por inspeção subjetiva, ora descarta componentes ainda operacionais, ora mantém em serviço conjuntos comprometidos. Isso afeta a dirigibilidade e a estabilidade do veículo, como mostram Guba e colaboradores, em 2006, e Bedük e colaboradores, em 2013. Um indicador quantitativo, obtido durante o uso, ajudaria a manutenção preditiva e permitiria identificar a degradação antes de níveis críticos.
+
+O monitoramento de condição por vibração já é prática consolidada na indústria, e os telefones celulares têm acelerômetros com taxas de amostragem da ordem de cem hertz ou mais. Os trabalhos de diagnóstico de suspensão, porém, usam em sua maioria os sensores do próprio veículo, junto às rodas ou ao chassi, e classificam o amortecedor em categorias discretas. Além disso, em operação, a classe de via muda e não é conhecida de antemão.
+
+Daí vem a pergunta de pesquisa. É possível estimar o grau de degradação da suspensão de um veículo em movimento a partir da vibração medida em um único ponto, no assento do ocupante, sem conhecer a classe de rugosidade da via?
+
+O trabalho é numérico. Todos os dados vêm de simulação, sem medições em veículo real. A degradação estudada é um defeito idealizado: a perda simultânea de rigidez e de amortecimento de um único canto da suspensão. O sistema não identifica o desgaste isolado do amortecedor, ponto que volta na discussão.
+
+O objetivo geral é estimar o grau de degradação da suspensão dianteira esquerda a partir de um único acelerômetro no assento, sem conhecimento prévio da via. Os objetivos específicos são quatro. Primeiro, implementar o modelo de vinte graus de liberdade e verificar a sua conversão a partir do código de origem. Segundo, gerar o banco de simulações sobre perfis de via normalizados e extrair do sinal de aceleração os atributos candidatos. Terceiro, treinar e comparar modelos de aprendizado de máquina de formulações diferentes, sobre os mesmos dados e a mesma partição. Quarto, avaliar a estimativa da degradação em condições ausentes do treinamento.
+
+Pontos para lembrar. A pergunta tem três restrições: um único sensor, no assento, e via desconhecida. O trabalho é todo numérico. E a degradação é idealizada, com rigidez e amortecimento caindo juntos.
+
+[FAIXA 03 | Capítulo 2, Revisão bibliográfica]
+
+Capítulo dois. Revisão bibliográfica. A revisão está organizada em três temas.
+
+O primeiro tema é o monitoramento de condição por vibração. Jardine, Lin e Banjevic, em 2006, organizam a manutenção baseada em condição em três etapas: aquisição de dados, processamento e tomada de decisão. Surucu, Gadsden e Yawney, em 2023, revisam o uso de aprendizado de máquina nesse contexto. No próprio grupo de pesquisa do orientador, Menegazzo, em 2021, classificou anomalias de um componente industrial a partir de gravações sonoras, e Folz, também em 2021, classificou defeitos de máquinas rotativas a partir de vibração e de som. Os dois extraem coeficientes cepstrais em escala mel e os entregam a classificadores como o Random Forest. É um precedente direto para o uso desse descritor em diagnóstico mecânico. A diferença é que, nesses casos, o sinal é medido em pontos definidos da máquina, e não num veículo cuja excitação muda com a via e com a velocidade.
+
+O segundo tema é o diagnóstico de suspensões e de amortecedores. Guba e colaboradores, e Bedük e colaboradores, quantificam o efeito de amortecedores desgastados ou com falha sobre a dirigibilidade e a estabilidade, sem propor um método de detecção. Zehelein, Hemmert-Pottmann e Lienkamp, em 2020, diagnosticam defeitos de amortecedor com redes neurais convolucionais aplicadas aos sinais do controle eletrônico de estabilidade. Ott e colaboradores, em 2024, simulam como a degradação do amortecedor aparece nos sinais dos sensores do veículo. Em 2025, o mesmo grupo usa esse conhecimento para acrescentar perdas auxiliares, informadas pela física, a um classificador do estado do amortecedor, alimentado pela velocidade das rodas e testado em veículo real. Já Băicoianu, Stănoiu e Velea, em 2022, treinam uma rede neural com dados de um modelo de suspensão simulado para prever curso, velocidade e aceleração. Isso é um modelo substituto da resposta, e não um diagnóstico. Os trabalhos de diagnóstico têm duas coisas em comum: classificam estados discretos e usam os sensores do próprio veículo.
+
+O terceiro tema são os descritores cepstrais e os modelos de aprendizado. Os coeficientes cepstrais em escala mel foram propostos por Davis e Mermelstein, em 1980, para o reconhecimento de fala, sobre a escala perceptual de Stevens, Volkmann e Newman, de 1937. Abdul e Al-Talabani, em 2022, revisam aplicações fora do áudio, entre elas a detecção de falhas em rolamentos e engrenagens por vibração. Comprimir o envelope espectral em uma dezena de coeficientes permite ajustar modelos com poucas amostras por condição. A regressão de Ridge, de Hoerl e Kennard, de 1970, trata a colinearidade, que é esperada entre coeficientes vizinhos. Hastie, Tibshirani e Friedman situam o compromisso entre viés e variância, que favorece modelos de menor capacidade nesse regime. As alternativas avaliadas incluem as redes recorrentes, de Hochreiter e Schmidhuber, de 1997, os modelos autorregressivos não lineares, de Leontaritis e Billings, de 1985, e o aprendizado informado pela física, de Raissi e colaboradores e de Karniadakis e colaboradores, com perdas auxiliares, como em Sheth e Kahou e no trabalho de Ott de 2025.
+
+A revisão fecha com a Tabela 1, uma síntese que compara os trabalhos pelo sinal de entrada, pela representação, pela saída e pela diferença em relação a este trabalho. Zehelein usa os sensores do controle de estabilidade e classes discretas. Băicoianu faz um modelo substituto. Menegazzo e Folz usam coeficientes cepstrais, mas em máquinas, com pontos de medição fixos. Ott usa a velocidade das rodas e classes discretas. Este trabalho usa a aceleração no assento, descrita por coeficientes cepstrais de meio a cinquenta hertz, e estima a degradação de forma contínua, com a ressalva de que os dados são de simulação. Nenhum dos trabalhos da tabela reúne as quatro coisas: estimativa contínua da degradação, medição num único ponto afastado da suspensão, desconhecimento prévio da via e variação contínua de velocidade. Essa combinação é o que o trabalho investiga.
+
+Pontos para lembrar. A lacuna é a combinação de quatro características: saída contínua, um único ponto de medição longe da suspensão, via desconhecida e velocidade variando continuamente. O coeficiente cepstral vem do reconhecimento de fala e já foi usado em diagnóstico de máquinas no próprio grupo de pesquisa. O trabalho mais próximo é o de Ott, de 2025, que classifica o amortecedor em classes, a partir da velocidade das rodas, num carro real.
+
+[FAIXA 04 | Capítulo 3, Fundamentação teórica]
+
+Capítulo três. Fundamentação teórica. São seis tópicos: o modelo de vinte graus de liberdade, a excitação pela via, a integração numérica, o modelo de degradação, os coeficientes cepstrais e os modelos de estimativa.
+
+Seção três ponto um. O modelo de vinte graus de liberdade.
+
+O conjunto formado pelo veículo e pelo ocupante é modelado com massas concentradas, isto é, corpos rígidos ligados por molas e amortecedores viscosos, abordagem descrita no manual de Mastinu e Plöchl. Um modelo de veículo completo é acoplado a um modelo biodinâmico do condutor, de Liang e Chiang.
+
+Sete graus de liberdade descrevem o veículo. São o movimento vertical, a arfagem e a rolagem da carroceria, e o movimento vertical de cada uma das quatro rodas, que são as massas não suspensas. Cada roda se apoia na via por um pneu modelado como uma mola linear em contato permanente, como em Pacejka, e se liga à carroceria pelo conjunto de mola e amortecedor. Os outros treze graus de liberdade descrevem o assento e o ocupante, representado por doze massas, da pelve até a cabeça. Isso permite avaliar a vibração de corpo inteiro segundo a norma ISO 2631, parte 1. Como o ocupante está acoplado ao assento, o sinal medido ali inclui também a resposta do corpo.
+
+A Figura 1 mostra o modelo, a suspensão dianteira esquerda, cuja degradação se quer estimar, e dois pontos de medição. O assento é o único sensor do sistema proposto. O chassi só é usado numa configuração de referência, para comparação.
+
+A equação de movimento tem a forma clássica. A matriz de massa vezes o vetor das acelerações, mais a matriz de amortecimento vezes o vetor das velocidades, mais a matriz de rigidez vezes o vetor dos deslocamentos, é igual ao vetor das forças. O vetor das forças reúne o peso próprio e a excitação que chega pelos pneus. Um detalhe importante: a matriz de amortecimento é montada a partir dos amortecedores discretos e não é proporcional às matrizes de massa e de rigidez. Por isso o sistema não admite o desacoplamento modal clássico, e os seus modos são complexos.
+
+Seção três ponto dois. A excitação pelo perfil da via, segundo a ISO 8608.
+
+A norma ISO 8608 descreve a irregularidade da via pela densidade espectral de potência do deslocamento vertical, em função da frequência espacial, medida em ciclos por metro. A densidade é igual a um valor de referência multiplicado pela razão entre a frequência espacial e a frequência de referência, elevada a menos dois. Ou seja, ela cai com o quadrado da frequência espacial. O expoente dois é chamado de expoente de ondulação. A frequência de referência é de um décimo de ciclo por metro, e o valor da densidade nesse ponto define a classe da via.
+
+As classes vão de A até H. As quatro primeiras, de A até D, vão do pavimento em bom estado ao degradado. Cada classe tem quatro vezes a densidade espectral da anterior, o que corresponde ao dobro da amplitude eficaz. Os perfis são sintetizados pela soma de harmônicas com fases sorteadas, entre um centésimo e dois vírgula cinco ciclos por metro. Cada sorteio é uma realização diferente da mesma classe.
+
+A velocidade converte a frequência espacial em frequência no tempo: a frequência em hertz é a velocidade vezes a frequência espacial. Então a velocidade funciona como um fator de escala do eixo de frequência da excitação. É por isso que ela entra como dado de entrada dos modelos.
+
+Seção três ponto três. A integração numérica.
+
+A resposta é calculada pelo método de Newmark, de 1959, na variante de aceleração média, que é estável para qualquer passo, mas não é exata. O passo é fixo, de um milissegundo. Isso dá pelo menos vinte pontos por período até cinquenta hertz, o limite da banda de análise, e mantém a taxa de amostragem em mil hertz em todas as velocidades.
+
+O modelo tem, porém, um modo a duzentos e trinta e sete hertz, nos graus de liberdade dezoito e dezenove do ocupante. Esse modo recebe só cerca de quatro pontos por período e aparece com período dezesseis por cento mais longo. Para medir o efeito desse erro, dez casos foram simulados com passo de um milissegundo e de um décimo de milissegundo, nas vias B, C e D, de vinte a cento e vinte quilômetros por hora. A saúde estimada pelo sistema final mudou no máximo zero vírgula cinquenta e quatro ponto percentual, com média de zero vírgula vinte e cinco, e a classe de via não mudou.
+
+Seção três ponto quatro. O modelo de degradação e a sua assinatura espectral.
+
+A degradação é um defeito idealizado. A rigidez da mola e o coeficiente do amortecedor da suspensão dianteira esquerda são reduzidos pelo mesmo fator. Os dois ficam iguais ao valor nominal, do componente novo, multiplicado pela saúde dividida por cem. A saúde vai de cinquenta a cem por cento e é igual a cem menos a degradação.
+
+Trata-se de uma hipótese de modelagem, e não de uma descrição geral das falhas reais. Vazamento de óleo e perda de gás reduzem sobretudo o amortecimento. A fadiga da mola reduz sobretudo a rigidez. E folgas introduzem não linearidades que um modelo linear não representa.
+
+A consequência dinâmica vem do problema de autovalores, que dá as frequências naturais e os modos de vibração. Num oscilador isolado, essa redução faria a frequência natural variar com a raiz quadrada da saúde, ou seja, cair vinte e nove por cento entre cem e cinquenta por cento. No modelo completo o efeito é menor, porque a suspensão degradada é só uma das rigidezes de cada modo.
+
+Um exemplo é o modo de salto da roda degradada. A massa não suspensa se apoia na mola da suspensão e também no pneu, que não se degrada. A frequência desse modo é aproximadamente um sobre dois pi vezes a raiz da soma das rigidezes da suspensão e do pneu, dividida pela massa da roda. Essa fórmula dá nove vírgula vinte e seis hertz com saúde de cem por cento, e oito vírgula cinquenta e dois hertz com cinquenta por cento. A solução completa dá valores muito próximos: nove vírgula três e oito vírgula cinquenta e quatro hertz.
+
+A Tabela 2 reúne os três modos que mais se deslocam entre cem e cinquenta por cento de saúde. O modo dois, de rolagem e arfagem da carroceria, cai de um vírgula seis para um vírgula trinta e seis hertz, uma redução de quinze por cento. É o modo mais sensível. O modo quatro, vertical e acoplado ao ocupante, cai de um vírgula noventa e seis para um vírgula noventa e um hertz, menos de três por cento. O modo oito, o salto da roda degradada, cai oito por cento, e a sua razão de amortecimento cai quase à metade, de cerca de zero vírgula vinte e um para zero vírgula onze. Nos outros dezessete modos, a variação não passa de dois décimos por cento.
+
+Agora, o ponto central desta seção. A perda de rigidez e a perda de amortecimento atuam em sentidos opostos sobre o valor eficaz do sinal no assento e se compensam em parte. A degradação conjunta, então, muda pouco a amplitude e redistribui a energia ao longo da frequência. Por isso, descritores de amplitude, como valor eficaz, curtose e fator de crista, tendem a ser pouco informativos. Descritores da distribuição espectral da energia tendem a separar os estados de saúde. Essa é a justificativa para usar coeficientes cepstrais.
+
+Seção três ponto cinco. Os coeficientes cepstrais em escala mel.
+
+Os coeficientes cepstrais em escala mel, conhecidos pela sigla MFCC, descrevem o envelope do espectro com poucos números. O cálculo, em cada quadro do sinal, tem cinco passos. Primeiro, aplica-se uma janela de Hann. Segundo, calcula-se o espectro de potência. Terceiro, soma-se a energia dentro de filtros triangulares distribuídos na escala mel. Quarto, toma-se o logaritmo de cada energia, somada a uma constante pequena que evita o logaritmo de zero. Quinto, aplica-se a transformada discreta do cosseno. O resultado são os coeficientes.
+
+Duas propriedades importam. O logaritmo transforma ganhos multiplicativos em somas. Separar a contribuição da via da resposta do veículo exigiria uma referência que um único acelerômetro não fornece. E a transformada do cosseno concentra a forma do envelope nos primeiros coeficientes.
+
+A adaptação principal do trabalho está na escala. A escala mel padrão é quase linear abaixo de mil hertz, e por isso, na banda de vibração veicular, ela não teria efeito. Então o eixo de frequência é multiplicado por cento e sessenta antes da conversão, de modo que cinquenta hertz correspondam a oito mil hertz. Isso equivale a um banco de filtros espaçados logaritmicamente, sintonizado na banda veicular.
+
+A banda vai de meio hertz, abaixo do qual predominam a deriva e o desvio de zero do sensor, até cinquenta hertz, acima do qual a dinâmica de interesse é considerada desprezível. São usados vinte e quatro filtros, dez coeficientes e quadros de cinco segundos, com avanço de dois segundos e meio. A resolução em frequência é de dois décimos de hertz. Ela é da ordem do deslocamento total do modo dois entre cem e cinquenta por cento, de vinte e quatro centésimos de hertz, e maior que o deslocamento num degrau de dez pontos percentuais, de três a cerca de sete centésimos de hertz. Ou seja, o descritor não acompanha o pico do modo; ele acompanha a redistribuição da energia na banda.
+
+A Figura 2 mostra as etapas do cálculo para o sinal do assento na via C a oitenta quilômetros por hora: o banco de filtros, a energia logarítmica nas bandas, os coeficientes médios e a diferença em relação à saúde de cem por cento. A normalização do espectro, que torna os coeficientes comparáveis entre taxas de amostragem diferentes, está no Apêndice A.
+
+Seção três ponto seis. Os modelos de estimativa.
+
+A regressão de Ridge minimiza a soma dos quadrados dos resíduos mais uma penalização quadrática dos coeficientes, ponderada por um parâmetro chamado alfa. É adequada a atributos colineares e produz uma estimativa contínua. A regressão logística multinomial, usada para identificar a classe de via, estende o modelo linear a saídas categóricas. Foram avaliados ainda o Random Forest, como classificador e como regressor; a rede LSTM, de memória de longo e curto prazo; o modelo NARX, autorregressivo não linear com entrada exógena; e uma rede informada pela física que, inspirada em Ott e colaboradores, penaliza estimativas incompatíveis com a relação esperada entre saúde e frequência.
+
+Pontos para lembrar. Vinte graus de liberdade, sete do carro e treze do assento e do ocupante. Vias A a D da ISO 8608, cada classe com o dobro da amplitude da anterior. Método de Newmark com passo de um milissegundo. A degradação reduz rigidez e amortecimento juntos, o que muda pouco a amplitude e desloca energia no espectro, e o modo mais sensível é o de rolagem e arfagem, que cai quinze por cento. Os coeficientes cepstrais usam a escala mel com o eixo multiplicado por cento e sessenta, de meio a cinquenta hertz, com dez coeficientes.
+
+[FAIXA 05 | Capítulo 4, Metodologia]
+
+Capítulo quatro. Metodologia. O fluxo vai da verificação do modelo até as métricas de avaliação.
+
+Seção quatro ponto um. A verificação da implementação.
+
+O simulador converte para Python uma implementação anterior em MATLAB, de Fedatto, de 2019. A conversão foi conferida parâmetro a parâmetro e matriz a matriz contra o código de origem. As séries temporais das duas versões não foram comparadas. A conferência encontrou uma divergência na matriz de rigidez, que tinha coeficientes de amortecimento no lugar de rigidezes. Essa correção, somada à mudança de massa descrita a seguir, exigiu refazer todas as simulações e alterou em cerca de quinze por cento o valor eficaz no assento.
+
+Há duas diferenças deliberadas em relação à origem. A primeira é o passo fixo de um milissegundo. A segunda é a massa de um segmento do ocupante, de trinta e dois vírgula sete quilogramas, no lugar de sessenta e dois vírgula sete, porque só o primeiro valor fecha a massa total declarada.
+
+Seção quatro ponto dois. A geração dos dados e o delineamento.
+
+Cada simulação produz trinta segundos de resposta, a mil hertz, para uma combinação de três fatores: a classe de via, de A a D, a velocidade, de vinte a cento e vinte quilômetros por hora, e a saúde, de cinquenta a cem por cento. O banco principal soma catorze mil e quatrocentas simulações, ou cento e vinte horas de sinal. Cada campanha cobre as quatro classes de via em partes iguais.
+
+As campanhas são identificadas por letras, que não têm relação com as classes de via. A campanha A tem mil quinhentas e oitenta e quatro simulações, com onze realizações de via, e foi usada na classificação da via. A campanha B, com cento e quarenta e quatro, validou a correção do simulador. A campanha C, com quatro mil trezentas e vinte simulações, em trinta realizações e seis velocidades fixas, foi usada na comparação entre modelos. A campanha D, com sete mil novecentas e vinte, numa grade de saúde de cinco em cinco pontos percentuais, serviu a um estudo de resolução que não foi reportado. E o teste fora da grade, com quatrocentas e trinta e duas simulações, usa níveis de saúde ausentes do treino.
+
+A campanha C e o teste fora da grade foram depois refeitos com velocidades sorteadas continuamente, sem nenhuma outra alteração. São essas versões que sustentam o sistema final.
+
+Um detalhe de delineamento. Na campanha C, os seis níveis de saúde de um mesmo par de classe e velocidade usam a mesma realização de via. O delineamento é pareado. Isso isola o efeito da degradação da variabilidade entre perfis, mas significa que as simulações de um mesmo grupo não são independentes.
+
+Seção quatro ponto três. Atributos, particionamento e validação.
+
+Foram avaliados dois tipos de atributo. De um lado, descritores estatísticos por janela, como valor eficaz, curtose e fator de crista. De outro, os dez coeficientes cepstrais. Os dois foram reduzidos à média e ao desvio padrão ao longo dos quadros.
+
+A partição é feita por realização de perfil de via. Das trinta realizações da campanha C, dezoito vão para o treino, seis para a validação e seis para o teste. Isso dá duas mil quinhentas e noventa e duas simulações de treino, oitocentas e sessenta e quatro de validação e oitocentas e sessenta e quatro de teste. Na versão de velocidades contínuas, nem o perfil nem a velocidade de um registro de teste aparecem no treino.
+
+A avaliação inclui ainda linhas de base triviais; um teste de permutação dos rótulos, que verifica se não há vazamento de informação; e validação cruzada em cinco dobras, agrupadas por realização de via.
+
+Seção quatro ponto quatro. A arquitetura em cascata e as métricas.
+
+O primeiro estágio recebe os vinte atributos cepstrais, que são a média e o desvio padrão de cada um dos dez coeficientes, mais a velocidade e o quadrado da velocidade. Com isso, identifica a classe de via por regressão logística. O segundo estágio recebe esses mesmos vinte e dois valores, mais a codificação da classe prevista, num total de vinte e seis atributos, e estima a saúde por regressão de Ridge. Como o segundo estágio usa a classe prevista, e não a verdadeira, o erro do primeiro estágio se propaga, como aconteceria em operação.
+
+A configuração proposta usa só o acelerômetro do assento. A configuração de referência acrescenta um acelerômetro no chassi.
+
+As métricas principais são o erro absoluto médio, em pontos percentuais, o coeficiente de determinação e a correlação de Spearman. Como leitura complementar, a saúde estimada é discretizada em seis faixas de dez pontos percentuais, o que permite calcular acurácia, F1 macro e matriz de confusão. Os modelos lineares e o Random Forest usam a biblioteca scikit-learn, e as redes neurais usam a biblioteca PyTorch.
+
+Pontos para lembrar. O simulador foi conferido contra o código em MATLAB, com uma divergência corrigida na matriz de rigidez. São catorze mil e quatrocentas simulações, ou cento e vinte horas de sinal. A partição é por realização de via, com dezoito, seis e seis realizações. O delineamento é pareado. E a cascata usa regressão logística para a via e regressão de Ridge para a saúde, com a via prevista.
+
+[FAIXA 06 | Capítulo 5, Testes numéricos e comparação entre os modelos]
+
+Capítulo cinco. Testes numéricos e comparação entre os modelos.
+
+Seção cinco ponto um. A verificação da assinatura espectral.
+
+A Figura 3 mostra a aceleração do assento na via C, a oitenta quilômetros por hora, com a mesma realização de via em todos os níveis de saúde. Entre cem e cinquenta por cento de saúde, a energia na região dos modos da carroceria migra de cerca de um vírgula oito para cerca de um vírgula quatro hertz, que é onde fica o modo dois degradado. O valor eficaz cai cerca de sete e meio por cento, e o centroide espectral cai cerca de quinze por cento, ambos de forma monotônica. Já a correlação entre os descritores de amplitude por janela e a saúde não passa de quinze centésimos, em módulo. Isso sustenta a escolha de uma representação espectral.
+
+Seção cinco ponto dois. O estágio um, a identificação da classe de via.
+
+No teste, com oitocentas e sessenta e quatro simulações de perfis ausentes do treino, não houve nenhum erro de classificação, o que dá acurácia de cem por cento. Na matriz de confusão, cada classe tem duzentos e dezesseis acertos e nenhum erro.
+
+Por que é tão fácil? Cada classe tem quatro vezes a densidade espectral da anterior. Então um degrau de classe desloca o coeficiente cepstral de ordem zero, que representa o nível de energia, de um valor proporcional ao logaritmo de quatro. A velocidade, que muda a amplitude na mesma ordem de grandeza, entra na entrada justamente para ser descontada.
+
+A ausência de erros vale para a partição de referência. Na validação cruzada agrupada, a acurácia é de noventa e nove vírgula novecentos e sete por cento, com desvio de quinze centésimos de ponto percentual, e houve erros em duas das cinco dobras. A classe de via é, portanto, praticamente determinada pelo sinal do assento. Mas essa é uma propriedade do problema simulado: as classes diferem por um fator dois em amplitude, e não há ruído de medição.
+
+Seção cinco ponto três. O efeito da representação do sinal.
+
+A Tabela 4 compara representações de entrada sobre os mesmos sinais. A classe de via, ligada ao nível de energia, é recuperada até por descritores estatísticos: a rede LSTM chega a F1 de zero vírgula noventa e nove, e o modelo NARX a zero vírgula noventa. Mas a saúde não é recuperada a partir de descritores estatísticos em nenhuma das formulações, nem pelas redes recorrentes. O coeficiente de determinação da LSTM e do NARX fica perto de zero, e a LSTM com perdas auxiliares chega a apenas dois centésimos. A regressão de Ridge sobre descritores estatísticos tem F1 de zero vírgula vinte e um. Já a mesma Ridge sobre coeficientes cepstrais chega a F1 de zero vírgula noventa.
+
+A conclusão é direta: a limitação estava na representação do sinal, e não na capacidade do modelo. Uma observação: todas essas linhas foram obtidas com o simulador anterior à correção da matriz de rigidez.
+
+Seção cinco ponto quatro. A comparação sistemática entre os modelos.
+
+A Tabela 5 compara cinco formulações sobre os mesmos atributos cepstrais, a mesma partição e o mesmo teste, com dois acelerômetros e a grade de seis velocidades. A regressão de Ridge acerta a faixa exata em noventa e cinco por cento dos casos, com F1 de zero vírgula noventa e cinco e erro de meio ponto percentual depois da discretização. O Random Forest classificador acerta sessenta e nove por cento. O Random Forest regressor, sessenta e oito. A rede informada pela física, sessenta e seis. E a regressão logística como classificador, sessenta e três. Ou seja, a Ridge erra de seis a oito vezes menos que qualquer alternativa. E é a única sem queda de F1 entre o treino e o teste. O Random Forest classificador vai de F1 igual a um no treino para zero vírgula sessenta e nove no teste, um sinal claro de sobreajuste.
+
+Uma segunda comparação usa uma campanha fatorial de quatrocentas e oitenta e quatro simulações, com onze velocidades e onze níveis de saúde fora das grades de treino. Oito variantes foram avaliadas na cascata completa, na Tabela 6. A melhor é a Ridge sobre coeficientes cepstrais, com assento e chassi e velocidades contínuas, com erro de dois vírgula cinquenta e cinco pontos percentuais. A mesma Ridge só com o assento erra três vírgula doze. A variante genérica, para hardware desconhecido, erra três vírgula trinta e seis. Depois vêm os modelos treinados com grade fixa de velocidade: a rede informada pela física, com seis vírgula setenta e seis; a Ridge com dois sensores, com sete vírgula oitenta e quatro; a LSTM com perdas auxiliares, com treze vírgula noventa e um; a Ridge sobre descritores estatísticos, com dezesseis vírgula três; e a Ridge só com o assento em grade fixa, com vinte e três vírgula sete.
+
+O resultado mais importante dessa tabela é este. Todas as variantes ajustadas com grade fixa de velocidade erram pelo menos o dobro das ajustadas com velocidades contínuas, seja qual for a formulação e o número de sensores. Nessa campanha, o delineamento do treino pesou mais que a instrumentação.
+
+Seção cinco ponto cinco. O sistema final e a comparação entre as configurações.
+
+O sistema final é a cascata com um único acelerômetro no assento, treinada na campanha de velocidades contínuas. A Figura 4 mostra a cascata de dois estágios. A Tabela 7 compara esse sistema com a referência de dois acelerômetros, no mesmo teste de oitocentas e sessenta e quatro simulações, com perfis e velocidades ausentes do treino.
+
+Com acelerômetro único, o erro absoluto médio é de três vírgula cento e oitenta e seis pontos percentuais. O coeficiente de determinação é de zero vírgula novecentos e quarenta e nove. A correlação de Spearman é de zero vírgula novecentos e setenta e nove. O acerto exato em seis faixas é de oitenta e dois vírgula cinco por cento, e cem por cento das estimativas ficam a no máximo uma faixa da correta. A acurácia do estágio um é de cem por cento.
+
+Com a referência, de assento e chassi, o erro é de dois vírgula duzentos e sessenta e quatro. O coeficiente de determinação é de zero vírgula novecentos e setenta e três, a correlação de Spearman de zero vírgula novecentos e oitenta e cinco, e o acerto exato de noventa e dois vírgula nove por cento. Também aqui, cem por cento das estimativas ficam a no máximo uma faixa da correta.
+
+Ou seja, o acelerômetro do chassi reduz o erro em zero vírgula novecentos e vinte e um ponto percentual. Como o estágio um não errou nesse conjunto, o erro do sistema de sensor único com a classe informada é o mesmo, três vírgula cento e oitenta e seis.
+
+Na matriz de confusão do segundo estágio, na Figura 5, os erros de faixa se concentram no extremo superior. Quarenta e sete dos cento e quarenta e quatro registros com saúde real de cem por cento caem na faixa de noventa. Nesse nível, a estimativa média é de noventa e seis vírgula oito por cento, enquanto no nível de cinquenta por cento ela é de quarenta e nove, quase em cima do valor real.
+
+Seção cinco ponto seis. Linhas de base, permutação e validação cruzada.
+
+A Tabela 8 compara o sistema com previsores que ignoram o sinal ou o usam só em parte. Um sorteio uniforme entre cinquenta e cem por cento erra dezoito vírgula sete pontos percentuais. Prever sempre a média do treino, ou usar só a velocidade, ou só a classe de via, erra quinze. A cadeia completa, com vinte e seis atributos, erra três vírgula dezenove, ou seja, quatro vírgula sete vezes menos que a média do treino.
+
+Com os rótulos embaralhados, em cinco repetições, o erro volta a quinze vírgula zero oito, o nível da média. Isso indica que não há vazamento de informação entre as partições.
+
+Na validação cruzada agrupada, em cinco dobras, o erro é de três vírgula vinte e um com a classe real, e de três vírgula vinte e nove com a classe prevista. Essa diferença mede o custo de propagar o erro do primeiro estágio. Diferenças menores que cerca de um décimo de ponto percentual não são interpretáveis com essa variabilidade. A acurácia do estágio um, nessa validação, é de noventa e nove vírgula novecentos e sete por cento, com intervalo de confiança de noventa e cinco por cento entre noventa e nove vírgula setecentos e setenta e cinco e cem por cento.
+
+Seção cinco ponto sete. Níveis de saúde ausentes do treino.
+
+Para verificar se o sistema estima de fato uma grandeza contínua, foram usadas quatrocentas e trinta e duas simulações com níveis de saúde fora da grade, como setenta e três e oitenta e um por cento, e velocidades também inéditas. O erro foi de três vírgula zero zero dois pontos percentuais com sensor único, e de dois vírgula trezentos e setenta e oito na referência, ambos com a classe prevista.
+
+A Figura 6 compara as formulações. A regressão produz quatrocentos e trinta e dois valores diferentes de saída, um por registro. A classificação produz apenas seis, que são os rótulos do treino. A primeira estima uma grandeza; a segunda apenas reconhece rótulos.
+
+Seção cinco ponto oito. Estudos de robustez e de delineamento.
+
+O estudo de maior consequência trata das velocidades. Na primeira formulação, as velocidades formavam uma grade de seis valores, a mesma no treino e no teste. Uma varredura de quinze velocidades, com perfis inéditos, nas vias B e C e com saúde de setenta e de noventa por cento, mostrou erro médio de três vírgula vinte e quatro pontos percentuais nos pontos da grade, mas de setenta e seis vírgula quarenta e quatro entre eles. Com velocidades sorteadas continuamente entre vinte e cento e vinte quilômetros por hora, o erro entre os pontos da grade cai para três vírgula sessenta e nove, e para três vírgula oitenta e um na varredura inteira. A Figura 7 mostra essa comparação.
+
+Quanto à aquisição, em seis registros reamostrados a quinhentos e a duzentos hertz, o erro do sistema final não mudou, ficando em um vírgula sessenta e quatro ponto percentual. Mas um ruído branco de cem e de trezentos micro g por raiz de hertz, níveis típicos dos acelerômetros microeletromecânicos dos celulares, elevou o erro para oito vírgula setenta e quatro e catorze vírgula sessenta e dois pontos percentuais. A variante pensada para hardware desconhecido, treinada com ruído, taxa e duração sorteados, ficou em dois vírgula quarenta e três e dois vírgula noventa nas mesmas condições. Na campanha fatorial, essa variante erra três vírgula trinta e seis, contra três vírgula doze do sistema final.
+
+Pontos para lembrar. A via foi identificada sem erros no teste, e com noventa e nove vírgula novecentos e sete por cento na validação cruzada. A saúde tem erro de três vírgula cento e oitenta e seis pontos percentuais com um sensor e de dois vírgula duzentos e sessenta e quatro com dois. O coeficiente de determinação é de zero vírgula novecentos e quarenta e nove. A regressão de Ridge vence todos os outros modelos. Com rótulos embaralhados, o erro volta a quinze, então não há vazamento. Fora da grade de saúde, o erro é de três vírgula zero zero dois. E a grade fixa de velocidades falha entre os pontos, com setenta e seis pontos percentuais de erro.
+
+[FAIXA 07 | Capítulo 6, Discussões e limitações]
+
+Capítulo seis. Discussões.
+
+Seção seis ponto um. O desempenho da regressão regularizada.
+
+Contra a expectativa inicial, um modelo linear regularizado supera as redes recorrentes e os conjuntos de árvores sobre os mesmos dados. Três fatores explicam isso.
+
+O primeiro é a relação entre o número de atributos e o número de amostras. O treino tem duas mil quinhentas e noventa e duas simulações, cento e oito por combinação de classe de via e nível de saúde. Nesse regime, a penalização quadrática reduz a variância do estimador mais do que introduz viés. Já os modelos de maior capacidade ajustam particularidades das realizações de via do treino.
+
+O segundo é a representação. A migração de energia da Figura 3 varia de forma monotônica com a saúde, como mostra o centroide espectral. A estrutura temporal do registro, que as redes recorrentes poderiam explorar, pouco acrescenta, porque a excitação é estacionária em cada simulação. E as mesmas redes fracassam sobre descritores estatísticos, que não carregam a informação espectral.
+
+O terceiro é o sobreajuste. O Random Forest classificador cai de F1 igual a um no treino para zero vírgula sessenta e nove no teste, enquanto a regressão regularizada tem F1 de teste maior que o de treino. Como a partição é por realização de via, essa diferença mede a capacidade de transferir o aprendizado para perfis inéditos.
+
+A formulação contínua também importa para a manutenção preditiva, que acompanha a evolução de uma grandeza no tempo. A regressão responde a níveis nunca vistos e permite que o critério de intervenção seja definido pelo usuário, e não fixado nas fronteiras das classes do treino.
+
+Seção seis ponto dois. O alcance do descritor: o que é medido e o que não é.
+
+Como a degradação reduz rigidez e amortecimento juntos, e a frequência depende da rigidez, resta saber quanto do desempenho vem de cada perda. Uma verificação exploratória, com doze a dezoito registros por condição nas vias B e C, degradou um parâmetro de cada vez e passou o resultado pelo sistema treinado.
+
+Com só a rigidez a cinquenta por cento, o sistema estima cinquenta e seis vírgula um por cento de saúde, quase o valor certo. Com só o amortecimento a cinquenta por cento, estima noventa e sete vírgula dois por cento, ou seja, não percebe a degradação. A setenta e cinco por cento, as estimativas são de setenta e sete e de noventa e cinco vírgula quatro por cento. Em relação à suspensão íntegra, o amortecimento reduzido à metade aumenta o valor eficaz do assento em dezesseis por cento, e a rigidez reduzida o diminui em catorze por cento.
+
+A conclusão é que o descritor responde principalmente à perda de rigidez. O sistema não deve ser apresentado como detector de amortecedor desgastado, um defeito de natureza dissipativa, como o diagnosticado por Ott e colaboradores. Essa restrição reflete o treino sob a hipótese de degradação conjunta. Um modelo treinado com degradação isolada do amortecimento não foi avaliado.
+
+As mesmas verificações mostraram sensibilidade ao nível do sinal. Um ganho de três por cento no sensor deslocou a saúde estimada em cerca de quatro pontos percentuais, o equivalente a dezesseis pontos percentuais por decibel. Um pneu com rigidez vinte por cento menor, uma carga de cento e cinquenta quilogramas, e ocupantes de sessenta e de cento e dez quilogramas deslocaram a estimativa em menos quinze, menos nove, mais seis e menos dois pontos percentuais, sem alterar a classe de via identificada.
+
+Mudanças na forma do espectro são mais graves. Um telefone num suporte com ressonância de montagem a quatro ou a seis hertz, dentro da banda de diagnóstico, deslocou a estimativa de quarenta e cinco a setenta e cinco pontos percentuais para cima e comprometeu a identificação da via. Sobre uma espuma, com ressonância a vinte e cinco hertz, o deslocamento foi de nove pontos. Por isso, a medição por telefone pressupõe acoplamento rígido ao assento.
+
+Seção seis ponto três. As implicações do delineamento.
+
+O erro do modelo de grade fixa entre as velocidades do treino é mais de vinte vezes o erro sobre elas. A explicação é que a velocidade escala o eixo de frequência da excitação. Cada ponto da grade corresponde a uma posição diferente do espectro da via sobre o banco de filtros, e os dois estágios podem associar a classe e a saúde a essas posições, em vez de aprender uma relação que não dependa da velocidade. Entre vinte e cinco e trinta e cinco quilômetros por hora, o primeiro estágio erra a classe em todos os registros. A grade de um fator contínuo, portanto, não é uma escolha neutra. Avaliar só nos pontos da grade mede o desempenho nas condições vistas, e não numa condição qualquer.
+
+Seção seis ponto quatro. A avaliação da cadeia completa.
+
+Quarenta e oito simulações inéditas, em formato de intercâmbio, foram submetidas ao sistema só com as acelerações e a velocidade, sem nenhuma informação de via ou de saúde. O erro foi de seis vírgula cinquenta e três pontos percentuais com sensor único, e de quatro vírgula setenta e cinco na referência. A causa da diferença é conhecida. Em duas condições, ambas a vinte quilômetros por hora, o primeiro estágio errou a classe de via, e o segundo errou mais de noventa pontos percentuais em cada uma. Sem essas duas, o erro do sensor único é de dois vírgula setenta. A cascata depende do primeiro estágio, e essa dependência se concentra nas velocidades mais baixas.
+
+Seção seis ponto cinco. A comparação com a literatura.
+
+A comparação direta é limitada. Zehelein e colaboradores e Ott e colaboradores classificam o amortecedor em categorias discretas, e Băicoianu e colaboradores constroem um modelo substituto. Nenhum deles reporta erro na unidade estimada aqui. Além disso, Ott valida o diagnóstico em veículo real, o que este trabalho não faz. O resultado mostra a ordem de grandeza alcançável em simulação, sob a hipótese de degradação conjunta, sem estabelecer superioridade sobre os métodos existentes.
+
+Seção seis ponto seis. As limitações.
+
+São sete limitações.
+
+Primeira: os dados são só de simulação, sem validação experimental.
+
+Segunda: a degradação é a redução conjunta de rigidez e amortecimento de um único canto, e a degradação isolada do amortecimento não é identificada.
+
+Terceira: o nível e a forma do sinal dependem de fatores alheios à suspensão. O sensor precisa estar rigidamente preso ao assento, e o ruído de um acelerômetro de celular degrada o sistema final. A medição no bolso do ocupante, ou num banco desocupado, não foi avaliada.
+
+Quarta: o modelo é linear, com contato permanente entre o pneu e a via. Na via D, a força de contato calculada fica negativa em até cinco por cento do tempo, a cento e vinte quilômetros por hora e com saúde de cinquenta por cento, uma condição que um pneu real não sustenta. Nas vias A a C, isso ocorre no máximo em seis centésimos por cento do tempo.
+
+Quinta: a via é gaussiana e estacionária, e a média dos quadros não rejeita eventos impulsivos. Um buraco de três centímetros por um metro deslocou a estimativa em um a seis pontos percentuais. Em dois de dezoito registros, ambos na via B e com saúde de cem por cento, ele levou o primeiro estágio a errar a classe, com erro de noventa a cem pontos percentuais.
+
+Sexta: o treino cobre de cinquenta a cem por cento de saúde e de vinte a cento e vinte quilômetros por hora, e a rugosidade intermediária entre as classes não foi avaliada.
+
+Sétima: há um único veículo e um único ocupante, de noventa e um vírgula três quilogramas, em trajetória reta. As curvas excitam diretamente a rolagem, que faz parte do modo mais sensível à degradação, e não foram simuladas.
+
+Pontos para lembrar. A regressão de Ridge vence por três motivos: poucas amostras por condição, a representação certa e menos sobreajuste. O sistema detecta a perda de rigidez, e não a perda isolada de amortecimento. Ele é sensível ao ganho e à montagem do sensor. A grade fixa de velocidade não é uma escolha neutra. E as duas falhas da cadeia completa aconteceram a vinte quilômetros por hora.
+
+[FAIXA 08 | Capítulo 7, Conclusão]
+
+Capítulo sete. Conclusão.
+
+O trabalho investigou se o grau de degradação da suspensão de um veículo em movimento pode ser estimado a partir da vibração medida em um único ponto, no assento, sem conhecer a classe de rugosidade da via. Nos cenários numéricos avaliados, a resposta é sim.
+
+Com simulações de um modelo de vinte graus de liberdade, o sinal do assento é descrito por coeficientes cepstrais em escala mel, adaptada à banda de meio a cinquenta hertz, e processado em cascata: regressão logística para a classe de via e regressão de Ridge para a saúde, condicionada à classe prevista.
+
+No teste de oitocentas e sessenta e quatro simulações, com perfis e velocidades fora do treino, a classe de via foi identificada sem erros, e com noventa e nove vírgula novecentos e sete por cento na validação cruzada agrupada. A saúde foi estimada com erro absoluto médio de três vírgula cento e oitenta e seis pontos percentuais e coeficiente de determinação de zero vírgula novecentos e quarenta e nove, sem que nenhuma estimativa ficasse a mais de uma faixa da correta. Dispensar o acelerômetro do chassi custa zero vírgula novecentos e vinte e um ponto percentual. Em níveis de saúde fora da grade, o erro foi de três vírgula zero zero dois. Na cadeia completa a partir do sinal bruto, o erro subiu para seis vírgula cinquenta e três, por causa de duas condições a vinte quilômetros por hora em que o primeiro estágio errou a via. Sem elas, foi de dois vírgula setenta.
+
+As contribuições são três. A primeira é a escala mel reescalada para a banda veicular, sobre a qual um modelo linear estimou a saúde que os descritores estatísticos não permitiam estimar. A segunda é a constatação de que o desempenho medido numa grade fixa de velocidades não se estende aos intervalos entre os pontos. A terceira é a formulação por regressão, necessária para responder a níveis de degradação não vistos.
+
+As principais limitações delimitam esse resultado. Os dados são só de simulação, com um veículo, um ocupante, trajetória reta e via gaussiana. A degradação reduz rigidez e amortecimento juntos, e a perda isolada de amortecimento, falha típica do amortecedor, não é identificada. A estimativa depende do nível e da forma do sinal, e portanto do ganho e da fixação do sensor, do ruído, da rigidez dos pneus e da carga. E o modelo é linear, sem perda de contato do pneu, condição que a via D já viola em parte do tempo.
+
+A arquitetura dispensa sensores dedicados no chassi ou na suspensão. Basta um acelerômetro rigidamente preso ao assento, como o de um telefone celular, e a velocidade. O sistema foi organizado como um pacote de software autocontido. A conclusão vale no âmbito simulado. Levar o método para o campo depende de validação com veículo real, ocupantes de massas diferentes e perfis de via medidos, e do tratamento da sensibilidade ao nível e à montagem do sensor.
+
+Como próximos passos, o trabalho propõe cinco frentes. A validação experimental, com um acelerômetro de referência e um telefone celular em paralelo. A degradação independente de rigidez e de amortecimento, que inclui o desgaste isolado do amortecedor. O tratamento da dependência do nível de energia. O uso do giroscópio do telefone para descartar trechos com curva ou frenagem. E a extensão para vários cantos da suspensão.
+
+[FAIXA 09 | Apêndices]
+
+Apêndices.
+
+Apêndice A. A normalização do espectro e o pacote de software.
+
+O espectro de potência calculado pela transformada de Fourier de um segmento tem magnitude proporcional ao quadrado do número de amostras. Como o quadro tem duração fixa, esse número é proporcional à taxa de amostragem, e os coeficientes passariam a depender do hardware de aquisição, e não só do sinal. Para que registros com taxas diferentes produzam descritores comparáveis, o espectro é escalado para densidade espectral de potência, em aceleração ao quadrado por hertz, com o fator de correção da janela de Hann. A variante para hardware desconhecido usa essa normalização junto com o treino sob ruído, taxa e duração sorteados.
+
+O software do sistema final é um pacote autocontido, com o modelo treinado, o extrator de atributos, exemplos de simulação e um verificador que confere as métricas com as relatadas no texto. Ele depende só das bibliotecas NumPy, pandas e SciPy. A predição foi implementada sem depender do scikit-learn, para rodar em ambientes diferentes daquele em que os modelos foram ajustados.
+
+Apêndice B. Os parâmetros de referência.
+
+O modelo usa cerca de sessenta parâmetros concentrados, entre massas, rigidezes, coeficientes de amortecimento e distâncias, todos herdados de Fedatto. A tabela completa, as matrizes montadas e os registros da verificação estão no repositório do trabalho. O ocupante tem massa total de noventa e um vírgula três quilogramas, distribuída entre os treze graus de liberdade do modelo biodinâmico.
+
+Apêndice C. As campanhas de simulação.
+
+A Tabela C1 detalha as campanhas. Lembre que as letras identificam lotes de simulação, e não classes de via. Toda campanha cobre as quatro classes em partes iguais.
+
+A campanha A tem fase variável: cada simulação tem a sua própria realização de perfil, com onze sementes, grade de saúde de dez em dez pontos e seis velocidades fixas. São trezentas e noventa e seis simulações por classe de via.
+
+A campanha B tem fase fixa: os seis níveis de saúde de um mesmo par de via e velocidade compartilham o perfil, com uma semente. São trinta e seis por classe.
+
+A campanha C guarda só os coeficientes cepstrais, sem o sinal bruto, com trinta sementes. São mil e oitenta por classe. A campanha C com velocidades contínuas é a C refeita com seis velocidades por semente, sorteadas entre vinte e cento e vinte quilômetros por hora, num total de cento e oitenta valores distintos. É a base do sistema final.
+
+A campanha D tem grade de saúde de cinco em cinco pontos, com onze níveis e trinta sementes. São mil novecentas e oitenta por classe. As campanhas E e F são as mesmas simulações da D, com os coeficientes extraídos em quadros de dez e de quinze segundos.
+
+A campanha G é o teste fora da grade. Usa saúdes de cinquenta e cinco, sessenta e três, setenta e três, oitenta e um, oitenta e oito e noventa e cinco por cento, com três sementes, num total de cento e oito por classe. Ela também foi refeita com velocidades sorteadas.
+
+O banco principal de catorze mil e quatrocentas simulações reúne as campanhas A, B, C, D e G.
+
+Apêndice D. A classificação de vias segundo a ISO 8608.
+
+A norma classifica a via pelo valor da densidade espectral na frequência de referência, em oito classes, de A a H. Os limites crescem por um fator quatro de uma classe para a próxima, e cada classe tem o dobro da amplitude da anterior. A média geométrica da classe A é de dezesseis milionésimos de metro cúbico. A da classe B é de sessenta e quatro, a da C de duzentos e cinquenta e seis, e a da D de mil e vinte e quatro, sempre em milionésimos de metro cúbico. O trabalho usa as classes A a D.
+
+A Figura D1 sobrepõe aos limites da norma a densidade espectral do perfil sob a roda dianteira esquerda em quatro simulações, uma por classe, todas a oitenta quilômetros por hora e com saúde de cem por cento. Os perfis seguem a inclinação esperada, e cada classe fica um fator quatro acima da anterior.
+
+Mas há um achado importante. A densidade espectral gerada é a metade da nominal, com razão medida entre zero vírgula quatrocentos e noventa e oito e zero vírgula quinhentos e um. O gerador de perfis, herdado de Fedatto, atribui a cada harmônica uma amplitude igual à raiz da densidade vezes o intervalo de frequência, quando deveria ser a raiz de duas vezes esse produto. Assim, cada perfil fica meia classe abaixo da média geométrica, sobre o limite inferior da classe atribuída. A via C, por exemplo, fica sobre o limite entre B e C, com amplitude eficaz vinte e nove por cento menor que a nominal. A separação de um fator quatro entre as classes, que o primeiro estágio explora, não muda. Mas os rótulos de A a D correspondem a vias meia classe mais suaves que as médias da norma.
+
+[FAIXA 10 | Revisão para a defesa]
+
+Revisão para a defesa. Esta faixa reúne os números principais e as perguntas mais prováveis, com respostas tiradas do próprio texto.
+
+Primeiro, os números para saber de cor.
+
+Vinte graus de liberdade: sete do veículo e treze do assento e do ocupante.
+
+Catorze mil e quatrocentas simulações, cento e vinte horas de sinal, a mil hertz.
+
+Vias A a D da ISO 8608, de vinte a cento e vinte quilômetros por hora, com saúde de cinquenta a cem por cento.
+
+Dez coeficientes cepstrais, vinte e quatro filtros, banda de meio a cinquenta hertz, eixo multiplicado por cento e sessenta e quadros de cinco segundos.
+
+Teste com oitocentas e sessenta e quatro simulações, com perfis e velocidades inéditos.
+
+Via: cem por cento no teste e noventa e nove vírgula novecentos e sete por cento na validação cruzada.
+
+Saúde com um sensor: três vírgula cento e oitenta e seis pontos percentuais, com coeficiente de determinação de zero vírgula novecentos e quarenta e nove.
+
+Saúde com dois sensores: dois vírgula duzentos e sessenta e quatro. A diferença é de zero vírgula novecentos e vinte e um.
+
+Fora da grade de saúde: três vírgula zero zero dois.
+
+Com rótulos embaralhados: quinze, o mesmo que prever a média.
+
+Com grade fixa de velocidade: setenta e seis pontos percentuais de erro entre os pontos da grade.
+
+Na cadeia completa: seis vírgula cinquenta e três, ou dois vírgula setenta sem os dois casos a vinte quilômetros por hora.
+
+Agora, as perguntas prováveis.
+
+Pergunta: por que um modelo linear ganhou das redes neurais? Resposta: por três motivos. Há poucas amostras por condição, cento e oito por combinação de via e saúde, e nesse regime a regularização reduz a variância mais do que cria viés. A informação está na distribuição espectral, que o coeficiente cepstral já entrega pronta, e a excitação é estacionária, então a estrutura temporal que a LSTM exploraria pouco acrescenta. E os modelos de maior capacidade sobreajustam as realizações de via do treino: o Random Forest cai de F1 igual a um para zero vírgula sessenta e nove.
+
+Pergunta: o sistema detecta amortecedor gasto? Resposta: não, e o texto diz isso explicitamente. Com só o amortecimento a cinquenta por cento, o sistema estima noventa e sete por cento de saúde. O descritor responde principalmente à perda de rigidez. Isso decorre da hipótese de treino, com rigidez e amortecimento caindo juntos. Treinar com degradação isolada do amortecimento é um dos próximos passos.
+
+Pergunta: por que usar coeficientes cepstrais, e não o valor eficaz ou a curtose? Resposta: porque a perda de rigidez e a de amortecimento agem em sentidos opostos sobre a amplitude e se compensam. A degradação muda pouco a amplitude e desloca energia no espectro. A correlação dos descritores de amplitude com a saúde não passa de quinze centésimos, e a Ridge sobre descritores estatísticos chega a F1 de zero vírgula vinte e um, contra zero vírgula noventa sobre coeficientes cepstrais.
+
+Pergunta: por que multiplicar a frequência por cento e sessenta? Resposta: a escala mel é quase linear abaixo de mil hertz. Aplicada direto à banda veicular, ela seria praticamente linear. Multiplicando por cento e sessenta, cinquenta hertz viram oito mil, e o banco de filtros passa a ser espaçado de forma logarítmica dentro da banda de interesse.
+
+Pergunta: como saber que não houve vazamento entre treino e teste? Resposta: a partição é por realização de via, e na versão final nem o perfil nem a velocidade do teste aparecem no treino. Com os rótulos embaralhados, o erro volta a quinze pontos, o nível da média. E a validação cruzada agrupada, em cinco dobras, dá três vírgula vinte e nove com a classe prevista, perto do resultado do teste.
+
+Pergunta: a identificação da via não está fácil demais? Resposta: sim, e o texto reconhece isso. As classes diferem por um fator dois em amplitude e não há ruído de medição, então a separabilidade é um atributo do problema simulado. Na validação cruzada houve erros em duas das cinco dobras, e na cadeia completa foram justamente os dois erros de via, a vinte quilômetros por hora, que mais pesaram no resultado.
+
+Pergunta: por que velocidades contínuas? Resposta: a velocidade escala o eixo de frequência da excitação. Com uma grade fixa, o modelo pode associar a classe e a saúde à posição do espectro da via em cada velocidade da grade, em vez de aprender uma relação que valha para qualquer velocidade. O erro entre os pontos da grade chegou a setenta e seis pontos percentuais. Com velocidades contínuas, caiu para três vírgula sete.
+
+Pergunta: dá para usar o celular no bolso? Resposta: isso não foi avaliado. O sistema pressupõe acoplamento rígido ao assento. Um suporte com ressonância a quatro ou a seis hertz deslocou a estimativa em quarenta e cinco a setenta e cinco pontos, e um ganho de três por cento no sensor deslocou cerca de quatro pontos.
+
+Pergunta: o simulador é confiável? Resposta: a conversão do código em MATLAB foi conferida parâmetro a parâmetro e matriz a matriz. Isso revelou uma divergência na matriz de rigidez, já corrigida, que mudou o valor eficaz no assento em cerca de quinze por cento. Mas as séries temporais das duas versões não foram comparadas, e não há validação experimental. O Apêndice D também mostra que o gerador de perfis herdado produz metade da densidade espectral nominal, então as vias são meia classe mais suaves que o rótulo indica.
+
+Pergunta: qual a diferença para o trabalho de Ott, de 2025? Resposta: Ott classifica o estado do amortecedor em classes discretas, a partir da velocidade das rodas, e valida num veículo real. Este trabalho estima a degradação de forma contínua, com um sensor no assento e sem conhecer a via, mas só em simulação e com degradação conjunta de rigidez e amortecimento. Por isso o texto não afirma superioridade, só a ordem de grandeza alcançável em simulação. Atenção: o mesmo grupo de Ott publicou em 2026, na revista IEEE Access, um artigo sobre avaliação contínua da severidade da degradação de amortecedores com um conjunto mínimo de sensores. O trabalho não cita esse artigo. Vale lê-lo antes da defesa, porque a banca pode trazê-lo.
+
+Fim do audiolivro. Bons estudos e boa defesa.

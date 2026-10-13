@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Referências do TCC</title>
+<meta name="description" content="As 31 referências do TCC de Gabriel Silva Mozel, em ordem, com o resumo de cada obra e o uso que o trabalho faz dela.">
+<style>
+  :root {
+    --bg: #f7f6f2;
+    --surface: #ffffff;
+    --surface-2: #f0eee8;
+    --text: #1d1d1b;
+    --muted: #5f5d57;
+    --border: #dedbd2;
+    --accent: #1f5f8b;
+    --accent-soft: #e3eef6;
+    --warn-bg: #fff4dc;
+    --warn-border: #e2b54d;
+    --t1: #2f6f4f; --t1-bg: #e2f1e8;
+    --t2: #7a4b12; --t2-bg: #f8ead6;
+    --t3: #1f5f8b; --t3-bg: #e3eef6;
+    --t4: #8a2f3c; --t4-bg: #f7e1e4;
+    --t5: #5b3f8c; --t5-bg: #ece5f7;
+    --t6: #3d5a5f; --t6-bg: #e0ecee;
+    --t7: #555048; --t7-bg: #ebe8e1;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #161614; --surface: #1f1f1c; --surface-2: #2a2a26; --text: #ecebe6; --muted: #a9a69c;
+      --border: #3a3934; --accent: #7db8e0; --accent-soft: #1d3342;
+      --warn-bg: #3a2f17; --warn-border: #a8842f;
+      --t1: #8fd3ad; --t1-bg: #1d3227; --t2: #e7b77a; --t2-bg: #3a2b19; --t3: #7db8e0; --t3-bg: #1d3342;
+      --t4: #ec9ba7; --t4-bg: #3d2228; --t5: #c3aef0; --t5-bg: #2d2540; --t6: #9cc7cd; --t6-bg: #213236;
+      --t7: #cfc9bd; --t7-bg: #2f2d29;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #161614; --surface: #1f1f1c; --surface-2: #2a2a26; --text: #ecebe6; --muted: #a9a69c;
+    --border: #3a3934; --accent: #7db8e0; --accent-soft: #1d3342;
+    --warn-bg: #3a2f17; --warn-border: #a8842f;
+    --t1: #8fd3ad; --t1-bg: #1d3227; --t2: #e7b77a; --t2-bg: #3a2b19; --t3: #7db8e0; --t3-bg: #1d3342;
+    --t4: #ec9ba7; --t4-bg: #3d2228; --t5: #c3aef0; --t5-bg: #2d2540; --t6: #9cc7cd; --t6-bg: #213236;
+    --t7: #cfc9bd; --t7-bg: #2f2d29;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 16px/1.6 "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  }
+  .wrap { max-width: 900px; margin: 0 auto; padding: 32px 16px 64px; }
+  header h1 { font-size: 1.9rem; line-height: 1.2; margin: 0 0 6px; letter-spacing: -0.01em; }
+  header .sub { color: var(--muted); margin: 0; }
+  header .sub strong { color: var(--text); font-weight: 600; }
+  h2 { font-size: 1.25rem; margin: 40px 0 12px; }
+  .panel { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 20px; }
+  .panel p { margin: 0 0 12px; }
+  .panel p:last-child { margin-bottom: 0; }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-top: 16px; }
+  .stat { background: var(--surface-2); border-radius: 10px; padding: 12px 14px; }
+  .stat b { display: block; font-size: 1.35rem; font-variant-numeric: tabular-nums; line-height: 1.2; }
+  .stat span { font-size: 0.85rem; color: var(--muted); }
+  .controls { position: sticky; top: 0; z-index: 5; background: var(--bg); padding: 12px 0; border-bottom: 1px solid var(--border); margin-bottom: 16px; }
+  .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .row + .row { margin-top: 10px; }
+  .seg { display: inline-flex; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+  .seg button { border: 0; background: var(--surface); color: var(--text); padding: 7px 12px; font: inherit; font-size: 0.9rem; cursor: pointer; }
+  .seg button + button { border-left: 1px solid var(--border); }
+  .seg button[aria-pressed="true"] { background: var(--accent); color: var(--surface); }
+  input[type="search"] {
+    flex: 1 1 220px; min-width: 0; padding: 7px 12px; border: 1px solid var(--border); border-radius: 8px;
+    background: var(--surface); color: var(--text); font: inherit; font-size: 0.95rem;
+  }
+  .chip {
+    border: 1px solid var(--border); background: var(--surface); color: var(--text); border-radius: 999px;
+    padding: 4px 11px; font: inherit; font-size: 0.82rem; cursor: pointer;
+  }
+  .chip[aria-pressed="true"] { border-color: currentColor; font-weight: 600; }
+  .chip .n { color: var(--muted); font-variant-numeric: tabular-nums; margin-left: 4px; }
+  .count { color: var(--muted); font-size: 0.85rem; margin-left: auto; }
+  ol.refs { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+  .ref { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 18px 20px; }
+  .ref-head { display: flex; gap: 14px; align-items: flex-start; }
+  .num {
+    flex: none; width: 34px; height: 34px; border-radius: 50%; background: var(--surface-2);
+    display: grid; place-items: center; font-weight: 700; font-variant-numeric: tabular-nums; font-size: 0.95rem;
+  }
+  .abnt { margin: 0; font-size: 0.95rem; }
+  .meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 10px 0 0 48px; }
+  .theme { font-size: 0.78rem; font-weight: 600; padding: 2px 10px; border-radius: 999px; }
+  .link { font-size: 0.85rem; color: var(--accent); text-decoration: none; overflow-wrap: anywhere; }
+  .link:hover { text-decoration: underline; }
+  .body { margin: 14px 0 0 48px; display: grid; gap: 12px; }
+  .body h3 { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin: 0 0 3px; font-weight: 700; }
+  .body p { margin: 0; }
+  .where { display: flex; flex-wrap: wrap; gap: 6px; }
+  .where span { font-size: 0.8rem; background: var(--surface-2); border-radius: 6px; padding: 2px 8px; }
+  .t1 { color: var(--t1); background: var(--t1-bg); } .t2 { color: var(--t2); background: var(--t2-bg); }
+  .t3 { color: var(--t3); background: var(--t3-bg); } .t4 { color: var(--t4); background: var(--t4-bg); }
+  .t5 { color: var(--t5); background: var(--t5-bg); } .t6 { color: var(--t6); background: var(--t6-bg); }
+  .t7 { color: var(--t7); background: var(--t7-bg); }
+  .chip.t1, .chip.t2, .chip.t3, .chip.t4, .chip.t5, .chip.t6, .chip.t7 { border-color: transparent; }
+  .chip.t1[aria-pressed="true"], .chip.t2[aria-pressed="true"], .chip.t3[aria-pressed="true"], .chip.t4[aria-pressed="true"],
+  .chip.t5[aria-pressed="true"], .chip.t6[aria-pressed="true"], .chip.t7[aria-pressed="true"] { border-color: currentColor; }
+  .empty { color: var(--muted); padding: 24px; text-align: center; }
+  .note { background: var(--warn-bg); border: 1px solid var(--warn-border); border-radius: 12px; padding: 18px 20px; }
+  .note h2 { margin: 0 0 8px; font-size: 1.05rem; }
+  .note p { margin: 0 0 10px; }
+  .note p:last-child { margin: 0; }
+  footer { margin-top: 40px; color: var(--muted); font-size: 0.85rem; }
+  .theme-toggle { float: right; }
+  @media (max-width: 560px) {
+    header h1 { font-size: 1.5rem; }
+    .meta, .body { margin-left: 0; }
+    .ref { padding: 16px; }
+    .count { margin-left: 0; width: 100%; }
+    .controls { position: static; }
+  }
+  @media print {
+    body { background: #fff; color: #000; font-size: 11pt; }
+    .controls, .theme-toggle { display: none; }
+    .ref, .panel, .note { break-inside: avoid; border-color: #bbb; }
+    .wrap { padding: 0; max-width: none; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <button class="chip theme-toggle" id="themeToggle" type="button" title="Alternar tema claro/escuro">Tema</button>
+    <h1>Referências do TCC</h1>
+    <p class="sub"><strong>Análise de vibrações utilizando machine learning para detecção de degradação de suspensão veicular</strong><br>
+      Gabriel Silva Mozel · Orientador: Prof. Herbert M. Gomes · UFRGS, Engenharia Mecânica · versão de 12/10/2026</p>
+  </header>
+
+  <h2>Resumo do trabalho</h2>
+  <section class="panel">
+    <p>Molas e amortecedores perdem desempenho aos poucos, e a troca por quilometragem ou inspeção subjetiva ora descarta peças boas, ora mantém peças comprometidas. O TCC pergunta se é possível <strong>estimar o grau de degradação da suspensão de um veículo em movimento usando apenas um acelerômetro no assento</strong> (como o de um celular), <strong>sem saber de antemão em que tipo de via o carro está</strong>.</p>
+    <p>O trabalho é numérico. Um modelo de <strong>20 graus de liberdade</strong> (veículo completo acoplado ao corpo do condutor, convertido de MATLAB para Python a partir de Fedatto, 2019) gera <strong>14.400 simulações</strong> sobre perfis de via da ISO 8608 (classes A a D, de 20 a 120 km/h). A degradação é idealizada: rigidez e amortecimento da suspensão dianteira esquerda caem juntos, de 100 % a 50 % de saúde. Esse defeito pouco muda a amplitude da vibração, mas desloca energia no espectro. Por isso o sinal é descrito por <strong>coeficientes cepstrais em escala mel (MFCC)</strong> reescalados para a banda de 0,5 a 50 Hz.</p>
+    <p>O sistema é uma <strong>cascata</strong>. A regressão logística identifica a classe de via, e a <strong>regressão de Ridge</strong> estima a saúde, condicionada à via predita. Em 864 simulações com perfis e velocidades inéditos, o sistema acerta a via em todos os casos (99,907 % na validação cruzada) e estima a saúde com <strong>erro absoluto médio de 3,186 pontos percentuais</strong>. Ele supera Random Forest, LSTM, NARX e PINN. O trabalho também mostrou que treinar com uma grade fixa de velocidades falha entre os pontos da grade, e que o descritor responde sobretudo à perda de rigidez, não à de amortecimento.</p>
+    <div class="stats">
+      <div class="stat"><b>31</b><span>referências</span></div>
+      <div class="stat"><b>14.400</b><span>simulações no banco principal</span></div>
+      <div class="stat"><b>3,186 p.p.</b><span>erro médio da saúde (1 sensor)</span></div>
+      <div class="stat"><b>99,907 %</b><span>acurácia da via (validação cruzada)</span></div>
+      <div class="stat"><b>0,949</b><span>coeficiente de determinação R²</span></div>
+    </div>
+  </section>
+
+  <h2>As 31 referências</h2>
+  <p style="margin:0 0 6px;color:var(--muted)">Cada cartão traz a referência como impressa no TCC, um resumo da obra citada e o uso que o trabalho faz dela. Os chips no fim do cartão indicam as seções em que a obra é citada.</p>
+
+  <div class="controls" role="region" aria-label="Ordenação e filtros">
+    <div class="row">
+      <div class="seg" role="group" aria-label="Ordem">
+        <button type="button" data-order="abnt" aria-pressed="true">Ordem da lista (ABNT)</button>
+        <button type="button" data-order="cit" aria-pressed="false">Ordem de citação no texto</button>
+      </div>
+      <input type="search" id="q" placeholder="Buscar autor, título, seção…" aria-label="Buscar">
+    </div>
+    <div class="row" id="themes"></div>
+  </div>
+
+  <ol class="refs" id="list"></ol>
+
+  <h2>Fora da lista</h2>
+  <section class="note">
+    <h2>Leitura recomendada antes da defesa</h2>
+    <p><strong>OTT, L.; GRÄBER, T.; UNTERREINER, M.; EDELMANN, J.; PLÖCHL, M.</strong> Physics-Guided Siamese Neural Networks for Continuous Degradation Severity Evaluation of Vehicle Suspension Dampers With a Minimal Sensor Set. <em>IEEE Access</em>, 2026. <a class="link" href="https://doi.org/10.1109/ACCESS.2026.3719349" target="_blank" rel="noopener">doi:10.1109/ACCESS.2026.3719349</a></p>
+    <p>O TCC ainda <strong>não cita</strong> este artigo, que é do mesmo grupo de Ott et al. (2024; 2025). Os autores estimam, em carros reais e a partir das velocidades das rodas, uma <strong>distância contínua entre os estados de dois amortecedores vizinhos</strong>, restrita à perda de óleo. Isso desatualiza a frase do TCC de que os trabalhos de diagnóstico classificam estados discretos (Seções 1 e 2.2), mas não a combinação reivindicada na Seção 2.3: estimativa absoluta, com um único sensor no assento e via desconhecida.</p>
+    <p>A análise completa está em <a class="link" href="2026-10-12_comparacao_Ott2026.html">2026-10-12_comparacao_Ott2026.html</a>, com a recomendação de citá-lo e um patch testado que cabe no limite de páginas.</p>
+  </section>
+
+  <footer>
+    Gerado em 12/10/2026 a partir de <code>01-Documentacao/LaTeX/TCC_Gabriel_Mozel.pdf</code> (28 páginas) e de <code>3-pos-texto/01-referencias.bib</code>. Os DOIs foram conferidos na API do Crossref. Obras sem DOI confiável (livros, normas ISO e TCCs/dissertações da UFRGS) ficaram sem link. Os resumos de Ott et al. (2025), Băicoianu et al. (2022), Abdul e Al-Talabani (2022), Folz (2021) e Menegazzo (2021) foram conferidos com os PDFs em <code>01-Documentacao/Referencias/artigos/</code>.
+  </footer>
+</div>
+
+<script>
+const THEMES = {
+  t1: "Modelo veicular e biodinâmico",
+  t2: "Normas",
+  t3: "Monitoramento de condição",
+  t4: "Diagnóstico de suspensão",
+  t5: "MFCC",
+  t6: "Modelos de aprendizado",
+  t7: "Software"
+};
+const SECOES = {
+  "§1": "Introdução",
+  "§2.1": "Monitoramento de condição por vibração",
+  "§2.2": "Diagnóstico de suspensões e de amortecedores",
+  "§2.3": "Descritores cepstrais e modelos de aprendizado",
+  "Tabela 1": "Síntese dos trabalhos que propõem diagnóstico ou descritor",
+  "§3.1": "Modelo de dinâmica vertical de vinte graus de liberdade",
+  "§3.2": "Excitação pelo perfil da via segundo a ISO 8608",
+  "§3.3": "Integração numérica da resposta",
+  "§3.6": "Modelos de estimativa avaliados",
+  "§4.1": "Verificação da implementação",
+  "§4.4": "Arquitetura em cascata e métricas",
+  "§6.2": "Alcance do descritor",
+  "§6.5": "Comparação com a literatura",
+  "Ap. A": "Normalização do espectro e pacote de software",
+  "Ap. B": "Parâmetros de referência da implementação",
+  "Ap. D": "Classificação de vias segundo a ISO 8608"
+};
+// abnt = posição na lista de referências do TCC; cit = ordem da primeira citação no texto
+const REFS = [
+  { abnt: 1, cit: 14, t: "t5", doi: "10.1109/ACCESS.2022.3223444",
+    ref: "ABDUL, Z. K.; AL-TALABANI, A. K. Mel frequency cepstral coefficient and its applications: A review. <strong>IEEE Access</strong>, v. 10, p. 122136–122158, 2022.",
+    resumo: "Revisão sobre os coeficientes cepstrais em escala mel (MFCC): como são calculados e em que áreas são usados, inclusive fora do áudio, em sinais de vibração e biomédicos. Discute escolhas que afetam o desempenho: usar o MFCC sozinho ou combinado com outros atributos, como série temporal ou como representação global, na forma padrão ou com parâmetros modificados, e com aprendizado clássico ou profundo.",
+    uso: "Justifica levar o MFCC para fora do áudio. A revisão registra seu uso na detecção de falhas em rolamentos e engrenagens por vibração, precedente para aplicá-lo à vibração veicular. Dois temas da revisão correspondem a escolhas do TCC: os parâmetros modificados (eixo de frequência multiplicado por 160) e a representação global (média e desvio padrão dos quadros).",
+    onde: ["§2.3"] },
+  { abnt: 2, cit: 11, t: "t4", doi: "10.1109/INISTA55318.2022.9894160",
+    ref: "BĂICOIANU, A.; STĂNOIU, P.; VELEA, M. A machine learning proposal for condition monitoring of vehicle suspension. In: TRANSILVANIA UNIVERSITY OF BRAŞOV. <strong>2022 International Conference on Innovations in Intelligent Systems and Applications (INISTA)</strong>. Białystok, Polônia, 2022.",
+    resumo: "Gera dados a partir de um modelo clássico de suspensão no Simcenter Amesim e treina uma rede neural, com ajuste de hiperparâmetros, para prever curso, velocidade e aceleração da suspensão. O objetivo é encurtar o desenvolvimento e a validação de componentes. É um modelo substituto (<em>surrogate</em>) da resposta dinâmica.",
+    uso: "Serve de contraste na revisão. Usa dados simulados de suspensão e aprendizado de máquina, como o TCC, mas constrói um modelo substituto da resposta e não diagnostica o estado da suspensão. Na Tabela 1 aparece como “modelo substituto; não estima estado”. Na Seção 6.5, é um dos trabalhos cuja métrica não pode ser comparada diretamente à do TCC.",
+    onde: ["§2.2", "Tabela 1", "§6.5"] },
+  { abnt: 3, cit: 3, t: "t4", doi: "10.1177/0954407012465242",
+    ref: "BEDÜK, M. D. et al. Effects of damper failure on vehicle stability. <strong>Proceedings of the Institution of Mechanical Engineers, Part D: Journal of Automobile Engineering</strong>, v. 227, n. 7, p. 1024–1039, 2013.",
+    resumo: "Investiga como a falha do amortecedor afeta a estabilidade e o comportamento dinâmico do veículo. Mede a consequência do defeito sobre a dirigibilidade, sem propor método de detecção.",
+    uso: "Sustenta a motivação (Seção 1): manter em serviço uma suspensão comprometida prejudica a dirigibilidade e a estabilidade, o que justifica um indicador quantitativo de degradação. Na revisão (Seção 2.2), aparece com Guba et al. (2006) entre os trabalhos que medem o efeito da falha sem detectá-la.",
+    onde: ["§1", "§2.2"] },
+  { abnt: 4, cit: 12, t: "t5", doi: "10.1109/TASSP.1980.1163420",
+    ref: "DAVIS, S.; MERMELSTEIN, P. Comparison of parametric representations for monosyllabic word recognition in continuously spoken sentences. <strong>IEEE Transactions on Acoustics, Speech, and Signal Processing</strong>, v. 28, n. 4, p. 357–366, 1980.",
+    resumo: "Compara representações paramétricas da fala, entre elas coeficientes derivados de predição linear e o cepstro em escala mel, no reconhecimento de palavras monossilábicas em fala contínua. Os coeficientes cepstrais em escala mel tiveram o melhor desempenho, e o artigo é a origem do MFCC como descritor padrão em reconhecimento de fala.",
+    uso: "É a origem do descritor central do TCC (Seção 2.3). O TCC usa a mesma cadeia de cálculo (janela de Hann, espectro de potência, banco de filtros mel, logaritmo e transformada do cosseno, Equação 6), adaptada à banda veicular de 0,5 a 50 Hz.",
+    onde: ["§2.3"] },
+  { abnt: 5, cit: 1, t: "t1", doi: null,
+    ref: "FEDATTO, L. P. <strong>Modelagem e Simulação da Dinâmica Vertical de Veículos com Modelos Biodinâmicos</strong>. Dissertação (Mestrado) — Universidade Federal do Rio Grande do Sul, Porto Alegre, 2019.",
+    resumo: "Dissertação de mestrado da UFRGS que modela e simula a dinâmica vertical de veículos acoplada a modelos biodinâmicos do ocupante. Inclui a implementação em MATLAB do veículo completo com o ocupante sentado (20 graus de liberdade) e do gerador de perfis de via.",
+    uso: "É a base numérica de todo o trabalho. O simulador do TCC converte essa implementação para Python e foi conferido parâmetro a parâmetro e matriz a matriz (Seção 4.1). Na conferência, uma divergência da conversão na matriz de rigidez foi corrigida, e duas diferenças são deliberadas: passo fixo de 1 ms e massa de um segmento de 32,697 kg em vez de 62,697 kg. Os cerca de 60 parâmetros (Apêndice B) e o gerador de perfis também vêm daí. No Apêndice D, o TCC mostra que esse gerador produz metade da densidade espectral nominal.",
+    onde: ["§1", "§4.1", "Ap. B", "Ap. D"] },
+  { abnt: 6, cit: 7, t: "t3", doi: null,
+    ref: "FOLZ, K. J. <strong>Aprendizado de máquina para detecção de anomalias em máquinas rotativas por sinais de vibração</strong>. Dissertação (Trabalho de Conclusão de Curso (Engenharia Mecânica)) — Universidade Federal do Rio Grande do Sul, Porto Alegre, 11 2021. Orientador: Herbert Martins Gomes.",
+    resumo: "TCC de Engenharia Mecânica da UFRGS, com o mesmo orientador. Analisa técnicas de aprendizado de máquina para classificar defeitos em máquinas rotativas (desbalanceamento, desalinhamento, defeitos de mancais e rolamentos) a partir de vibração e do som do motor, medidos em pontos estratégicos da máquina.",
+    uso: "É um precedente, no mesmo grupo de pesquisa, do uso de MFCC com classificadores como o Random Forest em diagnóstico mecânico (Seção 2.1). Na Tabela 1, marca a diferença: ali o sinal é tomado em pontos fixos da máquina, e no TCC a excitação varia com a via e a velocidade.",
+    onde: ["§2.1", "Tabela 1"] },
+  { abnt: 7, cit: 2, t: "t4", doi: "10.4271/2006-01-0563",
+    ref: "GUBA, S. et al. The impact of worn shocks on vehicle handling and stability. <strong>SAE Transactions</strong>, p. 400–408, 2006.",
+    resumo: "Avalia o impacto de amortecedores desgastados sobre a dirigibilidade e a estabilidade do veículo. Quantifica a consequência do desgaste, sem propor método de detecção.",
+    uso: "Tem a mesma função de Bedük et al. (2013). Na motivação (Seção 1), mostra que suspensões degradadas mantidas em serviço afetam a dirigibilidade. Na revisão (Seção 2.2), é um trabalho que mede o efeito do defeito sem detectá-lo.",
+    onde: ["§1", "§2.2"] },
+  { abnt: 8, cit: 30, t: "t7", doi: "10.1038/s41586-020-2649-2",
+    ref: "HARRIS, C. R. et al. Array programming with numpy. <strong>Nature</strong>, v. 585, p. 357–362, 2020.",
+    resumo: "Artigo de referência da biblioteca NumPy. Descreve o arranjo n-dimensional, a programação vetorizada e o papel da biblioteca como base do ecossistema científico em Python.",
+    uso: "É uma das três dependências do pacote do sistema final, com pandas e SciPy (Apêndice A). A predição desse pacote dispensa o scikit-learn para funcionar em outros ambientes.",
+    onde: ["Ap. A"] },
+  { abnt: 9, cit: 16, t: "t6", doi: "10.1007/978-0-387-84858-7",
+    ref: "HASTIE, T.; TIBSHIRANI, R.; FRIEDMAN, J. <strong>The Elements of Statistical Learning: Data Mining, Inference, and Prediction</strong>. 2. ed. Nova York: Springer, 2009.",
+    resumo: "Livro-texto de aprendizado estatístico. Trata de regressão linear e regularização (Ridge, Lasso), classificação, métodos de árvore e Random Forest, avaliação e seleção de modelos, e do compromisso entre viés e variância.",
+    uso: "Cumpre duas funções. Fundamenta o compromisso entre viés e variância que favorece modelos de menor capacidade quando há poucas amostras por condição (Seção 2.3, retomado na 6.1), o que explica a vitória da regressão de Ridge. Também é a referência do Random Forest, avaliado como classificador e como regressor (Seção 3.6).",
+    onde: ["§2.3", "§3.6"] },
+  { abnt: 10, cit: 17, t: "t6", doi: "10.1162/neco.1997.9.8.1735",
+    ref: "HOCHREITER, S.; SCHMIDHUBER, J. Long short-term memory. <strong>Neural Computation</strong>, v. 9, n. 8, p. 1735–1780, 1997.",
+    resumo: "Propõe a rede LSTM, uma rede recorrente com célula de memória e portas multiplicativas que mantêm o fluxo de erro ao longo do tempo. Contorna o desaparecimento do gradiente e permite aprender dependências de longo prazo em sequências.",
+    uso: "É a referência da LSTM, uma das alternativas avaliadas (Seções 2.3 e 3.6). Sobre descritores estatísticos, a LSTM identifica a via (F1 = 0,990), mas não a saúde (R² ≈ 0) (Tabela 4). Com perdas auxiliares, erra 13,909 p.p. na campanha fatorial (Tabela 6). O resultado mostra que o limite estava na representação do sinal, e não na capacidade do modelo.",
+    onde: ["§2.3", "§3.6"] },
+  { abnt: 11, cit: 15, t: "t6", doi: "10.1080/00401706.1970.10488634",
+    ref: "HOERL, A. E.; KENNARD, R. W. Ridge regression: Biased estimation for nonorthogonal problems. <strong>Technometrics</strong>, v. 12, n. 1, p. 55–67, 1970.",
+    resumo: "Introduz a regressão de Ridge, que soma aos mínimos quadrados uma penalização quadrática dos coeficientes. Com preditores colineares, aceita um pequeno viés em troca de grande redução da variância. Propõe também o “traço de Ridge” para escolher a penalização.",
+    uso: "É o modelo do segundo estágio da cascata, que estima a saúde contínua (Seções 2.3 e 3.6). A escolha se justifica pela colinearidade esperada entre coeficientes cepstrais vizinhos. O sistema final erra 3,186 p.p. com um acelerômetro, e a Ridge erra de seis a oito vezes menos que as alternativas na Tabela 5.",
+    onde: ["§2.3", "§3.6"] },
+  { abnt: 12, cit: 25, t: "t2", doi: null,
+    ref: "INTERNATIONAL ORGANIZATION FOR STANDARDIZATION. <strong>ISO 2631-1: Mechanical vibration and shock — Evaluation of human exposure to whole-body vibration — Part 1: General requirements</strong>. Genebra, 1997.",
+    resumo: "Norma que define como medir e avaliar a exposição humana à vibração de corpo inteiro (saúde, conforto e percepção), com ponderações em frequência e direções de medição para pessoas sentadas, em pé ou deitadas.",
+    uso: "Contextualiza o modelo biodinâmico (Seção 3.1). Com o ocupante representado por doze massas, da pelve à cabeça, o modelo permite avaliar a vibração de corpo inteiro conforme essa norma.",
+    onde: ["§3.1"] },
+  { abnt: 13, cit: 26, t: "t2", doi: null,
+    ref: "INTERNATIONAL ORGANIZATION FOR STANDARDIZATION. <strong>ISO 8608: Mechanical vibration — Road surface profiles — Reporting of measured data</strong>. Genebra, 2016.",
+    resumo: "Norma para relatar perfis de via medidos. Descreve o perfil pela densidade espectral de potência do deslocamento vertical, G<sub>d</sub>(n), e classifica as vias em oito classes (A a H) pelo valor de G<sub>d</sub> em n<sub>0</sub> = 0,1 ciclo/m. Os limites crescem por um fator 4 de uma classe para a seguinte.",
+    uso: "Define a excitação de todas as simulações (Seção 3.2, Equação 2): perfis das classes A a D, com w = 2, sintetizados na banda de 0,01 a 2,5 ciclo/m. O fator 4 entre classes, ou seja o dobro da amplitude, é o que o Estágio 1 explora para identificar a via. O Apêndice D confronta os perfis gerados com os limites da norma (Tabela D.1, Figura D.1).",
+    onde: ["§3.2", "Ap. D"] },
+  { abnt: 14, cit: 4, t: "t3", doi: "10.1016/j.ymssp.2005.09.012",
+    ref: "JARDINE, A. K. S.; LIN, D.; BANJEVIC, D. A review on machinery diagnostics and prognostics implementing condition-based maintenance. <strong>Mechanical Systems and Signal Processing</strong>, v. 20, n. 7, p. 1483–1510, 2006.",
+    resumo: "Revisão muito citada sobre diagnóstico e prognóstico de máquinas na manutenção baseada em condição. Organiza esse tipo de programa em três etapas: aquisição de dados, processamento e tomada de decisão. Revisa técnicas de processamento de sinais (como vibração) e modelos de diagnóstico e prognóstico.",
+    uso: "Situa o TCC no campo do monitoramento de condição por vibração, uma prática consolidada (Seção 1). Fornece a estrutura em três etapas da Seção 2.1, que o sistema proposto segue: acelerômetro no assento, MFCC e estimativa da saúde.",
+    onde: ["§1", "§2.1"] },
+  { abnt: 15, cit: 20, t: "t6", doi: "10.1038/s42254-021-00314-5",
+    ref: "KARNIADAKIS, G. E. et al. Physics-informed machine learning. <strong>Nature Reviews Physics</strong>, v. 3, n. 6, p. 422–440, 2021.",
+    resumo: "Revisão sobre aprendizado de máquina informado pela física. Mostra como embutir leis físicas nos dados, na arquitetura ou na função de perda, e discute aplicações, capacidades e limitações das redes informadas pela física.",
+    uso: "Com Raissi et al. (2019), fundamenta a rede informada pela física avaliada no TCC (Seções 2.3 e 3.6), que penaliza estimativas incompatíveis com a relação esperada entre saúde e frequência. Essa rede errou 3,681 p.p. na comparação da Tabela 5 e 6,756 p.p. na campanha fatorial (Tabela 6).",
+    onde: ["§2.3", "§3.6"] },
+  { abnt: 16, cit: 18, t: "t6", doi: "10.1080/0020718508961129",
+    ref: "LEONTARITIS, I. J.; BILLINGS, S. A. Input-output parametric models for non-linear systems — part i: deterministic non-linear systems. <strong>International Journal of Control</strong>, v. 41, n. 2, p. 303–328, 1985.",
+    resumo: "Formaliza os modelos entrada-saída para sistemas não lineares em que a saída atual depende de saídas e entradas passadas: o modelo autorregressivo não linear com entrada exógena (NARX) e sua extensão com ruído (NARMAX). A Parte I trata dos sistemas determinísticos e das condições para que essa representação exista.",
+    uso: "É a referência do NARX, uma das alternativas avaliadas (Seções 2.3 e 3.6), implementado como rede neural em PyTorch. Sobre descritores estatísticos, o NARX identifica a via com F1 = 0,898, mas não estima a saúde (R² ≈ 0) (Tabela 4).",
+    onde: ["§2.3", "§3.6"] },
+  { abnt: 17, cit: 23, t: "t1", doi: "10.1016/j.ergon.2006.06.008",
+    ref: "LIANG, C.-C.; CHIANG, C.-F. A study on biodynamic models of seated human subjects exposed to vertical vibration. <strong>International Journal of Industrial Ergonomics</strong>, v. 36, n. 10, p. 869–890, 2006.",
+    resumo: "Estudo comparativo de modelos biodinâmicos de massas concentradas para pessoas sentadas sob vibração vertical, confrontados com dados experimentais da literatura.",
+    uso: "É a fonte do modelo biodinâmico do condutor acoplado ao veículo (Seção 3.1). Treze dos vinte graus de liberdade descrevem o assento e o ocupante, de 91,308 kg (Apêndice B). Como o ocupante está acoplado ao assento, o sinal medido ali inclui a resposta do corpo.",
+    onde: ["§3.1", "Ap. B"] },
+  { abnt: 18, cit: 22, t: "t1", doi: "10.1201/b15560",
+    ref: "MASTINU, G.; PLÖCHL, M. (Ed.). <strong>Road and Off-road Vehicle System Dynamics Handbook</strong>. Boca Raton: CRC Press, 2014.",
+    resumo: "Manual de referência sobre a dinâmica de veículos rodoviários e fora de estrada: modelagem do veículo, suspensões, pneus, conforto e dirigibilidade.",
+    uso: "Fundamenta a modelagem por massas concentradas, com corpos rígidos ligados por molas e amortecedores viscosos, adotada no modelo de 20 graus de liberdade (Seção 3.1).",
+    onde: ["§3.1"] },
+  { abnt: 19, cit: 6, t: "t3", doi: null,
+    ref: "MENEGAZZO, A. S. <strong>Investigação de algoritmos de aprendizado de máquina para detecção de falhas em equipamentos industriais através de análise sonora</strong>. Dissertação (Trabalho de Conclusão de Curso (Engenharia Mecânica)) — Universidade Federal do Rio Grande do Sul, Porto Alegre, 5 2021. Orientador: Herbert Martins Gomes.",
+    resumo: "TCC de Engenharia Mecânica da UFRGS, com o mesmo orientador. Detecta anomalias sonoras em um componente industrial a partir de gravações de um banco de dados público. Treina um Random Forest e um perceptron multicamada sobre parâmetros acústicos, e ambos acertam mais de 95 % dos sons anômalos, com vantagem da rede neural.",
+    uso: "Tem a mesma função de Folz (2021): é precedente, no grupo de pesquisa, do MFCC com classificadores em diagnóstico mecânico (Seção 2.1). Na Tabela 1, a diferença está no objeto: uma máquina, e não um veículo.",
+    onde: ["§2.1", "Tabela 1"] },
+  { abnt: 20, cit: 27, t: "t1", doi: "10.1061/JMCEA3.0000098",
+    ref: "NEWMARK, N. M. A method of computation for structural dynamics. <strong>Journal of the Engineering Mechanics Division (ASCE)</strong>, v. 85, n. 3, p. 67–94, 1959.",
+    resumo: "Apresenta a família de métodos de integração passo a passo para a dinâmica estrutural, com parâmetros β e γ. A variante de aceleração média constante (β = 1/4, γ = 1/2) é incondicionalmente estável e tem erro de período.",
+    uso: "É o método de integração das equações de movimento (Seção 3.3), na variante de aceleração média, com passo fixo de 1 ms (1 kHz). O TCC mede o erro de período: o modo de 237 Hz do ocupante recebe 4,214 pontos por período e aparece 16 % mais longo. Com passo de 0,1 ms, a saúde estimada mudou no máximo 0,540 p.p.",
+    onde: ["§3.3"] },
+  { abnt: 21, cit: 9, t: "t4", doi: "10.1007/978-3-031-70392-8_122",
+    ref: "OTT, L. et al. Simulating effects of suspension damper degradation on common sensor signals for diagnosis models in the context of condition-based maintenance. In: <strong>Advanced Vehicle Control Symposium</strong>. [S.l.]: Springer, 2024. p. 869–875.",
+    resumo: "Usa um modelo de simulação para estudar como a degradação de amortecedores aparece nos sinais dos sensores comuns do veículo, com vistas a modelos de diagnóstico para manutenção baseada em condição.",
+    uso: "Na revisão (Seção 2.2), exemplifica o uso de simulação para relacionar a degradação do amortecedor aos sinais dos sensores, conhecimento que Ott et al. (2025) depois incorporam ao diagnóstico. Como o TCC, usa simulação, mas parte dos sensores do próprio veículo.",
+    onde: ["§2.2"] },
+  { abnt: 22, cit: 10, t: "t4", doi: "10.1109/IV64158.2025.11097637",
+    ref: "OTT, L. et al. Physics-informed auxiliary losses for learning generalisable diagnostic models for suspension dampers. In: <strong>2025 IEEE Intelligent Vehicles Symposium (IV)</strong>. Cluj-Napoca, Romênia: [s.n.], 2025. p. 1875–1882.",
+    resumo: "Propõe um diagnóstico de amortecedores informado pela física. Perdas auxiliares, derivadas de um modelo de simulação que liga a degradação do amortecedor aos sinais medidos, são somadas ao treino de um modelo padrão de aprendizado. O modelo usa a velocidade angular das rodas e foi testado em veículo real, com e sem amortecedores degradados. As perdas auxiliares melhoram o diagnóstico e reduzem os dados de treino necessários.",
+    uso: "É a referência mais próxima e a mais citada do TCC. Inspira a rede informada pela física avaliada (Seções 2.3 e 3.6). Na Tabela 1, contrasta com o TCC por classificar estados discretos a partir da velocidade das rodas. Na Seção 6.2, o defeito dissipativo que Ott diagnostica, a perda isolada de amortecimento, é justamente o que o sistema do TCC não detecta. Na Seção 6.5, lembra que Ott valida em veículo real, o que o TCC não faz.",
+    onde: ["§2.2", "§2.3", "Tabela 1", "§3.6", "§6.2", "§6.5"] },
+  { abnt: 23, cit: 24, t: "t1", doi: null,
+    ref: "PACEJKA, H. B. <strong>Tyre and Vehicle Dynamics</strong>. 2. ed. Oxford: Butterworth-Heinemann, 2006.",
+    resumo: "Livro-texto de referência sobre mecânica do pneu e dinâmica veicular. Trata das características do pneu, de modelos como a <em>Magic Formula</em> e de sua influência na dirigibilidade e na estabilidade.",
+    uso: "Sustenta a representação do pneu como rigidez vertical linear em contato permanente com a via (Seção 3.1). A hipótese tem custo: na via D, a força de contato calculada fica negativa em até 5 % do tempo, condição que um pneu real não sustenta (Seção 6.6).",
+    onde: ["§3.1"] },
+  { abnt: 24, cit: 29, t: "t7", doi: null, url: "https://arxiv.org/abs/1912.01703",
+    ref: "PASZKE, A. et al. Pytorch: An imperative style, high-performance deep learning library. <strong>Advances in Neural Information Processing Systems</strong>, v. 32, p. 8024–8035, 2019.",
+    resumo: "Apresenta o PyTorch, biblioteca de aprendizado profundo de estilo imperativo, com diferenciação automática e execução eficiente em GPU.",
+    uso: "Implementa as redes neurais avaliadas: LSTM, NARX e a rede informada pela física (Seção 4.4).",
+    onde: ["§4.4"] },
+  { abnt: 25, cit: 28, t: "t7", doi: null, url: "https://jmlr.org/papers/v12/pedregosa11a.html",
+    ref: "PEDREGOSA, F. et al. Scikit-learn: Machine learning in python. <strong>Journal of Machine Learning Research</strong>, v. 12, p. 2825–2830, 2011.",
+    resumo: "Apresenta o scikit-learn, biblioteca Python de aprendizado de máquina com interface uniforme para classificação, regressão, agrupamento e seleção de modelos.",
+    uso: "Implementa os modelos lineares (regressão logística e Ridge) e o Random Forest (Seção 4.4). No Apêndice A, o pacote final faz a predição sem depender dele, para rodar em ambientes diferentes daquele em que os modelos foram ajustados.",
+    onde: ["§4.4", "Ap. A"] },
+  { abnt: 26, cit: 19, t: "t6", doi: "10.1016/j.jcp.2018.10.045",
+    ref: "RAISSI, M.; PERDIKARIS, P.; KARNIADAKIS, G. E. Physics-informed neural networks: A deep learning framework for solving forward and inverse problems involving nonlinear partial differential equations. <strong>Journal of Computational Physics</strong>, v. 378, p. 686–707, 2019.",
+    resumo: "Introduz as redes neurais informadas pela física (PINNs). São redes treinadas para respeitar equações diferenciais, com o resíduo da equação incluído na função de perda, e resolvem problemas diretos (obter a solução) e inversos (identificar parâmetros) de equações diferenciais parciais não lineares.",
+    uso: "Com Karniadakis et al. (2021), é a base do aprendizado informado pela física avaliado no TCC (Seções 2.3 e 3.6).",
+    onde: ["§2.3", "§3.6"] },
+  { abnt: 27, cit: 21, t: "t6", doi: "10.52202/075280-1172",
+    ref: "SHETH, I.; KAHOU, S. E. Auxiliary losses for learning generalizable concept-based models. <strong>Advances in Neural Information Processing Systems</strong>, v. 36, 2023.",
+    resumo: "Propõe perdas auxiliares que, somadas à perda principal, melhoram a generalização e a interpretabilidade de modelos baseados em conceitos (<em>concept bottleneck models</em>).",
+    uso: "É a referência geral da técnica de perdas auxiliares (Seção 2.3), usada no TCC como em Ott et al. (2025): na rede informada pela física e na LSTM com perdas auxiliares, que chegou a R² = 0,020 sobre razões adimensionais (Tabela 4).",
+    onde: ["§2.3"] },
+  { abnt: 28, cit: 13, t: "t5", doi: "10.1121/1.1915893",
+    ref: "STEVENS, S. S.; VOLKMANN, J.; NEWMAN, E. B. A scale for the measurement of the psychological magnitude pitch. <strong>The Journal of the Acoustical Society of America</strong>, v. 8, n. 3, p. 185–190, 1937.",
+    resumo: "Propõe a escala mel, escala perceptual da altura do som obtida em experimentos com ouvintes. Ela é aproximadamente linear em frequência abaixo de cerca de 1 kHz e aproximadamente logarítmica acima.",
+    uso: "É a origem da escala sobre a qual o MFCC é construído (Seção 2.3). Ajuda a entender uma adaptação do TCC: como a escala é quase linear abaixo de 1 kHz, o eixo de frequência é multiplicado por 160 (50 Hz passam a 8 kHz), o que resulta num banco de filtros log-espaçado na banda veicular (Seção 3.5).",
+    onde: ["§2.3"] },
+  { abnt: 29, cit: 5, t: "t3", doi: "10.1016/j.eswa.2023.119738",
+    ref: "SURUCU, O.; GADSDEN, S. A.; YAWNEY, J. Condition monitoring using machine learning: A review of theory, applications, and recent advances. <strong>Expert Systems with Applications</strong>, v. 221, p. 119738, 2023.",
+    resumo: "Revisão sobre monitoramento de condição com aprendizado de máquina: teoria, aplicações industriais, métodos clássicos e de aprendizado profundo, avanços recentes e desafios em aberto.",
+    uso: "Mostra que o aprendizado de máquina é prática consolidada no monitoramento de condição (Seções 1 e 2.1), contexto em que o TCC se insere.",
+    onde: ["§1", "§2.1"] },
+  { abnt: 30, cit: 31, t: "t7", doi: "10.1038/s41592-019-0686-2",
+    ref: "VIRTANEN, P. et al. Scipy 1.0: fundamental algorithms for scientific computing in python. <strong>Nature Methods</strong>, v. 17, p. 261–272, 2020.",
+    resumo: "Artigo de referência do SciPy 1.0, com algoritmos fundamentais de computação científica em Python: álgebra linear, processamento de sinais, otimização, integração e estatística.",
+    uso: "É dependência do pacote do sistema final, com NumPy e pandas (Apêndice A).",
+    onde: ["Ap. A"] },
+  { abnt: 31, cit: 8, t: "t4", doi: "10.3390/jsan9010008",
+    ref: "ZEHELEIN, T.; HEMMERT-POTTMANN, T.; LIENKAMP, M. Diagnosing automotive damper defects using convolutional neural networks and electronic stability control sensor signals. <strong>Journal of Sensor and Actuator Networks</strong>, v. 9, n. 1, p. 8, 2020.",
+    resumo: "Diagnostica defeitos de amortecedor com redes neurais convolucionais aplicadas aos sinais dos sensores do controle eletrônico de estabilidade, já presentes no veículo, e classifica o estado do amortecedor.",
+    uso: "Exemplifica o padrão dominante na literatura (Seção 2.2, Tabela 1): sensores do próprio veículo e classes discretas, o oposto da estimativa contínua com um sensor no assento. Na Seção 6.5, mostra por que a comparação direta é limitada, já que o trabalho não reporta erro em pontos percentuais.",
+    onde: ["§2.2", "Tabela 1", "§6.5"] }
+];
+
+const state = { order: "abnt", theme: null, q: "" };
+const list = document.getElementById("list");
+const themesRow = document.getElementById("themes");
+const strip = s => s.replace(/<[^>]+>/g, "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+REFS.forEach(r => { r.text = strip([r.ref, r.resumo, r.uso, r.onde.join(" "), r.onde.map(s => SECOES[s]).join(" "), THEMES[r.t]].join(" ")); });
+
+function renderThemes() {
+  const counts = {};
+  REFS.forEach(r => counts[r.t] = (counts[r.t] || 0) + 1);
+  const all = `<button type="button" class="chip" data-theme="" aria-pressed="${state.theme === null}">Todos<span class="n">${REFS.length}</span></button>`;
+  themesRow.innerHTML = all + Object.entries(THEMES).map(([k, name]) =>
+    `<button type="button" class="chip ${k}" data-theme="${k}" aria-pressed="${state.theme === k}">${name}<span class="n">${counts[k]}</span></button>`
+  ).join("") + `<span class="count" id="count"></span>`;
+}
+
+function render() {
+  const q = strip(state.q.trim());
+  const items = REFS
+    .filter(r => !state.theme || r.t === state.theme)
+    .filter(r => !q || q.split(/\s+/).every(w => r.text.includes(w)))
+    .sort((a, b) => a[state.order] - b[state.order]);
+  document.getElementById("count").textContent = `${items.length} de ${REFS.length}`;
+  if (!items.length) { list.innerHTML = `<li class="empty">Nenhuma referência encontrada.</li>`; return; }
+  list.innerHTML = items.map(r => {
+    const href = r.doi ? `https://doi.org/${r.doi}` : r.url;
+    const label = r.doi ? `doi:${r.doi}` : (r.url ? r.url.replace(/^https?:\/\//, "") : "");
+    const link = href ? `<a class="link" href="${href}" target="_blank" rel="noopener">${label}</a>` : `<span class="link" style="color:var(--muted)">sem link</span>`;
+    const pos = state.order === "abnt"
+      ? `<span title="Posição na lista de referências">${r.abnt}</span>`
+      : `<span title="Ordem da primeira citação no texto">${r.cit}</span>`;
+    const other = state.order === "abnt" ? `${r.cit}ª citada no texto` : `nº ${r.abnt} na lista`;
+    return `<li class="ref">
+      <div class="ref-head"><div class="num">${pos}</div><p class="abnt">${r.ref}</p></div>
+      <div class="meta"><span class="theme ${r.t}">${THEMES[r.t]}</span>${link}<span style="font-size:.8rem;color:var(--muted)">· ${other}</span></div>
+      <div class="body">
+        <div><h3>Resumo da obra</h3><p>${r.resumo}</p></div>
+        <div><h3>Uso no TCC</h3><p>${r.uso}</p></div>
+        <div><h3>Onde aparece</h3><div class="where">${r.onde.map(s => `<span title="${SECOES[s] || ""}">${s} · ${SECOES[s] || ""}</span>`).join("")}</div></div>
+      </div>
+    </li>`;
+  }).join("");
+}
+
+document.querySelectorAll(".seg button").forEach(b => b.addEventListener("click", () => {
+  state.order = b.dataset.order;
+  document.querySelectorAll(".seg button").forEach(x => x.setAttribute("aria-pressed", x === b));
+  render();
+}));
+themesRow.addEventListener("click", e => {
+  const b = e.target.closest("button[data-theme]"); if (!b) return;
+  state.theme = b.dataset.theme || null;
+  themesRow.querySelectorAll("button[data-theme]").forEach(x => x.setAttribute("aria-pressed", (x.dataset.theme || null) === state.theme));
+  render();
+});
+document.getElementById("q").addEventListener("input", e => { state.q = e.target.value; render(); });
+
+const root = document.documentElement;
+function applyTheme(t) { if (t) root.setAttribute("data-theme", t); else root.removeAttribute("data-theme"); }
+try { applyTheme(localStorage.getItem("tcc-refs-theme")); } catch (e) {}
+document.getElementById("themeToggle").addEventListener("click", () => {
+  const dark = root.getAttribute("data-theme") ? root.getAttribute("data-theme") === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+  const next = dark ? "light" : "dark";
+  applyTheme(next);
+  try { localStorage.setItem("tcc-refs-theme", next); } catch (e) {}
+});
+
+renderThemes();
+render();
+</script>
+</body>
+</html>
