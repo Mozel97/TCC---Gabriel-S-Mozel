@@ -417,6 +417,9 @@
 \newcommand{\membrobancadois}[1]{\gdef\@membrobancadois{#1}}
 \newcommand{\@membrobancatres}{}
 \newcommand{\membrobancatres}[1]{\gdef\@membrobancatres{#1}}
+% Quarto membro opcional: vazio, a linha não é impressa.
+\newcommand{\@membrobancaquatro}{}
+\newcommand{\membrobancaquatro}[1]{\gdef\@membrobancaquatro{#1}}
 \newcommand{\@dataaprovacao}{}
 \newcommand{\dataaprovacao}[1]{\gdef\@dataaprovacao{#1}}
 

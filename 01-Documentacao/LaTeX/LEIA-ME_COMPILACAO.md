@@ -214,7 +214,8 @@ receita, que funciona com o XeLaTeX escolhido no passo 2. A pasta `build/` não 
 ## Gerar o PDF final
 
 1. **Preencha os campos em amarelo** de `dados.tex`: orientador (`\orientador`), os três
-   membros da banca (`\membrobancaum`, `\membrobancadois`, `\membrobancatres`) e a data
+   membros da banca (`\membrobancaum`, `\membrobancadois`, `\membrobancatres`; o quarto,
+   `\membrobancaquatro`, é opcional e só aparece se preenchido) e a data
    (`\dataaprovacao`). Troque `\colorbox{yellow}{...}` pelo texto final.
 2. **Agradecimentos** (opcional): escreva em `1-pre-texto/01-agradecimentos.tex`. A seção só
    aparece se o arquivo tiver texto.
