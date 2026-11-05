@@ -17,6 +17,8 @@ Gerado em 12/10/2026 a partir de `01-Documentacao/LaTeX/TCC_Gabriel_Mozel.pdf` (
 | `audiolivro/TCC_Gabriel_Mozel_audiolivro.mp3` | O audiolivro completo (62 min), num arquivo só, com marcadores de capítulo |
 | `audiolivro/faixas/*.mp3` | As mesmas 11 faixas em arquivos separados, com etiquetas de álbum |
 | `audiolivro/audiolivro.m3u` | Lista de reprodução das faixas |
+| `gerar_pdf_figura_modelo.py` | Refaz `0-figuras/fig15_modelo_20gl_completo.pdf` (Figura 1) a partir do SVG do Inkscape: converte os rótulos em fonte Symbol (θ, φ, ξ), que nesta máquina sairiam como letras latinas, imprime em PDF vetorial com o Chrome e recorta com o `pdfcrop`. Rode `python3 03-QA/estudo/gerar_pdf_figura_modelo.py` a partir da raiz depois de editar o SVG |
+| `2026-10-14_email_convite_banca.html` | E-mail de convite para a banca (Prof. Daniel), seguindo as sugestões do DEMEC: orientador, resumo no corpo e tabela de períodos de 01 a 04/12. Abrir no navegador, copiar tudo e colar no Gmail; assunto no título da página |
 
 ## Audiolivro
 

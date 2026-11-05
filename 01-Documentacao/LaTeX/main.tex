@@ -1,5 +1,17 @@
 \documentclass[portugues]{config/configuracoes}
 
+% Marcas de revisão: \apagado{...} risca o texto removido e \novo{...} grifa em
+% amarelo o texto que entra no lugar. Para a versão limpa, troque \revisaotrue
+% por \revisaofalse: o texto riscado some e o novo fica sem grifo.
+\usepackage[normalem]{ulem}
+\newif\ifrevisao \revisaotrue
+\ifrevisao
+    \newcommand{\apagado}[1]{\sout{#1}}
+    \newcommand{\novo}[1]{\bgroup\markoverwith{\textcolor{yellow}{\rule[-.5ex]{2pt}{2.5ex}}}\ULon{#1}}
+\else
+    \newcommand{\apagado}[1]{\ignorespaces}
+    \newcommand{\novo}[1]{#1}
+\fi
 
 \begin{document}
 

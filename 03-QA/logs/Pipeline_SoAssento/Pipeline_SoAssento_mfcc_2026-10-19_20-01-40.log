@@ -1,0 +1,230 @@
+2026-10-19 20:01:40 [INFO] ######################################################################
+  PIPELINE SÓ-ASSENTO — sem o acelerômetro do chassi
+######################################################################
+2026-10-19 20:01:40 [INFO] Dados  : /home/gabriel-s-mozel/Documentos/vscode/TCC---Gabriel-S-Mozel/02-Scripts/Python/dados/mfcc — 4320 simulações, 30 rodadas
+2026-10-19 20:01:40 [INFO] Split  : treino 2592 | val 864 | teste 864 (por rodada)
+2026-10-19 20:01:40 [INFO] Grade  : 6 classes de 10 p.p. — [50, 60, 70, 80, 90, 100]
+2026-10-19 20:01:40 [INFO] Entradas — Estágio 1: 22 features (20 MFCC assento + vel + vel²)
+2026-10-19 20:01:40 [INFO] Entradas — Estágio 2: 26 features (as 22 + pista one-hot)
+
+2026-10-19 20:01:40 [INFO] ======================================================================
+  ESTÁGIO 1 — classe da via, só com o assento
+======================================================================
+2026-10-19 20:01:40 [INFO] 
+======================================================================
+  ESTÁGIO 1 — Treino
+======================================================================
+  Acurácia : 100.00 %
+  F1 macro : 1.0000
+
+  Matriz de confusão (linhas=real, colunas=predito):
+             1     2     3     4
+     1     648     0     0     0
+     2       0   648     0     0
+     3       0     0   648     0
+     4       0     0     0   648
+
+              precision    recall  f1-score   support
+
+           1     1.0000    1.0000    1.0000       648
+           2     1.0000    1.0000    1.0000       648
+           3     1.0000    1.0000    1.0000       648
+           4     1.0000    1.0000    1.0000       648
+
+    accuracy                         1.0000      2592
+   macro avg     1.0000    1.0000    1.0000      2592
+weighted avg     1.0000    1.0000    1.0000      2592
+
+2026-10-19 20:01:40 [INFO] 
+======================================================================
+  ESTÁGIO 1 — Val
+======================================================================
+  Acurácia : 100.00 %
+  F1 macro : 1.0000
+
+  Matriz de confusão (linhas=real, colunas=predito):
+             1     2     3     4
+     1     216     0     0     0
+     2       0   216     0     0
+     3       0     0   216     0
+     4       0     0     0   216
+
+              precision    recall  f1-score   support
+
+           1     1.0000    1.0000    1.0000       216
+           2     1.0000    1.0000    1.0000       216
+           3     1.0000    1.0000    1.0000       216
+           4     1.0000    1.0000    1.0000       216
+
+    accuracy                         1.0000       864
+   macro avg     1.0000    1.0000    1.0000       864
+weighted avg     1.0000    1.0000    1.0000       864
+
+2026-10-19 20:01:40 [INFO] 
+======================================================================
+  ESTÁGIO 1 — Teste
+======================================================================
+  Acurácia : 100.00 %
+  F1 macro : 1.0000
+
+  Matriz de confusão (linhas=real, colunas=predito):
+             1     2     3     4
+     1     216     0     0     0
+     2       0   216     0     0
+     3       0     0   216     0
+     4       0     0     0   216
+
+              precision    recall  f1-score   support
+
+           1     1.0000    1.0000    1.0000       216
+           2     1.0000    1.0000    1.0000       216
+           3     1.0000    1.0000    1.0000       216
+           4     1.0000    1.0000    1.0000       216
+
+    accuracy                         1.0000       864
+   macro avg     1.0000    1.0000    1.0000       864
+weighted avg     1.0000    1.0000    1.0000       864
+
+2026-10-19 20:01:40 [INFO] ======================================================================
+  ESTÁGIO 2 — degradação, só com o assento + pista
+======================================================================
+2026-10-19 20:01:41 [INFO] Alpha escolhido (LOOCV interno ao treino): 0.0100
+
+2026-10-19 20:01:41 [INFO] 
+======================================================================
+  ESTÁGIO 2 — Treino — pista real
+======================================================================
+  ---- estimativa CONTÍNUA ----
+  Erro absoluto médio : 3.04 p.p.
+  R²                  : 0.9494
+  Spearman            : 0.9773
+  ---- após arredondar ----
+  Acurácia            : 83.22 %
+  Dentro de ±1 classe : 99.96 %
+  Erro médio          : 1.68 p.p.
+  F1 macro            : 0.8340
+
+  Matriz de confusão:
+              50    60    70    80    90   100
+     50      391    41     0     0     0     0
+     60       18   356    58     0     0     0
+     70        0     8   356    68     0     0
+     80        0     0    14   369    49     0
+     90        0     0     0    40   370    22
+    100        0     0     0     1   116   315
+2026-10-19 20:01:41 [INFO] 
+======================================================================
+  ESTÁGIO 2 — Treino — pista predita (cascata)
+======================================================================
+  ---- estimativa CONTÍNUA ----
+  Erro absoluto médio : 3.04 p.p.
+  R²                  : 0.9494
+  Spearman            : 0.9773
+  ---- após arredondar ----
+  Acurácia            : 83.22 %
+  Dentro de ±1 classe : 99.96 %
+  Erro médio          : 1.68 p.p.
+  F1 macro            : 0.8340
+
+  Matriz de confusão:
+              50    60    70    80    90   100
+     50      391    41     0     0     0     0
+     60       18   356    58     0     0     0
+     70        0     8   356    68     0     0
+     80        0     0    14   369    49     0
+     90        0     0     0    40   370    22
+    100        0     0     0     1   116   315
+2026-10-19 20:01:41 [INFO] 
+======================================================================
+  ESTÁGIO 2 — Val — pista real
+======================================================================
+  ---- estimativa CONTÍNUA ----
+  Erro absoluto médio : 3.11 p.p.
+  R²                  : 0.9464
+  Spearman            : 0.9761
+  ---- após arredondar ----
+  Acurácia            : 82.29 %
+  Dentro de ±1 classe : 99.88 %
+  Erro médio          : 1.78 p.p.
+  F1 macro            : 0.8231
+
+  Matriz de confusão:
+              50    60    70    80    90   100
+     50      135     9     0     0     0     0
+     60       13   115    16     0     0     0
+     70        0     8   121    15     0     0
+     80        0     0     8   124    12     0
+     90        0     0     0    16   123     5
+    100        0     0     0     1    50    93
+2026-10-19 20:01:41 [INFO] 
+======================================================================
+  ESTÁGIO 2 — Val — pista predita (cascata)
+======================================================================
+  ---- estimativa CONTÍNUA ----
+  Erro absoluto médio : 3.11 p.p.
+  R²                  : 0.9464
+  Spearman            : 0.9761
+  ---- após arredondar ----
+  Acurácia            : 82.29 %
+  Dentro de ±1 classe : 99.88 %
+  Erro médio          : 1.78 p.p.
+  F1 macro            : 0.8231
+
+  Matriz de confusão:
+              50    60    70    80    90   100
+     50      135     9     0     0     0     0
+     60       13   115    16     0     0     0
+     70        0     8   121    15     0     0
+     80        0     0     8   124    12     0
+     90        0     0     0    16   123     5
+    100        0     0     0     1    50    93
+2026-10-19 20:01:41 [INFO] 
+======================================================================
+  ESTÁGIO 2 — Teste — pista real
+======================================================================
+  ---- estimativa CONTÍNUA ----
+  Erro absoluto médio : 3.21 p.p.
+  R²                  : 0.9462
+  Spearman            : 0.9768
+  ---- após arredondar ----
+  Acurácia            : 82.52 %
+  Dentro de ±1 classe : 100.00 %
+  Erro médio          : 1.75 p.p.
+  F1 macro            : 0.8263
+
+  Matriz de confusão:
+              50    60    70    80    90   100
+     50      133    11     0     0     0     0
+     60       10   115    19     0     0     0
+     70        0     4   120    20     0     0
+     80        0     0     7   124    13     0
+     90        0     0     0    16   122     6
+    100        0     0     0     0    45    99
+2026-10-19 20:01:41 [INFO] 
+======================================================================
+  ESTÁGIO 2 — Teste — pista predita (cascata)
+======================================================================
+  ---- estimativa CONTÍNUA ----
+  Erro absoluto médio : 3.21 p.p.
+  R²                  : 0.9462
+  Spearman            : 0.9768
+  ---- após arredondar ----
+  Acurácia            : 82.52 %
+  Dentro de ±1 classe : 100.00 %
+  Erro médio          : 1.75 p.p.
+  F1 macro            : 0.8263
+
+  Matriz de confusão:
+              50    60    70    80    90   100
+     50      133    11     0     0     0     0
+     60       10   115    19     0     0     0
+     70        0     4   120    20     0     0
+     80        0     0     7   124    13     0
+     90        0     0     0    16   122     6
+    100        0     0     0     0    45    99
+2026-10-19 20:01:41 [INFO] 
+=== CONCLUÍDO — sistema só com o assento ===
+  Estágio 1 (teste)        : 100.00 % de acurácia
+  Estágio 2 (teste, cascata): erro 1.75 p.p. | 82.5 % exato | 100.0 % dentro de ±1 classe
+  Artefatos : /home/gabriel-s-mozel/Documentos/vscode/TCC---Gabriel-S-Mozel/02-Scripts/Python/modelos_treinados/so_assento_mfcc
+  Log       : /home/gabriel-s-mozel/Documentos/vscode/TCC---Gabriel-S-Mozel/03-QA/logs/Pipeline_SoAssento/Pipeline_SoAssento_mfcc_2026-10-19_20-01-40.log

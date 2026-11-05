@@ -1,8 +1,5 @@
 \section{Metodologia}
 
-A metodologia segue um fluxo único, da verificação do modelo às métricas de
-avaliação.
-
 \subsection{Verificação da implementação}
 \label{sec:verificacao}
 
@@ -22,10 +19,10 @@ fecha a massa declarada.
 Cada simulação produz 30~s de resposta a 1~kHz para uma combinação de classe de via,
 de A a D, velocidade, de 20 a 120~km/h, e saúde, de 50~\% a 100~\%. O banco principal
 soma 14.400 simulações, ou 120~h de sinal, e cada campanha cobre as quatro classes de
-via (Apêndice~\ref{ap:campanhas}): a campanha A, com 1.584 em onze realizações de via, usada na classificação da via; a B, com 144, na validação da
-correção do simulador; a C, com 4.320 em trinta realizações e seis velocidades
-fixas, na comparação entre modelos; a D, com 7.920 em grade de cinco pontos
-percentuais, em um estudo de resolução não reportado; e o teste fora da grade, com
+via (Apêndice~\ref{ap:campanhas}): a campanha A, com 1.584 em onze realizações de via, usada na classificação da via\novo{,} a B, com 144, na validação da
+correção do simulador\novo{,} a C, com 4.320 em trinta realizações e seis velocidades
+fixas, na comparação entre modelos\novo{,} a D, com 7.920 em grade de cinco pontos
+percentuais, em um estudo de resolução não reportado\novo{,} e o teste fora da grade, com
 432 em níveis de saúde ausentes do treino. A campanha C e o teste fora da grade
 foram depois refeitos com velocidades sorteadas continuamente, sem outra alteração,
 e sustentam o sistema final (Seção~\ref{sec:robustez}). Na campanha C, os seis
@@ -39,7 +36,7 @@ Foram avaliados descritores estatísticos por janela, como valor eficaz, curtose
 fator de crista, e os dez coeficientes cepstrais da Seção~\ref{sec:mfcc}, ambos
 reduzidos à média e ao desvio padrão ao longo dos quadros. A partição é feita por
 realização de perfil de via: das trinta realizações da campanha C, dezoito vão ao
-treino, seis à validação e seis ao teste, isto é, 2.592, 864 e 864 simulações; na
+treino, seis à validação e seis ao teste, isto é, 2.592, 864 e 864 simulações\novo{,} na
 versão de velocidades contínuas, nem o perfil nem a velocidade de um registro de
 teste aparecem no treino. Completam a avaliação linhas de
 base triviais, um teste de permutação dos rótulos, que verifica a ausência de
@@ -49,13 +46,13 @@ vazamento, e validação cruzada em cinco dobras agrupadas por realização.
 \label{sec:cascata}
 
 O primeiro estágio recebe os vinte atributos cepstrais, a velocidade e seu quadrado
-e identifica a classe de via por regressão logística; o segundo recebe esses vinte e
+e identifica a classe de via por regressão logística\novo{,} o segundo recebe esses vinte e
 dois valores e a codificação da classe predita e estima a saúde por regressão de
 \textit{Ridge}. Como a classe usada é a predita, o erro do primeiro estágio se propaga, como
-em operação. A configuração proposta usa só o acelerômetro do assento; a de
+em operação. A configuração proposta usa só o acelerômetro do assento\novo{,} a de
 referência acrescenta um no chassi. As métricas principais são o erro absoluto médio
-em pontos percentuais, o coeficiente de determinação e a correlação de Spearman; a
+em pontos percentuais, o coeficiente de determinação e a correlação de Spearman\novo{,} a
 discretização em seis faixas de dez pontos percentuais fornece acurácia, F1 macro e
 matriz de confusão, apenas complementares, para leitura por faixas. Os modelos
-lineares e o \textit{Random Forest} usam a implementação de \citeonline{pedregosa2011}; as
+lineares e o \textit{Random Forest} usam a implementação de \citeonline{pedregosa2011}\novo{,} as
 redes neurais, a de \citeonline{paszke2019}.

@@ -1,0 +1,8 @@
+# Dependências da pipeline final: pip install -r requirements.txt
+# Testada com Python 3.14.4 e as versões indicadas em cada linha.
+numpy>=2.0          # vetores, FFT e álgebra linear do simulador (testado com 2.5.2)
+scipy>=1.10         # DCT, reamostragem e correlação de Spearman (testado com 1.18.1)
+pandas>=2.0         # leitura e gravação dos CSVs (testado com 3.0.5)
+scikit-learn>=1.3   # regressão logística e Ridge (testado com 1.9.0, a versão que gravou modelo/*.pkl;
+                    # com outra versão, rode o 1_treinar.py antes do 2_classificar.py)
+joblib>=1.3         # grava e lê os modelos (testado com 1.6.0)

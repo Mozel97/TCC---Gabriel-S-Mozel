@@ -12,10 +12,10 @@ de perfil do treino. O segundo é a representação: a migração de energia da
 Figura~\ref{fig:espectro} varia de forma monotônica com a saúde, como indica o
 centroide espectral, e a estrutura temporal do registro, que as redes recorrentes
 poderiam explorar, pouco acrescenta, pois a excitação é estacionária em cada
-simulação; as mesmas redes fracassam sobre descritores estatísticos, que não
+simulação\novo{,} as mesmas redes fracassam sobre descritores estatísticos, que não
 carregam a informação espectral (Tabela~\ref{tab:representacao}). O terceiro é o
 sobreajuste: o \textit{Random Forest} classificador cai de F1 1,000 no treino para 0,687 no teste, enquanto a regressão
-regularizada tem F1 de teste maior que o de treino (Tabela~\ref{tab:comparacao});
+regularizada tem F1 de teste maior que o de treino (Tabela~\ref{tab:comparacao})\novo{,}
 como a partição é por realização de via, essa diferença mede a transferência para
 perfis inéditos.
 
@@ -28,18 +28,18 @@ pelo usuário, e não fixado nas fronteiras das classes de treinamento.
 \label{sec:alcance}
 
 Como a Equação~\eqref{eq:degradacao} reduz rigidez e amortecimento juntos e a
-Equação~\eqref{eq:omegan} mostra que a frequência depende da rigidez, resta saber
+\apagado{Equação (5) mostra que a} frequência \novo{natural} depende da rigidez, resta saber
 quanto do desempenho vem de cada perda. Uma verificação exploratória, com 12 a 18
 registros por condição nas vias B e C, degradou um parâmetro por vez e submeteu o
 resultado ao sistema treinado. Com só a rigidez a 50~\%, o sistema estima 56,106~\% de
-saúde; com só o amortecimento a 50~\%, 97,230~\%, sem identificar a degradação. A 75~\%,
+saúde\novo{,} com só o amortecimento a 50~\%, 97,230~\%, sem identificar a degradação. A 75~\%,
 as estimativas são de 76,985~\% e de 95,444~\%. Em relação à suspensão íntegra, o
 amortecimento reduzido a 50~\% eleva o valor eficaz do assento em 16~\%, e a rigidez
 reduzida o diminui em 14~\%. O descritor responde, portanto, principalmente à perda
 de rigidez, e o sistema não deve ser apresentado como detector de amortecedor
 desgastado, defeito de natureza dissipativa como o diagnosticado por
 \citeonline{ott2025}. A restrição reflete o treinamento sob a hipótese da
-Seção~\ref{sec:degradacao}; um modelo treinado com degradação isolada do
+Seção~\ref{sec:degradacao}\novo{,} um modelo treinado com degradação isolada do
 amortecimento não foi avaliado.
 
 Nas mesmas verificações, um ganho de 3~\% no sensor deslocou a saúde estimada em
@@ -61,7 +61,7 @@ o erro sobre elas (Seção~\ref{sec:robustez}). Como a velocidade escala o eixo 
 frequência da excitação (Seção~\ref{sec:via}), cada ponto da grade corresponde a uma
 posição distinta do espectro da via sobre o banco de filtros, e os dois estágios
 podem associar classe e saúde a essas posições, em vez de aprender a relação
-invariante à velocidade; entre 25 e 35~km/h, o primeiro estágio erra a classe em
+invariante à velocidade\novo{,} entre 25 e 35~km/h, o primeiro estágio erra a classe em
 todos os registros (Figura~\ref{fig:varredura}). A grade de um fator contínuo não é,
 portanto, escolha neutra: avaliar só nos pontos da grade mede o desempenho nas
 condições vistas, e não em condição arbitrária.
@@ -72,7 +72,7 @@ Submetidas ao sistema só com as acelerações e a velocidade, sem informação 
 de saúde, 48 simulações inéditas em formato de intercâmbio deram erro de 6,530 pontos
 percentuais com sensor único e de 4,751 na referência. A diferença em relação ao
 teste tem causa identificada: em duas condições, ambas a 20~km/h, o primeiro estágio
-errou a classe de via, e o segundo errou mais de 90 pontos percentuais em cada uma;
+errou a classe de via, e o segundo errou mais de 90 pontos percentuais em cada uma\novo{,}
 sem elas, o erro do sensor único é de 2,703. A cascata depende, portanto, do primeiro
 estágio, e essa dependência se concentra no extremo inferior da faixa de
 velocidade.
@@ -81,8 +81,8 @@ velocidade.
 
 A comparação direta com a Tabela~\ref{tab:literatura} é limitada:
 \citeonline{zehelein2020} e \citeonline{ott2025} classificam o estado do amortecedor
-em categorias discretas, e \citeonline{baicoianu2022} constroem um modelo
-substituto, de modo que nenhum reporta erro na unidade estimada aqui. Além disso,
+em categorias discretas\apagado{, e \citeonline{baicoianu2022} constroem um modelo
+substituto}, de modo que nenhum reporta erro na unidade estimada aqui. Além disso,
 \citeonline{ott2025} validam o diagnóstico em veículo real, o que este trabalho não
 faz. O resultado situa a ordem de grandeza alcançável em simulação, sob a hipótese da
 Equação~\eqref{eq:degradacao}, sem estabelecer superioridade sobre os métodos
@@ -94,15 +94,15 @@ existentes.
 \begin{itemize}
     \item Os dados são exclusivamente de simulação, sem validação experimental.
     \item A degradação é a redução conjunta de rigidez e de amortecimento de um único
-    canto; a degradação isolada do amortecimento não é identificada
+    canto\novo{,} a degradação isolada do amortecimento não é identificada
     (Seção~\ref{sec:alcance}).
     \item Nível e forma do sinal dependem de fatores alheios à suspensão, o sensor
     precisa estar rigidamente acoplado ao assento, e o ruído de um acelerômetro MEMS
-    degrada o sistema final (Seção~\ref{sec:robustez}); a medição no bolso do
+    degrada o sistema final (Seção~\ref{sec:robustez})\novo{,} a medição no bolso do
     ocupante e em banco desocupado não foi avaliada.
     \item O modelo é linear, com contato permanente entre pneu e via: na classe D, a
     força de contato calculada fica negativa em até 5~\% do tempo, a 120~km/h e com
-    saúde de 50~\%, condição que um pneu real não sustenta; nas classes A a C, em no
+    saúde de 50~\%, condição que um pneu real não sustenta\novo{,} nas classes A a C, em no
     máximo 0,060~\%.
     \item A via é gaussiana e estacionária, e a agregação dos quadros por média não
     rejeita eventos impulsivos: um buraco de 3~cm por 1~m no registro deslocou a
@@ -112,6 +112,6 @@ existentes.
     \item O treinamento cobre de 50~\% a 100~\% de saúde e 20 a 120~km/h, e a rugosidade
     intermediária entre classes não foi avaliada.
     \item Emprega-se um único veículo e um único ocupante, de 91,308~kg, em trajetória
-    retilínea; curvas excitam diretamente a rolagem, componente do modo mais sensível
+    retilínea\novo{,} curvas excitam diretamente a rolagem, componente do modo mais sensível
     à degradação, e não foram simuladas.
 \end{itemize}

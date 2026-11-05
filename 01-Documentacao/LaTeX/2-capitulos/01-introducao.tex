@@ -9,7 +9,7 @@ a crescente automatização dos meios automotivos buscam por mais sistemas de
 transporte mais inteligentes mas mantendo a competitividade. O presente trabalho
 fundamenta-se na análise dinâmica de vibrações em um sistema multicorpos,
 composto por um veículo completo (\textit{full car}) integrado a um modelo
-biomecânico acoplado, totalizando 20 graus de liberdade (GL)
+biomecânico acoplado, totalizando 20 graus de liberdade (GLD)
 \cite{fedatto2019}. Este modelo é a base numérica de todo o trabalho.
 % ---------------------------------------------------------------------------
 % Fim do trecho preservado.
@@ -26,27 +26,26 @@ críticos.
 
 O monitoramento de condição por vibração é prática consolidada na indústria
 \cite{jardine2006,surucu2023}, e telefones celulares embarcam acelerômetros com
-taxas de amostragem da ordem de 100~Hz ou mais. Os trabalhos de diagnóstico de suspensão, porém, usam em
-sua maioria os sensores do próprio veículo, junto às rodas ou ao chassi, e
-classificam o estado do amortecedor em categorias discretas, ao passo que, em
-operação, a classe de via varia e não é conhecida de antemão. A questão de
-pesquisa é, portanto: é possível estimar o grau de degradação da suspensão de um
-veículo em movimento a partir da vibração medida em um único ponto, no assento do
-ocupante, sem conhecer a classe de rugosidade da via?
+taxas de amostragem da ordem de 100~Hz ou mais.  Os trabalhos de
+diagnóstico de suspensão, porém, usam em sua maioria os sensores do próprio veículo, junto
+às rodas ou ao chassi (sinais esses que são acessíveis ao fabricante ou a oficinas especializadas),
+ e classificam o estado do amortecedor em categorias discretas, ao passo
+que, em operação, a classe de via varia e não é conhecida de antemão. A questão de pesquisa é,
+portanto: é possível estimar o grau de degradação da suspensão de um veículo em movimento
+a partir da vibração medida em um único ponto, no assento do ocupante, sem conhecer a classe
+de rugosidade da via?
 
-O trabalho é numérico: todos os dados provêm de simulação, sem aquisição em
+O trabalho aqui apresentado é inicialmente numérico, ou seja, todos os dados provêm de simulação, sem aquisição em
 veículo. A degradação investigada é um defeito idealizado, a perda simultânea de
-rigidez e de amortecimento de um único canto da suspensão
-(Seção~\ref{sec:degradacao}); o desgaste isolado de amortecedor não é identificado
-pelo sistema (Seção~\ref{sec:alcance}). O objetivo geral é estimar o grau de
-degradação da suspensão dianteira esquerda a partir de um único acelerômetro no
-assento, sem conhecimento prévio da via. Os objetivos específicos são:
+rigidez e de amortecimento de um único lado da suspensão
+(Seção~\ref{sec:degradacao}) Como será visto, o desgaste isolado do amortecedor apenas não será classificado pelo sistema.(Seção~\ref{sec:alcance}). O objetivo geral é estimar o grau de
+degradação da suspensão dianteira esquerda como um toldo a partir de um único acelerômetro no
+assento, sem conhecimento prévio da via. Os objetivos específicos podem ser resumidos como:
 
 \begin{enumerate}
-    \item implementar o modelo de vinte graus de liberdade que gera os dados e
-    verificar a sua conversão a partir do código de origem;
-    \item gerar o banco de simulações sobre perfis de via normalizados e extrair do
-    sinal de aceleração os atributos candidatos;
+    \item Converter o modelo em Matlab para Python e verificar a sua conversão a partir do código de origem;
+    \item Criar uma pipeline para gerar o banco de simulações sobre perfis de via normalizados e extrair do
+    sinal de aceleração os atributos candidatos(features);
     \item treinar e comparar modelos de aprendizado de máquina de formulações
     distintas sobre os mesmos dados e a mesma partição;
     \item avaliar a estimativa da degradação em condições ausentes do treinamento.

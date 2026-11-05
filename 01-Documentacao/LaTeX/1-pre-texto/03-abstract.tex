@@ -1,21 +1,21 @@
 \myabstract{
-Spring and damper degradation is gradual and silent, leading to the premature
+\novo{Spring and damper degradation is gradual and silent and leads to the premature
 replacement of serviceable components or to the continued use of compromised
-assemblies. Since every smartphone contains an accelerometer, this work
-estimates the degradation level of the front-left suspension of moving vehicles
-from a single accelerometer on the occupant seat, with no prior knowledge of the
-road profile. Degradation, quantified as a proportional reduction of stiffness
-and damping, shifts the frequency response without changing its amplitude. A
-twenty degree-of-freedom model, coupling a full vehicle to the biodynamics of
-the driver, generates 14,400 simulations over road profiles synthesised
-according to ISO 8608. The signal is described by cepstral coefficients on a mel
-scale between 0.500 and 50~Hz and processed as a cascade: logistic regression
-identifies the road roughness class and ridge regression estimates degradation,
-conditioned on the predicted class. Over 864 simulations with unseen profiles
-and speeds, road class is identified with 99.907~\% accuracy and degradation with
-a mean absolute error of 3.186 percentage points, with every prediction falling
-within a 10 percentage point band. The cascade outperforms Random Forest, LSTM,
-NARX and physics-informed networks.
+assemblies. Vehicle sensors can detect these faults, but their data are usually
+restricted to the manufacturer, whereas any smartphone has an accelerometer suited
+to the same purpose. This work estimates the degradation of the front-left
+suspension of a moving vehicle from a single accelerometer on the seat, without
+knowledge of the road. Degradation, a proportional reduction of stiffness and
+damping, shifts the energy of the response in frequency. A vehicle and occupant
+model with 20 degrees of freedom generates 14,400 simulations over ISO 8608 road
+profiles. The signal, described by mel-scale cepstral coefficients between 0.500
+and 50~Hz, is processed as a cascade: logistic regression identifies the road class
+and ridge regression estimates degradation. Over 864 simulations with unseen
+profiles and speeds, the road class was identified without errors and degradation
+with a mean absolute error of 3.186 percentage points, outperforming Random Forest,
+LSTM, NARX and physics-informed networks. The method is feasible in simulation,
+with the accelerometer fixed to the seat, but does not identify isolated loss of
+damping and requires experimental validation.}
 }
 
 \setkeywords{predictive maintenance; vehicle dynamics; MFCC; machine learning;

@@ -1,0 +1,17 @@
+2026-10-19 21:05:52 [INFO] ######################################################################
+  SISTEMA FINAL — treino e avaliação, só com o assento
+######################################################################
+2026-10-19 21:06:53 [INFO] Dados  : /home/gabriel-s-mozel/Documentos/vscode/TCC---Gabriel-S-Mozel/02-Scripts/Python/pipeline_final/dados/mfcc_vcont — 4320 simulações, 30 rodadas
+2026-10-19 21:07:00 [INFO] Split  : treino 2592 | val 864 | teste 864 (por rodada)
+2026-10-19 21:07:03 [INFO] Grade  : 6 classes de 10 p.p. — [50, 60, 70, 80, 90, 100]
+2026-10-19 21:07:09 [INFO] Entradas — Estágio 1: 22 features (20 MFCC assento + vel + vel²)
+2026-10-19 21:07:12 [INFO] Entradas — Estágio 2: 26 features (as 22 + pista one-hot)
+2026-10-19 21:07:29 [INFO] Modelo   — Estágio 1: regressão logística multinomial — LogisticRegression(C=1, solver=lbfgs, max_iter=5000)
+2026-10-19 21:07:41 [INFO] Modelo   — Estágio 2: regressão de Ridge — RidgeCV, α por validação cruzada leave-one-out no treino, entre 20 valores de 0.01 a 1000
+2026-10-19 21:07:42 [INFO] Padronização: um StandardScaler por estágio, ajustado no treino
+
+2026-10-19 21:07:42 [INFO] ======================================================================
+  ESTÁGIO 1 — classe da via, só com o assento
+======================================================================
+2026-10-19 21:08:47 [INFO] Treinado: LogisticRegression — 22 entradas → classes [1, 2, 3, 4], convergiu em 77 iterações
+

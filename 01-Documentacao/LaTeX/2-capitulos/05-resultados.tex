@@ -5,16 +5,17 @@
 
 Na Figura~\ref{fig:espectro}, com a mesma realização de via em todos os níveis de
 saúde, a energia da região dos modos de carroceria migra de cerca de 1,800 para cerca
-de 1,400~Hz entre 100~\% e 50~\%, onde se situa o modo 2 degradado
-(Tabela~\ref{tab:frequencias}). O valor eficaz cai 7,473~\% e o centroide espectral, 15,257~\%, ambos de forma monotônica, e a correlação entre descritores de amplitude por
+de 1,400~Hz entre 100~\% e 50~\%, onde se situa \apagado{o modo 2 degradado
+(Tabela 2)}\novo{o modo de rolagem e arfagem da carroceria com a suspensão
+degradada, a 1,362~Hz}. O valor eficaz cai 7,473~\% e o centroide espectral, 15,257~\%, ambos de forma monotônica, e a correlação entre descritores de amplitude por
 janela e a saúde não passa de 0,150 em módulo, o que sustenta a escolha de uma
 representação espectral.
 
 \begin{figure}[!h]
     \includegraphics[width=0.84\textwidth]{fig13_espectro_degradacao.png}
     \caption{Aceleração do assento na via C a 80~km/h, com a mesma realização de
-    perfil em todos os níveis de saúde: (a) espectro na banda de análise; (b) região
-    dos modos de carroceria a 100~\%, 70~\% e 50~\%; (c) valor eficaz e centroide espectral
+    perfil em todos os níveis de saúde: (a) espectro na banda de análise\protect\novo{,} (b) região
+    dos modos de carroceria a 100~\%, 70~\% e 50~\%\protect\novo{,} (c) valor eficaz e centroide espectral
     nos seis níveis}
     \label{fig:espectro}
 \end{figure}
@@ -24,7 +25,7 @@ representação espectral.
 No teste, de 864 simulações com perfis ausentes do treino, não foram observados erros
 de classificação, o que corresponde a acurácia de 100,000~\%
 (Tabela~\ref{tab:estagio1}). Na matriz, cada linha é a classe verdadeira e cada
-coluna a predita; a diagonal reúne os acertos, e confusões entre classes adjacentes,
+coluna a predita\novo{,} a diagonal reúne os acertos, e confusões entre classes adjacentes,
 de rugosidade próxima, seriam as esperadas.
 
 \begin{table}[!h]
@@ -47,7 +48,7 @@ de rugosidade próxima, seriam as esperadas.
 
 Como cada classe tem o quádruplo da densidade espectral da anterior
 (Equação~\eqref{eq:psd}), um degrau de classe desloca o coeficiente cepstral de ordem
-zero de um valor proporcional a $\log 4$; a velocidade, que altera a amplitude na
+zero de um valor proporcional a $\log 4$\novo{,} a velocidade, que altera a amplitude na
 mesma ordem de grandeza, entra no vetor de entrada para ser descontada. A ausência
 de erros é da partição de referência: na validação cruzada agrupada
 (Seção~\ref{sec:linhasbase}), a acurácia é de 99,907~\% com desvio de 0,151 ponto
@@ -60,7 +61,7 @@ medição.
 
 A Tabela~\ref{tab:representacao} compara representações de entrada sobre os mesmos
 sinais. A classe de via, ligada ao nível de energia, é recuperada mesmo de
-descritores estatísticos; a saúde não é recuperada desses descritores por nenhuma das
+descritores estatísticos\novo{,} a saúde não é recuperada desses descritores por nenhuma das
 formulações avaliadas, inclusive as recorrentes, e é recuperada por um modelo linear sobre
 coeficientes cepstrais. A limitação estava na representação, e não na capacidade do
 modelo.
@@ -97,7 +98,7 @@ modelo.
 A Tabela~\ref{tab:comparacao} compara cinco formulações sobre os mesmos atributos
 cepstrais, a mesma partição e o mesmo teste, com dois acelerômetros. A regressão
 regularizada erra de seis a oito vezes menos que qualquer alternativa e é a única sem
-queda de F1 entre treino e teste; o \textit{Random Forest} classificador vai de F1 1,000 no
+queda de F1 entre treino e teste\novo{,} o \textit{Random Forest} classificador vai de F1 1,000 no
 treino a 0,687 no teste. A ordenação por acerto exato se repete na configuração de sensor único.
 
 \begin{table}[!h]
@@ -119,7 +120,7 @@ treino a 0,687 no teste. A ordenação por acerto exato se repete na configuraç
         \bottomrule
     \end{tabular}
     \caption*{\notaname: campanha C com a grade de seis velocidades e classe de via
-    informada. O erro é calculado após a discretização em seis faixas; o sobreajuste
+    informada. O erro é calculado após a discretização em seis faixas\protect\novo{,} o sobreajuste
     é a diferença entre o F1 macro de treino e o de teste.}
 \end{table}
 
@@ -169,7 +170,7 @@ valor real.
 
 \begin{figure}[!h]
     \includegraphics[width=0.78\textwidth]{fig16_pipeline.png}
-    \caption{Cascata de dois estágios do sistema de acelerômetro único; na
+    \caption{Cascata de dois estágios do sistema de acelerômetro único\protect\novo{,} na
     referência, o segundo estágio recebe também os coeficientes do chassi}
     \label{fig:cascata}
 \end{figure}
@@ -194,7 +195,7 @@ valor real.
     \end{tabular}
     \caption*{\notaname: teste de 864 simulações com perfis e velocidades ausentes do
     treinamento. A classe de via é predita no sistema de sensor único e informada na
-    referência; como o Estágio 1 não errou neste conjunto, o erro do sistema de
+    referência\protect\novo{,} como o Estágio 1 não errou neste conjunto, o erro do sistema de
     sensor único com a classe informada é o mesmo, 3,186.}
 \end{table}
 
@@ -213,7 +214,7 @@ ou o usam parcialmente, no mesmo teste. A cadeia completa erra 4,735 vezes menos
 média do treino, e com os rótulos embaralhados volta ao nível da média, o que indica
 ausência de vazamento entre partições. Na validação cruzada, a diferença entre classe
 predita e real, 3,293 contra 3,206 pontos percentuais, mede o custo de propagar o erro
-do primeiro estágio; diferenças menores que cerca de 0,100 ponto percentual não são
+do primeiro estágio\novo{,} diferenças menores que cerca de 0,100 ponto percentual não são
 interpretáveis sob essa variabilidade.
 
 \begin{table}[!h]
@@ -253,7 +254,7 @@ estima uma grandeza, a segunda reconhece rótulos.
 \begin{figure}[!h]
     \includegraphics[width=0.62\textwidth]{fig11_resposta_fora_da_grade.png}
     \caption{Resposta a níveis de saúde ausentes do treinamento nas formulações de
-    regressão e de classificação, com dois acelerômetros; as linhas cinza marcam os
+    regressão e de classificação, com dois acelerômetros\protect\novo{,} as linhas cinza marcam os
     níveis de treino}
     \label{fig:foradagrade}
 \end{figure}
@@ -268,14 +269,14 @@ ponto, nas vias B e C e com saúde de 70~\% e de 90~\%, mostrou erro médio de 3
 (Figura~\ref{fig:varredura}). Com velocidades sorteadas continuamente entre 20 e
 120~km/h, o erro médio entre os pontos da grade cai para 3,692, e para 3,811 em toda a
 varredura. As Tabelas~\ref{tab:estagio1}, \ref{tab:final} e \ref{tab:baselines} e
-os erros da Seção~\ref{sec:foradagrade} usam o delineamento contínuo; as
+os erros da Seção~\ref{sec:foradagrade} usam o delineamento contínuo\novo{,} as
 Tabelas~\ref{tab:representacao} e \ref{tab:comparacao} e a
 Figura~\ref{fig:foradagrade}, a grade fixa, igual para todos os modelos.
 
 \begin{figure}[!h]
     \includegraphics[width=0.52\textwidth]{fig23_varredura_velocidade.png}
     \caption{Erro ao longo de uma varredura de velocidade para o modelo ajustado sobre
-    grade fixa e para o modelo ajustado com velocidades contínuas; os quadrados
+    grade fixa e para o modelo ajustado com velocidades contínuas\protect\novo{,} os quadrados
     marcam as velocidades da grade}
     \label{fig:varredura}
 \end{figure}

@@ -4,7 +4,8 @@
 
 O conjunto formado pelo veículo e pelo ocupante é modelado por meio de uma
 abordagem de massas concentradas, com corpos rígidos ligados por molas e
-amortecedores viscosos \cite{mastinu2014}, acoplando um modelo de veículo completo a
+amortecedores viscosos \cite{mastinu2014}, acoplando\novo{, como em
+\citeonline{fedatto2019},} um modelo de veículo completo a
 um modelo biodinâmico do condutor \cite{liang2006}. Sete graus de liberdade
 descrevem o veículo: translação vertical, arfagem e rolagem da massa suspensa, e
 translação vertical de cada uma das quatro massas não suspensas, ligadas à via por
@@ -19,19 +20,20 @@ sistema proposto, e o chassi, usado apenas na configuração de referência, que
 comparação (Seção~\ref{sec:cascata}).
 
 \begin{figure}[!h]
-    \includegraphics[width=0.72\textwidth]{fig15_modelo_20gl.png}
+    % \includegraphics[width=0.72\textwidth]{fig15_modelo_20gl.png}
+    \includegraphics[width=0.85\textwidth]{fig15_modelo_20gl_completo.pdf}
     \caption{Modelo de veículo completo acoplado ao modelo biodinâmico do
     ocupante, com a suspensão dianteira esquerda e os dois pontos de medição}
     \label{fig:modelo20gl}
 \end{figure}
 
-A equação de movimento é
-
+\apagado{A equação de movimento é}
+\novo{A Equação~\eqref{eq:movimento} é a equação de movimento do conjunto, na qual se
+baseiam as simulações deste trabalho:}
 \begin{equation}
     [M]\{\ddot{q}\} + [C]\{\dot{q}\} + [K]\{q\} = \{F(t)\}
     \label{eq:movimento}
 \end{equation}
-
 sendo $[M]$ a matriz de massa (kg e kg\,m$^2$), $[C]$ a de amortecimento
 (N\,s/m e N\,m\,s/rad), $[K]$ a de rigidez (N/m e N\,m/rad), $\{q\}$ o vetor dos vinte
 graus de liberdade (m e rad) e $\{F(t)\}$ o vetor das forças (N e N\,m), que reúne o
@@ -44,18 +46,17 @@ desacoplamento modal clássico, e seus modos são complexos.
 
 A ISO 8608 \cite{iso8608} caracteriza a irregularidade do perfil pela densidade
 espectral de potência do deslocamento vertical, $G_d(n)$, em m$^3$, em função da frequência espacial,
-
+\novo{conforme a Equação~\eqref{eq:psd}:}
 \begin{equation}
     G_d(n) = G_d(n_0) \left(\frac{n}{n_0}\right)^{-w}
     \label{eq:psd}
 \end{equation}
-
 sendo $n$ a frequência espacial (ciclo/m), $n_0 = 0{,}100$~ciclo/m a frequência de
 referência, $G_d(n_0)$ o valor de $G_d$ nessa frequência (m$^3$), que define a classe
 da via, e $w = 2$ o expoente de ondulação (adimensional). Das classes A a H, as quatro primeiras cobrem do pavimento em bom estado
 ao degradado, e cada uma tem o quádruplo da densidade espectral da anterior, o dobro
 da amplitude eficaz. Os perfis são sintetizados por superposição de harmônicas com
-fases sorteadas, na banda de 0,010 a 2,500 ciclos por metro; cada sorteio é uma realização distinta da mesma classe, e o
+fases sorteadas, na banda de 0,010 a 2,500 ciclos por metro\novo{,} cada sorteio é uma realização distinta da mesma classe, e o
 Apêndice~\ref{ap:iso8608} compara os perfis gerados aos limites da norma. A velocidade converte frequência espacial em
 temporal, $f = v\,n$, e atua portanto como fator de escala do eixo de frequência da
 excitação, motivo pelo qual integra o vetor de entrada dos modelos.
@@ -66,7 +67,7 @@ A resposta é obtida pelo método de Newmark \cite{newmark1959} na variante de
 aceleração média, estável para qualquer passo, mas não exata. Adota-se passo fixo de 1~ms, que fornece ao menos
 vinte pontos por período até 50~Hz, limite da banda de análise, e mantém a taxa de
 amostragem em 1~kHz em todas as velocidades. O modelo possui, porém, um modo a
-237~Hz nos graus de liberdade 18 e 19 do ocupante, que recebe 4,214 pontos por período
+237~Hz nos graus de liberdade 18 e 19 do motorista, que recebe 4,214 pontos por período
 e aparece com período 16~\% mais longo. Para medir o efeito desse erro, dez casos
 foram simulados com passos de 1 e de 0,100~ms, nas classes B, C e D e de 20 a
 120~km/h: a saúde estimada pelo sistema final variou no máximo 0,540 ponto
@@ -75,79 +76,67 @@ percentual, com média de 0,251, e a classe de via não se alterou.
 \subsection{Modelo de degradação e sua assinatura espectral}
 \label{sec:degradacao}
 
-A degradação é representada por um defeito idealizado, no qual a rigidez da mola e
+A degradação é representada por um defeito idealizado no qual a rigidez da mola e
 o coeficiente do amortecedor da suspensão dianteira esquerda são reduzidos pelo
-mesmo fator,
-
+mesmo fator, \novo{como expressa a Equação~\eqref{eq:degradacao}:}
 \begin{equation}
-    k_1 = k_{1,\mathrm{nom}}\,\frac{s}{100}
+    % k_1 = k_{1,\mathrm{nom}}\,\frac{s}{100}
+    k_1 = k_{1,\mathrm{nom}}\,s
     \qquad\text{e}\qquad
-    c_1 = c_{1,\mathrm{nom}}\,\frac{s}{100}
+    % c_1 = c_{1,\mathrm{nom}}\,\frac{s}{100}
+    c_1 = c_{1,\mathrm{nom}}\,s
     \label{eq:degradacao}
 \end{equation}
-
 sendo $k_1$ (N/m) e $c_1$ (N\,s/m) a rigidez e o coeficiente de amortecimento da
 suspensão degradada, $k_{1,\mathrm{nom}}$ e $c_{1,\mathrm{nom}}$ os seus valores nominais
-e $s$ a saúde do conjunto (\%), de 50~\% a 100~\%, igual a 100~\% menos a
+e $s$ a saúde do conjunto, de 50~\% a 100~\%, igual a 100~\% menos a
 degradação.
+\novo{A suspensão dianteira esquerda foi escolhida por ser, no modelo, a mais próxima
+do assento do motorista, e a redução de rigidez e de amortecimento pelo mesmo fator,
+por constituir um caso de estudo inicial para avaliar a viabilidade da proposta.}
 Trata-se de hipótese de modelagem, e não de descrição geral: vazamento de óleo e
 perda de gás reduzem sobretudo o amortecimento, a fadiga de mola reduz sobretudo a
 rigidez, e folgas introduzem não linearidades que o modelo linear não representa. A
 generalização para esses modos de falha é tratada como limitação na
 Seção~\ref{sec:limitacoes}.
 
-A consequência dinâmica é obtida do problema de autovalores
+\subsection{Métricas de avaliação e delineamento dos testes}
+\label{sec:metricas}
 
+\novo{A estimativa da saúde é avaliada pelo erro absoluto médio (EAM), em pontos
+percentuais, e pelo coeficiente de determinação, conforme a
+Equação~\eqref{eq:regressao}:}
 \begin{equation}
-    [K]\{\varphi\} = \omega^2 [M]\{\varphi\}
-    \label{eq:autovalores}
+    \mathrm{EAM} = \frac{1}{N}\sum_{i=1}^{N}\left|s_i - \hat{s}_i\right|
+    \qquad\text{e}\qquad
+    R^2 = 1 - \frac{\sum_{i=1}^{N}(s_i - \hat{s}_i)^2}{\sum_{i=1}^{N}(s_i - \bar{s})^2}
+    \label{eq:regressao}
+\end{equation}
+\novo{sendo $N$ o número de registros, $s_i$ e $\hat{s}_i$ a saúde verdadeira e a
+estimada do registro $i$ e $\bar{s}$ a média de $s_i$, a correlação de Spearman
+completa essas métricas, medindo a concordância de ordem entre $s_i$ e $\hat{s}_i$. A
+classe de via e a saúde discretizada em seis faixas de dez pontos percentuais são
+avaliadas pela matriz de confusão, cujo elemento $N_{jk}$ conta os registros da
+classe verdadeira $j$ atribuídos à classe $k$: a diagonal reúne os acertos, e a
+acurácia é a fração dos registros nela. A precisão $P_k$, a revocação $R_k$ e o F1
+macro, média do F1 das $K$ classes, seguem a Equação~\eqref{eq:f1}:}
+\begin{equation}
+    P_k = \frac{N_{kk}}{\sum_{j} N_{jk}}, \qquad
+    R_k = \frac{N_{kk}}{\sum_{j} N_{kj}}, \qquad
+    \mathrm{F1} = \frac{1}{K}\sum_{k=1}^{K}\frac{2\,P_k R_k}{P_k + R_k}
+    \label{eq:f1}
 \end{equation}
 
-sendo $\omega$ a frequência natural circular (rad/s) e $\{\varphi\}$ o vetor modal.
-Para um oscilador isolado, a Equação~\eqref{eq:degradacao} faria a frequência natural
-variar com a raiz de $s$, 29~\% entre 100~\% e 50~\%. No modelo completo o efeito é
-menor, porque a suspensão degradada é só uma das rigidezes de cada modo. No salto da
-roda degradada, a massa não suspensa apoia-se também no pneu, que não se degrada:
-
-\begin{equation}
-    f_{\mathrm{roda}} \approx \frac{1}{2\pi}\sqrt{\frac{k_1 + k_t}{m_1}}
-    \label{eq:omegan}
-\end{equation}
-
-sendo $f_{\mathrm{roda}}$ a frequência do modo de salto da roda (Hz), $k_t$ a rigidez
-do pneu (N/m) e $m_1$ a massa não suspensa (kg); a
-Equação~\eqref{eq:omegan} fornece 9,256 e 8,523~Hz para saúde de 100~\% e de 50~\%, contra 9,297 e 8,541~Hz da solução completa. A Tabela~\ref{tab:frequencias} reúne os três
-modos que mais se deslocam; nos demais dezessete a variação não passa de 0,204~\%.
-
-\begin{table}[!h]
-    \caption{Modos do modelo de 20 GL que mais se deslocam entre 100~\% e 50~\% de saúde}
-    \label{tab:frequencias}
-    \footnotesize
-    \begin{tabular}{C{0.9cm} p{3.2cm} C{1.6cm} C{1.5cm} C{1.5cm} C{1.6cm} C{2.3cm}}
-        \toprule
-        \textbf{Modo} & \textbf{Natureza} & \textbf{GL domi\-nantes} &
-        \textbf{$f$ a 100~\% (Hz)} & \textbf{$f$ a 50~\% (Hz)} &
-        \textbf{Variação de $f$} & \textbf{$\zeta$ a 100~\% e a 50~\%} \\
-        \midrule
-        2 & rolagem e arfagem da carroceria & 2, 3, 13 & 1,603 & 1,362 & $-15{,}001$~\% &
-        0,105 e 0,093 \\
-        4 & vertical, acoplado ao ocupante & 10, 1, 13 & 1,964 & 1,911 & $-2{,}728$~\% &
-        não unívoca \\
-        8 & salto da roda degradada & 4, 6 & 9,297 & 8,541 & $-8{,}128$~\% & 0,206 e 0,111 \\
-        \bottomrule
-    \end{tabular}
-    \caption*{\notaname: frequências obtidas da solução da
-    Equação~\eqref{eq:autovalores} e, para $\zeta$, dos modos complexos do sistema. O
-    modo 4 é fortemente complexo, e sua razão de amortecimento não é definida de
-    forma unívoca.}
-\end{table}
-
-A perda de rigidez e a de amortecimento atuam em sentidos opostos sobre o valor
-eficaz do sinal no assento (Seção~\ref{sec:alcance}) e se compensam em parte: a
-degradação conjunta altera pouco a amplitude e redistribui a energia ao longo da
-frequência. Sob essa hipótese, descritores de amplitude, como valor eficaz, curtose
-e fator de crista, tendem a ser pouco informativos, e descritores da distribuição
-espectral de energia, a discriminar os estados de saúde.
+\novo{Os testes são gerados por simulação. Cada registro tem 30~s a 1~kHz e combina
+uma das quatro classes de via, de A a D, uma de seis velocidades e um de seis níveis
+de saúde, de 50~\% a 100~\% em passos de dez pontos percentuais. As velocidades são
+20, 40, 60, 80, 100 e 120~km/h na comparação entre modelos e sorteadas entre 20 e
+120~km/h no sistema final. Trinta realizações de perfil, com as 36 combinações de
+velocidade e saúde em cada classe, somam 4.320 registros, divididos por realização em
+18 para treino, 6 para validação e 6 para teste (2.592, 864 e 864 registros), de modo
+que nenhum perfil de teste aparece no treino. Outros 432 registros, com saúdes de
+55~\% a 95~\% ausentes do treino, avaliam a resposta entre os níveis da grade
+(Seção~\ref{sec:foradagrade}).}
 
 \subsection{Coeficientes cepstrais em escala mel}
 \label{sec:mfcc}
@@ -156,29 +145,31 @@ Os coeficientes cepstrais em escala mel descrevem o envelope espectral por pouco
 valores. Em cada quadro, aplica-se janela de Hann, calcula-se o espectro de
 potência, integra-se a energia em $M$ filtros triangulares na escala mel, toma-se o
 logaritmo e aplica-se a transformada discreta do cosseno,
-
+\novo{que resulta na Equação~\eqref{eq:mfcc}:}
 \begin{equation}
     c_q = \sum_{m=1}^{M} \log(E_m + \varepsilon)
     \cos\!\left[\frac{\pi q (2m-1)}{2M}\right],
     \qquad q = 0,\dots,Q-1
     \label{eq:mfcc}
 \end{equation}
-
 sendo $c_q$ o coeficiente cepstral de ordem $q$ (adimensional), $E_m$ a energia no
 filtro $m$ (m$^2$/s$^4$), $M$ o número de filtros, $Q$ o número de coeficientes retidos
 e $\varepsilon$ uma constante (m$^2$/s$^4$) que evita o logaritmo de zero. O logaritmo torna o descritor aditivo em
-relação a ganhos multiplicativos; separar a contribuição da via da resposta do
+relação a ganhos multiplicativos\novo{,} separar a contribuição da via da resposta do
 sistema exigiria uma referência que um único acelerômetro não fornece. A
 transformada do cosseno concentra a forma do envelope nos primeiros coeficientes.
 
-Como a escala mel padrão é quase linear abaixo de 1~kHz, o eixo de frequência é
+\novo{Em reconhecimento de fala, o banco de filtros mel cobre de 20Hz a 16 kHz,
+ muito acima das frequências da vibração no assento, e a escala
+precisa, portanto, ser adaptada à aplicação.} Como a escala mel padrão é quase linear abaixo de 1~kHz, o eixo de frequência é
 multiplicado por 160 antes da conversão, de modo que 50~Hz corresponda a 8~kHz, o
 que equivale a um banco de filtros log-espaçado sintonizado na banda veicular. A
 banda vai de 0,500~Hz, abaixo do que predominam deriva e desvio de zero do sensor, a
 50~Hz, acima do que a
 dinâmica de interesse deste estudo é considerada desprezível. Empregam-se vinte e
 quatro filtros, dez coeficientes e quadros de 5~s com avanço de 2,500~s. A resolução
-de 0,200~Hz é da ordem do deslocamento total do modo 2 entre 100~\% e 50~\%, de 0,241~Hz,
+de 0,200~Hz é da ordem do deslocamento total do \apagado{modo 2}\novo{modo de rolagem e
+arfagem da carroceria} entre 100~\% e 50~\%, de 0,241~Hz,
 e maior que o de um degrau de dez pontos percentuais, de 0,033 a 0,065~Hz: o descritor
 acompanha a redistribuição de energia na banda, e não o pico do modo. A
 Figura~\ref{fig:mfcc} mostra as etapas do cálculo, e a normalização do espectro, que torna os coeficientes
@@ -187,18 +178,38 @@ comparáveis entre taxas de amostragem distintas, está no Apêndice A.
 \begin{figure}[!h]
     \includegraphics[width=0.66\textwidth]{fig14_pipeline_mfcc.png}
     \caption{Cálculo dos coeficientes cepstrais do sinal do assento na via C a
-    80~km/h: (a) banco de filtros; (b) log-energia nas bandas; (c) coeficientes
-    médios; (d) diferença em relação à saúde de 100~\%}
+    80~km/h: (a) banco de filtros\protect\novo{,} (b) log-energia nas bandas\protect\novo{,} (c) coeficientes
+    médios\protect\novo{,} (d) diferença em relação à condição de degradação nenhuma.}
     \label{fig:mfcc}
 \end{figure}
 
 \subsection{Modelos de estimativa avaliados}
 
 A regressão de \textit{Ridge} \cite{hoerl1970} minimiza a soma dos quadrados dos resíduos
-acrescida de uma penalização quadrática dos coeficientes, ponderada por $\alpha$; é
-adequada a atributos colineares e produz estimativa contínua. A regressão logística
+acrescida de uma penalização quadrática dos coeficientes, ponderada por $\alpha$\apagado{; é
+adequada a atributos colineares e produz estimativa contínua.}\novo{, conforme a
+Equação~\eqref{eq:ridge}:}
+\begin{equation}
+    \min_{\beta_0,\,\boldsymbol{\beta}}\;\sum_{i=1}^{N}\left(s_i - \beta_0 -
+    \mathbf{x}_i^{\mathsf{T}}\boldsymbol{\beta}\right)^2 + \alpha\,\lVert\boldsymbol{\beta}\rVert^2
+    \label{eq:ridge}
+\end{equation}
+\novo{sendo $\mathbf{x}_i$ o vetor de atributos padronizados do registro $i$ e $\beta_0$
+e $\boldsymbol{\beta}$ os coeficientes, a penalização mantém a solução estável com
+atributos colineares, e $\alpha$ é escolhido por validação cruzada que deixa um registro
+de fora, entre vinte valores de 0,01 a 1.000.} A regressão logística
 multinomial, usada na identificação da classe de via, estende o modelo linear a
-saídas categóricas. Foram ainda avaliados o \textit{Random Forest} \cite{hastie2009}, nas
+saídas categóricas\apagado{.}\novo{: a probabilidade de cada classe $k$ é dada pela
+Equação~\eqref{eq:logistica},}
+\begin{equation}
+    P(y_i = k \mid \mathbf{x}_i) = \frac{\exp\left(w_{k0} + \mathbf{x}_i^{\mathsf{T}}\mathbf{w}_k\right)}
+    {\sum_{j=1}^{K}\exp\left(w_{j0} + \mathbf{x}_i^{\mathsf{T}}\mathbf{w}_j\right)}
+    \label{eq:logistica}
+\end{equation}
+\novo{e a classe predita é a mais provável, os pesos minimizam a entropia cruzada com
+penalização quadrática, e há $K = 4$ classes, de A a D.}
+
+Foram ainda avaliados o \textit{Random Forest} \cite{hastie2009}, nas
 formulações de classificação e de regressão, a rede de memória de longo e curto
 prazo \cite{hochreiter1997}, o modelo autorregressivo não linear com entrada exógena
 \cite{leontaritis1985} e uma rede informada pela física

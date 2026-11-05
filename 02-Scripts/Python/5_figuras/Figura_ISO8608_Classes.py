@@ -13,7 +13,7 @@ por Welch sobre o eixo espacial (dx = v dt) e e unilateral, em m^3, como a
 G_d(n) da norma.
 
 Observacao: o gerador perfilestrada.py, herdado do perfilestrada.m de
-Fedatto (2019), usa amplitude sqrt(G dw) por harmonica, e nao sqrt(2 G dw);
+ (2019), usa amplitude sqrt(G dw) por harmonica, e nao sqrt(2 G dw);
 a PSD gerada e a metade da nominal, e cada perfil cai no limite inferior da
 classe. A figura mostra os perfis como foram gerados, sem correcao.
 

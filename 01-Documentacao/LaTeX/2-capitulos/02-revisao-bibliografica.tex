@@ -1,10 +1,10 @@
 \section{Revisão bibliográfica}
 
-\subsection{Monitoramento de condição por vibração}
+% \subsection{Monitoramento de condição por vibração}
 
 \citeonline{jardine2006} organizam a manutenção baseada em condição em aquisição de
 dados, processamento e tomada de decisão, e \citeonline{surucu2023} revisam o emprego
-de aprendizado de máquina nesse contexto. No grupo de pesquisa deste trabalho,
+de aprendizado de máquina nesse contexto. No grupo de pesquisa da UFRGS, deste trabalho,
 \citeonline{menegazzo2021} classifica anomalias de um componente industrial a partir
 de gravações sonoras, e \citeonline{folz2021}, defeitos de máquinas rotativas a
 partir de vibração e de som. Ambos extraem coeficientes cepstrais em escala mel e os
@@ -13,7 +13,7 @@ descritor em diagnóstico mecânico. Nos dois casos, porém, o sinal é tomado e
 definidos do equipamento, e não em um veículo cuja excitação varia com a via e com a
 velocidade.
 
-\subsection{Diagnóstico de suspensões e de amortecedores}
+% \subsection{Diagnóstico de suspensões e de amortecedores}
 
 \citeonline{guba2006} e \citeonline{beduk2013} quantificam o efeito de amortecedores
 desgastados ou falhos sobre a dirigibilidade e a estabilidade, sem propor método de
@@ -23,16 +23,17 @@ neurais convolucionais aplicadas aos sinais do controle eletrônico de estabilid
 sensores do veículo, e \citeonline{ott2025} usam esse conhecimento para acrescentar
 perdas auxiliares informadas pela física a um classificador do estado do
 amortecedor, alimentado pela velocidade das rodas e testado em veículo real.
-\citeonline{baicoianu2022}, por outro lado, treinam uma rede neural com dados de um
-modelo de suspensão simulado para prever curso, velocidade e aceleração, um modelo
+\novo{\citeonline{fedatto2019}, por outro lado, treina com o modelo de vinte graus de
+liberdade aqui adotado uma rede NARX que prevê a aceleração no cérebro a partir da
+do assento,} um modelo
 substituto da resposta e não um diagnóstico. Os trabalhos de diagnóstico têm em
 comum a classificação entre estados discretos e o uso dos sensores do próprio
 veículo.
 
-\subsection{Descritores cepstrais e modelos de aprendizado}
+% \subsection{Descritores cepstrais e modelos de aprendizado}
 
-Os coeficientes cepstrais em escala mel foram propostos por \citeonline{davis1980}
-para reconhecimento de fala, sobre a escala perceptual de \citeonline{stevens1937};
+Os coeficientes cepstrais em escala mel foram propostos inicialmentepor \citeonline{davis1980}
+para reconhecimento de fala, sobre a escala perceptual de \citeonline{stevens1937}\novo{,}
 \citeonline{abdul2022} revisam aplicações fora do áudio, entre elas a detecção de
 falhas em rolamentos e engrenagens por vibração. A compactação do envelope espectral
 em uma dezena de coeficientes permite ajustar modelos com poucas amostras por
@@ -42,9 +43,9 @@ variância que favorece modelos de menor capacidade nesse regime. As alternativa
 avaliadas na Seção~\ref{sec:testes} incluem redes recorrentes \cite{hochreiter1997}, modelos
 autorregressivos não lineares \cite{leontaritis1985} e aprendizado informado pela
 física \cite{raissi2019,karniadakis2021}, com perdas auxiliares \cite{sheth2023}
-como em \citeonline{ott2025}.
+no trabalho de \citeonline{ott2025}.
 
-\begin{table}[!h]
+\begin{table}[H]
     \caption{Síntese dos trabalhos que propõem diagnóstico ou descritor}
     \label{tab:literatura}
     \footnotesize
@@ -56,8 +57,12 @@ como em \citeonline{ott2025}.
         \citeonline{zehelein2020} & sensores do controle de estabilidade &
         rede convolucional & defeito do amortecedor & classes discretas \\
         \addlinespace
-        \citeonline{baicoianu2022} & modelo de suspensão simulado & rede neural &
-        curso, velocidade e aceleração & modelo substituto; não estima estado \\
+        % \citeonline{baicoianu2022} & modelo de suspensão simulado & rede neural &
+        % curso, velocidade e aceleração & modelo substituto; não estima estado \\
+        % \addlinespace
+        \novo{\citeonline{fedatto2019}} & \novo{aceleração no assento, simulada} &
+        \novo{rede NARX} & \novo{aceleração no cérebro} &
+        \novo{modelo substituto, não estima estado} \\
         \addlinespace
         \citeonline{menegazzo2021} & som de componente industrial & MFCC & anomalia &
         máquina, não veículo \\
