@@ -3,20 +3,27 @@
 
 \subsection{Verificação da assinatura espectral}
 
-Na Figura~\ref{fig:espectro}, com a mesma realização de via em todos os níveis de
-saúde, a energia da região dos modos de carroceria migra de cerca de 1,800 para cerca
-de 1,400~Hz entre 100~\% e 50~\%, onde se situa \apagado{o modo 2 degradado
-(Tabela 2)}\novo{o modo de rolagem e arfagem da carroceria com a suspensão
-degradada, a 1,362~Hz}. O valor eficaz cai 7,473~\% e o centroide espectral, 15,257~\%, ambos de forma monotônica, e a correlação entre descritores de amplitude por
-janela e a saúde não passa de 0,150 em módulo, o que sustenta a escolha de uma
+Em uma rodada de simulações, percebeu-se que a degradação altera o espectro sobretudo
+na região dos modos de carroceria, abaixo de 3~Hz, enquanto o modo da roda, perto de
+10~Hz, quase não muda (Figura~\ref{fig:espectro}a). Nessa região da carroceria, a
+energia migra de cerca de 1,8~Hz para cerca de 1,4~Hz entre 100~\% e 50~\%
+(Figura~\ref{fig:espectro}b), onde se situa o modo de rolagem e arfagem da carroceria
+com a suspensão degradada, a 1,36~Hz. Entre esses dois níveis, o valor eficaz do sinal
+cai 7,47~\% e o centroide espectral da região cai 15,26~\%, ambos de forma monotônica
+(Figura~\ref{fig:espectro}c). Já em janelas de 1~s, a correlação entre descritores de
+amplitude e a saúde não passa de 0,15 em módulo, o que sustenta a escolha de uma
 representação espectral.
 
+
+
+
+
 \begin{figure}[!h]
-    \includegraphics[width=0.84\textwidth]{fig13_espectro_degradacao.png}
-    \caption{Aceleração do assento na via C a 80~km/h, com a mesma realização de
-    perfil em todos os níveis de saúde: (a) espectro na banda de análise\protect\novo{,} (b) região
-    dos modos de carroceria a 100~\%, 70~\% e 50~\%\protect\novo{,} (c) valor eficaz e centroide espectral
-    nos seis níveis}
+    \includegraphics[width=0.99\textwidth]{fig13_espectro_degradacao.png}
+    \caption{Aceleração do assento na classe de via C a 80~km/h, com o mesmo perfil
+sorteado em todos os níveis de saúde: (a) espectro na banda de análise\protect, (b) região
+    dos modos de carroceria (0,8 a 2,8 Hz) a 100~\%, 70~\% e 50~\%\protect, (c) valor eficaz, um dos descritores estatísticos, e centroide espectral da região
+dos modos de carroceria, calculado apenas para esta análise, nos seis níveis}
     \label{fig:espectro}
 \end{figure}
 

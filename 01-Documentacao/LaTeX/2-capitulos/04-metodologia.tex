@@ -1,58 +1,61 @@
 \section{Metodologia}
 
-\subsection{Verificação da implementação}
+\subsection{Geração dos dado}
 \label{sec:verificacao}
 
-O simulador converte para Python uma implementação anterior em MATLAB
+Foi convertido para Python uma simualção numerica criada anteriormente em MATLAB
 \cite{fedatto2019} e foi conferido parâmetro a parâmetro e matriz a matriz contra o
-código de origem, sem comparação das séries temporais das duas implementações. A
-conferência encontrou uma divergência da conversão na matriz de rigidez, com
-coeficientes de amortecimento onde deveriam constar rigidezes, cuja correção, somada
-à mudança de massa descrita a seguir, exigiu regerar todas as simulações e alterou
-em cerca de 15~\% o valor eficaz do assento. São deliberadas duas diferenças em
-relação à origem: o passo fixo de 1~ms e a massa de um segmento do ocupante, de 32,697~kg em lugar de 62,697~kg, pois só o primeiro valor
-fecha a massa declarada.
+código de origem, sem comparação das séries temporais das duas implementações. 
+São deliberadas duas diferenças em
+relação à origem: o passo fixo de 1~ms.
 
-\subsection{Geração dos dados e delineamento}
+% \subsection{Geração dos dados e delineamento}
 \label{sec:dados}
 
 Cada simulação produz 30~s de resposta a 1~kHz para uma combinação de classe de via,
-de A a D, velocidade, de 20 a 120~km/h, e saúde, de 50~\% a 100~\%. O banco principal
+de A a D, velocidade, de 20 a 120~km/h, e grau de saúde da suspensão, de 50~\% a 100~\%. O banco principal
 soma 14.400 simulações, ou 120~h de sinal, e cada campanha cobre as quatro classes de
-via (Apêndice~\ref{ap:campanhas}): a campanha A, com 1.584 em onze realizações de via, usada na classificação da via\novo{,} a B, com 144, na validação da
-correção do simulador\novo{,} a C, com 4.320 em trinta realizações e seis velocidades
-fixas, na comparação entre modelos\novo{,} a D, com 7.920 em grade de cinco pontos
-percentuais, em um estudo de resolução não reportado\novo{,} e o teste fora da grade, com
-432 em níveis de saúde ausentes do treino. A campanha C e o teste fora da grade
-foram depois refeitos com velocidades sorteadas continuamente, sem outra alteração,
-e sustentam o sistema final (Seção~\ref{sec:robustez}). Na campanha C, os seis
-níveis de saúde de um mesmo par de classe e velocidade compartilham a realização de via: o delineamento é
-pareado, o que isola o efeito da degradação da variabilidade entre perfis, e as
-simulações de um mesmo grupo não são independentes.
+via (Apêndice~\ref{ap:campanhas}): a campanha A, com 1.584 em onze realizações de via, usada na classificação da via, a B, com 144, na validação da
+correção do simulador, a C, com 4.320 em trinta realizações e seis velocidades
+fixas, na comparação entre modelos, a D, com 7.920 em grade de cinco pontos
+percentuais, em um estudo de resolução não reportado aqui, e o teste fora da grade, com
+432 em níveis de saúde ausentes do treino. Na campanha C, cada perfil de via sorteado é simulado
+nos seis níveis de saúde, com a mesma classe e velocidade. Após essas simulações e treinamentos, foram realizadas novas simulações, com
+velocidades sorteadas aleatoriamente entre a mínima e a máxima, de 20 a 120~km/h, e o
+modelo foi treinado novamente, de modo a abranger também as velocidades
+intermediárias entre os pontos da grade.
 
-\subsection{Atributos, particionamento e validação}
 
-Foram avaliados descritores estatísticos por janela, como valor eficaz, curtose e
-fator de crista, e os dez coeficientes cepstrais da Seção~\ref{sec:mfcc}, ambos
+\subsection{Atributos e Arquitetura}
+
+Foram avaliados (a) descritores estatísticos por janela, como valor eficaz, curtose e
+fator de crista, e (b) os dez coeficientes cepstrais da Seção~\ref{sec:mfcc}, ambos (a e b)
 reduzidos à média e ao desvio padrão ao longo dos quadros. A partição é feita por
 realização de perfil de via: das trinta realizações da campanha C, dezoito vão ao
-treino, seis à validação e seis ao teste, isto é, 2.592, 864 e 864 simulações\novo{,} na
+treino, seis à validação e seis ao teste, isto é, 2.592, 864 e 864 simulações, na
 versão de velocidades contínuas, nem o perfil nem a velocidade de um registro de
-teste aparecem no treino. Completam a avaliação linhas de
-base triviais, um teste de permutação dos rótulos, que verifica a ausência de
-vazamento, e validação cruzada em cinco dobras agrupadas por realização.
+teste aparecem no treino. Para dar escala ao erro, o sistema é comparado a linhas de base que não usam o sinal,
+como prever sempre a média do treino. Para verificar que o desempenho vem da relação
+entre atributos e saúde, e não do acaso, o modelo é retreinado com os rótulos de saúde
+embaralhados (teste de permutação). Vazamento ocorre quando informação do teste chega
+ao treino e faz o modelo parecer melhor do que é. Aqui, isso aconteceria se
+simulações de um mesmo perfil de via estivessem nos dois conjuntos, o que a partição
+por realização impede. Por fim, a validação cruzada em cinco dobras, agrupada por
+realização, mede quanto o erro varia com a escolha das realizações de teste.
 
-\subsection{Arquitetura em cascata e métricas}
+% \subsection{Arquitetura em cascata e métricas}
 \label{sec:cascata}
 
-O primeiro estágio recebe os vinte atributos cepstrais, a velocidade e seu quadrado
-e identifica a classe de via por regressão logística\novo{,} o segundo recebe esses vinte e
+O primeiro estágio recebe de cada amostra de sinal simulado, os vinte atributos cepstrais, 
+a velocidade e, após treinado, seu quadrado
+e identifica a classe de via por regressão logística, o segundo recebe esses vinte e
 dois valores e a codificação da classe predita e estima a saúde por regressão de
 \textit{Ridge}. Como a classe usada é a predita, o erro do primeiro estágio se propaga, como
-em operação. A configuração proposta usa só o acelerômetro do assento\novo{,} a de
-referência acrescenta um no chassi. As métricas principais são o erro absoluto médio
-em pontos percentuais, o coeficiente de determinação e a correlação de Spearman\novo{,} a
-discretização em seis faixas de dez pontos percentuais fornece acurácia, F1 macro e
+em operação. 
+% A configuração proposta usa só o acelerômetro do assento, a de referência acrescenta um no chassi. 
+As métricas principais são o erro absoluto médio (EAM)
+em pontos percentuais, o coeficiente de determinação  (R²) e a correlação de Spearman, a
+discretização em seis faixas de dez pontos percentuais fornece a estimativa da acurácia, F1 macro e
 matriz de confusão, apenas complementares, para leitura por faixas. Os modelos
-lineares e o \textit{Random Forest} usam a implementação de \citeonline{pedregosa2011}\novo{,} as
+lineares e o \textit{Random Forest} usam a implementação de \citeonline{pedregosa2011}, as
 redes neurais, a de \citeonline{paszke2019}.

@@ -31,22 +31,20 @@ diagnóstico de suspensão, porém, usam em sua maioria os sensores do próprio 
 às rodas ou ao chassi (sinais esses que são acessíveis ao fabricante ou a oficinas especializadas),
  e classificam o estado do amortecedor em categorias discretas, ao passo
 que, em operação, a classe de via varia e não é conhecida de antemão. A questão de pesquisa é,
-portanto: é possível estimar o grau de degradação da suspensão de um veículo em movimento
+fica colocada como a possibilidade de estimar o grau de degradação da suspensão de um veículo em movimento
 a partir da vibração medida em um único ponto, no assento do ocupante, sem conhecer a classe
-de rugosidade da via?
+de irregularidade da via?
 
-O trabalho aqui apresentado é inicialmente numérico, ou seja, todos os dados provêm de simulação, sem aquisição em
+O trabalho aqui apresentado é inicialmente numérico, ou seja, todos os dados provêm de simulação, sem aquisição experimental em
 veículo. A degradação investigada é um defeito idealizado, a perda simultânea de
 rigidez e de amortecimento de um único lado da suspensão
-(Seção~\ref{sec:degradacao}) Como será visto, o desgaste isolado do amortecedor apenas não será classificado pelo sistema.(Seção~\ref{sec:alcance}). O objetivo geral é estimar o grau de
-degradação da suspensão dianteira esquerda como um toldo a partir de um único acelerômetro no
-assento, sem conhecimento prévio da via. Os objetivos específicos podem ser resumidos como:
+(Seção~\ref{sec:degradacao}). Os objetivos específicos podem ser resumidos como:
 
 \begin{enumerate}
-    \item Converter o modelo em Matlab para Python e verificar a sua conversão a partir do código de origem;
-    \item Criar uma pipeline para gerar o banco de simulações sobre perfis de via normalizados e extrair do
-    sinal de aceleração os atributos candidatos(features);
-    \item treinar e comparar modelos de aprendizado de máquina de formulações
+    \item Covnerter um modelo prévio de uma veículo em Matlab para Python e checar a sua conversão a partir do código de origem;
+    \item Criar uma procedimento para gerar o banco de simulações sobre perfis de via normatizados e extrair do
+    sinal de aceleração os atributos(features) candidatos;
+    \item treinar e comparar modelos de ML de formulações
     distintas sobre os mesmos dados e a mesma partição;
     \item avaliar a estimativa da degradação em condições ausentes do treinamento.
 \end{enumerate}

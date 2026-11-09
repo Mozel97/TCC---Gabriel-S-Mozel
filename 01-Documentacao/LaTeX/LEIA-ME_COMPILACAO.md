@@ -120,6 +120,7 @@ Outras formas de compilar:
 | `build/main.blg` | log do BibTeX (erros nas referências) | a cada compilação | não |
 | `build/compilar_tcc.txt` | saída do `latexmk` quando se usa o script | a cada uso do script | não |
 | `build/main.synctex.gz` | ligação entre o PDF e o código (SyncTeX) | a cada compilação | não |
+| `build/TCC_Gabriel_Mozel_Overleaf.zip` | o projeto para subir no Overleaf | só com o comando da seção "Overleaf" | não |
 
 Os demais arquivos de `build/` (`.aux`, `.toc`, `.bbl`, `.glo`...) são intermediários: podem ser
 apagados a qualquer momento com `Ctrl+Alt+C`, e a próxima compilação os recria.
@@ -199,17 +200,28 @@ pdfinfo build/main.pdf | grep Pages                        # total de páginas
 
 ## Overleaf
 
-1. Compacte e envie esta pasta inteira (`01-Documentacao/LaTeX`) como novo projeto
-   (New Project → Upload Project).
-2. Menu → Settings: **Compiler: XeLaTeX**, **Main document: `main.tex`**.
-3. Recompile com `Ctrl+Enter` (ou `Ctrl+S`).
-4. Navegação: clique duplo no PDF leva ao trecho no código; a seta → ao lado do código leva ao
+1. Gere o `.zip` do projeto, de qualquer pasta:
+
+   ```bash
+   cd ~/Documentos/vscode/TCC---Gabriel-S-Mozel/01-Documentacao/LaTeX && rm -f build/TCC_Gabriel_Mozel_Overleaf.zip && zip -r -X build/TCC_Gabriel_Mozel_Overleaf.zip . -x 'build/*' '.vscode/*' 'TCC_Gabriel_Mozel.pdf' 'PREVIA_compilada_XeLaTeX.pdf' '*.zip'
+   ```
+
+   O zip leva os arquivos exatamente como estão no disco, inclusive o que ainda não foi para o
+   git. Ficam de fora `build/`, `.vscode/` e os dois PDFs desta pasta. O `rm -f` impede que um
+   zip antigo guarde arquivos já apagados. O texto sai com as marcas de revisão se `main.tex`
+   estiver com `\revisaotrue`; para a versão limpa, troque por `\revisaofalse` antes de gerar o
+   zip. Em 08/11/2026, o zip extraído numa pasta vazia compilou com `latexmk -r _latexmkrc` e
+   deu o mesmo texto desta pasta. No Overleaf ele não foi testado.
+2. No Overleaf, New Project → Upload Project, e escolha `build/TCC_Gabriel_Mozel_Overleaf.zip`.
+3. Menu → Settings: **Compiler: XeLaTeX**, **Main document: `main.tex`**.
+4. Recompile com `Ctrl+Enter` (ou `Ctrl+S`).
+5. Navegação: clique duplo no PDF leva ao trecho no código; a seta → ao lado do código leva ao
    ponto no PDF.
-5. Se a nomenclatura ou as referências não atualizarem: Logs and output files → Clear cached
+6. Se a nomenclatura ou as referências não atualizarem: Logs and output files → Clear cached
    files e recompile.
 
 O Overleaf não lê o `_latexmkrc` (ele só procura `latexmkrc` ou `.latexmkrc`) e usa a própria
-receita, que funciona com o XeLaTeX escolhido no passo 2. A pasta `build/` não precisa ir junto.
+receita, que funciona com o XeLaTeX escolhido no passo 3.
 
 ## Gerar o PDF final
 

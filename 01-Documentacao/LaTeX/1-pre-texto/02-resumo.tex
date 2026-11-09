@@ -1,20 +1,20 @@
 \resumo{
 A degradação de molas e amortecedores é gradual e silenciosa e leva à substituição
-prematura de componentes ou ao uso de conjuntos comprometidos. Os sensores do
-veículo permitem detectar essas falhas, mas seus dados costumam ser restritos ao
-fabricante, enquanto qualquer \textit{smartphone} tem um acelerômetro útil ao mesmo
-fim. Este trabalho estima a degradação da suspensão dianteira esquerda de um
-veículo em movimento com um único acelerômetro no assento, sem conhecer a via. A
+prematura de componentes ou ao uso de conjuntos comprometidos. Os sensores do veículo
+ poderiam detectar essas falhas, mas seus dados são restritos ao fabricante.
+ \textit{Smartphone} , por outro lado, tem acelerômetros que poderiam ser utilizados para o mesmo fim.
+ Este trabalho estima a degradação da suspensão dianteira esquerda de um
+veículo em movimento com um único acelerômetro no assento, sem ter infomrrações sobre a via. A
 degradação, redução proporcional de rigidez e amortecimento, desloca a energia da
-resposta em frequência. Um modelo de veículo e ocupante, com 20 graus de liberdade,
+vibração em frequência. Um modelo de veículo e ocupante, com 20 graus de liberdade,
 gera 14.400 simulações sobre perfis de via da ISO 8608. O sinal, descrito por
 coeficientes cepstrais em escala mel entre 0,500 e 50~Hz, é processado em cascata:
 regressão logística identifica a classe de via e regressão de \textit{Ridge} estima
-a degradação. Em 864 simulações com perfis e velocidades inéditos, a via foi
+a degradação. Em 864 simulações com perfis e velocidades inéditos, a via é
 identificada sem erros e a degradação, com erro absoluto médio de 3,186 pontos
-percentuais, superando \textit{Random Forest}, LSTM, NARX e redes informadas pela
-física. O método é viável em simulação, com acelerômetro fixo ao assento, mas não
-identifica a perda isolada de amortecimento e requer validação experimental.
+percentuais, superando \textit{ML} como \textit{Random Forest}, LSTM, NARX e redes informadas pela
+física. Este trabalho conclui que o método é viável em simulação, com acelerômetro fixo ao
+ assento, mas não identifica a perda isolada de amortecimento e requer validação experimental.
 }
 
 \setpalavraschave{manutenção preditiva; dinâmica veicular; MFCC; aprendizado de

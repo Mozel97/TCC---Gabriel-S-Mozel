@@ -1,21 +1,21 @@
 \myabstract{
-\novo{Spring and damper degradation is gradual and silent and leads to the premature
-replacement of serviceable components or to the continued use of compromised
-assemblies. Vehicle sensors can detect these faults, but their data are usually
-restricted to the manufacturer, whereas any smartphone has an accelerometer suited
-to the same purpose. This work estimates the degradation of the front-left
-suspension of a moving vehicle from a single accelerometer on the seat, without
-knowledge of the road. Degradation, a proportional reduction of stiffness and
-damping, shifts the energy of the response in frequency. A vehicle and occupant
-model with 20 degrees of freedom generates 14,400 simulations over ISO 8608 road
-profiles. The signal, described by mel-scale cepstral coefficients between 0.500
-and 50~Hz, is processed as a cascade: logistic regression identifies the road class
-and ridge regression estimates degradation. Over 864 simulations with unseen
-profiles and speeds, the road class was identified without errors and degradation
-with a mean absolute error of 3.186 percentage points, outperforming Random Forest,
-LSTM, NARX and physics-informed networks. The method is feasible in simulation,
-with the accelerometer fixed to the seat, but does not identify isolated loss of
-damping and requires experimental validation.}
+Spring and damper degradation is gradual and silent and leads to the premature
+replacement of components or to the continued use of compromised assemblies. Vehicle
+sensors could detect these faults, but their data are restricted to the manufacturer.
+Smartphones, on the other hand, have accelerometers that could be used for the same
+purpose. This work estimates the degradation of the front-left suspension of a moving
+vehicle from a single accelerometer on the seat, without information about the road.
+Degradation, a proportional reduction of stiffness and damping, shifts the vibration
+energy in frequency. A vehicle and occupant model with 20 degrees of freedom generates
+14,400 simulations over ISO 8608 road profiles. The signal, described by mel-scale
+cepstral coefficients between 0.500 and 50~Hz, is processed in a cascade: logistic
+regression identifies the road class and ridge regression estimates the degradation.
+Over 864 simulations with unseen profiles and speeds, the road is identified without
+errors and the degradation with a mean absolute error of 3.186 percentage points,
+outperforming machine learning models such as Random Forest, LSTM, NARX and
+physics-informed networks. This work concludes that the method is feasible in
+simulation, with the accelerometer fixed to the seat, but does not identify isolated
+loss of damping and requires experimental validation.
 }
 
 \setkeywords{predictive maintenance; vehicle dynamics; MFCC; machine learning;

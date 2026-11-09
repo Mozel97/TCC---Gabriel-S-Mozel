@@ -46,27 +46,27 @@ iguais.
         \toprule
         \textbf{Campanha} & \textbf{O que a define} & \textbf{Simulações por classe de via} \\
         \midrule
-        A & fase variável: cada simulação tem a sua própria realização de perfil\novo{,}
-        11 sementes\novo{,} grade de saúde de 10~p.p.\ e seis velocidades fixas & 396 \\
+        A & fase variável: cada simulação tem a sua própria realização de perfil\,
+        11 sementes\, grade de saúde de 10~p.p.\ e seis velocidades fixas & 396 \\
         B & fase fixa: os seis níveis de saúde de um mesmo par de via e velocidade
-        compartilham a realização de perfil\novo{,} 1 semente & 36 \\
-        C & coeficientes cepstrais, sem gravação do sinal bruto\novo{,} 30 sementes\novo{,} grade
+        compartilham a realização de perfil\, 1 semente & 36 \\
+        C & coeficientes cepstrais, sem gravação do sinal bruto\, 30 sementes\, grade
         de saúde de 10~p.p.\ e seis velocidades fixas & 1.080 \\
         C, velocidades contínuas & a C refeita com seis velocidades por semente
-        sorteadas entre 20 e 120~km/h (180 valores distintos)\novo{,} base do sistema final
+        sorteadas entre 20 e 120~km/h (180 valores distintos)\, base do sistema final
         & 1.080 \\
-        D & grade de saúde de 5~p.p.\ (11 níveis)\novo{,} 30 sementes\novo{,} seis velocidades
-        fixas\novo{,} quadro de 5~s & 1.980 \\
+        D & grade de saúde de 5~p.p.\ (11 níveis)\, 30 sementes\, seis velocidades
+        fixas\, quadro de 5~s & 1.980 \\
         E e F & as mesmas simulações da D, com os coeficientes extraídos em quadros de
         10~s (E) e de 15~s (F) & as da D \\
         G (teste fora da grade) & saúde de 55~\%, 63~\%, 73~\%, 81~\%, 88~\% e 95~\%, níveis
-        ausentes do treino\novo{,} 3 sementes\novo{,} seis velocidades fixas & 108 \\
+        ausentes do treino\, 3 sementes\, seis velocidades fixas & 108 \\
         G, velocidades contínuas & a G refeita com velocidades sorteadas & 108 \\
         \bottomrule
     \end{tabular}
     \caption*{\notaname: cada campanha cobre as quatro classes de via, de A a D, em
     partes iguais. O banco principal de 14.400 simulações reúne as campanhas A, B,
-    C, D e G\protect\novo{,} E e F não acrescentam simulações, e as versões com velocidades
+    C, D e G\protect\, E e F não acrescentam simulações, e as versões com velocidades
     contínuas foram geradas depois.}
 \end{table}
 
@@ -101,9 +101,9 @@ classe tem o dobro da amplitude da anterior. Este trabalho emprega as classes A 
 A Figura~\ref{fig:iso8608}, no formato da Figura C.2 da norma, sobrepõe aos limites
 das classes a densidade espectral do perfil sob a roda dianteira esquerda em quatro
 simulações da campanha B, uma por classe de A a D, todas a 80~km/h e com saúde de
-100~\%\novo{,} a de classe C é a mesma da Figura~\ref{fig:espectro}. Os perfis seguem a
+100~\%, a de classe C é a mesma da Figura~\ref{fig:espectro}. Os perfis seguem a
 inclinação $w = 2$ em toda a banda de síntese, de 0,010 a 2,500~ciclo/m, e cada classe
-fica um fator 4 acima da anterior. \apagado{A densidade espectral gerada é, porém, a metade da
+fica um fator 4 acima da anterior. A densidade espectral gerada é, porém, a metade da
 nominal, com razão medida entre 0,498 e 0,501: o gerador de perfis, herdado de
 \citeonline{fedatto2019}, atribui a cada harmônica a amplitude
 $\sqrt{G_d\,\Delta n}$, e não $\sqrt{2\,G_d\,\Delta n}$. Cada perfil fica, assim, meia
@@ -111,19 +111,19 @@ classe abaixo da média geométrica, sobre o limite inferior da classe atribuíd
 C sobre o limite entre B e C, por exemplo), com amplitude eficaz 29,289~\% menor que a
 nominal. A separação de um fator 4 entre as classes, que o primeiro estágio explora,
 não se altera, mas os rótulos de A a D correspondem a vias meia classe mais suaves que
-as médias da norma.}
-\novo{O gerador de perfis, herdado de \citeonline{fedatto2019}, atribui a cada harmônica
+as médias da norma.
+O gerador de perfis, herdado de \citeonline{fedatto2019}, atribui a cada harmônica
 a amplitude $\sqrt{G_d\,\Delta n}$. Com essa convenção, a razão entre a densidade
 espectral unicaudal estimada dos perfis e a da média geométrica da classe fica entre
 0,498 e 0,501, e cada perfil se situa sobre o limite inferior da classe atribuída (a via
 C sobre o limite entre B e C, por exemplo). A separação de um fator 4 entre as classes,
-que o primeiro estágio explora, é a da norma.}
+que o primeiro estágio explora, é a da norma.
 
 \begin{figure}[!h]
     \includegraphics[width=0.62\textwidth]{fig24_iso8608_classes.png}
     \caption{Densidade espectral de potência dos perfis de via de quatro simulações
     deste trabalho, classes A a D a 80~km/h, sobre as classes A a H da ISO 8608:
-    linhas cheias, limites entre classes\protect\novo{,} linhas tracejadas, média geométrica de cada
+    linhas cheias, limites entre classes\protect, linhas tracejadas, média geométrica de cada
     classe}
     \label{fig:iso8608}
 \end{figure}
