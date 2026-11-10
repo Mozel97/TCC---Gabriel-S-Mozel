@@ -16,8 +16,7 @@ vibração de corpo inteiro conforme a ISO 2631-1 \cite{iso2631}. Como o ocupant
 acoplado ao assento, o sinal ali medido inclui também a resposta do corpo. A
 Figura~\ref{fig:modelo20gl} mostra o conjunto, a suspensão dianteira esquerda, cuja
 degradação se busca estimar, e os dois pontos de medição: o assento, único sensor do
-sistema proposto, e o chassi, usado apenas na configuração de referência, que serve de
-comparação (Seção~\ref{sec:cascata}).
+sistema proposto (Seção~\ref{sec:cascata}).
 
 \begin{figure}[!h]
     % \includegraphics[width=0.72\textwidth]{fig15_modelo_20gl.png}
@@ -51,12 +50,12 @@ conforme a Equação~\eqref{eq:psd}:
     G_d(n) = G_d(n_0) \left(\frac{n}{n_0}\right)^{-w}
     \label{eq:psd}
 \end{equation}
-sendo $n$ a frequência espacial (ciclo/m), $n_0 = 0{,}100$~ciclo/m a frequência de
+sendo $n$ a frequência espacial (ciclo/m), $n_0 = 0{,}1$~ciclo/m a frequência de
 referência, $G_d(n_0)$ o valor de $G_d$ nessa frequência (m$^3$), que define a classe
 da via, e $w = 2$ o expoente de ondulação (adimensional). Das classes A a H, as quatro primeiras cobrem do pavimento em bom estado
 ao degradado, e cada uma tem o quádruplo da densidade espectral da anterior, o dobro
 da amplitude eficaz. Os perfis são sintetizados por superposição de harmônicas com
-fases aleatórias, na banda de 0,010 a 2,500 ciclos por metro, cada sorteio é uma realização distinta da mesma classe, e o
+fases aleatórias, na banda de 0,01 a 2,5 ciclos por metro, cada sorteio é uma realização distinta da mesma classe, e o
 Apêndice~\ref{ap:iso8608} compara os perfis gerados aos limites da norma. A velocidade converte frequência espacial em
 temporal, $f = v\,n$, e atua portanto como fator de escala do eixo de frequência da
 excitação, motivo pelo qual integra o vetor de entrada dos modelos.

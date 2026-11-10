@@ -29,15 +29,21 @@ dos modos de carroceria, calculado apenas para esta análise, nos seis níveis}
 
 \subsection{Estágio 1: identificação da classe de via}
 
-No teste, de 864 simulações com perfis ausentes do treino, não foram observados erros
-de classificação, o que corresponde a acurácia de 100,000~\%
-(Tabela~\ref{tab:estagio1}). Na matriz, cada linha é a classe verdadeira e cada
-coluna a predita\novo{,} a diagonal reúne os acertos, e confusões entre classes adjacentes,
-de rugosidade próxima, seriam as esperadas.
+
+Com a regressão logística, não foram observados erros de classificação nas 864
+simulações de teste, com perfis ausentes do treino, o que corresponde a acurácia de
+100~\% (Tabela~\ref{tab:estagio1}). Na matriz, cada linha é a classe verdadeira e
+cada coluna, a predita. A diagonal reúne os acertos, e as confusões esperadas seriam
+entre classes adjacentes, de rugosidade próxima. Esse resultado é deste conjunto de
+teste: na validação cruzada agrupada (Seção~\ref{sec:linhasbase}), houve erros em duas
+das cinco dobras, e a acurácia foi de 99,9~\%. Em medições reais, a acurácia pode cair com o ruído de medição, com a variação
+dos parâmetros do veículo e do ocupante e com vias de rugosidade intermediária, entre
+as classes B e C, por exemplo, já que o treino usa apenas o valor central de cada classe.
+
 
 \begin{table}[!h]
-    \caption{Matriz de confusão do Estágio 1 no conjunto de teste, configuração de
-    acelerômetro único}
+    \caption{Matriz de confusão do Estágio 1, regressão logística com acelerômetro único,
+nas 864 simulações do conjunto de teste}
     \label{tab:estagio1}
     \footnotesize
     \begin{tabular}{C{3.0cm} C{1.9cm} C{1.9cm} C{1.9cm} C{1.9cm} C{1.5cm}}
@@ -53,54 +59,38 @@ de rugosidade próxima, seriam as esperadas.
     \end{tabular}
 \end{table}
 
-Como cada classe tem o quádruplo da densidade espectral da anterior
-(Equação~\eqref{eq:psd}), um degrau de classe desloca o coeficiente cepstral de ordem
-zero de um valor proporcional a $\log 4$\novo{,} a velocidade, que altera a amplitude na
-mesma ordem de grandeza, entra no vetor de entrada para ser descontada. A ausência
-de erros é da partição de referência: na validação cruzada agrupada
-(Seção~\ref{sec:linhasbase}), a acurácia é de 99,907~\% com desvio de 0,151 ponto
-percentual, com erros em duas das cinco dobras. A classe de via é, portanto,
-praticamente determinada pelo sinal do assento, separabilidade que é atributo do
-problema simulado, com classes que diferem por fator dois em amplitude e sem ruído de
-medição.
 
-\subsection{Efeito da representação do sinal}
-
-A Tabela~\ref{tab:representacao} compara representações de entrada sobre os mesmos
-sinais. A classe de via, ligada ao nível de energia, é recuperada mesmo de
-descritores estatísticos\novo{,} a saúde não é recuperada desses descritores por nenhuma das
-formulações avaliadas, inclusive as recorrentes, e é recuperada por um modelo linear sobre
-coeficientes cepstrais. A limitação estava na representação, e não na capacidade do
-modelo.
+A acuracia é explicada porque cada classe tem o quádruplo da
+densidade espectral da anterior (Seção~\ref{sec:via}), subir uma classe multiplica
+por quatro a energia do sinal em todas as frequências, o que muda o nível do espectro,
+mas não a sua forma. A velocidade também altera
+esse nível, e, entre 20 e 120~km/h, mais do que a diferença entre as classes A e D, por
+isso entra no vetor de entrada do modelo. A classe de via fica, assim, no nível do
+espectro, e a degradação, na sua forma (Figura~\ref{fig:espectro}).
+Por isso, mesmo com descritores estatísticos, LSTM e NARX já identificavam a classe
+na fase exploratória, e a regressão logística sobre coeficientes cepstrais, adotada no
+sistema final, não errou no teste(Tabela~\ref{tab:estagio1modelos}).
 
 \begin{table}[!h]
-    \caption{Desempenho segundo a representação de entrada}
-    \label{tab:representacao}
+    \caption{\protect Identificação da classe de via segundo o modelo e a representação de entrada}
+    \label{tab:estagio1modelos}
     \footnotesize
-    \begin{tabular}{p{3.4cm} p{4.2cm} p{2.6cm} p{2.6cm}}
+    \begin{tabular}{L{4.2cm} L{6.6cm} C{2.4cm}}
         \toprule
-        \textbf{Modelo} & \textbf{Representação de entrada} & \textbf{Alvo} &
-        \textbf{Resultado} \\
+        \textbf{Modelo} & \textbf{Representação de entrada} & \textbf{F1 macro} \\
         \midrule
-        LSTM & descritores estatísticos de janela & classe de via & F1 macro =
-        0,990 \\
-        NARX & descritores estatísticos de janela & classe de via & F1 macro =
-        0,898 \\
-        LSTM e NARX & descritores estatísticos de janela & saúde contínua &
-        $R^2 \approx 0$ \\
-        LSTM com perdas auxiliares & razões adimensionais & saúde contínua & $R^2$
-        = 0,020 \\
-        \textit{Ridge} & descritores estatísticos agregados & saúde em 6 faixas & F1 macro =
-        0,209 \\
-        \textit{Ridge} & coeficientes cepstrais agregados & saúde contínua & F1 macro =
-        0,904 \\
+        LSTM & descritores estatísticos de janela & 0,990 \\
+        NARX & descritores estatísticos de janela & 0,898 \\
+        Regressão logística (sistema final) & coeficientes cepstrais agregados,
+        velocidade e seu quadrado & 1,000 \\
         \bottomrule
     \end{tabular}
-    \caption*{\notaname: todas as linhas foram obtidas com o simulador anterior à
-    correção descrita na Seção~\ref{sec:verificacao}.}
+    \caption*{\notaname: \protect A regressão
+    logística é o modelo do sistema final, avaliado nas 864 simulações do conjunto de teste.}
 \end{table}
 
-\subsection{Comparação sistemática entre os modelos}
+
+\subsection{Estágio 2: Comparação sistemática entre os modelos}
 
 A Tabela~\ref{tab:comparacao} compara cinco formulações sobre os mesmos atributos
 cepstrais, a mesma partição e o mesmo teste, com dois acelerômetros. A regressão
@@ -161,7 +151,7 @@ o delineamento do treinamento pesou mais que a instrumentação.
     \end{tabular}
 \end{table}
 
-\subsection{Sistema final e comparação entre as configurações}
+\subsection{Estágio 2 e Sistema final: comparação entre as configurações}
 
 O sistema final é a cascata da Seção~\ref{sec:cascata} com um único acelerômetro no
 assento (Figura~\ref{fig:cascata}), treinada na campanha de velocidades contínuas. A

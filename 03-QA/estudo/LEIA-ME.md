@@ -19,6 +19,8 @@ Gerado em 12/10/2026 a partir de `01-Documentacao/LaTeX/TCC_Gabriel_Mozel.pdf` (
 | `audiolivro/audiolivro.m3u` | Lista de reprodução das faixas |
 | `gerar_pdf_figura_modelo.py` | Refaz `0-figuras/fig15_modelo_20gl_completo.pdf` (Figura 1) a partir do SVG do Inkscape: converte os rótulos em fonte Symbol (θ, φ, ξ), que nesta máquina sairiam como letras latinas, imprime em PDF vetorial com o Chrome e recorta com o `pdfcrop`. Rode `python3 03-QA/estudo/gerar_pdf_figura_modelo.py` a partir da raiz depois de editar o SVG |
 | `2026-10-14_email_convite_banca.html` | E-mail de convite para a banca (Prof. Daniel), seguindo as sugestões do DEMEC: orientador, resumo no corpo e tabela de períodos de 01 a 04/12. Abrir no navegador, copiar tudo e colar no Gmail; assunto no título da página |
+| `2026-11-09_TCC_Gabriel_Mozel.docx` | O TCC em Word, versão limpa (sem riscado nem grifo), gerado do LaTeX de 09/11/2026: títulos numerados, equações nativas do Word (editáveis), figuras, tabelas, legendas, nomenclatura, referências e apêndices. Ao abrir, aceite "atualizar campos" para montar o sumário. Não tem os logotipos da capa, e as larguras das colunas das tabelas são estimadas |
+| `gerar_word.py` | Refaz o .docx a partir do LaTeX atual, só com a biblioteca padrão do Python e o `make4ht` do TeX Live: `python3 03-QA/estudo/gerar_word.py` (cerca de 2 min). Precisa de uma compilação recente do PDF, de onde vêm as referências e a nomenclatura. O arquivo sai com a data do dia no nome |
 
 ## Audiolivro
 
