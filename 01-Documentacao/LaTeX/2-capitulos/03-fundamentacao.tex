@@ -15,7 +15,7 @@ ocupante, representado por doze massas da pelve à cabeça, o que permite avalia
 vibração de corpo inteiro conforme a ISO 2631-1 \cite{iso2631}. Como o ocupante está
 acoplado ao assento, o sinal ali medido inclui também a resposta do corpo. A
 Figura~\ref{fig:modelo20gl} mostra o conjunto, a suspensão dianteira esquerda, cuja
-degradação se busca estimar, e os dois pontos de medição: o assento, único sensor do
+degradação se busca estimar, e \azul{o ponto} de medição: o assento, único sensor do
 sistema proposto (Seção~\ref{sec:cascata}).
 
 \begin{figure}[!h]
@@ -123,8 +123,10 @@ macro, média do F1 das $K$ classes, seguem a Equação~\eqref{eq:f1}:
 Os testes são gerados por simulação. Cada registro tem 30~s a 1~kHz e combina
 uma das quatro classes de via, de A a D, uma de seis velocidades e um de seis níveis
 de saúde, de 50~\% a 100~\% em passos de dez pontos percentuais. As velocidades investigadas são
-20, 40, 60, 80, 100 e 120~km/h na comparação entre modelos e sorteadas entre 20 e
-120~km/h no sistema final. Trinta realizações de perfil, com as 36 combinações de
+\apagado{20, 40, 60, 80, 100 e 120~km/h na comparação entre modelos e sorteadas entre 20 e
+120~km/h no sistema final.}\azul{sorteadas entre 20 e 120~km/h na comparação entre modelos
+e no sistema final, e a grade de 20, 40, 60, 80, 100 e 120~km/h serve aos estudos de
+delineamento.} Trinta realizações de perfil, com as 36 combinações de
 velocidade e saúde em cada classe, somam 4.320 registros, divididos por realização em
 18 para treino, 6 para validação e 6 para teste (2.592, 864 e 864 registros), de modo
 que nenhum perfil de teste aparece no treino. Outros 432 registros, com saúdes de

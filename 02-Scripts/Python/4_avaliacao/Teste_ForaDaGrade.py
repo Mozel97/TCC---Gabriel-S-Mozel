@@ -115,6 +115,36 @@ def predizer_todos(df):
     return df
 
 
+def predizer_vcont(df):
+    """Os dois modelos da campanha de velocidades contínuas, só com o assento:
+    o Ridge é o sistema final (pipeline_final/modelo) e a PINN é a da comparação
+    entre formulações (comparacao_so_assento.py mfcc_vcont). Nos dois, a classe
+    da via é a predita pelo Estágio 1 do sistema final, como em operação.
+    Usar em dados/mfcc_offgrid_vcont/."""
+    d = C.PY / "pipeline_final" / "modelo"
+    ass = [c for c in df.columns if c.startswith("mfcc_") and "assento" in c]
+    x1 = np.hstack([df[ass].values, df[["vel_kmh"]].values, df[["vel_kmh"]].values ** 2])
+    pista = joblib.load(d / "estagio1_pista.pkl").predict(
+        joblib.load(d / "estagio1_scaler.pkl").transform(x1))
+    x2 = np.hstack([x1, joblib.load(d / "onehot_pista.pkl").transform(pista.reshape(-1, 1))])
+    df["ridge"] = joblib.load(d / "estagio2_degradacao.pkl").predict(
+        joblib.load(d / "estagio2_scaler.pkl").transform(x2))
+    df["pista_pred"] = pista
+
+    d = C.MODELOS / "pinn_so_assento_mfcc_vcont"
+    ck = torch.load(d / "pinn.pt", weights_only=True)
+    cf, niveis = ck["config"], np.array(ck["niveis"])
+    net = PINNDegradacao(cf["n_feats"], cf["hidden"], cf["emb_dim"], cf["dropout"], len(niveis))
+    net.load_state_dict(ck["state"]); net.eval()
+    xp = np.hstack([x1, joblib.load(d / "onehot_pista.pkl").transform(
+        pd.DataFrame({"pista_cn": pista}))])
+    with torch.no_grad():
+        lg, _ = net(torch.tensor(joblib.load(d / "scaler.pkl").transform(xp),
+                                 dtype=torch.float32))
+    df["pinn"] = niveis[lg.argmax(1).numpy()]
+    return df
+
+
 def fig_resposta(df):
     """Predito × real: a regressão interpola, o classificador só degraus."""
     fig, (a1, a2) = plt.subplots(1, 2, figsize=(7.6, 3.4), sharey=True)

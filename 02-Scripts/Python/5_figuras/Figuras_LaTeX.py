@@ -20,7 +20,8 @@ Duas figuras foram redesenhadas porque o conteudo estava desatualizado:
                                   Estagio 1 ja esta na Tabela 2 do texto.
 
 Nada e simulado de novo. Dados:
-  fig11          Python/dados/mfcc_offgrid/*.csv e modelos de Python/models
+  fig11          Python/dados/mfcc_offgrid_vcont/*.csv, sistema final e PINN de
+                 models/pinn_so_assento_mfcc_vcont (comparacao_so_assento.py mfcc_vcont)
   fig13, fig14   Python/dados/resultados_fixedphase/*.npz
   fig15          nenhum (esquema)
   fig20          03-QA/metricas/so_assento_mfcc_vcont.json
@@ -146,11 +147,12 @@ Figure.savefig = salvar_latex
 # ============================================================ fig16
 def fig_cascata():
     """Cascata vigente: Estagio 1 por regressao logistica sobre o assento,
-    Estagio 2 por Ridge com a classe predita; a referencia so acrescenta os
-    coeficientes do chassi ao Estagio 2."""
-    # tamanho escolhido para ~6 pt na largura de 0,78 do texto
-    fig, ax = plt.subplots(figsize=(6.6, 2.9))
-    fx.limpa(ax); ax.set_xlim(-0.01, 1); ax.set_ylim(0, 1)
+    Estagio 2 por Ridge com a classe predita. Desde 09/11/2026 sem a nota da
+    configuracao de referencia (assento e chassi), retirada do texto."""
+    # ~6 pt na largura de 0,64 do texto; sem a nota da referência, o eixo x
+    # termina na última caixa e a largura cai na mesma proporção (escala igual)
+    fig, ax = plt.subplots(figsize=(5.4, 2.9))
+    fx.limpa(ax); ax.set_xlim(-0.015, 0.815); ax.set_ylim(0, 1)
     y1, y2, h = 0.62, 0.12, 0.25
     canal = 0.50
     X = [0.00, 0.185, 0.420, 0.630]
@@ -179,11 +181,6 @@ def fig_cascata():
     fx.seta(ax, (X[1] + L[1] / 2, canal), (X[1] + L[1] / 2, y2 + h), cor=fx.AGUA, lw=1.5)
     ax.text((xf + X[1] + L[1] / 2) / 2, canal + 0.025, "classe predita",
             fontsize=8.5, color=fx.AGUA, ha="center", fontweight="bold")
-
-    ax.text(X[3] + L[3] + 0.02, y2 + h / 2,
-            "Na referência, o\nEstágio 2 recebe\ntambém 20 MFCC\ndo chassi ($a_1$):\n"
-            "46 atributos",
-            fontsize=7.5, color=fx.CINZA, va="center", linespacing=1.4)
     fig.tight_layout()
     fig.savefig(DESTINO / "fig16_pipeline.png")
     plt.close(fig)
@@ -254,14 +251,18 @@ def fig_varredura():
 
 # ============================================================ fig11
 def fig_fora_da_grade():
-    csvs = sorted(glob.glob(str(C.DADOS / "mfcc_offgrid" / "*.csv")))
-    df = tf.predizer_todos(pd.concat([pd.read_csv(p) for p in csvs], ignore_index=True))
-    ref = pd.read_csv(MET / "teste_fora_da_grade.csv")
-    ref = ref[ref.deg_real != "TOTAL"].astype({"deg_real": int}).set_index("deg_real")
-    med = df.groupby("deg_pct")[["ridge", "pinn"]].mean()
-    dif = (med.ridge - ref.ridge.astype(float)).abs().max()
-    print(f"     {len(df)} registros | valores distintos: Ridge {df.ridge.nunique()}, "
-          f"PINN {df.pinn.nunique()} | maior diferença de média contra o CSV: {dif:.2e}")
+    """Desde 09/11/2026 usa a campanha de velocidades contínuas e só o assento:
+    o Ridge do sistema final e a PINN da comparação entre formulações (antes:
+    modelos da grade fixa com dois acelerômetros, em dados/mfcc_offgrid)."""
+    csvs = sorted(glob.glob(str(C.DADOS / "mfcc_offgrid_vcont" / "*.csv")))
+    df = tf.predizer_vcont(pd.concat([pd.read_csv(p) for p in csvs], ignore_index=True))
+    erro = {m: np.abs(df[m] - df.deg_pct).mean() for m in ("ridge", "pinn")}
+    print(f"     {len(df)} registros | Estágio 1 {(df.pista_pred == df.pista_cn).mean()*100:.1f} % | "
+          f"erro Ridge {erro['ridge']:.3f}, PINN {erro['pinn']:.3f} | valores distintos: "
+          f"Ridge {df.ridge.nunique()}, PINN {df.pinn.nunique()}")
+    tab = df.groupby("deg_pct")[["ridge", "pinn"]].mean()
+    tab.loc["erro"] = [erro["ridge"], erro["pinn"]]
+    tab.to_csv(MET / "teste_fora_da_grade_vcont_ridge_pinn.csv")
     tf.fig_resposta(df)
 
 

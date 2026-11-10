@@ -1,35 +1,34 @@
-\subsection{Normalização do espectro e pacote de \textit{software}}
+% \subsection{Normalização do espectro e pacote de \textit{software}}
 
-O espectro de potência obtido por transformada de Fourier de um segmento de $N$
-amostras tem magnitude proporcional ao quadrado de $N$. Como o quadro de análise tem
-duração fixa, esse número é proporcional à taxa de amostragem, e os coeficientes
-cepstrais resultantes passariam a depender do \textit{hardware} de aquisição e não apenas do
-sinal. Para que registros adquiridos a taxas distintas produzam descritores
-comparáveis, requisito de qualquer aplicação embarcada, o espectro é escalado para
-densidade espectral de potência, em unidades de aceleração ao quadrado por hertz,
-com aplicação do fator de correção da janela de Hann. A variante do sistema
-destinada a \textit{hardware} desconhecido emprega essa normalização em conjunto com
-treinamento sob ruído, taxa e duração sorteados.
+% O espectro de potência obtido por transformada de Fourier de um segmento de $N$
+% amostras tem magnitude proporcional ao quadrado de $N$. Como o quadro de análise tem
+% duração fixa, esse número é proporcional à taxa de amostragem, e os coeficientes
+% cepstrais resultantes passariam a depender do \textit{hardware} de aquisição e não apenas do
+% sinal. Para que registros adquiridos a taxas distintas produzam descritores
+% comparáveis, requisito de qualquer aplicação embarcada, o espectro é escalado para
+% densidade espectral de potência, em unidades de aceleração ao quadrado por hertz,
+% com aplicação do fator de correção da janela de Hann. A variante do sistema
+% destinada a \textit{hardware} desconhecido emprega essa normalização em conjunto com
+% treinamento sob ruído, taxa e duração sorteados.
 
-O \textit{software} do sistema final está organizado em pacote autocontido, com o modelo
-treinado, o extrator de atributos, exemplos de simulação e um verificador que
-confronta as métricas obtidas com as relatadas neste texto. A execução depende
-apenas das bibliotecas NumPy, pandas e SciPy \cite{harris2020,virtanen2020}, e a
-predição está implementada sem dependência da biblioteca de aprendizado utilizada no
-treinamento \cite{pedregosa2011}, de modo a permanecer executável em ambientes
-distintos daquele em que os modelos foram ajustados.
+% O \textit{software} do sistema final está organizado em pacote autocontido, com o modelo
+% treinado, o extrator de atributos, exemplos de simulação e um verificador que
+% confronta as métricas obtidas com as relatadas neste texto. A execução depende
+% apenas das bibliotecas NumPy, pandas e SciPy \cite{harris2020,virtanen2020}, e a
+% predição está implementada sem dependência da biblioteca de aprendizado utilizada no
+% treinamento \cite{pedregosa2011}, de modo a permanecer executável em ambientes
+% distintos daquele em que os modelos foram ajustados.
 
-\subsection{Parâmetros de referência da implementação}
+% \subsection{Parâmetros de referência da implementação}
 
-O modelo de vinte graus de liberdade emprega cerca de sessenta parâmetros
-concentrados, entre massas, rigidezes, coeficientes de amortecimento e distâncias
-geométricas, todos herdados da implementação de origem \cite{fedatto2019}. A tabela
-completa desses parâmetros, as matrizes montadas e os registros de verificação da
-conversão estão no repositório do trabalho. O ocupante tem massa total de 91,308~kg
-distribuída entre os treze graus de liberdade do modelo biodinâmico
-\cite{liang2006}.
+% O modelo de vinte graus de liberdade emprega cerca de sessenta parâmetros
+% concentrados, entre massas, rigidezes, coeficientes de amortecimento e distâncias
+% geométricas, todos herdados da implementação de origem \cite{fedatto2019}. A tabela
+% completa desses parâmetros, as matrizes montadas e os registros de verificação da
+% conversão estão no repositório do trabalho. O ocupante tem massa total de 91,308~kg
+% distribuída entre os treze graus de liberdade do modelo biodinâmico
+% \cite{liang2006}.
 
-\clearpage
 \subsection{Campanhas de simulação}
 \label{ap:campanhas}
 
@@ -53,8 +52,8 @@ iguais.
         C & coeficientes cepstrais, sem gravação do sinal bruto\, 30 sementes\, grade
         de saúde de 10~p.p.\ e seis velocidades fixas & 1.080 \\
         C, velocidades contínuas & a C refeita com seis velocidades por semente
-        sorteadas entre 20 e 120~km/h (180 valores distintos)\, base do sistema final
-        & 1.080 \\
+        sorteadas entre 20 e 120~km/h (180 valores distintos)\, base do sistema final\azul{ e
+        da comparação entre modelos} & 1.080 \\
         D & grade de saúde de 5~p.p.\ (11 níveis)\, 30 sementes\, seis velocidades
         fixas\, quadro de 5~s & 1.980 \\
         E e F & as mesmas simulações da D, com os coeficientes extraídos em quadros de
@@ -70,60 +69,60 @@ iguais.
     contínuas foram geradas depois.}
 \end{table}
 
-\subsection{Classificação de vias segundo a ISO 8608}
-\label{ap:iso8608}
+% \subsection{Classificação de vias segundo a ISO 8608}
+% \label{ap:iso8608}
 
-A ISO 8608 \cite{iso8608} padroniza o relato de perfis de via medidos. O perfil é
-descrito pela densidade espectral de potência do deslocamento vertical, $G_d(n)$,
-ajustada pela Equação~\eqref{eq:psd} com $n_0 = 0{,}100$~ciclo/m e $w = 2$, e a via é
-classificada pelo valor de $G_d(n_0)$ em oito classes, de A a H
-(Tabela~\ref{tab:iso8608}). Os limites crescem por um fator 4 de uma classe para a
-seguinte e, como a amplitude eficaz do perfil é proporcional à raiz de $G_d$, cada
-classe tem o dobro da amplitude da anterior. Este trabalho emprega as classes A a D.
+% A ISO 8608 \cite{iso8608} padroniza o relato de perfis de via medidos. O perfil é
+% descrito pela densidade espectral de potência do deslocamento vertical, $G_d(n)$,
+% ajustada pela Equação~\eqref{eq:psd} com $n_0 = 0{,}100$~ciclo/m e $w = 2$, e a via é
+% classificada pelo valor de $G_d(n_0)$ em oito classes, de A a H
+% (Tabela~\ref{tab:iso8608}). Os limites crescem por um fator 4 de uma classe para a
+% seguinte e, como a amplitude eficaz do perfil é proporcional à raiz de $G_d$, cada
+% classe tem o dobro da amplitude da anterior. Este trabalho emprega as classes A a D.
 
-\begin{table}[!h]
-    \caption{Classes de via da ISO 8608 \cite{iso8608} segundo o valor de
-    $G_d(n_0)$, com $n_0 = 0{,}100$~ciclo/m, em $10^{-6}$~m$^3$}
-    \label{tab:iso8608}
-    \footnotesize
-    \begin{tabular}{@{}L{2.6cm} *{8}{C{1.4cm}}@{}}
-        \toprule
-        \textbf{Classe} & \textbf{A} & \textbf{B} & \textbf{C} & \textbf{D} &
-        \textbf{E} & \textbf{F} & \textbf{G} & \textbf{H} \\
-        \midrule
-        Limite inferior & não há & 32 & 128 & 512 & 2.048 & 8.192 & 32.768 & 131.072 \\
-        Média geométrica & 16 & 64 & 256 & 1.024 & 4.096 & 16.384 & 65.536 & 262.144 \\
-        Limite superior & 32 & 128 & 512 & 2.048 & 8.192 & 32.768 & 131.072 & não há \\
-        \bottomrule
-    \end{tabular}
-\end{table}
+% \begin{table}[!h]
+%     \caption{Classes de via da ISO 8608 \cite{iso8608} segundo o valor de
+%     $G_d(n_0)$, com $n_0 = 0{,}100$~ciclo/m, em $10^{-6}$~m$^3$}
+%     \label{tab:iso8608}
+%     \footnotesize
+%     \begin{tabular}{@{}L{2.6cm} *{8}{C{1.4cm}}@{}}
+%         \toprule
+%         \textbf{Classe} & \textbf{A} & \textbf{B} & \textbf{C} & \textbf{D} &
+%         \textbf{E} & \textbf{F} & \textbf{G} & \textbf{H} \\
+%         \midrule
+%         Limite inferior & não há & 32 & 128 & 512 & 2.048 & 8.192 & 32.768 & 131.072 \\
+%         Média geométrica & 16 & 64 & 256 & 1.024 & 4.096 & 16.384 & 65.536 & 262.144 \\
+%         Limite superior & 32 & 128 & 512 & 2.048 & 8.192 & 32.768 & 131.072 & não há \\
+%         \bottomrule
+%     \end{tabular}
+% \end{table}
 
-A Figura~\ref{fig:iso8608}, no formato da Figura C.2 da norma, sobrepõe aos limites
-das classes a densidade espectral do perfil sob a roda dianteira esquerda em quatro
-simulações da campanha B, uma por classe de A a D, todas a 80~km/h e com saúde de
-100~\%, a de classe C é a mesma da Figura~\ref{fig:espectro}. Os perfis seguem a
-inclinação $w = 2$ em toda a banda de síntese, de 0,010 a 2,500~ciclo/m, e cada classe
-fica um fator 4 acima da anterior. A densidade espectral gerada é, porém, a metade da
-nominal, com razão medida entre 0,498 e 0,501: o gerador de perfis, herdado de
-\citeonline{fedatto2019}, atribui a cada harmônica a amplitude
-$\sqrt{G_d\,\Delta n}$, e não $\sqrt{2\,G_d\,\Delta n}$. Cada perfil fica, assim, meia
-classe abaixo da média geométrica, sobre o limite inferior da classe atribuída (a via
-C sobre o limite entre B e C, por exemplo), com amplitude eficaz 29,289~\% menor que a
-nominal. A separação de um fator 4 entre as classes, que o primeiro estágio explora,
-não se altera, mas os rótulos de A a D correspondem a vias meia classe mais suaves que
-as médias da norma.
-O gerador de perfis, herdado de \citeonline{fedatto2019}, atribui a cada harmônica
-a amplitude $\sqrt{G_d\,\Delta n}$. Com essa convenção, a razão entre a densidade
-espectral unicaudal estimada dos perfis e a da média geométrica da classe fica entre
-0,498 e 0,501, e cada perfil se situa sobre o limite inferior da classe atribuída (a via
-C sobre o limite entre B e C, por exemplo). A separação de um fator 4 entre as classes,
-que o primeiro estágio explora, é a da norma.
+% A Figura~\ref{fig:iso8608}, no formato da Figura C.2 da norma, sobrepõe aos limites
+% das classes a densidade espectral do perfil sob a roda dianteira esquerda em quatro
+% simulações da campanha B, uma por classe de A a D, todas a 80~km/h e com saúde de
+% 100~\%, a de classe C é a mesma da Figura~\ref{fig:espectro}. Os perfis seguem a
+% inclinação $w = 2$ em toda a banda de síntese, de 0,010 a 2,500~ciclo/m, e cada classe
+% fica um fator 4 acima da anterior. A densidade espectral gerada é, porém, a metade da
+% nominal, com razão medida entre 0,498 e 0,501: o gerador de perfis, herdado de
+% \citeonline{fedatto2019}, atribui a cada harmônica a amplitude
+% $\sqrt{G_d\,\Delta n}$, e não $\sqrt{2\,G_d\,\Delta n}$. Cada perfil fica, assim, meia
+% classe abaixo da média geométrica, sobre o limite inferior da classe atribuída (a via
+% C sobre o limite entre B e C, por exemplo), com amplitude eficaz 29,289~\% menor que a
+% nominal. A separação de um fator 4 entre as classes, que o primeiro estágio explora,
+% não se altera, mas os rótulos de A a D correspondem a vias meia classe mais suaves que
+% as médias da norma.
+% O gerador de perfis, herdado de \citeonline{fedatto2019}, atribui a cada harmônica
+% a amplitude $\sqrt{G_d\,\Delta n}$. Com essa convenção, a razão entre a densidade
+% espectral unicaudal estimada dos perfis e a da média geométrica da classe fica entre
+% 0,498 e 0,501, e cada perfil se situa sobre o limite inferior da classe atribuída (a via
+% C sobre o limite entre B e C, por exemplo). A separação de um fator 4 entre as classes,
+% que o primeiro estágio explora, é a da norma.
 
-\begin{figure}[!h]
-    \includegraphics[width=0.62\textwidth]{fig24_iso8608_classes.png}
-    \caption{Densidade espectral de potência dos perfis de via de quatro simulações
-    deste trabalho, classes A a D a 80~km/h, sobre as classes A a H da ISO 8608:
-    linhas cheias, limites entre classes\protect, linhas tracejadas, média geométrica de cada
-    classe}
-    \label{fig:iso8608}
-\end{figure}
+% \begin{figure}[!h]
+%     \includegraphics[width=0.62\textwidth]{fig24_iso8608_classes.png}
+%     \caption{Densidade espectral de potência dos perfis de via de quatro simulações
+%     deste trabalho, classes A a D a 80~km/h, sobre as classes A a H da ISO 8608:
+%     linhas cheias, limites entre classes\protect, linhas tracejadas, média geométrica de cada
+%     classe}
+%     \label{fig:iso8608}
+% \end{figure}

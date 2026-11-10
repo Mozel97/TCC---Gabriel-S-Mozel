@@ -17,13 +17,15 @@ de A a D, velocidade, de 20 a 120~km/h, e grau de saúde da suspensão, de 50~\%
 soma 14.400 simulações, ou 120~h de sinal, e cada campanha cobre as quatro classes de
 via (Apêndice~\ref{ap:campanhas}): a campanha A, com 1.584 em onze realizações de via, usada na classificação da via, a B, com 144, na validação da
 correção do simulador, a C, com 4.320 em trinta realizações e seis velocidades
-fixas, na comparação entre modelos, a D, com 7.920 em grade de cinco pontos
+fixas, \apagado{na comparação entre modelos}\azul{na primeira formulação}, a D, com 7.920 em grade de cinco pontos
 percentuais, em um estudo de resolução não reportado aqui, e o teste fora da grade, com
 432 em níveis de saúde ausentes do treino. Na campanha C, cada perfil de via sorteado é simulado
 nos seis níveis de saúde, com a mesma classe e velocidade. Após essas simulações e treinamentos, foram realizadas novas simulações, com
 velocidades sorteadas aleatoriamente entre a mínima e a máxima, de 20 a 120~km/h, e o
 modelo foi treinado novamente, de modo a abranger também as velocidades
-intermediárias entre os pontos da grade.
+intermediárias entre os pontos da grade. \azul{Essa versão contínua da campanha C e do
+teste fora da grade é a base da comparação entre modelos e do sistema final, e a grade
+fixa fica restrita aos estudos de delineamento (Seção~\ref{sec:robustez}).}
 
 
 \subsection{Atributos e Arquitetura}

@@ -1,6 +1,6 @@
 \section{Discussões}
 
-\subsection{Desempenho da regressão regularizada}
+\subsection[Desempenho da regressão de \textit{Ridge}]{Desempenho da regressão \protect\apagado{regularizada} \protect\azul{de \textit{Ridge}}}
 
 Contra a expectativa inicial, um modelo linear regularizado supera arquiteturas
 recorrentes e conjuntos de árvores sobre os mesmos dados, e três fatores contribuem
@@ -14,8 +14,8 @@ centroide espectral, e a estrutura temporal do registro, que as redes recorrente
 poderiam explorar, pouco acrescenta, pois a excitação é estacionária em cada
 simulação\novo{,} as mesmas redes fracassam sobre descritores estatísticos, que não
 carregam a informação espectral (Tabela~\ref{tab:representacao}). O terceiro é o
-sobreajuste: o \textit{Random Forest} classificador cai de F1 1,000 no treino para 0,687 no teste, enquanto a regressão
-regularizada tem F1 de teste maior que o de treino (Tabela~\ref{tab:comparacao})\novo{,}
+sobreajuste: o \textit{Random Forest} classificador cai de F1 1,000 no treino para \apagado{0,717}\azul{0,605} no teste, enquanto a regressão
+\apagado{regularizada}\azul{de \textit{Ridge}} tem F1 de teste \azul{quase igual ao} de treino (Tabela~\ref{tab:comparacao})\novo{,}
 como a partição é por realização de via, essa diferença mede a transferência para
 perfis inéditos.
 
@@ -70,7 +70,7 @@ condições vistas, e não em condição arbitrária.
 
 Submetidas ao sistema só com as acelerações e a velocidade, sem informação de via ou
 de saúde, 48 simulações inéditas em formato de intercâmbio deram erro de 6,530 pontos
-percentuais com sensor único e de 4,751 na referência. A diferença em relação ao
+percentuais com sensor único. A diferença em relação ao
 teste tem causa identificada: em duas condições, ambas a 20~km/h, o primeiro estágio
 errou a classe de via, e o segundo errou mais de 90 pontos percentuais em cada uma\novo{,}
 sem elas, o erro do sensor único é de 2,703. A cascata depende, portanto, do primeiro

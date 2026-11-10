@@ -3,14 +3,20 @@
 % Marcas de revisão: \apagado{...} risca o texto removido e \novo{...} grifa em
 % amarelo o texto que entra no lugar. Para a versão limpa, troque \revisaotrue
 % por \revisaofalse: o texto riscado some e o novo fica sem grifo.
+% \azul{...} grifa em azul o texto da rodada de 09/11 (retirada da configuração
+% de referência e junção das seções do Estágio 2), para separá-lo do amarelo.
 \usepackage[normalem]{ulem}
+% \FloatBarrier: impede que figuras e tabelas de uma seção passem para a seguinte
+\usepackage{placeins}
 \newif\ifrevisao \revisaotrue
 \ifrevisao
     \newcommand{\apagado}[1]{\sout{#1}}
     \newcommand{\novo}[1]{\bgroup\markoverwith{\textcolor{yellow}{\rule[-.5ex]{2pt}{2.5ex}}}\ULon{#1}}
+    \newcommand{\azul}[1]{\bgroup\markoverwith{\textcolor{cyan!45}{\rule[-.5ex]{2pt}{2.5ex}}}\ULon{#1}}
 \else
     \newcommand{\apagado}[1]{\ignorespaces}
     \newcommand{\novo}[1]{#1}
+    \newcommand{\azul}[1]{#1}
 \fi
 
 \begin{document}

@@ -98,7 +98,10 @@ def main():
 
     linhas = []
 
-    r = RidgeCV(alphas=np.logspace(-4, 3, 30)).fit(Ztr, ytr)
+    # mesma grade de alfa do sistema final (pipeline_final/1_treinar.py): em
+    # mfcc_vcont a linha do Ridge reproduz o sistema final (3,186 p.p.). Uma
+    # grade que desce a 1e-4 escolhe alfa ~ 9e-4 e muda o erro em 0,001 p.p.
+    r = RidgeCV(alphas=np.logspace(-2, 3, 20)).fit(Ztr, ytr)
     c = r.predict(Zte)
     linhas.append(dict(modelo="Ridge (regressão)", formulacao="regressão",
                        **metricas(para_classe(c, niveis), yte, niveis, c),
@@ -171,6 +174,15 @@ def main():
         ltr = out_tr[0] if isinstance(out_tr, tuple) else out_tr
         ptr = niveis[ltr.argmax(1).numpy()]
     print(f"  PINN treinada em {time.time()-t0:.0f} s")
+    # guarda a PINN para a figura de níveis fora da grade (Teste_ForaDaGrade.py)
+    import joblib
+    dest = C.MODELOS / f"pinn_so_assento_{SUBDIR}"
+    dest.mkdir(parents=True, exist_ok=True)
+    torch.save(dict(state=modelo.state_dict(), niveis=niveis.tolist(),
+                    config=dict(n_feats=Ztr.shape[1], hidden=_ns["HIDDEN"],
+                                emb_dim=_ns["EMB_DIM"], dropout=_ns["DROPOUT"])),
+               dest / "pinn.pt")
+    joblib.dump(sc, dest / "scaler.pkl"); joblib.dump(ohe, dest / "onehot_pista.pkl")
     linhas.append(dict(modelo="PINN (classificação ordinal)", formulacao="classificação",
                        **metricas(p, yte, niveis),
                        f1_treino=f1_score(ytr, ptr, average="macro",
@@ -189,7 +201,9 @@ def main():
         print(f"  {r_.modelo:<30}{r_.formulacao:<16}{r_.exato:7.2f}%{r_.tol1:7.2f}%"
               f"{r_.f1:7.3f}{r_.f1_treino:7.3f}{cont:>10}{rho:>7}")
     MET.mkdir(parents=True, exist_ok=True)
-    saida = MET / f"comparacao_so_assento_{PASSO}pp.csv"
+    # a campanha da grade (mfcc) mantém o nome original; as outras ganham sufixo
+    sufixo = "" if SUBDIR == "mfcc" else f"_{SUBDIR}"
+    saida = MET / f"comparacao_so_assento_{PASSO}pp{sufixo}.csv"
     tab.to_csv(saida, index=False)
     print(f"\n  tabela em {saida}")
 
