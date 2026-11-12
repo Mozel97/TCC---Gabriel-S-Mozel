@@ -7,52 +7,57 @@ Foi convertido para Python uma simualção numerica criada anteriormente em MATL
 \cite{fedatto2019} e foi conferido parâmetro a parâmetro e matriz a matriz contra o
 código de origem, sem comparação das séries temporais das duas implementações. 
 São deliberadas duas diferenças em
-relação à origem: o passo fixo de 1~ms.
+relação à origem, entre elas o passo fixo de 1~ms.
 
 % \subsection{Geração dos dados e delineamento}
 \label{sec:dados}
 
 Cada simulação produz 30~s de resposta a 1~kHz para uma combinação de classe de via,
-de A a D, velocidade, de 20 a 120~km/h, e grau de saúde da suspensão, de 50~\% a 100~\%. O banco principal
-soma 14.400 simulações, ou 120~h de sinal, e cada campanha cobre as quatro classes de
-via (Apêndice~\ref{ap:campanhas}): a campanha A, com 1.584 em onze realizações de via, usada na classificação da via, a B, com 144, na validação da
-correção do simulador, a C, com 4.320 em trinta realizações e seis velocidades
-fixas, \apagado{na comparação entre modelos}\azul{na primeira formulação}, a D, com 7.920 em grade de cinco pontos
-percentuais, em um estudo de resolução não reportado aqui, e o teste fora da grade, com
-432 em níveis de saúde ausentes do treino. Na campanha C, cada perfil de via sorteado é simulado
-nos seis níveis de saúde, com a mesma classe e velocidade. Após essas simulações e treinamentos, foram realizadas novas simulações, com
+de A a D, velocidade, de 20 a 120~km/h, e grau de integridade da suspensão, de 50~\% a 100~\%. O banco principal
+soma 14.400 simulações, ou 120~h de sinal, e cada campanha\verde{, indicada por C com
+subíndice para não ser confundida com a classe de via,} cobre as quatro classes de
+via (Apêndice~\ref{ap:campanhas}), sendo a campanha \verde{\camp{A}}, com 1.584 em onze realizações de via, usada na classificação da via, a \verde{\camp{B}}, com 144, na validação da
+correção do simulador, a \verde{\camp{C}}, com 4.320 em trinta realizações e seis velocidades
+fixas, de 20 a 120~km/h com passos de 20, na primeira formulação, a \verde{\camp{D}}, com 7.920 em grade de cinco pontos
+percentuais, em um estudo de resolução não reportado aqui, e o teste fora da grade\verde{, \camp{G}}, com
+432 em níveis de integridade ausentes do treino. Na campanha \verde{\camp{C}}, cada perfil de via sorteado é simulado
+nos seis níveis de integridade, com a mesma classe e velocidade. Após essas simulações e treinamentos, foram realizadas novas simulações, com
 velocidades sorteadas aleatoriamente entre a mínima e a máxima, de 20 a 120~km/h, e o
 modelo foi treinado novamente, de modo a abranger também as velocidades
-intermediárias entre os pontos da grade. \azul{Essa versão contínua da campanha C e do
-teste fora da grade é a base da comparação entre modelos e do sistema final, e a grade
-fixa fica restrita aos estudos de delineamento (Seção~\ref{sec:robustez}).}
+intermediárias entre os pontos da grade. \verde{Essas novas simulações, \camp{CV} e \camp{GV}, repetem a
+\camp{C} e a \camp{G} com as mesmas realizações de via e os mesmos níveis de
+integridade, mudando só as velocidades. A \camp{CV} é a base do sistema final e da comparação entre modelos, e a \camp{GV}
+serve ao teste fora da grade. As campanhas de velocidades fixas ficam restritas aos
+estudos de delineamento (Seção~\ref{sec:robustez}).}
+
 
 
 \subsection{Atributos e Arquitetura}
 
-Foram avaliados (a) descritores estatísticos por janela, como valor eficaz, curtose e
-fator de crista, e (b) os dez coeficientes cepstrais da Seção~\ref{sec:mfcc}, ambos (a e b)
-reduzidos à média e ao desvio padrão ao longo dos quadros. A partição é feita por
-realização de perfil de via: das trinta realizações da campanha C, dezoito vão ao
-treino, seis à validação e seis ao teste, isto é, 2.592, 864 e 864 simulações, na
-versão de velocidades contínuas, nem o perfil nem a velocidade de um registro de
+\verde{O sistema final usa a média e
+o desvio padrão dos dez coeficientes cepstrais da Seção~\ref{sec:mfcc}, a velocidade e o
+seu quadrado, 22 valores por simulação. Descritores estatísticos, como valor eficaz,
+curtose e fator de crista, só entraram na fase exploratória (Tabela~\ref{tab:estagio1modelos}).} A partição é feita por
+realização de perfil de via. Das trinta realizações da campanha  \verde{\camp{CV}}, dezoito vão ao
+treino, seis à validação e seis ao teste, isto é, 2.592, 864 e 864 simulações, \verde{e} nem o perfil nem a velocidade de um registro de
 teste aparecem no treino. Para dar escala ao erro, o sistema é comparado a linhas de base que não usam o sinal,
 como prever sempre a média do treino. Para verificar que o desempenho vem da relação
-entre atributos e saúde, e não do acaso, o modelo é retreinado com os rótulos de saúde
+entre atributos e integridade, e não do acaso, o modelo é retreinado com os rótulos de integridade
 embaralhados (teste de permutação). Vazamento ocorre quando informação do teste chega
 ao treino e faz o modelo parecer melhor do que é. Aqui, isso aconteceria se
 simulações de um mesmo perfil de via estivessem nos dois conjuntos, o que a partição
-por realização impede. Por fim, a validação cruzada em cinco dobras, agrupada por
+por realização impede. Por fim, a validação cruzada em cinco dobras
+\verde{(mais conhecidas como \textit{folds}, em que as realizações são divididas em
+cinco grupos e cada grupo é usado uma vez como teste, com o modelo treinado nos
+outros quatro)}, agrupada por
 realização, mede quanto o erro varia com a escolha das realizações de teste.
 
 % \subsection{Arquitetura em cascata e métricas}
 \label{sec:cascata}
 
-O primeiro estágio recebe de cada amostra de sinal simulado, os vinte atributos cepstrais, 
-a velocidade e, após treinado, seu quadrado
-e identifica a classe de via por regressão logística, o segundo recebe esses vinte e
-dois valores e a codificação da classe predita e estima a saúde por regressão de
-\textit{Ridge}. Como a classe usada é a predita, o erro do primeiro estágio se propaga, como
+\verde{O primeiro estágio usa esses 22 valores para identificar a classe
+de via por regressão logística, e o segundo, os mesmos valores e a classe predita em
+quatro colunas de 0 e 1, para estimar a integridade por regressão de \textit{Ridge}.} Como a classe usada é a predita, o erro do primeiro estágio se propaga, como
 em operação. 
 % A configuração proposta usa só o acelerômetro do assento, a de referência acrescenta um no chassi. 
 As métricas principais são o erro absoluto médio (EAM)

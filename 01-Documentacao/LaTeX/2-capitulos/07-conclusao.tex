@@ -1,46 +1,93 @@
 \section{Conclusão}
 
+% O trabalho investigou se o grau de degradação da suspensão de um veículo em
+% movimento pode ser estimado a partir da vibração medida em um único ponto, no
+% assento, sem conhecer a classe de rugosidade da via. Nos cenários numéricos
+% avaliados, a resposta é afirmativa. Com simulações de um modelo de vinte graus de
+% liberdade, o sinal do assento, descrito por coeficientes cepstrais em escala mel
+% adaptada à banda de 0,500 a 50~Hz, é processado em cascata: regressão logística para prever a integridade da suspensão
+% classe de via e regressão de \textit{Ridge} para a saúde, condicionada à classe predita.
+
+% No teste de 864 simulações, com perfis e velocidades ausentes do treinamento, a
+% classe de via foi identificada sem erros observados (99,907~\% na validação cruzada
+% agrupada), e a saúde, com erro absoluto médio de 3,186 p.p. e
+% coeficiente de determinação de 0,949, sem que nenhuma estimativa, após
+% discretização em seis faixas, ficasse a mais de uma faixa da classe correspondente.
+% Dispensar o acelerômetro do chassi custa 0,921 ponto percentual, e em níveis de saúde
+% fora da grade o erro foi de 3,002. Na cadeia completa a partir do sinal bruto, o erro
+% subiu para 6,530 p.p., por duas condições a 20~km/h nas quais o primeiro
+% estágio errou a classe de via\novo{,} sem elas, foi de 2,703. As contribuições são a
+% escala mel reescalada para a banda veicular, sobre a qual um modelo linear estimou a
+% saúde que os descritores estatísticos não permitiram estimar
+% (Tabela~\ref{tab:representacao})\novo{,} a constatação de que o desempenho medido sobre uma
+% grade fixa de velocidades não se estende aos intervalos entre seus pontos\novo{,} e a
+% formulação por regressão, necessária para responder a níveis de degradação não
+% vistos.
+
+% As principais limitações delimitam esse resultado. Os dados são exclusivamente de
+% simulação, com um único veículo e um único ocupante, em trajetória retilínea e sobre
+% via gaussiana. A degradação modelada reduz rigidez e amortecimento juntos, e a perda
+% isolada de amortecimento, falha própria do amortecedor, não é identificada. A
+% estimativa depende do nível e da forma do sinal, e portanto do ganho e da fixação do
+% sensor, do seu ruído, da rigidez dos pneus e da carga. O modelo é linear, sem perda de contato do
+% pneu, condição que a via D já viola em parte do tempo.
+
+% A arquitetura dispensa a instalação de sensores dedicados no chassi ou na
+% suspensão, pois requer apenas um acelerômetro rigidamente acoplado ao assento, como
+% o de um telefone celular, e a velocidade, e foi organizada como pacote de \textit{software}
+% autocontido, descrito no Apêndice A. A conclusão vale no âmbito simulado: a
+% transposição para campo depende de validação com veículo real, ocupantes de massas
+% distintas e perfis de via medidos, e do tratamento da sensibilidade ao nível e à
+% montagem do sensor (Seção~\ref{sec:alcance}). Como desdobramentos, propõem-se a
+% validação experimental, com acelerômetro de referência e telefone celular em
+% paralelo\novo{,} a degradação independente de rigidez e de amortecimento, que inclui o
+% desgaste isolado de amortecedor\novo{,} o tratamento da dependência ao nível de energia\novo{,} o
+% uso do giroscópio do telefone para descartar trechos com curva ou frenagem\novo{,} e a
+% extensão a múltiplos cantos de suspensão.
+
 O trabalho investigou se o grau de degradação da suspensão de um veículo em
 movimento pode ser estimado a partir da vibração medida em um único ponto, no
 assento, sem conhecer a classe de rugosidade da via. Nos cenários numéricos
-avaliados, a resposta é afirmativa. Com simulações de um modelo de vinte graus de
-liberdade, o sinal do assento, descrito por coeficientes cepstrais em escala mel
-adaptada à banda de 0,500 a 50~Hz, é processado em cascata: regressão logística para a
-classe de via e regressão de \textit{Ridge} para a saúde, condicionada à classe predita.
+avaliados, a resposta é afirmativa para a degradação conjunta de rigidez e de
+amortecimento, em vias com a rugosidade das classes do treinamento. Com simulações
+de um modelo de vinte graus de liberdade, o sinal do assento, descrito por
+coeficientes cepstrais em escala mel adaptada à banda de 0,5 a 50~Hz, é processado
+em cascata, com regressão logística para a classe de via e regressão de \textit{Ridge}
+para a integridade da suspensão, condicionada à classe predita.
 
 No teste de 864 simulações, com perfis e velocidades ausentes do treinamento, a
 classe de via foi identificada sem erros observados (99,907~\% na validação cruzada
-agrupada), e a saúde, com erro absoluto médio de 3,186 pontos percentuais e
-coeficiente de determinação de 0,949, sem que nenhuma estimativa, após
-discretização em seis faixas, ficasse a mais de uma faixa da classe correspondente.
-Dispensar o acelerômetro do chassi custa 0,921 ponto percentual, e em níveis de saúde
-fora da grade o erro foi de 3,002. Na cadeia completa a partir do sinal bruto, o erro
-subiu para 6,530 pontos percentuais, por duas condições a 20~km/h nas quais o primeiro
-estágio errou a classe de via\novo{,} sem elas, foi de 2,703. As contribuições são a
-escala mel reescalada para a banda veicular, sobre a qual um modelo linear estimou a
-saúde que os descritores estatísticos não permitiram estimar
-(Tabela~\ref{tab:representacao})\novo{,} a constatação de que o desempenho medido sobre uma
-grade fixa de velocidades não se estende aos intervalos entre seus pontos\novo{,} e a
-formulação por regressão, necessária para responder a níveis de degradação não
-vistos.
+agrupada), e a integridade, com erro absoluto médio de 3,186 p.p. e coeficiente de
+determinação de 0,949, sem que nenhuma estimativa, após discretização em seis faixas,
+ficasse a mais de uma faixa da correta. Em níveis de integridade ausentes do treinamento o erro foi de
+3,002~p.p. Na cadeia completa a partir do sinal bruto, o erro subiu para 6,530 p.p., por
+duas condições a 20~km/h nas quais o primeiro estágio errou a classe de via, sem
+elas, foi de 2,703~p.p. As contribuições são três. A primeira é a escala mel
+adaptada à banda veicular, com a qual um modelo linear estima a integridade da suspensão, enquanto
+descritores de amplitude não passam de 0,15 de correlação com ela. A segunda é
+mostrar que um modelo treinado em poucas velocidades fixas falha nas velocidades
+intermediárias, o que levou ao treinamento com velocidades contínuas. A terceira é a
+formulação por regressão, que estima também níveis de degradação ausentes do
+treinamento.
 
 As principais limitações delimitam esse resultado. Os dados são exclusivamente de
 simulação, com um único veículo e um único ocupante, em trajetória retilínea e sobre
-via gaussiana. A degradação modelada reduz rigidez e amortecimento juntos, e a perda
+via seguindo a norma ISO 8608. A degradação modelada reduz rigidez e amortecimento juntos, e a perda
 isolada de amortecimento, falha própria do amortecedor, não é identificada. A
-estimativa depende do nível e da forma do sinal, e portanto do ganho e da fixação do
-sensor, do seu ruído, da rigidez dos pneus e da carga. O modelo é linear, sem perda de contato do
+estimativa depende do nível e da forma do sinal e, portanto, do ganho e da fixação do
+sensor, do seu ruído, da rigidez dos pneus, da carga e da rugosidade da via dentro de
+cada classe. Vias intermediárias entre as classes B e C deslocaram a estimativa em
+até 52 pontos percentuais. O modelo do veículo é linear, sem perda de contato do
 pneu, condição que a via D já viola em parte do tempo.
 
 A arquitetura dispensa a instalação de sensores dedicados no chassi ou na
-suspensão, pois requer apenas um acelerômetro rigidamente acoplado ao assento, como
-o de um telefone celular, e a velocidade, e foi organizada como pacote de \textit{software}
-autocontido, descrito no Apêndice A. A conclusão vale no âmbito simulado: a
-transposição para campo depende de validação com veículo real, ocupantes de massas
-distintas e perfis de via medidos, e do tratamento da sensibilidade ao nível e à
+suspensão, pois requer apenas um acelerômetro rigidamente acoplado ao assento, e a velocidade. A conclusão vale no âmbito simulado, ou seja, a transposição
+para situações reais em campo depende de validação com veículo real, ocupantes de massas distintas e
+perfis de via medidos, e do tratamento da sensibilidade ao nível, ao ruído e à
 montagem do sensor (Seção~\ref{sec:alcance}). Como desdobramentos, propõem-se a
-validação experimental, com acelerômetro de referência e telefone celular em
-paralelo\novo{,} a degradação independente de rigidez e de amortecimento, que inclui o
-desgaste isolado de amortecedor\novo{,} o tratamento da dependência ao nível de energia\novo{,} o
-uso do giroscópio do telefone para descartar trechos com curva ou frenagem\novo{,} e a
-extensão a múltiplos cantos de suspensão.
+validação experimental, com acelerômetro de referência (Como de um telefone celular) em
+paralelo, o treinamento com rugosidade sorteada continuamente entre as classes, como
+se fez com a velocidade, a degradação independente de rigidez e de amortecimento,
+que inclui o desgaste isolado de amortecedor, o uso do giroscópio do telefone para
+descartar trechos com curva ou frenagem, e a extensão a múltiplos lados de
+suspensão.

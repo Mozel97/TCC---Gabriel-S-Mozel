@@ -7,22 +7,21 @@ abordagem de massas concentradas, com corpos rígidos ligados por molas e
 amortecedores viscosos \cite{mastinu2014}, acoplando, como em
 \citeonline{fedatto2019}, um modelo de veículo completo a
 um modelo biodinâmico do condutor \cite{liang2006}. Sete graus de liberdade
-descrevem o veículo: translação vertical, arfagem e rolagem da massa suspensa, e
+descrevem o veículo, que são a translação vertical, arfagem e rolagem da massa suspensa, e
 translação vertical de cada uma das quatro massas não suspensas, ligadas à via por
 uma rigidez de pneu linear com contato permanente \cite{pacejka2006} e à carroceria
 pelo conjunto de mola e amortecedor. Os treze restantes descrevem o assento e o
 ocupante, representado por doze massas da pelve à cabeça, o que permite avaliar a
 vibração de corpo inteiro conforme a ISO 2631-1 \cite{iso2631}. Como o ocupante está
 acoplado ao assento, o sinal ali medido inclui também a resposta do corpo. A
-Figura~\ref{fig:modelo20gl} mostra o conjunto, a suspensão dianteira esquerda, cuja
-degradação se busca estimar, e \azul{o ponto} de medição: o assento, único sensor do
-sistema proposto (Seção~\ref{sec:cascata}).
+Figura~\ref{fig:modelo20gl} mostra Modelo de veículo completo acoplado ao modelo biodinâmico do
+    ocupante.
 
 \begin{figure}[!h]
     % \includegraphics[width=0.72\textwidth]{fig15_modelo_20gl.png}
     \includegraphics[width=0.80\textwidth]{fig15_modelo_20gl_completo.pdf}
     \caption{Modelo de veículo completo acoplado ao modelo biodinâmico do
-    ocupante, com a suspensão dianteira esquerda e os dois pontos de medição}
+    ocupante}
     \label{fig:modelo20gl}
 \end{figure}
 
@@ -33,13 +32,14 @@ baseiam as simulações deste trabalho:
     [M]\{\ddot{q}\} + [C]\{\dot{q}\} + [K]\{q\} = \{F(t)\}
     \label{eq:movimento}
 \end{equation}
-sendo $[M]$ a matriz de massa (kg e kg\,m$^2$), $[C]$ a de amortecimento
-(N\,s/m e N\,m\,s/rad), $[K]$ a de rigidez (N/m e N\,m/rad), $\{q\}$ o vetor dos vinte
-graus de liberdade (m e rad) e $\{F(t)\}$ o vetor das forças (N e N\,m), que reúne o
+sendo $[M]$ a matriz de massa (kg), $[C]$ a de amortecimento
+(N\,s/m e N\,m\,s/rad), $[K]$ a de rigidez (N/m), $\{q\}$ o vetor dos vinte
+graus de liberdade (m) e $\{F(t)\}$ o vetor das forças (N), que reúne o
 peso próprio e a excitação transmitida pelos pneus. A matriz $[C]$ é montada a partir dos
-amortecedores discretos e não é proporcional a $[M]$ e $[K]$: o sistema não admite
+amortecedores discretos e não é proporcional a $[M]$ e $[K]$. Por isso, o sistema não admite
 desacoplamento modal clássico, e seus modos são complexos.
 
+\FloatBarrier
 \subsection{Excitação pelo perfil da via segundo a ISO 8608}
 \label{sec:via}
 
@@ -55,8 +55,7 @@ referência, $G_d(n_0)$ o valor de $G_d$ nessa frequência (m$^3$), que define a
 da via, e $w = 2$ o expoente de ondulação (adimensional). Das classes A a H, as quatro primeiras cobrem do pavimento em bom estado
 ao degradado, e cada uma tem o quádruplo da densidade espectral da anterior, o dobro
 da amplitude eficaz. Os perfis são sintetizados por superposição de harmônicas com
-fases aleatórias, na banda de 0,01 a 2,5 ciclos por metro, cada sorteio é uma realização distinta da mesma classe, e o
-Apêndice~\ref{ap:iso8608} compara os perfis gerados aos limites da norma. A velocidade converte frequência espacial em
+fases aleatórias, na banda de 0,01 a 2,5 ciclos por metro, cada sorteio é uma realização distinta da mesma classe. A velocidade converte frequência espacial em
 temporal, $f = v\,n$, e atua portanto como fator de escala do eixo de frequência da
 excitação, motivo pelo qual integra o vetor de entrada dos modelos.
 
@@ -84,20 +83,20 @@ mesmo fator, como expressa a Equação~\eqref{eq:degradacao}, adaptada de
 \end{equation}
 sendo $k_1$ (N/m) e $c_1$ (N\,s/m) a rigidez e o coeficiente de amortecimento da
 suspensão degradada, $k_{1,\mathrm{nom}}$ e $c_{1,\mathrm{nom}}$ os seus valores nominais
-e $s$ a saúde do conjunto, de 50~\% a 100~\%, igual a 100~\% menos a
+e $s$ a integridade da suspensão, de 50~\% a 100~\%, igual a 100~\% menos a
 degradação.
  suspensão dianteira esquerda foi escolhida por ser, no modelo, a mais próxima
 do assento do motorista, e a redução de rigidez e de amortecimento pelo mesmo fator,
 por constituir um caso de estudo inicial para avaliar a viabilidade da proposta.
-Trata-se de hipótese de modelagem, e não de descrição geral: vazamento de óleo e
+Trata-se de hipótese de modelagem, e não de descrição geral. Na prática, vazamento de óleo e
 perda de gás reduzem sobretudo o amortecimento, a fadiga de mola reduz sobretudo a
 rigidez, e folgas introduzem não linearidades que o modelo linear não representa.
 
 \subsection{Métricas de avaliação e delineamento dos testes}
 \label{sec:metricas}
 
-A estimativa da saúde é avaliada pelo erro absoluto médio (EAM), em pontos
-percentuais, e pelo coeficiente de determinação, conforme a
+A estimativa da integridade da suspensão é avaliada pelo erro absoluto médio (EAM), em pontos
+percentuais (p.p.), e pelo coeficiente de determinação, conforme a
 Equação~\eqref{eq:regressao}:
 \begin{equation}
     \mathrm{EAM} = \frac{1}{N}\sum_{i=1}^{N}\left|s_i - \hat{s}_i\right|
@@ -105,12 +104,15 @@ Equação~\eqref{eq:regressao}:
     R^2 = 1 - \frac{\sum_{i=1}^{N}(s_i - \hat{s}_i)^2}{\sum_{i=1}^{N}(s_i - \bar{s})^2}
     \label{eq:regressao}
 \end{equation}
-sendo $N$ o número de registros, $s_i$ e $\hat{s}_i$ a saúde verdadeira e a
+sendo $N$ o número de registros, $s_i$ e $\hat{s}_i$ a integridade verdadeira e a
 estimada do registro $i$ e $\bar{s}$ a média de $s_i$, a correlação de Spearman
-completa essas métricas, medindo a concordância de ordem entre $s_i$ e $\hat{s}_i$. A
-classe de via e a saúde discretizada em seis faixas de dez pontos percentuais são
+completa essas métricas, medindo a concordância de ordem entre $s_i$ e $\hat{s}_i$.
+Como a integridade é dada em porcentagem, o erro é a diferença entre duas porcentagens. Um
+erro de 3~p.p. em uma integridade de 70~\% corresponde a estimativas entre 67~\% e
+73~\%, e não a 3~\% de 70~\%. A
+classe de via e a integridade discretizada em seis faixas de dez pontos percentuais são
 avaliadas pela matriz de confusão, cujo elemento $N_{jk}$ conta os registros da
-classe verdadeira $j$ atribuídos à classe $k$: a diagonal reúne os acertos, e a
+classe verdadeira $j$ atribuídos à classe $k$. A diagonal reúne os acertos, e a
 acurácia é a fração dos registros nela. A precisão $P_k$, a revocação $R_k$ e o F1
 macro, média do F1 das $K$ classes, seguem a Equação~\eqref{eq:f1}:
 \begin{equation}
@@ -122,14 +124,13 @@ macro, média do F1 das $K$ classes, seguem a Equação~\eqref{eq:f1}:
 
 Os testes são gerados por simulação. Cada registro tem 30~s a 1~kHz e combina
 uma das quatro classes de via, de A a D, uma de seis velocidades e um de seis níveis
-de saúde, de 50~\% a 100~\% em passos de dez pontos percentuais. As velocidades investigadas são
-\apagado{20, 40, 60, 80, 100 e 120~km/h na comparação entre modelos e sorteadas entre 20 e
-120~km/h no sistema final.}\azul{sorteadas entre 20 e 120~km/h na comparação entre modelos
+de integridade, de 50~\% a 100~\% em passos de dez pontos percentuais. As velocidades investigadas são
+sorteadas entre 20 e 120~km/h na comparação entre modelos
 e no sistema final, e a grade de 20, 40, 60, 80, 100 e 120~km/h serve aos estudos de
-delineamento.} Trinta realizações de perfil, com as 36 combinações de
-velocidade e saúde em cada classe, somam 4.320 registros, divididos por realização em
+delineamento. Trinta realizações de perfil, com as 36 combinações de
+velocidade e integridade em cada classe, somam 4.320 registros, divididos por realização em
 18 para treino, 6 para validação e 6 para teste (2.592, 864 e 864 registros), de modo
-que nenhum perfil de teste aparece no treino. Outros 432 registros, com saúdes de
+que nenhum perfil de teste aparece no treino. Outros 432 registros, com níveis de integridade de
 55~\% a 95~\% ausentes do treino, avaliam a resposta entre os níveis da grade
 (Seção~\ref{sec:foradagrade}).
 
@@ -165,19 +166,20 @@ dinâmica de interesse deste estudo é considerada desprezível. Empregam-se vin
 quatro filtros, dez coeficientes e quadros de 5~s com avanço de 2,5~s. A resolução
 de 0,2~Hz é da ordem do deslocamento total do modo de rolagem e
 arfagem da carroceria entre 100~\% e 50~\%, de 0,241~Hz,
-e maior que o de um degrau de dez pontos percentuais, de 0,033 a 0,065~Hz: o descritor
+e maior que o de um degrau de dez pontos percentuais, de 0,033 a 0,065~Hz. Assim, o descritor
 acompanha a redistribuição de energia na banda, e não o pico do modo. A
 Figura~\ref{fig:mfcc} mostra as etapas do cálculo. Anormalização do espectro, que torna os coeficientes
 comparáveis entre taxas de amostragem distintas, está no Apêndice A.
 
 \begin{figure}[!h]
-    \includegraphics[width=1.0\textwidth]{fig14_pipeline_mfcc.png}
+    \includegraphics[width=0.75\textwidth]{fig14_pipeline_mfcc.png}
     \caption{Cálculo dos coeficientes cepstrais do sinal do assento na via C a
     80~km/h: (a) banco de filtros\protect, (b) log-energia nas bandas\protect, (c) coeficientes
     médios\protect, (d) diferença em relação à condição de degradação nenhuma.}
     \label{fig:mfcc}
 \end{figure}
 
+\FloatBarrier
 \subsection{Modelos de estimativa avaliados}
 
 A regressão de \textit{Ridge} \cite{hoerl1970} é uma regressão usual a qual minimiza a soma dos quadrados dos resíduos
@@ -191,7 +193,7 @@ Equação~\eqref{eq:ridge}:
 sendo $\mathbf{x}_i$ o vetor de atributos (features) padronizados do registro $i$ e $\beta_0$
 e $\boldsymbol{\beta}$ os coeficientes, a penalização mantém a solução estável com
 atributos colineares, e $\alpha$ é escolhido por validação cruzada que deixa um registro
-de fora, entre vinte valores de 0,01 a 1.000. A regressão logística
+de fora, entre vinte valores de 0,01 a 1.000. A regressão logística ( Equação~\eqref{eq:logistica})
 multinomial, usada na identificação da classe de via, estende o modelo linear a
 saídas categóricas,
 \begin{equation}
@@ -207,4 +209,4 @@ formulações de classificação e de regressão, a rede de memória de longo e 
 prazo \cite{hochreiter1997}, (b) o modelo autorregressivo não linear com entrada exógena
 \cite{leontaritis1985} e (c) uma rede informada pela física
 \cite{raissi2019,karniadakis2021} que, inspirada em \citeonline{ott2025}, penaliza
-estimativas incompatíveis com a relação esperada entre saúde e frequência.
+estimativas incompatíveis com a relação esperada entre integridade e frequência.

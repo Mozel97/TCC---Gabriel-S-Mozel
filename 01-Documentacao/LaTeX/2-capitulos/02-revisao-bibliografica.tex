@@ -33,20 +33,18 @@ veículo.
 % \subsection{Descritores cepstrais e modelos de aprendizado}
 
 Os coeficientes cepstrais em escala mel foram propostos inicialmentepor \citeonline{davis1980}
-para reconhecimento de fala, sobre a escala perceptual de \citeonline{stevens1937},A degradação de molas e amortecedores é gradual e silenciosa e leva à substituição prematura
+para reconhecimento de fala, sobre a escala perceptual de \citeonline{stevens1937}. A degradação de molas e amortecedores é gradual e silenciosa e leva à substituição prematura
 de componentes ou ao uso de conjuntos comprometidos. Os sensores do veículo poderiam de-
-tectar essas falhas, mas seus dados são restritos ao fabricante. Smartphone , por outro lado, tem
-acelerômetros que poderiam ser utilizados para o mesmo fim. Este trabalho estima a degrada-
-ção da suspensão dianteira esquerda de um veículo em movimento com um único acelerômetro
+tectar essas falhas, mas seus dados são restritos ao fabricante. \textit{Smartphone} , por outro lado, tem
+acelerômetros que poderiam ser utilizados para o mesmo fim. Este trabalho estima a degrada-ção da suspensão dianteira esquerda de um veículo em movimento com um único acelerômetro
 no assento, sem ter infomrrações sobre a via. A degradação, redução proporcional de rigidez e
 amortecimento, desloca a energia da vibração em frequência. Um modelo de veículo e ocupante,
 com 20 graus de liberdade, gera 14.400 simulações sobre perfis de via da ISO 8608. O sinal,
-descrito por coeficientes cepstrais em escala mel entre 0,500 e 50 Hz, é processado em cascata:
-regressão logística identifica a classe de via e regressão de Ridge estima a degradação. Em 864
+descrito por coeficientes cepstrais em escala mel entre 0,5 e 50 Hz, é processado em cascata, na qual a
+regressão logística identifica a classe de via e a regressão de Ridge estima a degradação. Em 864
 simulações com perfis e velocidades inéditos, a via é identificada sem erros e a degradação, com
 erro absoluto médio de 3,186 pontos percentuais, superando ML como Random Forest, LSTM,
-NARX e redes informadas pela física. Este trabalho conclui que o método é viável em simula-
-ção, com acelerômetro fixo ao assento, mas não identifica a perda isolada de amortecimento e
+NARX e redes informadas pela física. Este trabalho conclui que o método é viável em simulação, com acelerômetro fixo ao assento, mas não identifica a perda isolada de amortecimento e
 requer validação experimental.
 
 \citeonline{abdul2022} revisam aplicações fora do áudio, entre elas a detecção de

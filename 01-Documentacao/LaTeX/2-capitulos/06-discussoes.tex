@@ -1,117 +1,159 @@
 \section{Discussões}
 
-\subsection[Desempenho da regressão de \textit{Ridge}]{Desempenho da regressão \protect\apagado{regularizada} \protect\azul{de \textit{Ridge}}}
+\subsection[Desempenho da regressão de \textit{Ridge}]{Desempenho da regressão de Ridge}
 
-Contra a expectativa inicial, um modelo linear regularizado supera arquiteturas
-recorrentes e conjuntos de árvores sobre os mesmos dados, e três fatores contribuem
-para isso. O primeiro é a razão entre a dimensão dos atributos e o número de amostras: o treino
-tem 2.592 registros, 108 por combinação de classe de via e nível de saúde, regime em
-que a penalização quadrática reduz a variância do estimador mais do que introduz
-viés, enquanto modelos de maior capacidade ajustam particularidades das realizações
-de perfil do treino. O segundo é a representação: a migração de energia da
-Figura~\ref{fig:espectro} varia de forma monotônica com a saúde, como indica o
-centroide espectral, e a estrutura temporal do registro, que as redes recorrentes
-poderiam explorar, pouco acrescenta, pois a excitação é estacionária em cada
-simulação\novo{,} as mesmas redes fracassam sobre descritores estatísticos, que não
-carregam a informação espectral (Tabela~\ref{tab:representacao}). O terceiro é o
-sobreajuste: o \textit{Random Forest} classificador cai de F1 1,000 no treino para \apagado{0,717}\azul{0,605} no teste, enquanto a regressão
-\apagado{regularizada}\azul{de \textit{Ridge}} tem F1 de teste \azul{quase igual ao} de treino (Tabela~\ref{tab:comparacao})\novo{,}
-como a partição é por realização de via, essa diferença mede a transferência para
-perfis inéditos.
+% Contra a expectativa inicial, um modelo linear regularizado (Ridge) supera arquiteturas
+% recorrentes e conjuntos de árvores sobre os mesmos dados, e três fatores contribuem
+% para isso. O primeiro é a razão entre a dimensão dos atributos e o número de amostras: o treino
+% tem 2.592 registros, 108 por combinação de classe de via e nível de saúde, regime em
+% que a penalização quadrática reduz a variância do estimador mais do que introduz
+% viés, enquanto modelos de maior capacidade ajustam particularidades das realizações
+% de perfil do treino. O segundo é a representação: a migração de energia da
+% Figura~\ref{fig:espectro} varia de forma monotônica com a integridade da suspensão, como indica o
+% centroide espectral, e a estrutura temporal do registro, que as redes recorrentes
+% poderiam explorar, pouco acrescenta, pois a excitação é estacionária em cada
+% simulação, as mesmas redes fracassam sobre descritores estatísticos, que não
+% carregam a informação espectral. O terceiro é o
+% sobreajuste: o \textit{Random Forest} classificador cai de F1 1,0 no treino para 0,605 no teste, enquanto a regressão
+% de \textit{Ridge} tem F1 de teste quase igual ao de treino (Tabela~\ref{tab:comparacao}),
+% como a partição é por realização de via, essa diferença mede a transferência para
+% perfis inéditos.
 
-A formulação contínua importa também para a manutenção preditiva, que acompanha a
-evolução de uma grandeza no tempo: a regressão responde a níveis não vistos
-(Seção~\ref{sec:foradagrade}) e permite que o critério de intervenção seja definido
-pelo usuário, e não fixado nas fronteiras das classes de treinamento.
+% A formulação contínua importa também para a manutenção preditiva, que acompanha a
+% evolução de uma grandeza no tempo: a regressão responde a níveis não vistos
+% (Seção~\ref{sec:foradagrade}) e permite que o critério de intervenção seja definido
+% pelo usuário, e não fixado nas fronteiras das classes de treinamento.
 
-\subsection{Alcance do descritor: o que é medido e o que não é medido}
+
+Contra a expectativa inicial, o modelo mais simples da Tabela~\ref{tab:comparacao},
+uma regressão linear(Ridge), supera o \textit{Random Forest} e a PINN sobre os mesmos dados.
+O primeiro motivo é a representação. A degradação desloca a energia do espectro de
+forma monotônica com a integridade da suspensão (Figura~\ref{fig:espectro} b e c), e os
+coeficientes cepstrais convertem esse deslocamento em variações graduais, que uma
+combinação linear consegue acompanhar. Como a excitação é estacionária em cada
+simulação, a média e o desvio dos coeficientes ao longo do registro já resumem o
+sinal.
+
+O segundo motivo é o sobreajuste. Modelos mais flexíveis podem ajustar melhor o
+treino, mas, com 108 registros por combinação de classe de via e nível de integridade,
+parte do que ajustam é a variação aleatória de cada perfil de via, que não se repete
+no teste. O \textit{Random Forest} classificador vai de F1 = 1,0 no treino a 0,605 no
+teste. A PINN cai de 0,765 para 0,597 e não alcança, nem no treino, o F1 de 0,832 do
+\textit{Ridge}, pois, com poucos dados, a rede não chega a encontrar a relação que o
+modelo linear obtém diretamente. O \textit{Ridge}, limitado a uma relação linear, só
+consegue aprender a tendência comum aos perfis, e seu F1 de teste fica 0,005 abaixo
+do de treino. Como a partição é por realização de via, essa diferença mede o
+desempenho em perfis inéditos. A vantagem vem da forma linear, e não da penalização, já que
+a validação cruzada escolheu o menor valor da grade, $\alpha = 0{,}01$, e um valor
+ainda menor altera o erro em 0,001 ponto percentual.
+
+A linearidade, porém, não basta. A regressão logística, também linear e com pouco
+sobreajuste, erra 4,977 p.p., contra 1,748 do \textit{Ridge}, porque
+trata os seis níveis como categorias independentes. A regressão aproveita a ordem
+dos níveis, e todos os seus erros caem na faixa vizinha. A decisão da saída ser em
+faixas continuas, não blocos discretos, é importante pois auxilia na predição de valores
+não vistos anteriormente, como mostrado na Seção~\ref{sec:foradagrade}.
+
+
+\subsection{Limitações e alcance dos preditores}
 \label{sec:alcance}
 
 Como a Equação~\eqref{eq:degradacao} reduz rigidez e amortecimento juntos e a
-\apagado{Equação (5) mostra que a} frequência \novo{natural} depende da rigidez, resta saber
+frequência natural depende da rigidez, resta saber
 quanto do desempenho vem de cada perda. Uma verificação exploratória, com 12 a 18
 registros por condição nas vias B e C, degradou um parâmetro por vez e submeteu o
 resultado ao sistema treinado. Com só a rigidez a 50~\%, o sistema estima 56,106~\% de
-saúde\novo{,} com só o amortecimento a 50~\%, 97,230~\%, sem identificar a degradação. A 75~\%,
+integridade, com só o amortecimento a 50~\%, 97,230~\%, sem identificar a degradação. A 75~\%,
 as estimativas são de 76,985~\% e de 95,444~\%. Em relação à suspensão íntegra, o
 amortecimento reduzido a 50~\% eleva o valor eficaz do assento em 16~\%, e a rigidez
 reduzida o diminui em 14~\%. O descritor responde, portanto, principalmente à perda
 de rigidez, e o sistema não deve ser apresentado como detector de amortecedor
 desgastado, defeito de natureza dissipativa como o diagnosticado por
 \citeonline{ott2025}. A restrição reflete o treinamento sob a hipótese da
-Seção~\ref{sec:degradacao}\novo{,} um modelo treinado com degradação isolada do
+Seção~\ref{sec:degradacao}. Assim um modelo treinado com degradação isolada do
 amortecimento não foi avaliado.
 
-Nas mesmas verificações, um ganho de 3~\% no sensor deslocou a saúde estimada em
-cerca de 4 pontos percentuais, o equivalente a 16 pontos percentuais por decibel: o
+Nas mesmas verificações, um ganho de 3~\% no sensor deslocou a integridade estimada em
+cerca de 4 p.p., o equivalente a 16 p.p. por decibel, pois o
 segundo estágio responde ao nível do sinal. Pneu com rigidez 20~\% menor, carga de
 150~kg e ocupantes de 60 e de 110~kg deslocaram a estimativa em $-15$, $-9$, $+6$ e
-$-2$ pontos percentuais, sem alterar a classe de via identificada. Mudanças de forma
-do espectro são mais graves: um telefone sobre suporte com ressonância de montagem a
-4 ou a 6~Hz, dentro da banda diagnóstica, deslocou a estimativa em $+45$ a $+75$
-pontos percentuais e comprometeu a identificação da via, e sobre espuma, com
-ressonância a 25~Hz, em $+9$. A medição por telefone pressupõe acoplamento rígido ao
+$-2$ p.p., sem alterar a classe de via identificada. Mudanças de forma
+do espectro são mais graves. Um telefone sobre suporte com ressonância de montagem a
+4 ou a 6~Hz, dentro da frequências de interesse do veículo, pode deslocar a estimativa em $+45$ a $+75$
+p.p. e comprometendo a identificação da via. A medição por telefone pressupõe acoplamento rígido ao
 assento.
 
 \subsection{Implicações do delineamento}
 \label{sec:delineamento}
 
-O erro do modelo de grade fixa entre as velocidades de treino é mais de vinte vezes
-o erro sobre elas (Seção~\ref{sec:robustez}). Como a velocidade escala o eixo de
-frequência da excitação (Seção~\ref{sec:via}), cada ponto da grade corresponde a uma
-posição distinta do espectro da via sobre o banco de filtros, e os dois estágios
-podem associar classe e saúde a essas posições, em vez de aprender a relação
-invariante à velocidade\novo{,} entre 25 e 35~km/h, o primeiro estágio erra a classe em
-todos os registros (Figura~\ref{fig:varredura}). A grade de um fator contínuo não é,
-portanto, escolha neutra: avaliar só nos pontos da grade mede o desempenho nas
-condições vistas, e não em condição arbitrária.
+% O erro do modelo de grade fixa entre as velocidades de treino é mais de vinte vezes
+% o erro sobre elas (Seção~\ref{sec:robustez}). Como a velocidade escala o eixo de
+% frequência da excitação (Seção~\ref{sec:via}), cada ponto da grade corresponde a uma
+% posição distinta do espectro da via sobre o banco de filtros, e os dois estágios
+% podem associar classe e saúde a essas posições, em vez de aprender a relação
+% invariante à velocidade, entre 25 e 35~km/h, o primeiro estágio erra a classe em
+% todos os registros (Figura~\ref{fig:varredura}). A grade de um fator contínuo não é,
+% portanto, escolha neutra: avaliar só nos pontos da grade mede o desempenho nas
+% condições vistas, e não em condição arbitrária.
 
-\subsection{Avaliação da cadeia completa}
+O erro do sistema ajustado na grade fixa entre as velocidades de treino é mais de
+vinte vezes o erro sobre elas (Seção~\ref{sec:robustez}). Como a velocidade escala o
+eixo de frequência da excitação (Seção~\ref{sec:via}), cada ponto da grade corresponde
+a uma posição distinta do espectro da via sobre o banco de filtros, e os dois estágios
+podem associar classe e integridade a essas posições, em vez de aprender a relação
+invariante à velocidade. Entre 25 e 35~km/h, o primeiro estágio erra a classe em
+todos os registros, o que explica os erros de 170 a 205 p.p. da
+Figura~\ref{fig:varredura}. Com velocidades sorteadas, o mesmo sistema acerta a classe
+em toda a varredura, razão da adoção dessa campanha no sistema final. A grade de um
+fator contínuo não é, portanto, escolha neutra, pois avaliar só nos pontos da grade mede o
+desempenho nas condições vistas, e não em condição arbitrária.
+
+
+\subsection{Avaliação da cadeia de predição}
+
+% Submetidas ao sistema só com as acelerações e a velocidade, sem informação de via ou
+% de saúde, 48 simulações inéditas geram erro de 6,530 p.p. com sensor único. A diferença em relação ao
+% teste tem causa identificada: em duas condições, ambas a 20~km/h, o primeiro estágio
+% errou a classe de via, e o segundo errou mais de 90 p.p. em cada uma,
+% sem elas, o erro do sensor único é de 2,703. A cascata depende, portanto, do primeiro
+% estágio, e essa dependência se concentra no extremo inferior da faixa de
+% velocidade.
 
 Submetidas ao sistema só com as acelerações e a velocidade, sem informação de via ou
-de saúde, 48 simulações inéditas em formato de intercâmbio deram erro de 6,530 pontos
-percentuais com sensor único. A diferença em relação ao
-teste tem causa identificada: em duas condições, ambas a 20~km/h, o primeiro estágio
-errou a classe de via, e o segundo errou mais de 90 pontos percentuais em cada uma\novo{,}
-sem elas, o erro do sensor único é de 2,703. A cascata depende, portanto, do primeiro
-estágio, e essa dependência se concentra no extremo inferior da faixa de
-velocidade.
+de integridade, 48 simulações inéditas geram erro de 6,530 p.p., contra 3,186
+no conjunto de teste. A diferença tem causa identificada. Em duas condições, ambas a
+20~km/h, o primeiro estágio errou a classe de via, e o segundo errou mais de 90
+p.p. em cada uma. Sem elas, o erro é de 2,703 ~p.p.. A cascata depende,
+portanto, do primeiro estágio, e essa dependência se concentra no extremo inferior
+da faixa de velocidade.
 
-\subsection{Comparação com a literatura}
 
-A comparação direta com a Tabela~\ref{tab:literatura} é limitada:
-\citeonline{zehelein2020} e \citeonline{ott2025} classificam o estado do amortecedor
-em categorias discretas\apagado{, e \citeonline{baicoianu2022} constroem um modelo
-substituto}, de modo que nenhum reporta erro na unidade estimada aqui. Além disso,
-\citeonline{ott2025} validam o diagnóstico em veículo real, o que este trabalho não
-faz. O resultado situa a ordem de grandeza alcançável em simulação, sob a hipótese da
-Equação~\eqref{eq:degradacao}, sem estabelecer superioridade sobre os métodos
-existentes.
+
 
 \subsection{Limitações}
 \label{sec:limitacoes}
 
+
+
+Os resultados valem dentro das hipóteses da simulação. As principais limitações,
+que delimitam o alcance do sistema, são:
+
 \begin{itemize}
-    \item Os dados são exclusivamente de simulação, sem validação experimental.
-    \item A degradação é a redução conjunta de rigidez e de amortecimento de um único
-    canto\novo{,} a degradação isolada do amortecimento não é identificada
-    (Seção~\ref{sec:alcance}).
-    \item Nível e forma do sinal dependem de fatores alheios à suspensão, o sensor
-    precisa estar rigidamente acoplado ao assento, e o ruído de um acelerômetro MEMS
-    degrada o sistema final (Seção~\ref{sec:robustez})\novo{,} a medição no bolso do
-    ocupante e em banco desocupado não foi avaliada.
-    \item O modelo é linear, com contato permanente entre pneu e via: na classe D, a
-    força de contato calculada fica negativa em até 5~\% do tempo, a 120~km/h e com
-    saúde de 50~\%, condição que um pneu real não sustenta\novo{,} nas classes A a C, em no
-    máximo 0,060~\%.
-    \item A via é gaussiana e estacionária, e a agregação dos quadros por média não
-    rejeita eventos impulsivos: um buraco de 3~cm por 1~m no registro deslocou a
-    estimativa em 1 a 6 pontos percentuais e, em 2 de 18 registros, ambos na via B e
-    com saúde de 100~\%, levou o primeiro estágio a errar a classe, com erro de cerca
-    de 90 a 100 pontos percentuais.
-    \item O treinamento cobre de 50~\% a 100~\% de saúde e 20 a 120~km/h, e a rugosidade
-    intermediária entre classes não foi avaliada.
-    \item Emprega-se um único veículo e um único ocupante, de 91,308~kg, em trajetória
-    retilínea\novo{,} curvas excitam diretamente a rolagem, componente do modo mais sensível
-    à degradação, e não foram simuladas.
+    \item Os dados são exclusivamente de simulação, sem validação experimental, com
+    um único veículo e um único ocupante, de 91,308~kg, integridade de 50~\% a 100~\% e
+    velocidades de 20 a 120~km/h.
+    \item A degradação reduz juntas a rigidez e o amortecimento de uma só suspensão,
+    a dianteira esquerda. O sistema identifica a perda do conjunto de mola e
+    amortecedor, mas não a do amortecedor isolado (Seção~\ref{sec:alcance}).
+    \item A estimativa depende do nível e da forma do sinal, por isso o sensor precisa estar
+    rigidamente acoplado ao assento, e seu ganho e seu ruído alteram o erro
+    (Seções~\ref{sec:alcance} e~\ref{sec:robustez}). A medição no bolso do ocupante e
+    com banco desocupado não foi avaliada.
+    \item O treino usa um único valor de rugosidade por classe de via, e vias
+    intermediárias entre as classes B e C deslocaram a estimativa em 19 a 52~p.p. A via
+    é gaussiana e estacionária, e um buraco de 3~cm por 1~m deslocou a estimativa em 1 a
+    6~p.p. e, em 2 de 18 registros, levou o primeiro estágio a errar a classe de via.
+    \item O modelo do veículo é linear, com contato permanente entre pneu e via,
+    embora na classe D, a 120~km/h, a força de contato calculada No, see my thing fique negativa em cerca
+    de 5~\% do tempo. Curvas, que excitam diretamente a rolagem, não foram simuladas.
 \end{itemize}

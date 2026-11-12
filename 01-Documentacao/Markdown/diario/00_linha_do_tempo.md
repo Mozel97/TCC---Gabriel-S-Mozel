@@ -60,6 +60,13 @@ da fase indicada.
 |---|---|---|
 | 03/10 | reorganização do repositório | Estrutura 01-Documentacao / 02-Scripts / 03-QA; caminhos unificados; reprodução conferida bit a bit |
 
+## Fase 7: 09 e 10/11 (`07_09-10-11_revisao_resultados_discussao_conclusao.md`)
+
+| Data | Entrada | Resumo |
+|---|---|---|
+| 09/11 | retirada da referência e dados contínuos | Configuração de dois acelerômetros sai do texto; Estágio 2 numa seção; Tabela 4 e Figura 6 passam à campanha contínua |
+| 10/11 | Discussões e Conclusão | 6.1 reescrita (vence a forma linear, não a penalização); rugosidade intermediária (19 a 52 p.p.) entra nas limitações; Conclusão corrigida e com três contribuições |
+
 > Correção a um registro antigo: o diário de 01/09 afirma que a anomalia de `Kv` estava
 > "presente identicamente em MATLAB e Python". Está errado: o MATLAB sempre esteve correto, e
 > a divergência foi introduzida pela conversão (entrada de 10/09, Seção 2).

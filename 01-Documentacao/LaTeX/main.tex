@@ -5,18 +5,24 @@
 % por \revisaofalse: o texto riscado some e o novo fica sem grifo.
 % \azul{...} grifa em azul o texto da rodada de 09/11 (retirada da configuração
 % de referência e junção das seções do Estágio 2), para separá-lo do amarelo.
+% \verde{...} grifa em verde o texto da rodada de 11/11 (troca dos dois-pontos).
 \usepackage[normalem]{ulem}
 % \FloatBarrier: impede que figuras e tabelas de uma seção passem para a seguinte
 \usepackage{placeins}
+% \camp{A}: nome da campanha de simulação, C com a letra do lote em subíndice
+% (C_A, C_B...), para não se confundir com a classe de via (A a D)
+\newcommand{\camp}[1]{\mbox{C\textsubscript{#1}}}
 \newif\ifrevisao \revisaotrue
 \ifrevisao
     \newcommand{\apagado}[1]{\sout{#1}}
     \newcommand{\novo}[1]{\bgroup\markoverwith{\textcolor{yellow}{\rule[-.5ex]{2pt}{2.5ex}}}\ULon{#1}}
     \newcommand{\azul}[1]{\bgroup\markoverwith{\textcolor{cyan!45}{\rule[-.5ex]{2pt}{2.5ex}}}\ULon{#1}}
+    \newcommand{\verde}[1]{\bgroup\markoverwith{\textcolor{green!40}{\rule[-.5ex]{2pt}{2.5ex}}}\ULon{#1}}
 \else
     \newcommand{\apagado}[1]{\ignorespaces}
     \newcommand{\novo}[1]{#1}
     \newcommand{\azul}[1]{#1}
+    \newcommand{\verde}[1]{#1}
 \fi
 
 \begin{document}

@@ -1,0 +1,489 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Estudo da Seção 6.1</title>
+<style>
+:root {
+  color-scheme: light;
+  --page: #f9f9f7; --surface: #fcfcfb; --text-primary: #0b0b0b; --text-secondary: #52514e;
+  --text-muted: #898781; --grid: #e1e0d9; --axis: #c3c2b7; --border: rgba(11,11,11,.10);
+  --s1: #2a78d6; --s2: #eb6834; --s3: #1baf7a; --s4: #eda100; --s5: #e87ba4;
+  --q1: #86b6ef; --q2: #2a78d6; --q3: #104281;
+  --ink-mark: #0b0b0b; --muted-bar: #c3c2b7; --band: rgba(42,120,214,.08);
+  --good: #0ca30c; --warning: #fab219; --critical: #d03b3b;
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) {
+    color-scheme: dark;
+    --page: #0d0d0d; --surface: #1a1a19; --text-primary: #f0efec; --text-secondary: #c3c2b7;
+    --text-muted: #898781; --grid: #2c2c2a; --axis: #383835; --border: rgba(255,255,255,.10);
+    --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #c98500; --s5: #d55181;
+    --q1: #86b6ef; --q2: #3987e5; --q3: #184f95;
+    --ink-mark: #f0efec; --muted-bar: #52514e; --band: rgba(57,135,229,.12);
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #0d0d0d; --surface: #1a1a19; --text-primary: #f0efec; --text-secondary: #c3c2b7;
+  --text-muted: #898781; --grid: #2c2c2a; --axis: #383835; --border: rgba(255,255,255,.10);
+  --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #c98500; --s5: #d55181;
+  --q1: #86b6ef; --q2: #3987e5; --q3: #184f95;
+  --ink-mark: #f0efec; --muted-bar: #52514e; --band: rgba(57,135,229,.12);
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--text-primary);
+  font: 16px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; }
+main { max-width: 980px; margin: 0 auto; padding: 32px 16px 64px; }
+h1 { font-size: 28px; line-height: 1.2; margin: 0 0 6px; }
+h2 { font-size: 21px; margin: 48px 0 8px; }
+h3 { font-size: 17px; margin: 28px 0 6px; }
+p { margin: 8px 0; max-width: 72ch; }
+.sub { color: var(--text-secondary); margin: 0 0 20px; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px; margin: 14px 0; }
+.citacao { border-left: 3px solid var(--axis); padding: 4px 0 4px 14px; color: var(--text-secondary); font-style: italic; margin: 10px 0; }
+.grafico { width: 100%; min-height: 60px; }
+.legenda { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13px; color: var(--text-secondary); margin: 0 0 6px; }
+.leg-item { display: inline-flex; align-items: center; gap: 6px; }
+.chave { display: inline-block; flex: none; }
+.chave.linha { width: 18px; height: 2px; background: var(--c); border-radius: 1px; }
+.chave.ponto { width: 10px; height: 10px; border-radius: 50%; background: var(--c); }
+.chave.anel { width: 10px; height: 10px; border-radius: 50%; border: 2px solid var(--c); background: transparent; }
+.tip-t .chave, .tip .chave { margin-right: 6px; vertical-align: middle; }
+.titulo-g { font-weight: 600; font-size: 15px; margin: 4px 0 2px; }
+.nota-g { color: var(--text-secondary); font-size: 13px; margin: 2px 0 10px; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; margin: 10px 0; }
+th, td { text-align: left; padding: 6px 10px; border-bottom: 1px solid var(--grid); vertical-align: top; }
+th { color: var(--text-secondary); font-weight: 600; }
+td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+tr.dest td { font-weight: 600; }
+.tabela-wrap { overflow-x: auto; }
+details { margin: 8px 0; }
+summary { cursor: pointer; color: var(--text-secondary); font-size: 14px; }
+.num { font-variant-numeric: tabular-nums; }
+.selo { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; white-space: nowrap; }
+.selo i { width: 18px; height: 18px; border-radius: 50%; display: inline-grid; place-items: center; font-style: normal; font-size: 12px; color: #fff; }
+.selo.ok i { background: var(--good); } .selo.parcial i { background: var(--warning); color: #0b0b0b; } .selo.nao i { background: var(--critical); }
+.veredito { display: grid; grid-template-columns: auto 1fr; gap: 10px 14px; align-items: start; }
+.proposta { background: var(--band); border-radius: 8px; padding: 10px 14px; margin: 8px 0; }
+.risc { text-decoration: line-through; color: var(--text-muted); }
+.tip { position: fixed; display: none; pointer-events: none; z-index: 10; background: var(--surface); color: var(--text-primary);
+  border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; font-size: 13px; box-shadow: 0 4px 16px rgba(0,0,0,.12); }
+.tip-t { font-weight: 600; margin-bottom: 4px; }
+code { font-size: 13px; }
+@media (max-width: 600px) { h1 { font-size: 23px; } .veredito { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main>
+<h1>Por que a regressão de Ridge vence: testes da Seção 6.1</h1>
+<p class="sub">Campanha C<sub>CV</sub>, a mesma partição da Tabela 4 (2.592 simulações de treino, 864 de validação e 864 de teste, com perfis de via do teste ausentes do treino), os mesmos 26 atributos e a mesma discretização em seis faixas. Cada afirmação do texto foi transformada em um teste.</p>
+
+<div class="card">
+  <div class="titulo-g">Resumo: o que cada teste mostrou</div>
+  <div class="tabela-wrap"><table id="tab-resumo"></table></div>
+</div>
+
+<h2>0. Reprodução da Tabela 4</h2>
+<p>Antes de testar as explicações, os cinco modelos foram reajustados com o protocolo do TCC (<code>comparacao_so_assento.py</code>). Os números batem com a Tabela 4 em todas as casas.</p>
+<div class="tabela-wrap"><table id="tab-r0"></table></div>
+
+<h2>1. A representação: o deslocamento é monotônico e linear</h2>
+<div class="citacao">“A degradação desloca a energia do espectro de forma monotônica com a integridade da suspensão (Figura 3b e c), e os coeficientes cepstrais convertem esse deslocamento em variações graduais, que uma combinação linear consegue acompanhar.”</div>
+
+<h3>1a. Cada coeficiente muda em uma só direção, e quase em linha reta</h3>
+<p>Os seis níveis de um mesmo perfil (semente, classe e velocidade) usam a mesma via, então a diferença entre eles é só a degradação. Em cada um dos <b id="n-grupos"></b> perfis foi medida a correlação de postos (Spearman) entre a integridade e cada atributo.</p>
+<div class="card">
+  <div class="titulo-g">Mudança média de quatro atributos, em relação à suspensão íntegra</div>
+  <div class="nota-g">Diferença pareada (mesmo perfil) dividida pelo desvio-padrão do atributo. Os quatro atributos de maior |ρ| mediano.</div>
+  <div class="grafico" id="g-a1"></div>
+</div>
+<div class="tabela-wrap"><table id="tab-a1"></table></div>
+<p id="txt-a1"></p>
+
+<h3>1b. Formas mais flexíveis não melhoram</h3>
+<p>Os mesmos 26 atributos alimentam modelos cada vez mais flexíveis. Os hiperparâmetros de cada um foram escolhidos no conjunto de validação, e o teste só foi usado no fim.</p>
+<div class="card">
+  <div class="titulo-g">Erro no teste após a discretização (p.p., métrica da Tabela 4)</div>
+  <div class="grafico" id="g-a2"></div>
+</div>
+<div class="tabela-wrap"><table id="tab-a2"></table></div>
+<p id="txt-a2"></p>
+<div class="card">
+  <div class="titulo-g">Ridge linear: estimativa média por nível, no teste</div>
+  <div class="grafico" id="g-cal"></div>
+</div>
+
+<h2>2. Estacionariedade: o resumo do registro basta</h2>
+<div class="citacao">“Como a excitação é estacionária em cada simulação, a média e o desvio dos coeficientes ao longo do registro já resumem o sinal.”</div>
+<p>Foram simuladas <b id="n-a3"></b> viagens novas (4 classes, 4 perfis e 6 níveis, a 60 km/h) e guardados os coeficientes de cada um dos <b id="q-a3"></b> quadros de 5 s. Se o sinal fosse não estacionário, a primeira metade do registro diferiria da segunda.</p>
+<div class="card">
+  <div class="titulo-g">c0 quadro a quadro, classe B, mesmo perfil, três níveis</div>
+  <div class="nota-g">O valor oscila de um quadro para outro, mas sem tendência. A separação entre os níveis aparece na média.</div>
+  <div class="grafico" id="g-a3"></div>
+</div>
+<div class="tabela-wrap"><table id="tab-a3"></table></div>
+<p id="txt-a3"></p>
+<h3>2b. Média ou desvio: onde está a informação</h3>
+<div class="tabela-wrap"><table id="tab-a4"></table></div>
+<p id="txt-a4"></p>
+
+<h2>3. Sobreajuste: o flexível decora o treino</h2>
+<div class="citacao">“Modelos mais flexíveis podem ajustar melhor o treino, mas, com 108 registros por combinação de classe de via e nível de integridade, parte do que ajustam é a variação aleatória de cada perfil de via, que não se repete no teste.”</div>
+
+<h3>3a. Treino contra teste</h3>
+<div class="card">
+  <div class="titulo-g">F1 macro no treino e no teste</div>
+  <div class="grafico" id="g-b1"></div>
+</div>
+<p id="txt-b1"></p>
+
+<h3>3b. Curva de aprendizado</h3>
+<p>Mesmo teste (6 realizações), treino com 3 a 18 realizações sorteadas, 5 sorteios por tamanho.</p>
+<div class="card">
+  <div class="titulo-g">Erro no teste (p.p.) conforme o número de realizações de treino</div>
+  <div class="grafico" id="g-b2"></div>
+</div>
+<details><summary>Tabela da curva de aprendizado</summary><div class="tabela-wrap"><table id="tab-b2"></table></div></details>
+<p id="txt-b2"></p>
+
+<h3>3c. O que o flexível aprende do perfil</h3>
+<p>Se um modelo usa a variação própria de cada perfil, ele melhora quando o mesmo perfil aparece no treino e no teste. Para medir isso, a partição por realização foi comparada com uma partição aleatória por simulação, com os mesmos tamanhos e 5 sorteios cada.</p>
+<div class="card">
+  <div class="titulo-g">Erro no teste (p.p.): partição aleatória contra por realização</div>
+  <div class="grafico" id="g-b3"></div>
+</div>
+<p id="txt-b3"></p>
+
+<h3>3d. A PINN e o limite do treino</h3>
+<div class="citacao">“A PINN cai de 0,765 para 0,597 e não alcança, nem no treino, o F1 de 0,832 do Ridge, pois, com poucos dados, a rede não chega a encontrar a relação que o modelo linear obtém diretamente.”</div>
+<p>A PINN da Tabela 4 é treinada por 400 épocas fixas, sem ajuste. Aqui ela foi treinada com o mesmo código, a mesma semente e o mesmo otimizador, e avaliada de 50 a 3.200 épocas.</p>
+<div class="card">
+  <div class="titulo-g">F1 macro da PINN conforme o número de épocas</div>
+  <div class="grafico" id="g-b4"></div>
+</div>
+<div class="tabela-wrap"><table id="tab-b4"></table></div>
+<p id="txt-b4"></p>
+
+<h2>4. A penalização não é o que importa</h2>
+<div class="citacao">“A vantagem vem da forma linear, e não da penalização, já que a validação cruzada escolheu o menor valor da grade, α = 0,01, e um valor ainda menor altera o erro em 0,001 ponto percentual.”</div>
+<div class="card">
+  <div class="titulo-g">Raiz do erro quadrático médio (p.p.) conforme α</div>
+  <div class="nota-g">“Deixa um de fora” é a validação cruzada interna do RidgeCV, no treino. A faixa sombreada é a grade usada no TCC.</div>
+  <div class="grafico" id="g-c1"></div>
+</div>
+<div class="tabela-wrap"><table id="tab-c1"></table></div>
+<p id="txt-c1"></p>
+
+<h2>5. Ajustes sugeridos para o texto da 6.1</h2>
+<div id="propostas"></div>
+
+<h2>6. Como reproduzir</h2>
+<p>Tudo está nesta pasta: <code>analise.py</code> gera <code>resultados.json</code> em cerca de 4 min (<code>python analise.py</code>, ou <code>python analise.py B4</code> para refazer só uma etapa), e <code>montar_html.py</code> gera esta página. Nada no TCC é alterado. As simulações novas da seção 2 usam o simulador e o extrator do sistema final (<code>pipeline_final/</code>).</p>
+</main>
+
+<script id="dados" type="application/json">{"R0": {"reproducao": [{"modelo": "Ridge", "erro_pp": 1.7476851851851851, "f1": 0.8273170792085089, "exato": 82.52314814814815, "mae_cont": 3.185625269992289, "rmse_cont": 3.8479883541999738, "f1_treino": 0.8323919619337635}, {"modelo": "RF regressão", "erro_pp": 5.381944444444445, "f1": 0.572510968983297, "exato": 56.59722222222222, "mae_cont": 5.808796296296295, "rmse_cont": 8.230938188362742, "f1_treino": 0.9603058627614929}, {"modelo": "RF classificação", "erro_pp": 5.416666666666667, "f1": 0.604656776956612, "exato": 61.111111111111114, "f1_treino": 1.0}, {"modelo": "Logística", "erro_pp": 4.976851851851852, "f1": 0.5613338907925912, "exato": 57.407407407407405, "f1_treino": 0.6200174401957846}, {"modelo": "PINN", "erro_pp": 4.444444444444445, "f1": 0.5972739831757148, "f1_treino": 0.7652501919165319}], "tcc": [{"modelo": "Ridge (regressão)", "formulacao": "regressão", "exato": 82.52314814814815, "tol1": 100.0, "f1": 0.8273170792085089, "erro_pp": 1.7476851851851851, "continuo": 3.185625269992289, "rho": 0.9785117956380884, "f1_treino": 0.8323919619337635}, {"modelo": "PINN (classificação ordinal)", "formulacao": "classificação", "exato": 59.95370370370371, "tol1": 95.60185185185183, "f1": 0.5972739831757148, "erro_pp": 4.444444444444445, "continuo": null, "rho": null, "f1_treino": 0.7652501919165319}, {"modelo": "Regressão logística", "formulacao": "classificação", "exato": 57.407407407407405, "tol1": 93.05555555555556, "f1": 0.5613338907925912, "erro_pp": 4.976851851851852, "continuo": null, "rho": null, "f1_treino": 0.6200174401957846}, {"modelo": "Random Forest (regressão)", "formulacao": "regressão", "exato": 56.59722222222222, "tol1": 91.55092592592592, "f1": 0.572510968983297, "erro_pp": 5.381944444444445, "continuo": 5.808796296296295, "rho": 0.8835821744970671, "f1_treino": 0.9603058627614928}, {"modelo": "Random Forest (classificação)", "formulacao": "classificação", "exato": 61.11111111111112, "tol1": 90.50925925925924, "f1": 0.604656776956612, "erro_pp": 5.416666666666667, "continuo": null, "rho": null, "f1_treino": 1.0}]}, "A1": {"tabela": [{"atributo": "c0 média", "rho_mediana": 1.0, "frac_monotonico": 0.9972222222222222, "frac_rho09": 1.0, "efeito_sobre_ruido": 0.19932752289063713}, {"atributo": "c1 média", "rho_mediana": 1.0, "frac_monotonico": 0.8236111111111111, "frac_rho09": 0.9166666666666666, "efeito_sobre_ruido": 0.054897446194323185}, {"atributo": "c4 média", "rho_mediana": -1.0, "frac_monotonico": 0.7236111111111111, "frac_rho09": 0.7916666666666666, "efeito_sobre_ruido": 0.11357973261231612}, {"atributo": "c5 média", "rho_mediana": -1.0, "frac_monotonico": 0.8638888888888889, "frac_rho09": 0.8958333333333334, "efeito_sobre_ruido": 0.24109975105069686}, {"atributo": "c6 média", "rho_mediana": -1.0, "frac_monotonico": 0.9402777777777778, "frac_rho09": 0.975, "efeito_sobre_ruido": 0.29598158811576264}, {"atributo": "c7 média", "rho_mediana": -1.0, "frac_monotonico": 0.9208333333333333, "frac_rho09": 0.9375, "efeito_sobre_ruido": 0.20752718897527953}, {"atributo": "c8 média", "rho_mediana": -1.0, "frac_monotonico": 0.7597222222222222, "frac_rho09": 0.825, "efeito_sobre_ruido": 0.12577333528563756}, {"atributo": "c9 média", "rho_mediana": -1.0, "frac_monotonico": 0.7625, "frac_rho09": 0.8291666666666667, "efeito_sobre_ruido": 0.1599287466989537}, {"atributo": "c2 média", "rho_mediana": 0.942857142857143, "frac_monotonico": 0.5763888888888888, "frac_rho09": 0.7013888888888888, "efeito_sobre_ruido": 0.044232580774575626}, {"atributo": "c3 média", "rho_mediana": -0.7714285714285715, "frac_monotonico": 0.55, "frac_rho09": 0.6611111111111111, "efeito_sobre_ruido": 0.04365680774761108}, {"atributo": "c5 desvio", "rho_mediana": -0.14285714285714288, "frac_monotonico": 0.275, "frac_rho09": 0.4222222222222222, "efeito_sobre_ruido": 0.059489051300109785}, {"atributo": "c9 desvio", "rho_mediana": 0.14285714285714288, "frac_monotonico": 0.35, "frac_rho09": 0.49444444444444446, "efeito_sobre_ruido": 0.06030041594627092}, {"atributo": "c2 desvio", "rho_mediana": -0.08571428571428573, "frac_monotonico": 0.23194444444444445, "frac_rho09": 0.36527777777777776, "efeito_sobre_ruido": 0.0279522184862262}, {"atributo": "c4 desvio", "rho_mediana": -0.08571428571428573, "frac_monotonico": 0.29305555555555557, "frac_rho09": 0.4097222222222222, "efeito_sobre_ruido": 0.05754083048235086}, {"atributo": "c6 desvio", "rho_mediana": -0.08571428571428573, "frac_monotonico": 0.28888888888888886, "frac_rho09": 0.4263888888888889, "efeito_sobre_ruido": 0.0642625778108041}, {"atributo": "c0 desvio", "rho_mediana": 0.028571428571428574, "frac_monotonico": 0.2833333333333333, "frac_rho09": 0.425, "efeito_sobre_ruido": 0.004670543732297102}, {"atributo": "c1 desvio", "rho_mediana": -0.028571428571428574, "frac_monotonico": 0.24305555555555555, "frac_rho09": 0.3902777777777778, "efeito_sobre_ruido": 0.009391376909777033}, {"atributo": "c3 desvio", "rho_mediana": -0.028571428571428574, "frac_monotonico": 0.26944444444444443, "frac_rho09": 0.4111111111111111, "efeito_sobre_ruido": 0.04526022672551285}, {"atributo": "c7 desvio", "rho_mediana": -0.028571428571428574, "frac_monotonico": 0.32222222222222224, "frac_rho09": 0.4583333333333333, "efeito_sobre_ruido": 0.05793208431605934}, {"atributo": "c8 desvio", "rho_mediana": -0.028571428571428574, "frac_monotonico": 0.3347222222222222, "frac_rho09": 0.48194444444444445, "efeito_sobre_ruido": 0.016315807330946664}], "curvas": {"c0 média": {"niveis": [50.0, 60.0, 70.0, 80.0, 90.0, 100.0], "delta": [-0.1608342244822626, -0.12513664461555438, -0.09071587408594681, -0.05845202218109394, -0.028304343377844234, 0.0], "r2_linear": 0.9980811447192113}, "c1 média": {"niveis": [50.0, 60.0, 70.0, 80.0, 90.0, 100.0], "delta": [-0.05543179785973714, -0.0382356168099907, -0.023234027298266173, -0.011780492968358184, -0.004122694149419308, 0.0], "r2_linear": 0.953175881463359}, "c4 média": {"niveis": [50.0, 60.0, 70.0, 80.0, 90.0, 100.0], "delta": [0.11223394416982027, 0.0852389050020779, 0.06194303735321668, 0.04091635543466262, 0.02058371671234914, 0.0], "r2_linear": 0.9969542538119619}, "c5 média": {"niveis": [50.0, 60.0, 70.0, 80.0, 90.0, 100.0], "delta": [0.23752401959841518, 0.18776907309212984, 0.13997230100945446, 0.09225367756116595, 0.04522493629355201, 0.0], "r2_linear": 0.9997920111726541}}, "n_grupos": 720}, "A2": {"modelos": [{"modelo": "Ridge linear", "erro_pp": 1.7476851851851851, "f1": 0.8273170792085089, "exato": 82.52314814814815, "mae_cont": 3.185625269992289, "rmse_cont": 3.8479883541999738, "f1_treino": 0.8323919619337635, "n_param": 27}, {"modelo": "Ridge polinomial (grau 2)", "erro_pp": 1.6898148148148149, "f1": 0.8419794160305862, "exato": 84.14351851851852, "mae_cont": 3.1860597292880493, "rmse_cont": 4.518687063149183, "f1_treino": 0.9938251494190794, "n_param": 378, "alfa": 0.021544346900318832}, {"modelo": "Kernel RBF", "erro_pp": 3.240740740740741, "f1": 0.691237940694248, "exato": 68.75, "mae_cont": 4.32161681609333, "rmse_cont": 5.544238553729452, "f1_treino": 0.9460332634152607, "alfa": 0.01, "gamma": 0.01}, {"modelo": "Rede neural (MLP)", "erro_pp": 3.576388888888889, "f1": 0.6530379624186768, "exato": 64.93055555555556, "mae_cont": 4.571908118019588, "rmse_cont": 5.719697964782698, "f1_treino": 0.8360321279946343, "camadas": "(32,)", "alfa": 0.0001}, {"modelo": "Random Forest (regressão)", "erro_pp": 5.381944444444445, "f1": 0.572510968983297, "exato": 56.59722222222222, "mae_cont": 5.808796296296295, "rmse_cont": 8.230938188362742, "f1_treino": 0.9603058627614929}], "calibracao_ridge": [{"nivel": 50, "media": 49.019685853392076, "dp": 3.888865606419132}, {"nivel": 60, "media": 60.85034463985797, "dp": 3.6397650824901437}, {"nivel": 70, "media": 71.58049297016595, "dp": 3.4600034940284305}, {"nivel": 80, "media": 81.07467739916336, "dp": 3.3571671749224787}, {"nivel": 90, "media": 89.42047219205296, "dp": 3.281425694476419}, {"nivel": 100, "media": 96.79585921039939, "dp": 3.2437028876045324}]}, "A3": {"tabela": [{"coef": "c0", "deriva_mediana": 0.057073548437243105, "passo_nivel_mediano": 0.3516562603043294, "razao": 0.16229925321918248}, {"coef": "c1", "deriva_mediana": 0.05986969197835279, "passo_nivel_mediano": 0.10490891237209432, "razao": 0.5706826105107737}, {"coef": "c2", "deriva_mediana": 0.04485204320029457, "passo_nivel_mediano": 0.03342545111292683, "razao": 1.3418530403303566}, {"coef": "c3", "deriva_mediana": 0.05096250491249421, "passo_nivel_mediano": 0.04246778758780101, "razao": 1.2000273102791286}, {"coef": "c4", "deriva_mediana": 0.04964669702388069, "passo_nivel_mediano": 0.1539270972515634, "razao": 0.32253383523982776}, {"coef": "c5", "deriva_mediana": 0.04498270584389541, "passo_nivel_mediano": 0.19881678101576528, "razao": 0.2262520578699465}, {"coef": "c6", "deriva_mediana": 0.06640951082548707, "passo_nivel_mediano": 0.2856399948535884, "razao": 0.23249374044950133}, {"coef": "c7", "deriva_mediana": 0.054174620734821044, "passo_nivel_mediano": 0.10782160564793919, "razao": 0.5024468000570579}, {"coef": "c8", "deriva_mediana": 0.0513373653822462, "passo_nivel_mediano": 0.07007586290575551, "razao": 0.7325969778108823}, {"coef": "c9", "deriva_mediana": 0.01820302459056935, "passo_nivel_mediano": 0.04942574977372671, "razao": 0.36829030766156523}], "trajetoria_c0": {"t": [2.5, 5.0, 7.5, 10.0, 12.5, 15.0, 17.5, 20.0, 22.5, 25.0, 27.5], "series": {"100": [33.11354918264768, 32.78961027621149, 31.78952874438468, 33.549390309559776, 32.52054625994399, 32.958503071051815, 33.09929448591195, 31.961289484195145, 33.474025452167375, 32.31231138275774, 32.617516018212015], "70": [31.87136985019151, 31.626460963230528, 30.60214567036134, 32.26266850709391, 31.823560407994655, 31.44070759028187, 31.89614744758635, 30.83911876831117, 32.09998520612755, 31.724636129030138, 31.02333943150957], "50": [31.45852073390773, 30.91917371284291, 29.58805680154043, 31.561592819957895, 31.200040013260526, 31.12087036130559, 31.132131546332534, 30.02242918832789, 31.27685721365485, 31.162491861007425, 30.67826318014847]}}, "n_registros": 96, "n_quadros": 11}, "B2": [{"modelo": "Logística", "k": 3, "erro_teste": 8.409722222222221, "dp": 0.3562296188187212, "erro_treino": 4.902777777777778}, {"modelo": "Logística", "k": 6, "erro_teste": 6.666666666666667, "dp": 0.21606660535410274, "erro_treino": 5.217592592592593}, {"modelo": "Logística", "k": 9, "erro_teste": 6.104166666666666, "dp": 0.10752059409716268, "erro_treino": 4.402777777777778}, {"modelo": "Logística", "k": 12, "erro_teste": 5.62037037037037, "dp": 0.25978575838685075, "erro_treino": 4.34837962962963}, {"modelo": "Logística", "k": 15, "erro_teste": 5.1967592592592595, "dp": 0.04629629629629608, "erro_treino": 4.326851851851852}, {"modelo": "Logística", "k": 18, "erro_teste": 4.976851851851852, "dp": 0.0, "erro_treino": 4.182098765432099}, {"modelo": "RF classificação", "k": 3, "erro_teste": 9.17824074074074, "dp": 0.7508889621902128, "erro_treino": 0.0}, {"modelo": "RF classificação", "k": 6, "erro_teste": 6.8240740740740735, "dp": 0.2051910661511801, "erro_treino": 0.0}, {"modelo": "RF classificação", "k": 9, "erro_teste": 6.810185185185185, "dp": 0.3503524031784202, "erro_treino": 0.0}, {"modelo": "RF classificação", "k": 12, "erro_teste": 6.418981481481481, "dp": 0.3055204805906748, "erro_treino": 0.0}, {"modelo": "RF classificação", "k": 15, "erro_teste": 5.983796296296296, "dp": 0.3630645171610675, "erro_treino": 0.0}, {"modelo": "RF classificação", "k": 18, "erro_teste": 5.532407407407407, "dp": 0.0, "erro_treino": 0.0}, {"modelo": "RF regressão", "k": 3, "erro_teste": 7.483796296296296, "dp": 0.24437472701088808, "erro_treino": 0.48611111111111105}, {"modelo": "RF regressão", "k": 6, "erro_teste": 6.451388888888888, "dp": 0.1682426134753801, "erro_treino": 0.5625}, {"modelo": "RF regressão", "k": 9, "erro_teste": 5.988425925925926, "dp": 0.2517992949655146, "erro_treino": 0.4182098765432099}, {"modelo": "RF regressão", "k": 12, "erro_teste": 5.648148148148148, "dp": 0.18355036489761248, "erro_treino": 0.38425925925925924}, {"modelo": "RF regressão", "k": 15, "erro_teste": 5.469907407407407, "dp": 0.3399705718322312, "erro_treino": 0.35833333333333334}, {"modelo": "RF regressão", "k": 18, "erro_teste": 5.208333333333333, "dp": 0.0, "erro_treino": 0.4012345679012346}, {"modelo": "Ridge", "k": 3, "erro_teste": 3.256944444444444, "dp": 0.8087205676985444, "erro_treino": 0.9212962962962964}, {"modelo": "Ridge", "k": 6, "erro_teste": 1.962962962962963, "dp": 0.2149165627487993, "erro_treino": 1.490740740740741}, {"modelo": "Ridge", "k": 9, "erro_teste": 1.946759259259259, "dp": 0.1271568885830765, "erro_treino": 1.6003086419753085}, {"modelo": "Ridge", "k": 12, "erro_teste": 1.8541666666666667, "dp": 0.14557590447713076, "erro_treino": 1.6261574074074072}, {"modelo": "Ridge", "k": 15, "erro_teste": 1.7430555555555558, "dp": 0.07068718279908551, "erro_treino": 1.6796296296296298}, {"modelo": "Ridge", "k": 18, "erro_teste": 1.7476851851851851, "dp": 0.0, "erro_treino": 1.6898148148148149}], "B3": [{"modelo": "Logística", "particao": "aleatória", "erro": 5.1157407407407405, "dp": 0.2938310711756041, "f1": 0.5359856661445802}, {"modelo": "Logística", "particao": "por realização", "erro": 4.939814814814815, "dp": 0.43548366930869875, "f1": 0.5606264958139766}, {"modelo": "RF classificação", "particao": "aleatória", "erro": 6.488425925925926, "dp": 0.30650543293452653, "f1": 0.4227042699093625}, {"modelo": "RF classificação", "particao": "por realização", "erro": 6.328703703703704, "dp": 0.5093513174369536, "f1": 0.5444957568875181}, {"modelo": "RF regressão", "particao": "aleatória", "erro": 4.435185185185185, "dp": 0.21736468560938918, "f1": 0.5953130497964966}, {"modelo": "RF regressão", "particao": "por realização", "erro": 5.69212962962963, "dp": 0.4715210162427264, "f1": 0.5378694322357958}, {"modelo": "Ridge", "particao": "aleatória", "erro": 1.7476851851851851, "dp": 0.1116163282522332, "f1": 0.8270783945584231}, {"modelo": "Ridge", "particao": "por realização", "erro": 1.928240740740741, "dp": 0.16943274347375273, "f1": 0.8091109772513857}], "B4": [{"epocas": 50, "f1_treino": 0.20713123522634036, "f1_teste": 0.20958959146614795, "erro_teste": 16.689814814814813}, {"epocas": 100, "f1_treino": 0.29109739642226146, "f1_teste": 0.30114111323389264, "erro_teste": 10.659722222222221}, {"epocas": 200, "f1_treino": 0.6280604344831807, "f1_teste": 0.49833864003107403, "erro_teste": 6.076388888888889}, {"epocas": 400, "f1_treino": 0.7652501919165319, "f1_teste": 0.5972739831757148, "erro_teste": 4.444444444444445}, {"epocas": 800, "f1_treino": 0.8731779079521602, "f1_teste": 0.6598161883511064, "erro_teste": 3.5300925925925926}, {"epocas": 1600, "f1_treino": 0.9481904448434255, "f1_teste": 0.7148646328674073, "erro_teste": 2.8935185185185186}, {"epocas": 3200, "f1_treino": 0.9810752820419132, "f1_teste": 0.7364436207333304, "erro_teste": 2.696759259259259}], "C1": {"varredura": [{"alfa": 1e-06, "loo_rmse": 3.9154781485781442, "erro_pp": 1.7476851851851851, "f1": 0.8274178563408873, "exato": 82.52314814814815, "mae_cont": 3.185385970575066, "rmse_cont": 3.8478657170280703}, {"alfa": 1.778279410038923e-06, "loo_rmse": 3.9154781447912166, "erro_pp": 1.7476851851851851, "f1": 0.8274178563408873, "exato": 82.52314814814815, "mae_cont": 3.1853859879526234, "rmse_cont": 3.847865704633471}, {"alfa": 3.162277660168379e-06, "loo_rmse": 3.9154781389251974, "erro_pp": 1.7476851851851851, "f1": 0.8274178563408873, "exato": 82.52314814814815, "mae_cont": 3.185386018854217, "rmse_cont": 3.847865682601106}, {"alfa": 5.623413251903491e-06, "loo_rmse": 3.915478128335142, "erro_pp": 1.7476851851851851, "f1": 0.8274178563408873, "exato": 82.52314814814815, "mae_cont": 3.1853860738046365, "rmse_cont": 3.8478656434491936}, {"alfa": 1e-05, "loo_rmse": 3.915478109632775, "erro_pp": 1.7476851851851851, "f1": 0.8274178563408873, "exato": 82.52314814814815, "mae_cont": 3.1853861715172, "rmse_cont": 3.847865573913693}, {"alfa": 1.778279410038923e-05, "loo_rmse": 3.915478076728087, "erro_pp": 1.7476851851851851, "f1": 0.8274178563408873, "exato": 82.52314814814815, "mae_cont": 3.1853863452631317, "rmse_cont": 3.847865450537142}, {"alfa": 3.1622776601683795e-05, "loo_rmse": 3.9154780188463425, "erro_pp": 1.7476851851851851, "f1": 0.8274178563408873, "exato": 82.52314814814815, "mae_cont": 3.1853866541868032, "rmse_cont": 3.847865232015052}, {"alfa": 5.623413251903491e-05, "loo_rmse": 3.91547791856364, "erro_pp": 1.7476851851851851, "f1": 0.8274178563408873, "exato": 82.52314814814815, "mae_cont": 3.1853872033965525, "rmse_cont": 3.8478648461908898}, {"alfa": 0.0001, "loo_rmse": 3.915477748459734, "erro_pp": 1.7476851851851851, "f1": 0.8274178563408873, "exato": 82.52314814814815, "mae_cont": 3.1853881795932995, "rmse_cont": 3.847864168841943}, {"alfa": 0.00017782794100389227, "loo_rmse": 3.915477471787223, "erro_pp": 1.7476851851851851, "f1": 0.8274178563408873, "exato": 82.52314814814815, "mae_cont": 3.185389914116414, "rmse_cont": 3.8478629919938805}, {"alfa": 0.00031622776601683794, "loo_rmse": 3.9154770615382732, "erro_pp": 1.7592592592592593, "f1": 0.8263610685042483, "exato": 82.4074074074074, "mae_cont": 3.1853929940736845, "rmse_cont": 3.8478609866347293}, {"alfa": 0.0005623413251903491, "loo_rmse": 3.915476590002027, "erro_pp": 1.7592592592592593, "f1": 0.8263610685042483, "exato": 82.4074074074074, "mae_cont": 3.185398456862509, "rmse_cont": 3.8478576964563502}, {"alfa": 0.001, "loo_rmse": 3.9154765645589475, "erro_pp": 1.7592592592592593, "f1": 0.8263610685042483, "exato": 82.4074074074074, "mae_cont": 3.1854081263472973, "rmse_cont": 3.847852715361041}, {"alfa": 0.0017782794100389228, "loo_rmse": 3.915479075137603, "erro_pp": 1.7592592592592593, "f1": 0.8263610685042483, "exato": 82.4074074074074, "mae_cont": 3.185425180238084, "rmse_cont": 3.8478465926824326}, {"alfa": 0.0031622776601683794, "loo_rmse": 3.9154915364028393, "erro_pp": 1.7592592592592593, "f1": 0.8263610685042483, "exato": 82.4074074074074, "mae_cont": 3.1854550647286, "rmse_cont": 3.847844268879004}, {"alfa": 0.005623413251903491, "loo_rmse": 3.915538514267944, "erro_pp": 1.7708333333333333, "f1": 0.8252212629570636, "exato": 82.29166666666666, "mae_cont": 3.1855068333272136, "rmse_cont": 3.8478667500943486}, {"alfa": 0.01, "loo_rmse": 3.9156979988771505, "erro_pp": 1.7476851851851851, "f1": 0.8273170792085089, "exato": 82.52314814814815, "mae_cont": 3.1856252699921623, "rmse_cont": 3.847988354199771}, {"alfa": 0.01778279410038923, "loo_rmse": 3.916208464227127, "erro_pp": 1.7361111111111112, "f1": 0.82844679461415, "exato": 82.63888888888889, "mae_cont": 3.1860276647630723, "rmse_cont": 3.848449408905157}, {"alfa": 0.03162277660168379, "loo_rmse": 3.917767328510862, "erro_pp": 1.7824074074074074, "f1": 0.8236942639657684, "exato": 82.17592592592592, "mae_cont": 3.1876337920844517, "rmse_cont": 3.8499767797473163}, {"alfa": 0.05623413251903491, "loo_rmse": 3.9222945729707517, "erro_pp": 1.8055555555555556, "f1": 0.8214358801727489, "exato": 81.94444444444444, "mae_cont": 3.192558260326767, "rmse_cont": 3.854621786623727}, {"alfa": 0.1, "loo_rmse": 3.9346685699606763, "erro_pp": 1.8518518518518519, "f1": 0.8167899063552593, "exato": 81.48148148148148, "mae_cont": 3.2031941774283124, "rmse_cont": 3.8677166246399706}, {"alfa": 0.1778279410038923, "loo_rmse": 3.966172703414366, "erro_pp": 1.9444444444444444, "f1": 0.8074719952494864, "exato": 80.55555555555556, "mae_cont": 3.2267302595849285, "rmse_cont": 3.9018678088304504}, {"alfa": 0.31622776601683794, "loo_rmse": 4.040404771618858, "erro_pp": 2.060185185185185, "f1": 0.7965363863896452, "exato": 79.39814814814815, "mae_cont": 3.277035786133175, "rmse_cont": 3.983842795396333}, {"alfa": 0.5623413251903491, "loo_rmse": 4.200018991926123, "erro_pp": 2.349537037037037, "f1": 0.7676008475506467, "exato": 76.50462962962963, "mae_cont": 3.377658966841644, "rmse_cont": 4.162010342659557}, {"alfa": 1.0, "loo_rmse": 4.5011769879485, "erro_pp": 2.627314814814815, "f1": 0.7386483756397425, "exato": 73.72685185185185, "mae_cont": 3.5669075289203964, "rmse_cont": 4.498888383502987}, {"alfa": 1.7782794100389228, "loo_rmse": 4.975621815200133, "erro_pp": 3.1018518518518516, "f1": 0.6915655356168736, "exato": 68.98148148148148, "mae_cont": 3.9313910880533744, "rmse_cont": 5.027880245789709}, {"alfa": 3.1622776601683795, "loo_rmse": 5.589801686316244, "erro_pp": 3.738425925925926, "f1": 0.6378296328408242, "exato": 63.657407407407405, "mae_cont": 4.4377153937210165, "rmse_cont": 5.710076193795973}, {"alfa": 5.623413251903491, "loo_rmse": 6.270859277171707, "erro_pp": 4.2592592592592595, "f1": 0.6010689719915903, "exato": 60.06944444444444, "mae_cont": 5.011028874003811, "rmse_cont": 6.4647296973700366}, {"alfa": 10.0, "loo_rmse": 6.978167174859814, "erro_pp": 4.976851851851852, "f1": 0.5492229955428005, "exato": 55.32407407407407, "mae_cont": 5.61322483915493, "rmse_cont": 7.243673480130351}, {"alfa": 17.78279410038923, "loo_rmse": 7.749890156212798, "erro_pp": 5.798611111111111, "f1": 0.4766471322809572, "exato": 49.18981481481482, "mae_cont": 6.321278742052165, "rmse_cont": 8.074390901505026}, {"alfa": 31.622776601683793, "loo_rmse": 8.69899577765643, "erro_pp": 6.81712962962963, "f1": 0.38377166459708284, "exato": 41.782407407407405, "mae_cont": 7.248497796615824, "rmse_cont": 9.051905170197081}, {"alfa": 56.23413251903491, "loo_rmse": 9.926404258260375, "erro_pp": 8.18287037037037, "f1": 0.2575819300985402, "exato": 32.175925925925924, "mae_cont": 8.48617371720353, "rmse_cont": 10.259137182487411}, {"alfa": 100.0, "loo_rmse": 11.391982861571746, "erro_pp": 9.641203703703704, "f1": 0.18587741384349532, "exato": 27.314814814814813, "mae_cont": 9.889891581611971, "rmse_cont": 11.657133208990954}, {"alfa": 177.82794100389228, "loo_rmse": 12.901954329861562, "erro_pp": 11.087962962962964, "f1": 0.1296851323915366, "exato": 23.958333333333336, "mae_cont": 11.25959557690761, "rmse_cont": 13.07764542293117}, {"alfa": 316.22776601683796, "loo_rmse": 14.235240305751516, "erro_pp": 11.67824074074074, "f1": 0.11367745539653296, "exato": 22.685185185185187, "mae_cont": 12.44320756062037, "rmse_cont": 14.32939170734078}, {"alfa": 562.341325190349, "loo_rmse": 15.26317049169565, "erro_pp": 11.81712962962963, "f1": 0.11288499278020782, "exato": 22.569444444444446, "mae_cont": 13.359196572950392, "rmse_cont": 15.298712874817953}, {"alfa": 1000.0, "loo_rmse": 15.974854134559873, "erro_pp": 12.060185185185185, "f1": 0.10822007018897961, "exato": 21.64351851851852, "mae_cont": 13.99252893472103, "rmse_cont": 15.974957914399841}, {"alfa": 1778.2794100389228, "loo_rmse": 16.43089445251551, "erro_pp": 12.523148148148149, "f1": 0.10068125640561887, "exato": 20.13888888888889, "mae_cont": 14.396580522950487, "rmse_cont": 16.413044277626454}, {"alfa": 3162.2776601683795, "loo_rmse": 16.708386786240542, "erro_pp": 12.743055555555555, "f1": 0.09895762690578454, "exato": 19.791666666666664, "mae_cont": 14.644392918011095, "rmse_cont": 16.68404045312953}, {"alfa": 5623.413251903491, "loo_rmse": 16.8715866023303, "erro_pp": 13.090277777777779, "f1": 0.09372916584964115, "exato": 18.75, "mae_cont": 14.792752198365044, "rmse_cont": 16.847301389828587}, {"alfa": 10000.0, "loo_rmse": 16.965350301576166, "erro_pp": 13.310185185185185, "f1": 0.0925199709513435, "exato": 18.51851851851852, "mae_cont": 14.88020435629347, "rmse_cont": 16.94410669237707}], "ols": {"erro_pp": 1.7476851851851851, "f1": 0.8274178563408873, "exato": 82.52314814814815, "mae_cont": 3.1853859482466627, "rmse_cont": 3.8478657329589487}, "alfa_escolhido": 0.01, "grade": [0.01, 1000.0]}, "meta": {"campanha": "C_CV (mfcc_vcont)", "treino": 2592, "validacao": 864, "teste": 864, "sementes_teste": [3400, 3500, 3600, 3700, 3800, 3900], "tempo_s": 0}, "A4": [{"atributos": "médias e desvios (20)", "erro_pp": 1.7476851851851851, "f1": 0.8273170792085089, "exato": 82.52314814814815, "mae_cont": 3.185625269992289, "rmse_cont": 3.8479883541999738}, {"atributos": "só médias (10)", "erro_pp": 1.8981481481481481, "f1": 0.8118596017576688, "exato": 81.01851851851852, "mae_cont": 3.314172797957742, "rmse_cont": 4.0186749715977195}, {"atributos": "só desvios (10)", "erro_pp": 14.918981481481481, "f1": 0.08317807499861152, "exato": 16.666666666666664, "mae_cont": 14.98328255587679, "rmse_cont": 17.074671484660673}]}</script>
+<script>/* Gráficos SVG mínimos para o estudo da 6.1: linhas, halteres (dois estados por linha)
+   e barras horizontais. Cores vêm das variáveis CSS; texto sempre em tinta, nunca na cor
+   da série. Cada marca tem dica ao passar o mouse; cada gráfico tem tabela equivalente. */
+(function () {
+  const NS = "http://www.w3.org/2000/svg";
+  const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+  const fmtBR = (v, d = 3) => (v == null || isNaN(v)) ? "–" : Number(v).toLocaleString("pt-BR", { minimumFractionDigits: d, maximumFractionDigits: d });
+  window.fmtBR = fmtBR;
+
+  let tip;
+  function dica() {
+    if (!tip) { tip = document.createElement("div"); tip.className = "tip"; tip.setAttribute("role", "status"); document.body.appendChild(tip); }
+    return tip;
+  }
+  function mostrar(ev, html) {
+    const t = dica(); t.innerHTML = html; t.style.display = "block";
+    const w = t.offsetWidth, h = t.offsetHeight;
+    let x = ev.clientX + 14, y = ev.clientY + 14;
+    if (x + w > window.innerWidth - 8) x = ev.clientX - w - 14;
+    if (y + h > window.innerHeight - 8) y = ev.clientY - h - 14;
+    t.style.left = x + "px"; t.style.top = y + "px";
+  }
+  function esconder() { if (tip) tip.style.display = "none"; }
+
+  function el(tag, attrs, pai) {
+    const e = document.createElementNS(NS, tag);
+    for (const k in attrs) e.setAttribute(k, attrs[k]);
+    if (pai) pai.appendChild(e);
+    return e;
+  }
+  function texto(pai, x, y, s, attrs = {}) {
+    const t = el("text", Object.assign({ x, y, fill: "var(--text-secondary)", "font-size": 12 }, attrs), pai);
+    t.textContent = s; return t;
+  }
+  function ticksLin(min, max, n = 5) {
+    const passo0 = (max - min) / n, mag = Math.pow(10, Math.floor(Math.log10(passo0)));
+    const passo = [1, 2, 2.5, 5, 10].map((m) => m * mag).find((p) => p >= passo0);
+    const out = []; for (let v = Math.ceil(min / passo) * passo; v <= max + 1e-9; v += passo) out.push(+v.toFixed(10));
+    return out;
+  }
+  function legenda(cont, itens) {
+    const L = document.createElement("div"); L.className = "legenda";
+    itens.forEach((it) => {
+      const s = document.createElement("span"); s.className = "leg-item";
+      const k = document.createElement("i"); k.className = "chave " + (it.forma || "linha");
+      k.style.setProperty("--c", it.cor); s.appendChild(k);
+      s.appendChild(document.createTextNode(it.nome)); L.appendChild(s);
+    });
+    cont.appendChild(L);
+  }
+
+  /* ------------------------------------------------------------------ linhas */
+  window.graficoLinhas = function (id, o) {
+    const cont = document.getElementById(id); cont.innerHTML = "";
+    if (o.series.length > 1) legenda(cont, o.series.map((s) => ({ nome: s.nome, cor: s.cor, forma: s.oco && s.marcas !== false ? "anel" : "linha" })));
+    const W = Math.max(300, cont.clientWidth), H = o.altura || 300, m = { l: 56, r: 18, t: 14, b: 44 };
+    const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, width: W, height: H, role: "img", "aria-label": o.titulo || "" }, cont);
+    const xs = o.series.flatMap((s) => s.pontos.map((p) => p.x));
+    const ys = o.series.flatMap((s) => s.pontos.map((p) => p.y)).concat((o.refs || []).map((r) => r.y));
+    const log = o.xLog;
+    const fx0 = (v) => (log ? Math.log10(v) : v);
+    const xmin = o.xMin ?? Math.min(...xs), xmax = o.xMax ?? Math.max(...xs);
+    let ymin = o.yMin ?? Math.min(...ys), ymax = o.yMax ?? Math.max(...ys);
+    if (o.yMin == null) ymin -= (ymax - ymin) * 0.08; if (o.yMax == null) ymax += (ymax - ymin) * 0.08;
+    const X = (v) => m.l + (fx0(v) - fx0(xmin)) / (fx0(xmax) - fx0(xmin)) * (W - m.l - m.r);
+    const Y = (v) => H - m.b - (v - ymin) / (ymax - ymin) * (H - m.t - m.b);
+    (o.faixas || []).forEach((f) => {
+      el("rect", { x: X(f.x0), y: m.t, width: X(f.x1) - X(f.x0), height: H - m.t - m.b, fill: "var(--band)" }, svg);
+      texto(svg, X(f.x0) + 6, m.t + 14, f.rotulo, { "font-size": 11, fill: "var(--text-muted)" });
+    });
+    ticksLin(ymin, ymax, o.nTicksY || 5).forEach((v) => {
+      el("line", { x1: m.l, x2: W - m.r, y1: Y(v), y2: Y(v), stroke: "var(--grid)", "stroke-width": 1 }, svg);
+      texto(svg, m.l - 8, Y(v) + 4, (o.fmtY || ((x) => fmtBR(x, 1)))(v), { "text-anchor": "end", class: "num" });
+    });
+    const xt = o.ticksX || (log ? (() => { const a = []; for (let e = Math.ceil(Math.log10(xmin)); e <= Math.log10(xmax); e++) a.push(Math.pow(10, e)); return a; })() : ticksLin(xmin, xmax, 6));
+    xt.forEach((v) => texto(svg, X(v), H - m.b + 18, (o.fmtX || ((x) => fmtBR(x, 0)))(v), { "text-anchor": "middle", class: "num" }));
+    el("line", { x1: m.l, x2: W - m.r, y1: H - m.b, y2: H - m.b, stroke: "var(--axis)", "stroke-width": 1 }, svg);
+    if (o.rotX) texto(svg, (m.l + W - m.r) / 2, H - 6, o.rotX, { "text-anchor": "middle", fill: "var(--text-secondary)" });
+    if (o.rotY) texto(svg, 14, (m.t + H - m.b) / 2, o.rotY, { "text-anchor": "middle", transform: `rotate(-90 14 ${(m.t + H - m.b) / 2})` });
+    (o.refs || []).forEach((r) => {
+      el("line", { x1: m.l, x2: W - m.r, y1: Y(r.y), y2: Y(r.y), stroke: r.cor || "var(--text-muted)", "stroke-width": 1.5 }, svg);
+      texto(svg, W - m.r - 4, Y(r.y) - 6, r.rotulo, { "text-anchor": "end", "font-size": 11, fill: "var(--text-secondary)" });
+    });
+    o.series.forEach((s) => {
+      const d = s.pontos.map((p, i) => (i ? "L" : "M") + X(p.x).toFixed(1) + "," + Y(p.y).toFixed(1)).join("");
+      el("path", { d, fill: "none", stroke: s.cor, "stroke-width": 2, "stroke-linejoin": "round", "stroke-linecap": "round" }, svg);
+      if (s.marcas !== false) s.pontos.forEach((p) => el("circle", { cx: X(p.x), cy: Y(p.y), r: 4, fill: s.oco ? "var(--surface)" : s.cor, stroke: s.oco ? s.cor : "var(--surface)", "stroke-width": 2 }, svg));
+      if (s.rotuloFim) { const p = s.pontos[s.pontos.length - 1]; texto(svg, X(p.x) + 8, Y(p.y) + 4, s.rotuloFim, { "font-size": 11 }); }
+    });
+    (o.destaques || []).forEach((p) => {
+      el("circle", { cx: X(p.x), cy: Y(p.y), r: 6, fill: p.cor, stroke: "var(--surface)", "stroke-width": 2 }, svg);
+      texto(svg, X(p.x) + (p.dx ?? 10), Y(p.y) + (p.dy ?? -8), p.rotulo, { "font-size": 11, fill: "var(--text-primary)" });
+    });
+    // camada de cursor: linha vertical e dica com todas as séries no x mais próximo
+    const cursor = el("line", { y1: m.t, y2: H - m.b, stroke: "var(--axis)", "stroke-width": 1, visibility: "hidden" }, svg);
+    const area = el("rect", { x: m.l, y: m.t, width: W - m.l - m.r, height: H - m.t - m.b, fill: "transparent" }, svg);
+    const ux = [...new Set(xs)].sort((a, b) => a - b);
+    area.addEventListener("mousemove", (ev) => {
+      const r = svg.getBoundingClientRect(), px = (ev.clientX - r.left) * (W / r.width);
+      let best = ux[0]; ux.forEach((v) => { if (Math.abs(X(v) - px) < Math.abs(X(best) - px)) best = v; });
+      cursor.setAttribute("x1", X(best)); cursor.setAttribute("x2", X(best)); cursor.setAttribute("visibility", "visible");
+      const linhas = o.series.map((s) => { const p = s.pontos.find((q) => q.x === best); return p ? `<div><i class="chave ${s.oco && s.marcas !== false ? "anel" : "linha"}" style="--c:${s.cor}"></i>${s.nome}: <b>${(o.fmtTip || ((x) => fmtBR(x, 3)))(p.y)}</b></div>` : ""; }).join("");
+      mostrar(ev, `<div class="tip-t">${o.rotX ? o.rotX.split(" (")[0] : "x"}: ${(o.fmtXTip || o.fmtX || ((x) => fmtBR(x, 0)))(best)}</div>${linhas}`);
+    });
+    area.addEventListener("mouseleave", () => { cursor.setAttribute("visibility", "hidden"); esconder(); });
+  };
+
+  /* ------------------------------------------------------------------ halteres */
+  window.graficoHalteres = function (id, o) {
+    const cont = document.getElementById(id); cont.innerHTML = "";
+    legenda(cont, [{ nome: o.nomeA, cor: "var(--text-muted)", forma: "anel" }, { nome: o.nomeB, cor: "var(--ink-mark)", forma: "ponto" }]);
+    const W = Math.max(300, cont.clientWidth), lh = 40, m = { l: Math.min(190, W * 0.36), r: 70, t: 10, b: 40 };
+    const H = m.t + m.b + lh * o.linhas.length;
+    const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, width: W, height: H, role: "img", "aria-label": o.titulo || "" }, cont);
+    const [d0, d1] = o.dominio;
+    const X = (v) => m.l + (v - d0) / (d1 - d0) * (W - m.l - m.r);
+    ticksLin(d0, d1, 5).forEach((v) => {
+      el("line", { x1: X(v), x2: X(v), y1: m.t, y2: H - m.b, stroke: "var(--grid)", "stroke-width": 1 }, svg);
+      texto(svg, X(v), H - m.b + 18, (o.fmt || ((x) => fmtBR(x, 1)))(v), { "text-anchor": "middle", class: "num" });
+    });
+    if (o.rotX) texto(svg, (m.l + W - m.r) / 2, H - 6, o.rotX, { "text-anchor": "middle" });
+    o.linhas.forEach((r, i) => {
+      const y = m.t + lh * i + lh / 2;
+      texto(svg, m.l - 12, y + 4, r.rotulo, { "text-anchor": "end", fill: r.destaque ? "var(--text-primary)" : "var(--text-secondary)", "font-weight": r.destaque ? 600 : 400 });
+      el("line", { x1: X(r.a), x2: X(r.b), y1: y, y2: y, stroke: "var(--axis)", "stroke-width": 2 }, svg);
+      el("circle", { cx: X(r.a), cy: y, r: 5, fill: "var(--surface)", stroke: "var(--text-muted)", "stroke-width": 2 }, svg);
+      el("circle", { cx: X(r.b), cy: y, r: 6, fill: "var(--ink-mark)", stroke: "var(--surface)", "stroke-width": 2 }, svg);
+      const dx = r.b - r.a, lado = r.b >= r.a ? X(Math.max(r.a, r.b)) + 12 : X(Math.max(r.a, r.b)) + 12;
+      texto(svg, lado, y + 4, (o.fmtDif || ((v) => (v >= 0 ? "+" : "−") + fmtBR(Math.abs(v), 3)))(dx), { "font-size": 11, class: "num" });
+      const alvo = el("rect", { x: 0, y: y - lh / 2, width: W, height: lh, fill: "transparent" }, svg);
+      alvo.addEventListener("mousemove", (ev) => mostrar(ev, `<div class="tip-t">${r.rotulo}</div><div>${o.nomeA}: <b>${(o.fmtTip || ((v) => fmtBR(v, 3)))(r.a)}</b></div><div>${o.nomeB}: <b>${(o.fmtTip || ((v) => fmtBR(v, 3)))(r.b)}</b></div>`));
+      alvo.addEventListener("mouseleave", esconder);
+    });
+  };
+
+  /* ------------------------------------------------------------------ barras horizontais */
+  window.graficoBarras = function (id, o) {
+    const cont = document.getElementById(id); cont.innerHTML = "";
+    const W = Math.max(300, cont.clientWidth), lh = 36, m = { l: Math.min(210, W * 0.4), r: 64, t: 6, b: 40 };
+    const H = m.t + m.b + lh * o.linhas.length;
+    const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, width: W, height: H, role: "img", "aria-label": o.titulo || "" }, cont);
+    const max = o.max ?? Math.max(...o.linhas.map((r) => r.valor)) * 1.05;
+    const X = (v) => m.l + v / max * (W - m.l - m.r);
+    ticksLin(0, max, 5).forEach((v) => {
+      el("line", { x1: X(v), x2: X(v), y1: m.t, y2: H - m.b, stroke: "var(--grid)", "stroke-width": 1 }, svg);
+      texto(svg, X(v), H - m.b + 18, (o.fmt || ((x) => fmtBR(x, 1)))(v), { "text-anchor": "middle", class: "num" });
+    });
+    el("line", { x1: m.l, x2: m.l, y1: m.t, y2: H - m.b, stroke: "var(--axis)", "stroke-width": 1 }, svg);
+    if (o.rotX) texto(svg, (m.l + W - m.r) / 2, H - 6, o.rotX, { "text-anchor": "middle" });
+    o.linhas.forEach((r, i) => {
+      const y = m.t + lh * i + lh / 2, h = Math.min(20, lh - 12), w = Math.max(1, X(r.valor) - m.l);
+      texto(svg, m.l - 12, y + 4, r.rotulo, { "text-anchor": "end", fill: r.destaque ? "var(--text-primary)" : "var(--text-secondary)", "font-weight": r.destaque ? 600 : 400 });
+      const rx = Math.min(4, w / 2);
+      el("path", { d: `M${m.l},${y - h / 2}h${w - rx}a${rx},${rx} 0 0 1 ${rx},${rx}v${h - 2 * rx}a${rx},${rx} 0 0 1 -${rx},${rx}h-${w - rx}z`, fill: r.destaque ? "var(--s1)" : "var(--muted-bar)" }, svg);
+      texto(svg, X(r.valor) + 8, y + 4, (o.fmtVal || ((v) => fmtBR(v, 3)))(r.valor), { "font-size": 12, fill: "var(--text-primary)", class: "num" });
+      const alvo = el("rect", { x: 0, y: y - lh / 2, width: W, height: lh, fill: "transparent" }, svg);
+      alvo.addEventListener("mousemove", (ev) => mostrar(ev, `<div class="tip-t">${r.rotulo}</div><div>${o.nomeValor || "valor"}: <b>${(o.fmtVal || ((v) => fmtBR(v, 3)))(r.valor)}</b></div>${r.extra || ""}`));
+      alvo.addEventListener("mouseleave", esconder);
+    });
+  };
+})();
+</script>
+<script>
+const R = JSON.parse(document.getElementById("dados").textContent);
+const f = (v, d = 3) => fmtBR(v, d);
+const COR = { "Ridge": "var(--s1)", "RF regressão": "var(--s2)", "RF classificação": "var(--s3)", "Logística": "var(--s4)", "PINN": "var(--s5)" };
+const NOME = { "Ridge": "Ridge (regressão)", "RF regressão": "Random Forest (regressão)", "RF classificação": "Random Forest (classificação)", "Logística": "Regressão logística", "PINN": "PINN (classificação)" };
+function tabela(id, cab, linhas, num) {
+  const t = document.getElementById(id);
+  t.innerHTML = "<thead><tr>" + cab.map((c, i) => `<th class="${num.includes(i) ? "n" : ""}">${c}</th>`).join("") + "</tr></thead><tbody>" +
+    linhas.map((l) => `<tr class="${l.dest ? "dest" : ""}">` + l.c.map((c, i) => `<td class="${num.includes(i) ? "n" : ""}">${c}</td>`).join("") + "</tr>").join("") + "</tbody>";
+}
+const SELO = { ok: '<span class="selo ok"><i>✓</i>Confirmada</span>', parcial: '<span class="selo parcial"><i>!</i>Em parte</span>', nao: '<span class="selo nao"><i>✕</i>Não se sustenta</span>' };
+
+function desenhar() {
+  // ---------------- resumo
+  const b4 = R.B4, pinn400 = b4.find((r) => r.epocas === 400), pinnMax = b4[b4.length - 1];
+  const rid = R.R0.reproducao.find((r) => r.modelo === "Ridge");
+  const b3 = (m, p) => R.B3.find((r) => r.modelo === m && r.particao === p);
+  const a4 = R.A4;
+  tabela("tab-resumo", ["Afirmação da 6.1", "Resultado", "Evidência"], [
+    { c: ["A degradação muda os coeficientes de forma monotônica e gradual", SELO.ok, `c0 médio é monotônico em ${f(100 * R.A1.tabela[0].frac_monotonico, 1)} % dos ${R.A1.n_grupos} perfis; as curvas médias são quase retas (R² ≥ ${f(Math.min(...Object.values(R.A1.curvas).map((c) => c.r2_linear)), 2)})`] },
+    { c: ["Uma combinação linear consegue acompanhar", SELO.ok, `polinomial de grau 2 empata (EAM contínuo ${f(R.A2.modelos[1].mae_cont)} contra ${f(R.A2.modelos[0].mae_cont)} p.p.) com 14 vezes mais parâmetros; kernel, MLP e RF ficam piores`] },
+    { c: ["A média e o desvio ao longo do registro resumem o sinal", SELO.ok, `sem deriva entre as metades do registro; a informação está nas médias (só médias: ${f(a4[1].mae_cont)} p.p.; só desvios: ${f(a4[2].mae_cont)} p.p.)`] },
+    { c: ["Modelos flexíveis ajustam o treino e caem no teste", SELO.ok, `RF classificação: F1 1,000 → 0,605; o Ridge estabiliza com 6 a 9 realizações de treino, os flexíveis ainda melhoram com 18`] },
+    { c: ["Parte do que ajustam é a variação de cada perfil", SELO.parcial, `RF regressão melhora ${f(b3("RF regressão", "por realização").erro - b3("RF regressão", "aleatória").erro, 2)} p.p. quando o perfil aparece no treino; o RF classificação não`] },
+    { c: ["A PINN não alcança, nem no treino, o F1 do Ridge", SELO.nao, `é efeito das 400 épocas: com ${pinnMax.epocas.toLocaleString("pt-BR")} épocas o F1 de treino chega a ${f(pinnMax.f1_treino)}, mas o de teste fica em ${f(pinnMax.f1_teste)}, abaixo dos ${f(rid.f1)} do Ridge`] },
+    { c: ["A vantagem vem da forma linear, e não da penalização", SELO.ok, `de α = 10⁻⁶ a 10⁻² o erro de teste não muda; mínimos quadrados sem penalização dão o mesmo ${f(R.C1.ols.mae_cont)} p.p.`] },
+  ], []);
+
+  // ---------------- R0
+  const tcc = {}; R.R0.tcc.forEach((r) => (tcc[r.modelo] = r));
+  const mapa = { "Ridge": "Ridge (regressão)", "RF regressão": "Random Forest (regressão)", "RF classificação": "Random Forest (classificação)", "Logística": "Regressão logística", "PINN": "PINN (classificação ordinal)" };
+  tabela("tab-r0", ["Modelo", "Erro (p.p.) TCC", "Erro reproduzido", "F1 teste TCC", "F1 reproduzido", "F1 treino TCC", "F1 treino reproduzido"],
+    R.R0.reproducao.map((r) => { const t = tcc[mapa[r.modelo]]; return { dest: r.modelo === "Ridge", c: [NOME[r.modelo], f(t.erro_pp), f(r.erro_pp), f(t.f1), f(r.f1), f(t.f1_treino), f(r.f1_treino)] }; }), [1, 2, 3, 4, 5, 6]);
+
+  // ---------------- A1
+  document.getElementById("n-grupos").textContent = R.A1.n_grupos;
+  const cA1 = ["var(--s1)", "var(--s2)", "var(--s3)", "var(--s4)"];
+  graficoLinhas("g-a1", {
+    titulo: "Mudança pareada dos atributos", altura: 300, rotX: "Integridade da suspensão (%)", rotY: "Mudança (desvios-padrão)",
+    xMin: 50, xMax: 100, ticksX: [50, 60, 70, 80, 90, 100], fmtY: (v) => f(v, 2), fmtTip: (v) => f(v, 3),
+    series: Object.entries(R.A1.curvas).map(([k, c], i) => ({ nome: k, cor: cA1[i], pontos: c.niveis.map((x, j) => ({ x, y: c.delta[j] })) })),
+  });
+  tabela("tab-a1", ["Atributo", "ρ mediano", "Perfis monotônicos", "Perfis com |ρ| ≥ 0,9", "Efeito 100 → 50 % / dispersão entre perfis"],
+    R.A1.tabela.map((r) => ({ c: [r.atributo, f(r.rho_mediana, 2), f(100 * r.frac_monotonico, 1) + " %", f(100 * r.frac_rho09, 1) + " %", f(r.efeito_sobre_ruido, 2)] })), [1, 2, 3, 4]);
+  const medias = R.A1.tabela.filter((r) => r.atributo.includes("média") && Math.abs(r.rho_mediana) > 0.999).length;
+  document.getElementById("txt-a1").innerHTML = `<b>Leitura.</b> ${medias} das 10 médias têm ρ mediano igual a ±1, ou seja, mudam sempre na mesma direção com a degradação. A mudança média é quase uma reta (R² entre ${f(Math.min(...Object.values(R.A1.curvas).map((c) => c.r2_linear)), 3)} e ${f(Math.max(...Object.values(R.A1.curvas).map((c) => c.r2_linear)), 4)}). Isso é exatamente o que uma combinação linear consegue seguir. Dois detalhes reforçam o resto do texto. Os desvios ao longo do registro não têm direção (ρ perto de 0). E o efeito de 100 % a 50 % em cada atributo é só 0,2 a 0,3 vezes a dispersão entre perfis, então nenhum atributo sozinho estima a integridade: é preciso combinar vários, e é isso que a regressão faz.`;
+
+  // ---------------- A2
+  const a2 = R.A2.modelos;
+  graficoBarras("g-a2", { titulo: "Erro por forma de modelo", rotX: "Erro após discretização (p.p.)", nomeValor: "erro", fmt: (v) => f(v, 0), fmtVal: (v) => f(v, 3),
+    linhas: a2.map((r) => ({ rotulo: r.modelo, valor: r.erro_pp, destaque: r.modelo === "Ridge linear", extra: `<div>EAM contínuo: <b>${r.mae_cont != null ? f(r.mae_cont) : "–"}</b> p.p.</div><div>F1 treino → teste: <b>${f(r.f1_treino)} → ${f(r.f1)}</b></div>` })) });
+  tabela("tab-a2", ["Modelo", "Erro discretizado (p.p.)", "F1 teste", "F1 treino", "EAM contínuo (p.p.)", "RMSE contínuo (p.p.)", "Parâmetros / ajuste"],
+    a2.map((r) => ({ dest: r.modelo === "Ridge linear", c: [r.modelo, f(r.erro_pp), f(r.f1), f(r.f1_treino), f(r.mae_cont), f(r.rmse_cont),
+      r.n_param ? `${r.n_param} coeficientes` + (r.alfa ? `, α = ${f(r.alfa, 3)}` : "") : r.gamma ? `α = ${f(r.alfa, 2)}, γ = ${f(r.gamma, 3)}` : r.camadas ? `camadas ${r.camadas}` : "400 árvores"] })), [1, 2, 3, 4, 5]);
+  const pol = a2[1];
+  document.getElementById("txt-a2").innerHTML = `<b>Leitura.</b> O polinomial de grau 2, com todos os produtos entre pares de atributos (${pol.n_param} coeficientes contra 27), é o único que se aproxima do linear. Ele tem o mesmo EAM contínuo (${f(pol.mae_cont)} p.p.) e erro discretizado ${f(a2[0].erro_pp - pol.erro_pp, 3)} p.p. menor, mas RMSE maior (${f(pol.rmse_cont)} contra ${f(a2[0].rmse_cont)}) e F1 de treino de ${f(pol.f1_treino)}, sinal de que já decora o treino. O kernel RBF, a rede neural (MLP) e o Random Forest erram mais. Os termos não lineares, portanto, não acrescentam informação: a relação que existe é a linear.`;
+  const cal = R.A2.calibracao_ridge;
+  graficoLinhas("g-cal", { titulo: "Calibração do Ridge", altura: 260, rotX: "Integridade real (%)", rotY: "Estimativa média (%)", xMin: 50, xMax: 100, yMin: 45, yMax: 105, ticksX: [50, 60, 70, 80, 90, 100],
+    fmtY: (v) => f(v, 0), fmtTip: (v) => f(v, 1),
+    series: [{ nome: "Ideal (estimativa = real)", cor: "var(--text-muted)", marcas: false, pontos: [{ x: 50, y: 50 }, { x: 100, y: 100 }] },
+             { nome: "Ridge, média no teste", cor: "var(--s1)", pontos: cal.map((c) => ({ x: c.nivel, y: c.media })) }] });
+
+  // ---------------- A3
+  document.getElementById("n-a3").textContent = R.A3.n_registros;
+  document.getElementById("q-a3").textContent = R.A3.n_quadros;
+  const tr = R.A3.trajetoria_c0;
+  graficoLinhas("g-a3", { titulo: "c0 por quadro", altura: 280, rotX: "Centro do quadro (s)", rotY: "c0", xMin: 2.5, xMax: 27.5, ticksX: [5, 10, 15, 20, 25],
+    fmtX: (v) => f(v, 0), fmtXTip: (v) => f(v, 1), fmtY: (v) => f(v, 1), fmtTip: (v) => f(v, 2),
+    series: [["100", "var(--q1)"], ["70", "var(--q2)"], ["50", "var(--q3)"]].map(([k, c]) => ({ nome: `Integridade ${k} %`, cor: c, pontos: tr.t.map((x, i) => ({ x, y: tr.series[k][i] })) })) });
+  tabela("tab-a3", ["Coeficiente", "Deriva entre metades", "Passo entre níveis vizinhos", "Deriva / passo"],
+    R.A3.tabela.map((r) => ({ c: [r.coef, f(r.deriva_mediana), f(r.passo_nivel_mediano), f(r.razao, 2)] })), [1, 2, 3]);
+  document.getElementById("txt-a3").innerHTML = `<b>Leitura.</b> “Deriva” é a diferença entre a média dos 5 primeiros e a dos 5 últimos quadros do mesmo registro; “passo” é a diferença entre as médias de dois níveis vizinhos (10 p.p.) no mesmo perfil. Nos coeficientes que mais carregam a degradação (c0, c4, c5 e c6) a deriva é de 16 % a 32 % do passo de um nível: o registro não muda ao longo do tempo, e a média de todos os quadros reduz a oscilação quadro a quadro. Em c2 e c3 a razão passa de 1, mas esses são justamente os coeficientes que quase não variam com a integridade (seção 1a).`;
+  tabela("tab-a4", ["Atributos no Ridge (com v, v² e classe)", "EAM contínuo (p.p.)", "Erro discretizado (p.p.)", "F1 teste"],
+    a4.map((r, i) => ({ dest: i === 0, c: [r.atributos, f(r.mae_cont), f(r.erro_pp), f(r.f1)] })), [1, 2, 3]);
+  document.getElementById("txt-a4").innerHTML = `<b>Leitura.</b> Só as médias já dão ${f(a4[1].mae_cont)} p.p.; os desvios acrescentam ${f(a4[1].mae_cont - a4[0].mae_cont, 3)} p.p. de melhora. Só os desvios não estimam nada (F1 ${f(a4[2].f1)}, abaixo do acaso de 0,167). A frase da 6.1 está correta, mas quem resume o sinal é, sobretudo, a média.`;
+
+  // ---------------- B1
+  const rep = R.R0.reproducao;
+  graficoHalteres("g-b1", { titulo: "F1 treino e teste", nomeA: "Treino", nomeB: "Teste", dominio: [0.5, 1.0], fmt: (v) => f(v, 1), rotX: "F1 macro",
+    linhas: rep.map((r) => ({ rotulo: NOME[r.modelo], a: r.f1_treino, b: r.f1, destaque: r.modelo === "Ridge" })) });
+  document.getElementById("txt-b1").innerHTML = `<b>Leitura.</b> O Random Forest classificador acerta todo o treino (F1 1,000) e cai para ${f(rep[2].f1)} no teste; o de regressão vai de ${f(rep[1].f1_treino)} a ${f(rep[1].f1)}. O Ridge perde só ${f(rep[0].f1_treino - rep[0].f1)}. A distância entre os dois pontos de cada linha é o sobreajuste da Tabela 4.`;
+
+  // ---------------- B2
+  const ms = ["Ridge", "RF regressão", "RF classificação", "Logística"];
+  graficoLinhas("g-b2", { titulo: "Curva de aprendizado", altura: 320, rotX: "Realizações de via no treino", rotY: "Erro no teste (p.p.)", xMin: 3, xMax: 18, ticksX: [3, 6, 9, 12, 15, 18], yMin: 0,
+    fmtY: (v) => f(v, 0), fmtTip: (v) => f(v, 2) + " p.p.",
+    series: ms.map((m) => ({ nome: NOME[m], cor: COR[m], pontos: R.B2.filter((r) => r.modelo === m).map((r) => ({ x: r.k, y: r.erro_teste })) })) });
+  const ks = [3, 6, 9, 12, 15, 18], g2 = (m, k) => R.B2.find((r) => r.modelo === m && r.k === k);
+  tabela("tab-b2", ["Modelo"].concat(ks.map((k) => k + " real.")), ms.map((m) => ({ c: [NOME[m]].concat(ks.map((k) => f(g2(m, k).erro_teste, 2) + (k < 18 ? ` ± ${f(g2(m, k).dp, 2)}` : ""))) })), [1, 2, 3, 4, 5, 6]);
+  document.getElementById("txt-b2").innerHTML = `<b>Leitura.</b> O Ridge cai de ${f(g2("Ridge", 3).erro_teste, 2)} para ${f(g2("Ridge", 6).erro_teste, 2)} p.p. com 6 realizações e praticamente para aí (${f(g2("Ridge", 18).erro_teste, 2)} com 18): tem pouco a aprender além da tendência. Os flexíveis continuam melhorando até o fim (RF classificação de ${f(g2("RF classificação", 3).erro_teste, 2)} para ${f(g2("RF classificação", 18).erro_teste, 2)}), sinal de que precisariam de mais dados. Com as 18 realizações disponíveis, o RF tem erro de treino zero e de teste acima de 5 p.p. Isso confirma “com poucos dados”.`;
+
+  // ---------------- B3
+  graficoHalteres("g-b3", { titulo: "Partição aleatória contra por realização", nomeA: "Aleatória (perfil nos dois lados)", nomeB: "Por realização (perfil inédito)", dominio: [0, 7], fmt: (v) => f(v, 0), rotX: "Erro no teste (p.p.)",
+    fmtTip: (v) => f(v, 2) + " p.p.", fmtDif: (v) => (v >= 0 ? "+" : "−") + f(Math.abs(v), 2),
+    linhas: ms.map((m) => ({ rotulo: NOME[m], a: b3(m, "aleatória").erro, b: b3(m, "por realização").erro, destaque: m === "Ridge" })) });
+  const dRF = b3("RF regressão", "por realização").erro - b3("RF regressão", "aleatória").erro, dR = b3("Ridge", "por realização").erro - b3("Ridge", "aleatória").erro;
+  document.getElementById("txt-b3").innerHTML = `<b>Leitura.</b> O número à direita é quanto o erro sobe quando o perfil do teste é inédito. O Random Forest de regressão é o que mais depende do perfil: perde ${f(dRF, 2)} p.p. (${f(100 * dRF / b3("RF regressão", "aleatória").erro, 0)} %), contra ${f(dR, 2)} p.p. do Ridge. O Random Forest classificador e a logística não melhoram com o perfil compartilhado, então o seu erro vem de outra causa, a falta de dados (seção 3b). A afirmação vale para o RF de regressão, não para todos os flexíveis.`;
+
+  // ---------------- B4
+  graficoLinhas("g-b4", { titulo: "PINN por épocas", altura: 300, xLog: true, rotX: "Épocas de treino", rotY: "F1 macro", xMin: 50, xMax: 3200, yMin: 0, yMax: 1.05,
+    ticksX: [50, 100, 200, 400, 800, 1600, 3200], fmtX: (v) => f(v, 0), fmtY: (v) => f(v, 2), fmtTip: (v) => f(v, 3),
+    refs: [{ y: rid.f1, rotulo: `Ridge, teste: ${f(rid.f1)} (treino ${f(rid.f1_treino)})`, cor: "var(--s1)" }],
+    destaques: [{ x: 400, y: pinn400.f1_treino, cor: "var(--text-primary)", rotulo: "Tabela 4: 400 épocas", dx: 10, dy: 20 }],
+    series: [{ nome: "PINN, treino", cor: "var(--text-muted)", oco: true, pontos: b4.map((r) => ({ x: r.epocas, y: r.f1_treino })) },
+             { nome: "PINN, teste", cor: "var(--s5)", pontos: b4.map((r) => ({ x: r.epocas, y: r.f1_teste })) }] });
+  tabela("tab-b4", ["Épocas", "F1 treino", "F1 teste", "Erro no teste (p.p.)"], b4.map((r) => ({ dest: r.epocas === 400, c: [r.epocas.toLocaleString("pt-BR"), f(r.f1_treino), f(r.f1_teste), f(r.erro_teste)] })), [0, 1, 2, 3]);
+  const passa = b4.find((r) => r.f1_treino > rid.f1_treino);
+  document.getElementById("txt-b4").innerHTML = `<b>Leitura.</b> Com ${passa.epocas.toLocaleString("pt-BR")} épocas a PINN já passa o F1 de treino do Ridge (${f(passa.f1_treino)} contra ${f(rid.f1_treino)}), e com ${pinnMax.epocas.toLocaleString("pt-BR")} chega a ${f(pinnMax.f1_treino)}. A rede, portanto, <i>consegue</i> ajustar o treino; os 0,765 da Tabela 4 são um limite do treinamento curto, não da quantidade de dados. No teste ela melhora até ${f(pinnMax.f1_teste)} (erro de ${f(pinnMax.erro_teste, 2)} p.p.) e continua abaixo do Ridge (${f(rid.f1)}, ${f(rid.erro_pp, 2)} p.p.), com sobreajuste de ${f(pinnMax.f1_treino - pinnMax.f1_teste, 2)}. A conclusão (Ridge melhor) se mantém e fica mais forte; o motivo escrito no texto é que precisa mudar.`;
+
+  // ---------------- C1
+  const v = R.C1.varredura;
+  graficoLinhas("g-c1", { titulo: "Varredura de alfa", altura: 300, xLog: true, rotX: "α (penalização)", rotY: "RMSE (p.p.)", xMin: 1e-6, xMax: 1e4, yMin: 0,
+    fmtX: (x) => (x >= 1 ? f(x, 0) : "10" + String(Math.round(Math.log10(x))).replace("-", "⁻").replace(/\d/g, (d) => "⁰¹²³⁴⁵⁶⁷⁸⁹"[d])), fmtXTip: (x) => x.toExponential(1).replace(".", ","), fmtY: (x) => f(x, 0), fmtTip: (x) => f(x, 3) + " p.p.",
+    faixas: [{ x0: R.C1.grade[0], x1: R.C1.grade[1], rotulo: "grade do TCC" }],
+    destaques: [{ x: 0.01, y: v.find((r) => Math.abs(r.alfa - 0.01) < 1e-9).rmse_cont, cor: "var(--s1)", rotulo: "α = 0,01 (escolhido)" }],
+    series: [{ nome: "Validação cruzada “deixa um de fora” (treino)", cor: "var(--text-muted)", oco: true, marcas: false, pontos: v.map((r) => ({ x: r.alfa, y: r.loo_rmse })) },
+             { nome: "Teste", cor: "var(--s1)", marcas: false, pontos: v.map((r) => ({ x: r.alfa, y: r.rmse_cont })) }] });
+  const sel = [1e-6, 1e-4, 1e-2, 1e-1, 1, 10, 100, 1000];
+  tabela("tab-c1", ["α", "EAM contínuo (p.p.)", "Erro discretizado (p.p.)", "F1 teste"],
+    [{ c: ["0 (mínimos quadrados)", f(R.C1.ols.mae_cont, 4), f(R.C1.ols.erro_pp), f(R.C1.ols.f1)] }].concat(
+      sel.map((a) => { const r = v.find((q) => Math.abs(Math.log10(q.alfa) - Math.log10(a)) < 1e-6); return { dest: a === 0.01, c: [a.toLocaleString("pt-BR", { maximumSignificantDigits: 3 }), f(r.mae_cont, 4), f(r.erro_pp), f(r.f1)] }; })), [1, 2, 3]);
+  document.getElementById("txt-c1").innerHTML = `<b>Leitura.</b> De α = 10⁻⁶ até 10⁻² as duas curvas são planas e iguais à regressão sem penalização (EAM ${f(R.C1.ols.mae_cont, 4)} p.p.). A penalização só começa a importar acima de 0,1, e sempre para pior. Como a validação cruzada escolhe o menor α da grade, o modelo final é, na prática, uma regressão linear comum. O ganho vem da forma linear.`;
+
+  // ---------------- propostas
+  document.getElementById("propostas").innerHTML = `
+  <p>Quase tudo da 6.1 se confirma. A frase da PINN é a única que os dados contradizem, e há duas nuances opcionais.</p>
+  <div class="card"><div class="titulo-g">1. Frase da PINN (necessária)</div>
+  <div class="proposta"><span class="risc">A PINN cai de 0,765 para 0,597 e não alcança, nem no treino, o F1 de 0,832 do <i>Ridge</i>, pois, com poucos dados, a rede não chega a encontrar a relação que o modelo linear obtém diretamente.</span><br>
+  A PINN, treinada por 400 épocas, cai de 0,765 para 0,597; com mais épocas, ela ajusta o treino, mas continua abaixo do <i>Ridge</i> no teste.</div>
+  <p class="nota-g">Versão com números, se houver espaço: “…com 3.200 épocas, chega a ${f(pinnMax.f1_treino)} no treino e a ${f(pinnMax.f1_teste)} no teste, ainda abaixo do <i>Ridge</i>.”</p></div>
+  <div class="card"><div class="titulo-g">2. Média e desvio (opcional)</div>
+  <div class="proposta">…a média <span class="risc">e o desvio</span> dos coeficientes ao longo do registro já <span class="risc">resumem</span> resume o sinal, e o desvio acrescenta pouco.</div>
+  <p class="nota-g">Só médias: ${f(a4[1].mae_cont)} p.p.; médias e desvios: ${f(a4[0].mae_cont)} p.p.</p></div>
+  <div class="card"><div class="titulo-g">3. Variação de cada perfil (opcional)</div>
+  <p>A frase “parte do que ajustam é a variação aleatória de cada perfil de via” vale para o Random Forest de regressão (seção 3c). Para o classificador, o problema principal é a falta de dados (seção 3b). O texto pode ficar como está, porque diz “parte”.</p></div>`;
+}
+desenhar();
+let _t; window.addEventListener("resize", () => { clearTimeout(_t); _t = setTimeout(desenhar, 150); });
+</script>
+</body>
+</html>
