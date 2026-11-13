@@ -65,8 +65,9 @@ TROCAS = {
     # fig11
     "Ridge — saída contínua": "(a) Ridge: saída contínua",
     "PINN — saída em classes": "(b) PINN: saída em classes",
-    "Degradação real [%] — fora da grade": "Saúde real [%]",
-    "Degradação estimada [%]": "Saúde estimada [%]",
+    "PINN — saída contínua": "(c) PINN: saída contínua",
+    "Degradação real [%] — fora da grade": "Integridade real [%]",
+    "Degradação estimada [%]": "Integridade estimada [%]",
     # fig14
     "d) O que separa as classes": "d) Diferença em relação à saúde de 100 %",
     "Variação face ao nominal": "Diferença no coeficiente",
@@ -256,12 +257,12 @@ def fig_fora_da_grade():
     modelos da grade fixa com dois acelerômetros, em dados/mfcc_offgrid)."""
     csvs = sorted(glob.glob(str(C.DADOS / "mfcc_offgrid_vcont" / "*.csv")))
     df = tf.predizer_vcont(pd.concat([pd.read_csv(p) for p in csvs], ignore_index=True))
-    erro = {m: np.abs(df[m] - df.deg_pct).mean() for m in ("ridge", "pinn")}
+    erro = {m: np.abs(df[m] - df.deg_pct).mean() for m in ("ridge", "pinn", "pinn_cont")}
     print(f"     {len(df)} registros | Estágio 1 {(df.pista_pred == df.pista_cn).mean()*100:.1f} % | "
-          f"erro Ridge {erro['ridge']:.3f}, PINN {erro['pinn']:.3f} | valores distintos: "
+          f"erro Ridge {erro['ridge']:.3f}, PINN {erro['pinn']:.3f}, PINN contínua {erro['pinn_cont']:.3f} | valores distintos: "
           f"Ridge {df.ridge.nunique()}, PINN {df.pinn.nunique()}")
-    tab = df.groupby("deg_pct")[["ridge", "pinn"]].mean()
-    tab.loc["erro"] = [erro["ridge"], erro["pinn"]]
+    tab = df.groupby("deg_pct")[["ridge", "pinn", "pinn_cont"]].mean()
+    tab.loc["erro"] = [erro["ridge"], erro["pinn"], erro["pinn_cont"]]
     tab.to_csv(MET / "teste_fora_da_grade_vcont_ridge_pinn.csv")
     tf.fig_resposta(df)
 

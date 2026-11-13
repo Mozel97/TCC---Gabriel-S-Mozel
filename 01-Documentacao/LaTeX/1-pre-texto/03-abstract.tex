@@ -7,11 +7,11 @@ purpose. This work estimates the degradation of the front-left suspension of a m
 vehicle from a single accelerometer on the seat, without information about the road.
 Degradation, a proportional reduction of stiffness and damping, shifts the vibration
 energy in frequency. A vehicle and occupant model with 20 degrees of freedom generates
-14,400 simulations over ISO 8608 road profiles. The signal, described by mel-scale
+\verde{more than 14,000} simulations over ISO 8608 road profiles. The signal, described by mel-scale
 cepstral coefficients between 0.5 and 50~Hz, is processed in a cascade, in which logistic
 regression identifies the road class and ridge regression estimates the degradation.
 Over 864 simulations with unseen profiles and speeds, the road is identified without
-errors and the degradation with a mean absolute error of 3.186 percentage points,
+errors and the degradation with a mean absolute error of \verde{3.19} percentage points,
 outperforming machine learning models such as Random Forest, LSTM, NARX and
 physics-informed networks. This work concludes that the method is feasible in
 simulation, with the accelerometer fixed to the seat, but does not identify isolated

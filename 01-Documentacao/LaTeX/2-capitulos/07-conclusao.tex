@@ -56,13 +56,13 @@ em cascata, com regressão logística para a classe de via e regressão de \text
 para a integridade da suspensão, condicionada à classe predita.
 
 No teste de 864 simulações, com perfis e velocidades ausentes do treinamento, a
-classe de via foi identificada sem erros observados (99,907~\% na validação cruzada
-agrupada), e a integridade, com erro absoluto médio de 3,186 p.p. e coeficiente de
+classe de via foi identificada sem erros observados (\verde{99,9}~\% na validação cruzada
+agrupada), e a integridade, com erro absoluto médio de \verde{3,19}~p.p. e coeficiente de
 determinação de 0,949, sem que nenhuma estimativa, após discretização em seis faixas,
 ficasse a mais de uma faixa da correta. Em níveis de integridade ausentes do treinamento o erro foi de
-3,002~p.p. Na cadeia completa a partir do sinal bruto, o erro subiu para 6,530 p.p., por
+\verde{3,00}~p.p. Na cadeia completa a partir do sinal bruto, o erro subiu para \verde{6,53}~p.p., por
 duas condições a 20~km/h nas quais o primeiro estágio errou a classe de via, sem
-elas, foi de 2,703~p.p. As contribuições são três. A primeira é a escala mel
+elas, foi de \verde{2,70}~p.p. As contribuições são três. A primeira é a escala mel
 adaptada à banda veicular, com a qual um modelo linear estima a integridade da suspensão, enquanto
 descritores de amplitude não passam de 0,15 de correlação com ela. A segunda é
 mostrar que um modelo treinado em poucas velocidades fixas falha nas velocidades
@@ -77,7 +77,7 @@ isolada de amortecimento, falha própria do amortecedor, não é identificada. A
 estimativa depende do nível e da forma do sinal e, portanto, do ganho e da fixação do
 sensor, do seu ruído, da rigidez dos pneus, da carga e da rugosidade da via dentro de
 cada classe. Vias intermediárias entre as classes B e C deslocaram a estimativa em
-até 52 pontos percentuais. O modelo do veículo é linear, sem perda de contato do
+até 52~\verde{p.p.} O modelo do veículo é linear, sem perda de contato do
 pneu, condição que a via D já viola em parte do tempo.
 
 A arquitetura dispensa a instalação de sensores dedicados no chassi ou na

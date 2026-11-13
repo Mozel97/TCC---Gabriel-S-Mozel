@@ -139,20 +139,27 @@ def predizer_vcont(df):
     xp = np.hstack([x1, joblib.load(d / "onehot_pista.pkl").transform(
         pd.DataFrame({"pista_cn": pista}))])
     with torch.no_grad():
-        lg, _ = net(torch.tensor(joblib.load(d / "scaler.pkl").transform(xp),
+        lg, sh = net(torch.tensor(joblib.load(d / "scaler.pkl").transform(xp),
                                  dtype=torch.float32))
     df["pinn"] = niveis[lg.argmax(1).numpy()]
+    # saída contínua da mesma rede: a cabeça física estima s = √(integridade/100)
+    df["pinn_cont"] = 100.0 * sh.numpy() ** 2
     return df
 
 
 def fig_resposta(df):
     """Predito × real: a regressão interpola, o classificador só degraus."""
-    fig, (a1, a2) = plt.subplots(1, 2, figsize=(7.6, 3.4), sharey=True)
+    # com a saída contínua da PINN (predizer_vcont), um terceiro painel na mesma formulação do Ridge
+    paineis = [("ridge", AZUL, "Ridge — saída contínua"), ("pinn", LARANJA, "PINN — saída em classes")]
+    if "pinn_cont" in df:
+        paineis.append(("pinn_cont", "#8a5cc2", "PINN — saída contínua"))
+    tam = (7.6, 3.4) if len(paineis) == 2 else (3.25 * len(paineis), 3.1)   # 3 painéis: letras legíveis na largura da página
+    fig, axs = plt.subplots(1, len(paineis), figsize=tam, sharey=True)
+    a1 = axs[0]
     niveis = np.sort(df.deg_pct.unique())
     jit = (np.random.default_rng(0).random(len(df)) - .5) * 2.4
 
-    for ax, col, cor, tit in [(a1, "ridge", AZUL, "Ridge — saída contínua"),
-                              (a2, "pinn", LARANJA, "PINN — saída em classes")]:
+    for ax, (col, cor, tit) in zip(axs, paineis):
         for g in GRADE:                                    # grade de treino
             ax.axhline(g, color=GRID, lw=.8, zorder=0)
             ax.axvline(g, color=GRID, lw=.8, zorder=0)
@@ -162,8 +169,11 @@ def fig_resposta(df):
         ax.plot(med.index, med.values, "-o", color=cor, lw=2, ms=6, zorder=5,
                 label="média por nível")
         ax.plot([50, 100], [50, 100], "--", color=CINZA, lw=1.2, zorder=4, label="ideal")
+        if "pinn_cont" in df:                              # erro médio de cada painel, na própria figura
+            ax.text(0.97, 0.05, f"erro {np.abs(df[col] - df.deg_pct).mean():.2f} p.p.",
+                    transform=ax.transAxes, ha="right", fontsize=9)
         ax.set_xticks(niveis); ax.set_xticklabels(niveis, fontsize=8)
-        ax.set_xlim(50, 100); ax.set_ylim(45, 105)
+        ax.set_xlim(50, 100); ax.set_ylim(40, 106)        # 40: um ponto do Ridge fica em 44 %
         ax.set_xlabel("Degradação real [%] — fora da grade")
         ax.set_title(tit, loc="left")
         ax.legend(frameon=False, fontsize=8, loc="upper left")

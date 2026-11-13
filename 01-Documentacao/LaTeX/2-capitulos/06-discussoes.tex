@@ -38,17 +38,15 @@ O segundo motivo é o sobreajuste. Modelos mais flexíveis podem ajustar melhor 
 treino, mas, com 108 registros por combinação de classe de via e nível de integridade,
 parte do que ajustam é a variação aleatória de cada perfil de via, que não se repete
 no teste. O \textit{Random Forest} classificador vai de F1 = 1,0 no treino a 0,605 no
-teste. A PINN cai de 0,765 para 0,597 e não alcança, nem no treino, o F1 de 0,832 do
-\textit{Ridge}, pois, com poucos dados, a rede não chega a encontrar a relação que o
-modelo linear obtém diretamente. O \textit{Ridge}, limitado a uma relação linear, só
+teste. \verde{A PINN vai de 0,981 no treino a 0,736 no teste.} O \textit{Ridge}, limitado a uma relação linear, só
 consegue aprender a tendência comum aos perfis, e seu F1 de teste fica 0,005 abaixo
 do de treino. Como a partição é por realização de via, essa diferença mede o
 desempenho em perfis inéditos. A vantagem vem da forma linear, e não da penalização, já que
 a validação cruzada escolheu o menor valor da grade, $\alpha = 0{,}01$, e um valor
-ainda menor altera o erro em 0,001 ponto percentual.
+ainda menor altera o erro em \verde{menos de 0,01~p.p.}
 
 A linearidade, porém, não basta. A regressão logística, também linear e com pouco
-sobreajuste, erra 4,977 p.p., contra 1,748 do \textit{Ridge}, porque
+sobreajuste, erra \verde{4,98}~p.p., contra \verde{1,75} do \textit{Ridge}, porque
 trata os seis níveis como categorias independentes. A regressão aproveita a ordem
 dos níveis, e todos os seus erros caem na faixa vizinha. A decisão da saída ser em
 faixas continuas, não blocos discretos, é importante pois auxilia na predição de valores
@@ -62,9 +60,9 @@ Como a Equação~\eqref{eq:degradacao} reduz rigidez e amortecimento juntos e a
 frequência natural depende da rigidez, resta saber
 quanto do desempenho vem de cada perda. Uma verificação exploratória, com 12 a 18
 registros por condição nas vias B e C, degradou um parâmetro por vez e submeteu o
-resultado ao sistema treinado. Com só a rigidez a 50~\%, o sistema estima 56,106~\% de
-integridade, com só o amortecimento a 50~\%, 97,230~\%, sem identificar a degradação. A 75~\%,
-as estimativas são de 76,985~\% e de 95,444~\%. Em relação à suspensão íntegra, o
+resultado ao sistema treinado. Com só a rigidez a 50~\%, o sistema estima \verde{56,1}~\% de
+integridade, com só o amortecimento a 50~\%, \verde{97,2}~\%, sem identificar a degradação. A 75~\%,
+as estimativas são de \verde{77,0}~\% e de \verde{95,4}~\%. Em relação à suspensão íntegra, o
 amortecimento reduzido a 50~\% eleva o valor eficaz do assento em 16~\%, e a rigidez
 reduzida o diminui em 14~\%. O descritor responde, portanto, principalmente à perda
 de rigidez, e o sistema não deve ser apresentado como detector de amortecedor
@@ -120,10 +118,10 @@ desempenho nas condições vistas, e não em condição arbitrária.
 % velocidade.
 
 Submetidas ao sistema só com as acelerações e a velocidade, sem informação de via ou
-de integridade, 48 simulações inéditas geram erro de 6,530 p.p., contra 3,186
+de integridade, 48 simulações inéditas geram erro de \verde{6,53}~p.p., contra \verde{3,19}
 no conjunto de teste. A diferença tem causa identificada. Em duas condições, ambas a
 20~km/h, o primeiro estágio errou a classe de via, e o segundo errou mais de 90
-p.p. em cada uma. Sem elas, o erro é de 2,703 ~p.p.. A cascata depende,
+p.p. em cada uma. Sem elas, o erro é de \verde{2,70~p.p.} A cascata depende,
 portanto, do primeiro estágio, e essa dependência se concentra no extremo inferior
 da faixa de velocidade.
 
@@ -140,7 +138,7 @@ que delimitam o alcance do sistema, são:
 
 \begin{itemize}
     \item Os dados são exclusivamente de simulação, sem validação experimental, com
-    um único veículo e um único ocupante, de 91,308~kg, integridade de 50~\% a 100~\% e
+    um único veículo e um único ocupante, de \verde{91,3}~kg, integridade de 50~\% a 100~\% e
     velocidades de 20 a 120~km/h.
     \item A degradação reduz juntas a rigidez e o amortecimento de uma só suspensão,
     a dianteira esquerda. O sistema identifica a perda do conjunto de mola e

@@ -96,7 +96,7 @@ sistema final, não errou no teste(Tabela~\ref{tab:estagio1modelos}).
 
 O melhor modelos o que se destaca é a regressão de Ridge (Tabela~\ref{tab:comparacao})
 A regressão
-de \textit{Ridge} erra de 2,5 a 3,1 vezes menos que qualquer alternativa e tem a menor queda de F1 entre treino e teste (0,005), o \textit{Random Forest} classificador vai de F1 1,000 no
+de \textit{Ridge} erra de \verde{1,5} a 3,1 vezes menos que qualquer alternativa e tem a menor queda de F1 entre treino e teste (0,005), o \textit{Random Forest} classificador vai de F1 1,000 no
 treino a 0,605 no teste.
 
 
@@ -111,16 +111,16 @@ treino a 0,605 no teste.
         de $\pm$1 faixa (\%)} & \textbf{F1 macro} & \textbf{Erro (p.p.)} &
         \textbf{Sobre\-ajuste} \\
         \midrule
-        \textit{Ridge}, regressão & 82,523 & 100 & 0,827 & 1,748 & 0,005 \\
-        \textit{Random Forest}, classificação & 61,111 & 90,509 & 0,605 & 5,417 & 0,395 \\
-        \textit{Random Forest}, regressão & 56,597 & 91,551 & 0,573 & 5,382 & 0,388 \\
-        PINN, classificação & 59,954 & 95,602 & 0,597 & 4,444 & 0,168 \\
-        Regressão logística, classificação & 57,407 & 93,056 & 0,561 & 4,977 & 0,059 \\
+        \textit{Ridge}, regressão & \verde{82,5} & 100 & 0,827 & \verde{1,75} & 0,005 \\
+        PINN, classificação & \verde{73,5} & \verde{99,5} & \verde{0,736} & \verde{2,70} & \verde{0,245} \\
+        \textit{Random Forest}, classificação & \verde{61,1} & \verde{90,5} & 0,605 & \verde{5,42} & 0,395 \\
+        \textit{Random Forest}, regressão & \verde{56,6} & \verde{91,6} & 0,573 & \verde{5,38} & 0,388 \\
+        Regressão logística, classificação & \verde{57,4} & \verde{93,1} & 0,561 & \verde{4,98} & 0,059 \\
         \bottomrule
     \end{tabular}
     \caption*{\notaname: campanha \protect\verde{\camp{CV}}, acelerômetro do assento e classe de via
     informada. O erro é calculado após a discretização em seis faixas\protect, o sobreajuste
-    é a diferença entre o F1 macro de treino e o de teste.}
+    é a diferença entre o F1 macro de treino e o de teste\protect\verde{, e a PINN é treinada por 3.200 épocas}.}
 \end{table}
 
 Escolhido o \textit{Ridge}, o sistema final é a cascata da Seção~\ref{sec:cascata} com um único acelerômetro no
@@ -137,7 +137,7 @@ estimativa, após discretização, ficou a mais de uma faixa da classe correspon
 Na matriz do segundo estágio (Figura~\ref{fig:modelofinal}), lida como a
 Tabela~\ref{tab:estagio1}, os erros de faixa concentram-se no extremo superior, onde 47
 dos 144 registros com integridade real de 100~\% caem na faixa de 90~\%. Nesse nível a
-estimativa média é de 96,796~\%, enquanto no nível de 50~\% é de 49,020~\%, quase sobre o
+estimativa média é de \verde{96,8}~\%, enquanto no nível de 50~\% é de \verde{49,0}~\%, quase sobre o
 valor real.
 
 \begin{table}[!h]
@@ -148,16 +148,16 @@ valor real.
         \toprule
         \textbf{Métrica} & \textbf{Acelerômetro único, no assento} \\
         \midrule
-        Erro absoluto médio & 3,186~p.p. \\
+        Erro absoluto médio & \verde{3,19}~p.p. \\
         Coeficiente de determinação & 0,949 \\
         Correlação de Spearman & 0,979 \\
-        Acerto exato em 6 faixas & 82,52~\% \\
+        Acerto exato em 6 faixas & \verde{82,5}~\% \\
         Dentro de $\pm$1 faixa& 100~\% \\
         Acurácia do Estágio 1 & 100~\% \\
         \bottomrule
     \end{tabular}
     \caption*{\notaname: teste de 864 simulações com perfis e velocidades ausentes do
-    treinamento. A classe de via é predita\protect, como o Estágio 1 não errou neste conjunto, o erro com a classe informada é o mesmo, 3,186.}
+    treinamento. A classe de via é predita\protect, como o Estágio 1 não errou neste conjunto, o erro com a classe informada é o mesmo, \protect\verde{3,19~p.p.}}
 \end{table}
 
 \begin{figure}[!h]
@@ -172,13 +172,12 @@ valor real.
 % What about sword it's block or do nothing of safety    
 Para verificar se esse erro é significativo, o sistema foi comparado a previsores
     que não usam o sinal. Prever sempre a média do treino, ou usar só a velocidade ou só a
-    classe de via, resulta em erro de 15 pontos percentuais, quase cinco vezes o do
+    classe de via, resulta em erro de 15~\verde{p.p.}, quase cinco vezes o do
     sistema, e treinar a cascata com os rótulos de integridade embaralhados leva o erro ao mesmo
-    nível, 15,082, o que mostra que o desempenho vem da relação entre o sinal e a integridade.
+    nível, \verde{15,08~p.p.}, o que mostra que o desempenho vem da relação entre o sinal e a integridade.
     Na validação cruzada em cinco dobras, agrupada por realização de perfil de via, a
-    acurácia do Estágio 1 foi de 99,9~\% e o erro, de 3,206 $\pm$ 0,041 pontos
-    percentuais com a classe de via real e de 3,293 $\pm$ 0,112 com a predita, valores
-    compatíveis com o do teste. A diferença, de 0,087 ponto percentual, é o custo de
+    acurácia do Estágio 1 foi de 99,9~\% e o erro, de \verde{3,21 $\pm$ 0,04~p.p.} com a classe de via real e de \verde{3,29 $\pm$ 0,11} com a predita, valores
+    compatíveis com o do teste. A diferença, de \verde{0,09~p.p.}, é o custo de
     propagar os erros do primeiro estágio.
 
 
@@ -227,17 +226,17 @@ Para verificar se esse erro é significativo, o sistema foi comparado a previsor
 
 Para verificar se o sistema estima uma grandeza contínua, foram usadas 432
 simulações \verde{da campanha \camp{GV},} com níveis de integridade fora da grade, como 73~\% e 81~\%, e velocidades também
-inéditas. O erro é de 3,002 pontos percentuais com sensor único, com a classe predita. Na comparação entre formulações (Figura~\ref{fig:foradagrade}), a regressão produz 432 valores distintos de saída,
+inéditas. O erro é de \verde{3,00~p.p.} com sensor único, com a classe predita. Na comparação entre formulações (Figura~\ref{fig:foradagrade}), a regressão produz 432 valores distintos de saída,
 um por registro, e a classificação apenas seis, os rótulos do treino. A primeira
 estima uma grandeza, a segunda reconhece rótulos. A média por nível da
 classificação fica perto da diagonal porque mistura rótulos vizinhos, como 70 e 80
-para 73~\%, mas cada estimativa erra em média 5,620 pontos percentuais, contra 3,002
+para 73~\%, mas cada estimativa erra em média \verde{4,56}~\verde{p.p.}, contra \verde{3,00}
 da regressão.
 
 \begin{figure}[!h]
-    \includegraphics[width=0.8\textwidth]{fig11_resposta_fora_da_grade.png}
+    \includegraphics[width=\textwidth]{fig11_resposta_fora_da_grade.png}
     \caption{Resposta a níveis de integridade ausentes do treinamento nas formulações de
-    regressão e de classificação, \protect\protect com o acelerômetro do assento e velocidades contínuas\protect , as linhas cinza marcam os
+    regressão e de classificação\protect\verde{ e na saída contínua da PINN}, \protect\protect com o acelerômetro do assento e velocidades contínuas\protect , as linhas cinza marcam os
     níveis de treino}
     \label{fig:foradagrade}
 \end{figure}
@@ -251,9 +250,9 @@ formulação, as velocidades formavam uma grade de seis valores, a mesma no trei
 teste. Uma varredura de quinze velocidades, com perfis inéditos e quatro registros por
 ponto, nas vias B e C e com integridade de 70~\% e de 90~\%, aplicada à cascata do
 sistema de acelerômetro único, com regressão logística no Estágio 1 e \textit{Ridge} no
-Estágio 2, ajustada nessa grade, mostrou erro médio de 3,237 pontos percentuais sobre os pontos da grade e de 76,444 entre eles
+Estágio 2, ajustada nessa grade, mostrou erro médio de \verde{3,24~p.p.} sobre os pontos da grade e de \verde{76,44} entre eles
 (Figura~\ref{fig:varredura}). Com velocidades sorteadas continuamente entre 20 e
-120~km/h, isto é, no sistema final, o erro médio entre os pontos da grade cai para 3,692, e para 3,811 em toda a
+120~km/h, isto é, no sistema final, o erro médio entre os pontos da grade cai para \verde{3,69}, e para \verde{3,81} em toda a
 varredura. Os dados demonstrados anteriormente são focados na velocidade continua.
 
 \begin{figure}[!h]
@@ -267,12 +266,12 @@ varredura. Os dados demonstrados anteriormente são focados na velocidade contin
 \end{figure}
 
 Por fim, avaliou-se a aquisição em seis registros. Reduzir a taxa de amostragem de
-1~kHz para 500 e 200~Hz não alterou o erro do sistema final, de 1,643 ponto percentual,
+1~kHz para 500 e 200~Hz não alterou o erro do sistema final, de \verde{1,64~p.p.},
 pois 200~Hz bastam para a banda de 0,5 a 50~Hz. O ruído do sensor, porém, pesa. Ruído
 branco de 100 e de 300~\textmu g/$\sqrt{\mathrm{Hz}}$, níveis típicos de acelerômetros
-MEMS, elevou o erro para 8,736 e 14,619 pontos percentuais, embora a classe de via
+MEMS, elevou o erro para \verde{8,74 e 14,62~p.p.}, embora a classe de via
 continuasse correta. Uma variante treinada com ruído, taxa de amostragem e duração
-sorteados reduziu esse erro para 2,433 e 2,903 pontos percentuais nos mesmos
+sorteados reduziu esse erro para \verde{2,43 e 2,90~p.p.} nos mesmos
 registros, ao custo de uma pequena perda sem ruído.
 
 % mantém as figuras do capítulo antes das Discussões

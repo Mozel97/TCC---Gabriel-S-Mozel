@@ -41,6 +41,7 @@ MET = C.METRICAS
 SUBDIR = sys.argv[1] if len(sys.argv) > 1 else "mfcc"
 PASSO = int(sys.argv[2]) if len(sys.argv) > 2 else 10
 ASSENTO = [f"mfcc_assento_{j}_{s}" for j in range(10) for s in ("mean", "std")]
+EPOCAS_PINN = 3200   # épocas de treino da PINN (400 até 11/11/2026)
 
 
 def carregar():
@@ -153,11 +154,13 @@ def main():
     opt = torch.optim.Adam(modelo.parameters(), lr=1e-3, weight_decay=1e-4)
     ce = torch.nn.CrossEntropyLoss()
     t0 = time.time()
-    # NOTA: laco fixo de 400 epocas, sem varredura de hiperparametros nem
-    # parada antecipada — ao contrario da pipeline completa da PINN, que faz
-    # varredura de lambda. A linha da PINN nesta tabela e, portanto, um piso,
-    # nao o melhor que ela alcancaria.
-    for ep in range(400):
+    # NOTA: laco fixo de EPOCAS_PINN epocas, sem varredura de hiperparametros
+    # nem parada antecipada. Ate 11/11/2026 eram 400 epocas, com as quais a rede
+    # ainda nao ajustava nem o treino (F1 0,765) e a cabeca fisica nao tinha
+    # aprendido; com 3.200 o F1 de treino chega a 0,981 (estudo em
+    # 03-QA/estudo/2026-11-11_estudo_ridge_6-1 e 2026-11-12_pinn_fora_da_grade).
+    # Os resultados de 400 epocas ficaram em *_400epocas.csv e pinn_400epocas.pt.
+    for ep in range(EPOCAS_PINN):
         modelo.train(); opt.zero_grad()
         out = modelo(Xt)
         logits, s_hat = (out[0], out[1]) if isinstance(out, tuple) else (out, None)

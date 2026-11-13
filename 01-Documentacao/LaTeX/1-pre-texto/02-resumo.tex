@@ -7,11 +7,11 @@ prematura de componentes ou ao uso de conjuntos comprometidos. Os sensores do ve
 veículo em movimento com um único acelerômetro no assento, sem ter infomrrações sobre a via. A
 degradação, redução proporcional de rigidez e amortecimento, desloca a energia da
 vibração em frequência. Um modelo de veículo e ocupante, com 20 graus de liberdade,
-gera 14.400 simulações sobre perfis de via da ISO 8608. O sinal, descrito por
+gera \verde{mais de 14 mil} simulações sobre perfis de via da ISO 8608. O sinal, descrito por
 coeficientes cepstrais em escala mel entre 0,5 e 50~Hz, é processado em cascata, na qual a
 regressão logística identifica a classe de via e a regressão de \textit{Ridge} estima
 a degradação. Em 864 simulações com perfis e velocidades inéditos, a via é
-identificada sem erros e a degradação, com erro absoluto médio de 3,186 pontos
+identificada sem erros e a degradação, com erro absoluto médio de \verde{3,19} pontos
 percentuais, superando \textit{ML} como \textit{Random Forest}, LSTM, NARX e redes informadas pela
 física. Este trabalho conclui que o método é viável em simulação, com acelerômetro fixo ao
  assento, mas não identifica a perda isolada de amortecimento e requer validação experimental.

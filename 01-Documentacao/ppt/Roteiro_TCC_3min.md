@@ -10,7 +10,7 @@ Tempo total: 2:55, com 5 s de folga até o limite de 3:00. O ritmo é de cerca d
 | 0:34 a 0:58 | 3. A ideia: escutar a vibração do banco | Mas quase todo mundo tem um sensor de vibração no bolso: o acelerômetro do celular. Minha ideia foi prender esse sensor no banco e escutar a vibração. Com o desgaste, a vibração fica mais lenta: o pico cai de 1,8 para 1,4 hertz. O desafio é separar o que é desgaste do que é a própria estrada. |
 | 0:58 a 1:25 | 4. Um carro virtual para testar a ideia | Como ainda não dava para testar num carro de verdade, eu montei um carro virtual: um modelo de computador do veículo com o motorista sentado. Nele, simulei mais de quatro mil viagens de trinta segundos, em quatro tipos de estrada, do asfalto bom ao muito irregular, de vinte a cento e vinte quilômetros por hora, com a suspensão da frente indo de nova até metade da rigidez. |
 | 1:25 a 1:53 | 5. Como o sistema decide, em duas etapas | O sistema funciona em duas etapas. Primeiro, a vibração vira uma espécie de impressão digital: vinte números, calculados com a mesma técnica usada para reconhecer a voz. Com eles e a velocidade, a primeira etapa reconhece o tipo de estrada. Sabendo a estrada, a segunda etapa estima a integridade da suspensão em porcentagem: cem por cento é nova, e cinquenta é metade da rigidez. |
-| 1:53 a 2:28 | 6. Resultado em estradas nunca vistas | Eu testei o sistema em oitocentas e sessenta e quatro viagens, com estradas e velocidades que ele nunca tinha visto. Ele acertou o tipo de estrada em todas. E, na integridade, errou em média uns três pontos: com a suspensão em setenta por cento, ele diz algo entre sessenta e sete e setenta e três. Funciona até em níveis que ele nunca viu, seguindo a linha ideal. E, curiosamente, o modelo mais simples, linear, foi melhor que a rede neural. |
+| 1:53 a 2:28 | 6. Resultado em estradas nunca vistas | Eu testei o sistema em mais de oitocentas viagens, com estradas e velocidades que ele nunca tinha visto. Ele acertou o tipo de estrada em todas. E, na integridade, errou em média uns três pontos: com a suspensão em setenta por cento, ele diz algo entre sessenta e sete e setenta e três. Funciona até em níveis que ele nunca viu, seguindo a linha ideal. E, curiosamente, o modelo mais simples, linear, foi melhor que a rede neural. |
 | 2:28 a 2:55 | 7. O que isso significa | Então, em simulação, um único sensor barato no banco já consegue acompanhar o desgaste da suspensão, sem saber nada sobre a estrada. Mas há limites: o sensor precisa estar bem preso ao banco, e o sistema não detecta um amortecedor gasto sozinho. O próximo passo é testar num carro de verdade. Quem sabe, um dia, o seu celular avise a hora de ir à oficina. Obrigado! |
 
 ## De onde vem cada número
@@ -28,7 +28,7 @@ Tempo total: 2:55, com 5 s de folga até o limite de 3:00. O ritmo é de cerca d
 
 ## Gravação, conforme as instruções da COMGRADMEC
 
-- Os slides 2 a 7 deixam livre a faixa direita, cerca de ⅓ da largura. Ponha a sua imagem nela, ocupando cerca de 25 % do quadro.
+- Os slides 2 a 7 usam o quadro inteiro, sem área reservada para a sua imagem. Na edição do vídeo, a sua imagem (cerca de 25 % do quadro) fica por cima de parte do slide, a menos que você reduza o slide para abrir espaço.
 - O slide título abre o vídeo sem a sua imagem.
 - Grave na horizontal, com fundo liso, câmera parada e um único ângulo.
 - Não acelere o vídeo. Exporte em .mp4 com até 16 MB e envie pelo Moodle.
